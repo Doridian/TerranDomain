@@ -6,7 +6,7 @@
 #include "../../src/lle/UMath.h"
 
 // all bits, and those the game has: angles, cosines, coordinates
-static float SomeFloat(Test &t)
+static KEPT SomeFloat(Test &t)
 {
     if (t.OneIn(50))            // UMArcCos goes over to the series there
         return t.OneIn(2) ? 0.9995f : t.RandomFloat(0.99949f, 0.99951f);

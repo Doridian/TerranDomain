@@ -25,6 +25,7 @@
 #include <string>
 #include <typeinfo>
 #include <vector>
+#include "algorithms.h"
 
 // calling conventions and imports mean nothing here: no machine code of the original's calls ours
 #define __cdecl

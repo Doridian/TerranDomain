@@ -34,9 +34,13 @@ typedef unsigned short U16;
 // A cast to float doesn't round either as long as the value stays in the register: there it's (KEPT), too.
 //
 // PASSED: a float parameter that a function changes in the register. It arrives rounded, and isn't after that.
+// KEPT_OF(T): in a template, T, and KEPT where that is float.
 // tools/kept.py finds both in VC6's listing.
 #ifdef PORT
 typedef double KEPT;
+template<class T> struct Kept { typedef T Type; };
+template<> struct Kept<float> { typedef double Type; };
+#define KEPT_OF(T) typename Kept<T>::Type
 
 class PASSED {
 public:
@@ -51,6 +55,7 @@ private:
 };
 #else
 #define KEPT float
+#define KEPT_OF(T) T
 #define PASSED float
 #endif
 

@@ -68,7 +68,7 @@ public:
                 if (kind == 1 || (kind == 2 && mTest.OneIn(3)))
                     z = mTest.RandomFloat(-reach, reach);
                 else if (kind == 3)
-                    z = (float)mTest.Random(-2, 2);
+                    z = (KEPT)mTest.Random(-2, 2);
                 mMesh->SetZ(row.mStart + i, y, z);
                 row.mPoints[i].mColorIndex = (unsigned char)mTest.Random(0, 255);
             }
@@ -236,13 +236,13 @@ public:
 };
 
 // a place on the ground, whole and half numbers often
-static float Place(Test &t, U32 start, U32 length)
+static KEPT Place(Test &t, U32 start, U32 length)
 {
     float at = start + t.RandomFloat(0.0f, 0.9999f) * length;
     if (t.OneIn(4))
-        at = (float)floor(at);
+        at = (KEPT)floor(at);
     else if (t.OneIn(8))
-        at = (float)floor(at) + 0.5f;
+        at = (KEPT)floor(at) + 0.5f;
     return at;
 }
 
@@ -384,7 +384,7 @@ DIFFTEST(TerrainMeshNormal, "GETerrainMesh::GetMeshNormal")
 // from above the map, or beside it, to somewhere on it
 static GE3DLine RandomLine(Test &t, GETerrainMesh *mesh)
 {
-    float size = (float)mesh->mPointRowCount;
+    float size = (KEPT)mesh->mPointRowCount;
     float x = t.RandomFloat(-0.2f, 1.2f) * size;
     float y = t.RandomFloat(-0.2f, 1.2f) * size;
     GE3DPoint start(x, y, t.RandomFloat(-3.0f, 30.0f));
@@ -396,8 +396,8 @@ static GE3DLine RandomLine(Test &t, GETerrainMesh *mesh)
     if (t.OneIn(6))
         end.SetY(start.GetY());
     if (t.OneIn(6)) {
-        start.SetX((float)floor(start.GetX()));
-        start.SetY((float)floor(start.GetY()));
+        start.SetX((KEPT)floor(start.GetX()));
+        start.SetY((KEPT)floor(start.GetY()));
     }
     return GE3DLine(start, end);
 }
@@ -446,7 +446,7 @@ DIFFTEST(TerrainTileIntersects, "GETerrainMesh::DoesLineIntersectTile")
             float endY = y + t.RandomFloat(-0.3f, 1.3f);
             GE3DPoint end(endX, endY, t.RandomFloat(-15.0f, 1.0f));
             if (t.OneIn(6)) {                   // straight through a corner or an edge
-                start.SetX((float)(x + t.Random(0, 1)));
+                start.SetX((KEPT)(x + t.Random(0, 1)));
                 end.SetX(start.GetX());
             }
             if (t.OneIn(6)) {                   // straight down, on a corner too
@@ -591,7 +591,7 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         U32 tileRows = side.mMesh->mTileRowCount;
         U32 *field;
         for (field = (U32 *)&side.mMesh->mWaterColor; field < (U32 *)&side.mMesh->mFractal; field++)
-            *(float *)field = (float)number++;
+            *(float *)field = (KEPT)number++;
         for (field = (U32 *)&side.mMesh->mInverseWaterDepth; field <= &side.mMesh->mFractalSeed; field++)
             *field = number++;
         for (bool *shown = &side.mMesh->mTerrainPointVisibility[0][0]; shown < (bool *)(side.mMesh + 1); shown++)
@@ -654,7 +654,7 @@ DIFFTEST(TerrainTileRows, "GETerrainMesh::GetTileRowsInVolume")
         if (t.GetCase() % 20 == 0)
             side.Create(t.OneIn(4) ? 40 : 8);
         std::vector<GE3DPoint> points;
-        float size = (float)side.mMesh->mTileRowCount;
+        float size = (KEPT)side.mMesh->mTileRowCount;
         float reach = t.OneIn(4) ? 1.5f : t.RandomFloat(0.05f, 0.7f);
         float x = t.RandomFloat(0.0f, 1.0f) * size;
         float y = t.RandomFloat(0.0f, 1.0f) * size;
@@ -664,8 +664,8 @@ DIFFTEST(TerrainTileRows, "GETerrainMesh::GetTileRowsInVolume")
             float pointX = x + t.RandomFloat(-reach, reach) * size;
             GE3DPoint point(pointX, y + t.RandomFloat(-reach, reach) * size, 0.0f);
             if (isWhole) {
-                point.SetX((float)floor(point.GetX()));
-                point.SetY((float)floor(point.GetY()));
+                point.SetX((KEPT)floor(point.GetX()));
+                point.SetY((KEPT)floor(point.GetY()));
             }
             points.push_back(point);
             if (t.OneIn(8))
@@ -692,15 +692,15 @@ static GEViewport *RandomViewport(Test &t, float size)
     float turn = t.OneIn(3) ? 0.0f : t.RandomFloat(-3.1f, 3.1f);
     float down = t.RandomFloat(0.3f, 1.5f);
     // its columns: to the right, forward, up
-    camera.SetElement(0, 0, (float)cos(turn));
-    camera.SetElement(1, 0, (float)sin(turn));
+    camera.SetElement(0, 0, (KEPT)cos(turn));
+    camera.SetElement(1, 0, (KEPT)sin(turn));
     camera.SetElement(2, 0, 0.0f);
-    camera.SetElement(0, 1, (float)(-sin(turn) * cos(down)));
-    camera.SetElement(1, 1, (float)(cos(turn) * cos(down)));
-    camera.SetElement(2, 1, (float)-sin(down));
-    camera.SetElement(0, 2, (float)(-sin(turn) * sin(down)));
-    camera.SetElement(1, 2, (float)(cos(turn) * sin(down)));
-    camera.SetElement(2, 2, (float)cos(down));
+    camera.SetElement(0, 1, (KEPT)(-sin(turn) * cos(down)));
+    camera.SetElement(1, 1, (KEPT)(cos(turn) * cos(down)));
+    camera.SetElement(2, 1, (KEPT)-sin(down));
+    camera.SetElement(0, 2, (KEPT)(-sin(turn) * sin(down)));
+    camera.SetElement(1, 2, (KEPT)(cos(turn) * sin(down)));
+    camera.SetElement(2, 2, (KEPT)cos(down));
     camera.SetElement(0, 3, t.RandomFloat(-0.2f, 1.2f) * size);
     camera.SetElement(1, 3, t.RandomFloat(-0.2f, 1.2f) * size);
     camera.SetElement(2, 3, t.RandomFloat(5.0f, 25.0f));
@@ -734,7 +734,7 @@ DIFFTEST(TerrainVisible, "GETerrainMesh::UpdateVisibleTerrain")
             side.SetHeights();
             side.SetTiles(5);
         }
-        GEViewport *viewport = RandomViewport(t, (float)side.mMesh->mTileRowCount);
+        GEViewport *viewport = RandomViewport(t, (KEPT)side.mMesh->mTileRowCount);
         (side.mMesh->*update)(viewport->GetCamera(), *viewport, 1, 2, 3, t.OneIn(5));
         side.PutVisible();
         operator delete(viewport);
@@ -776,8 +776,8 @@ static Point RandomPoint(Test &t, float reach)
     float x = t.RandomFloat(-reach, reach);
     Point point(x, t.RandomFloat(-reach, reach));
     if (t.OneIn(3)) {
-        x = (float)t.Random(-3, 3);
-        point.SetXY(x, (float)t.Random(-3, 3));
+        x = (KEPT)t.Random(-3, 3);
+        point.SetXY(x, (KEPT)t.Random(-3, 3));
     }
     return point;
 }
@@ -868,7 +868,7 @@ DIFFTEST(GrahamsScan, "U2DGrahamsAlgorithm<float>::Scan")
             if (i > 0) {
                 angle += t.RandomFloat(0.01f, 0.25f);
                 float distance = t.RandomFloat(1.0f, 10.0f);
-                point.mPoint.SetXY((float)cos(angle) * distance, (float)sin(angle) * distance);
+                point.mPoint.SetXY((KEPT)cos(angle) * distance, (KEPT)sin(angle) * distance);
             }
             algorithm.mPoints.push_back(point);
         }

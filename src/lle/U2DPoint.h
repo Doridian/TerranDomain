@@ -39,7 +39,7 @@ public:
     void SetXY(T x, T y) { mX = x; mY = y; }
     void SetX(const T &x) { mX = x; }
     void SetY(const T &y) { mY = y; }
-    T DistanceToSquared(const U2DPoint &other) const;
+    KEPT_OF(T) DistanceToSquared(const U2DPoint &other) const;
     KEPT FUN_0041210d(const U2DPoint &other) const;    // the same as a float: not cut off, whatever T is
     KEPT FUN_004120d7(const U2DPoint &other) const;    // the distance
     // 1 when this point is to the left of the way from start to end, -1 to
@@ -70,7 +70,7 @@ inline const U2DPoint<float> &U2DToFloat(const U2DPoint<float> &point) { return 
 inline U2DPoint<float> U2DToFloat(const U2DPoint<S32> &point)
 {
     U2DPoint<float> result;
-    result.SetXY((float)point.GetX(), (float)point.GetY());
+    result.SetXY((KEPT)point.GetX(), (KEPT)point.GetY());
     return result;
 }
 
@@ -110,7 +110,7 @@ bool U2DPoint<T>::operator<(const U2DPoint &other) const
 }
 
 template <class T>
-T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
+KEPT_OF(T) U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 {
     return (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
 }
@@ -118,14 +118,14 @@ T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 template <class T>
 KEPT U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
 {
-    return (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
+    return (KEPT)((mX - other.GetX()) * (mX - other.GetX())) + (KEPT)((mY - other.GetY()) * (mY - other.GetY()));
 }
 
 template <class T>
 KEPT U2DPoint<T>::FUN_005df3d5(const U2DPoint &other) const
 {
-    float y = (float)other.mY - (float)mY;
-    float x = -((float)other.mX - (float)mX);
+    float y = (KEPT)other.mY - (KEPT)mY;
+    float x = -((KEPT)other.mX - (KEPT)mX);
     return UMArcTan2(x, y);
 }
 
@@ -134,7 +134,7 @@ T U2DPoint<T>::FUN_00489d4c(const U2DPoint &other) const
 {
     T dy = mY - other.GetY();
     T dx = mX - other.GetX();
-    return (T)sqrt((float)(dx * dx) + (float)(dy * dy));
+    return (T)sqrt((KEPT)(dx * dx) + (KEPT)(dy * dy));
 }
 
 template <class T>
@@ -145,11 +145,11 @@ U2DPoint<T> U2DPoint<T>::FUN_005e04d1(float cosine, const U2DPoint &start, const
     GEVector toPoint;
 
     if (!(start == end)) {
-        toPoint.SetX((float)GetX() - (float)start.GetX());
-        toPoint.SetY((float)GetY() - (float)start.GetY());
+        toPoint.SetX((KEPT)GetX() - (KEPT)start.GetX());
+        toPoint.SetY((KEPT)GetY() - (KEPT)start.GetY());
         toPoint.Normalize();
-        line.SetX((float)end.GetX() - (float)start.GetX());
-        line.SetY((float)end.GetY() - (float)start.GetY());
+        line.SetX((KEPT)end.GetX() - (KEPT)start.GetX());
+        line.SetY((KEPT)end.GetY() - (KEPT)start.GetY());
         line.Normalize();
         float along = start.FUN_004120d7(result) * cosine;
         result.SetX(line.GetX() * along + start.GetX());
@@ -169,11 +169,11 @@ U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end
         if (start == end) {
             result = start;
         } else {
-            toPoint.SetX((float)mX - (float)start.mX);
-            toPoint.SetY((float)mY - (float)start.mY);
+            toPoint.SetX((KEPT)mX - (KEPT)start.mX);
+            toPoint.SetY((KEPT)mY - (KEPT)start.mY);
             toPoint.Normalize();
-            line.SetX((float)end.mX - (float)start.mX);
-            line.SetY((float)end.mY - (float)start.mY);
+            line.SetX((KEPT)end.mX - (KEPT)start.mX);
+            line.SetY((KEPT)end.mY - (KEPT)start.mY);
             line.Normalize();
             float cosine = line.DotProduct(toPoint);
             if (cosine >= 0.0f)
@@ -188,8 +188,8 @@ U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end
 template <class T>
 KEPT U2DPoint<T>::FUN_004120d7(const U2DPoint &other) const
 {
-    float squared = (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
-    return (float)sqrt(squared);
+    KEPT squared = (KEPT)((mX - other.GetX()) * (mX - other.GetX())) + (KEPT)((mY - other.GetY()) * (mY - other.GetY()));
+    return (KEPT)sqrt(squared);
 }
 
 template <class T>
@@ -238,9 +238,9 @@ U2DPoint<T> UComputeCenterPoint(const std::vector<U2DPoint<T> > &points, bool is
     U32 count = points.size();
     if (points.size() > 0) {
         for (S32 i = count - 1; i >= 0; i--) {
-            float x = (float)points[i].GetX() / (float)(S32)count;
+            KEPT x = (KEPT)points[i].GetX() / (KEPT)(S32)count;
             sum.SetX(sum.GetX() + x);
-            float y = (float)points[i].GetY() / (float)(S32)count;
+            KEPT y = (KEPT)points[i].GetY() / (KEPT)(S32)count;
             sum.SetY(sum.GetY() + y);
         }
         result.SetXY((T)sum.GetX(), (T)sum.GetY());

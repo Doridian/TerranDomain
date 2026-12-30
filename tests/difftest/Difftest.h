@@ -94,8 +94,8 @@ public:
     bool OneIn(S32 count) { return Random(1, count) == 1; }
     // Any bits at all, often a special one. A case that gets a NaN or an infinity isn't compared
     // natively: VC6 takes a NaN for less than any number, as nobody else does
-    float RandomFloat();
-    float RandomFloat(float low, float high);
+    KEPT RandomFloat();
+    KEPT RandomFloat(float low, float high);
     // up to that long, of the characters given (or of any but 0)
     void RandomText(char *text, S32 maximumLength, const char *characters = 0);
 

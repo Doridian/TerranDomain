@@ -49,7 +49,7 @@ KEPT UMArcTan(PASSED tangent)
         // the square goes into the first product before it's stored, and only that product is stored
         KEPT exact = tangent * tangent;
         float square = exact;
-        KEPT cube = exact * tangent;
+        float cube = exact * tangent;
         tangent -= kThird * cube;
         KEPT power = cube * square;
 #else
@@ -148,7 +148,7 @@ void UMSetFloatingPointRoundingMode(U32 mode)
 
 KEPT UMTan(float angle)
 {
-    float cosine = UMCos(angle);
+    float cosine = UMCos(angle);        // out of the table: it's rounded
     if (cosine != 0.0f)
         return UMCos(PI / 2 - angle) / cosine;
     if ((angle >= 0.0f && angle < PI / 2) || (angle >= -PI && angle <= -PI / 2))

@@ -118,8 +118,8 @@ struct ModelSide {
                     GEVertexArray *vertices = model->mVertexArrays[frame];
                     U32 at = vertexStart + order[j];
                     // now and then two in the same place
-                    float x = (float)(j % width) + t.RandomFloat(-bumps, bumps);
-                    float y = (float)(j / width) + t.RandomFloat(-bumps, bumps);
+                    float x = (KEPT)(j % width) + t.RandomFloat(-bumps, bumps);
+                    float y = (KEPT)(j / width) + t.RandomFloat(-bumps, bumps);
                     float z = t.RandomFloat(-bumps, bumps);
                     GE3DPoint point(x,
                                     y,
@@ -474,9 +474,9 @@ DIFFTEST(ModelConvert, "GEModel::ConvertLegacyModel")
             model->mLegacyNormals[i] = new GEVector[vertexCount];
             model->mLegacyPoints[i] = new GE3DPoint[pointCount];
             for (j = 0; j < vertexCount; j++)
-                model->mLegacyNormals[i][j] = GEVector(t.RandomFloat(-1.0f, 1.0f), (float)i, (float)j);
+                model->mLegacyNormals[i][j] = GEVector(t.RandomFloat(-1.0f, 1.0f), (KEPT)i, (KEPT)j);
             for (j = 0; j < pointCount; j++)
-                model->mLegacyPoints[i][j] = GE3DPoint(t.RandomFloat(-9.0f, 9.0f), (float)i, (float)j);
+                model->mLegacyPoints[i][j] = GE3DPoint(t.RandomFloat(-9.0f, 9.0f), (KEPT)i, (KEPT)j);
         }
         for (i = 0; i < vertexCount; i++)
             model->mLegacyVertexPoints[i] = t.Random(0, pointCount - 1);
@@ -484,8 +484,8 @@ DIFFTEST(ModelConvert, "GEModel::ConvertLegacyModel")
         S32 variety = t.Random(0, 3);
         for (i = 0; i < polygonCount; i++) {
             for (j = 0; j < 3; j++) {
-                float u = (float)t.Random(0, variety);
-                model->mLegacyPolygons[i].mTextureCoordinates[j] = GETextureCoordinate(u, (float)t.Random(0, 1));
+                float u = (KEPT)t.Random(0, variety);
+                model->mLegacyPolygons[i].mTextureCoordinates[j] = GETextureCoordinate(u, (KEPT)t.Random(0, 1));
                 model->mLegacyPolygons[i].mVertices[j] = t.Random(0, vertexCount - 1);
             }
         }

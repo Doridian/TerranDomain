@@ -7,11 +7,11 @@
 #include "../../src/lle/GETransformation.h"
 
 // the map's coordinates, small numbers, whole ones, and all bits
-static float Coordinate(Test &t)
+static KEPT Coordinate(Test &t)
 {
     switch (t.Random(0, 7)) {
     case 0:
-        return (float)t.Random(-3, 3);
+        return (KEPT)t.Random(-3, 3);
     case 1:
     case 2:
         return t.RandomFloat(-1.0f, 1.0f);
@@ -163,7 +163,7 @@ DIFFTEST(CollapseCost, "GELODMetaVertex::ComputeEdgeCollapseCost")
             for (y = 0; y < kSide; y++) {
                 float side = y * t.RandomFloat(0.9f, 1.1f);
                 float z = t.RandomFloat(-height, height);
-                GE3DPoint position((float)x, side, z);
+                GE3DPoint position((KEPT)x, side, z);
                 for (S32 copy = 0; copy < 2; copy++) {
                     GELODVertex *vertex = (GELODVertex *)operator new(sizeof(GELODVertex));
                     (vertex->*constructVertex)(position, x * kSide + y);

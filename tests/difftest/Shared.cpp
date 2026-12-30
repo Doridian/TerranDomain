@@ -53,7 +53,7 @@ S32 Test::Random(S32 low, S32 high)
     return count == 0 ? (S32)Random() : low + (S32)(Random() % count);
 }
 
-float Test::RandomFloat()
+KEPT Test::RandomFloat()
 {
     static const U32 kSpecial[] = {
         0x00000000, 0x80000000, 0x3f800000, 0xbf800000, 0x3f7fffff, 0x3f800001, 0xbf7fffff, 0xbf800001,
@@ -70,9 +70,9 @@ float Test::RandomFloat()
     return value;
 }
 
-float Test::RandomFloat(float low, float high)
+KEPT Test::RandomFloat(float low, float high)
 {
-    return (float)(low + (double)Random() / 4294967295.0 * ((double)high - low));
+    return (KEPT)(low + (double)Random() / 4294967295.0 * ((double)high - low));
 }
 
 void Test::RandomText(char *text, S32 maximumLength, const char *characters)
@@ -191,7 +191,7 @@ void Test::Put(float value)
 
 void Test::PutFloat(double value)
 {
-    volatile float rounded = (float)value;
+    volatile float rounded = (KEPT)value;
     float result = rounded;
     U32 bits;
     Keep(&value, sizeof(value));

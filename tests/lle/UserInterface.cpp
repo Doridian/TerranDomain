@@ -269,8 +269,8 @@ struct World {
         bitmap->mVertexArray = &vertices;
         bitmap->mTextures = mTextures;
         bitmap->mTextureCount = 2;
-        bitmap->mWidth = (float)mSurface.mWidth;
-        bitmap->mHeight = (float)mSurface.mHeight;
+        bitmap->mWidth = (KEPT)mSurface.mWidth;
+        bitmap->mHeight = (KEPT)mSurface.mHeight;
         bitmap->mXScale = 1.0f;
         bitmap->mYScale = 1.0f;
         mTextures[0] = 0;
@@ -412,7 +412,7 @@ DIFFTEST(HorizontalPoint, "UILayoutUtility::GetHorizontalPoint")
         layout.mLeftType = t.Random(0, 4);
         GERectangle container = RandomRectangle(2000);
         U32 type = t.Random(0, 7);
-        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
+        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (KEPT)t.Random(-999, 999)));
     }
 }
 
@@ -427,7 +427,7 @@ DIFFTEST(VerticalPoint, "UILayoutUtility::GetVerticalPoint")
         layout.mTopType = t.Random(0, 4);
         GERectangle container = RandomRectangle(2000);
         U32 type = t.Random(0, 7);
-        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
+        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (KEPT)t.Random(-999, 999)));
     }
 }
 

@@ -931,7 +931,12 @@ void GETerrainMesh::GetMeshNormal(float x, float y, GEVector &normal) const
                    topLeft->GetZ() * (1.0f - across) + topRight->GetZ() * across);
     normal.SetX(below.GetX() * (1.0f - up) + above.GetX() * up);
     normal.SetY(below.GetY() * (1.0f - up) + above.GetY() * up);
+#ifdef PORT
+    // the last one isn't stored
+    normal.SetZ(below.GetZ() * (1.0f - up) + (topLeft->GetZ() * (1.0f - across) + topRight->GetZ() * across) * up);
+#else
     normal.SetZ(below.GetZ() * (1.0f - up) + above.GetZ() * up);
+#endif
 }
 
 // Each tile is two triangles, divided from the bottom left to the top right.
@@ -947,9 +952,14 @@ KEPT GETerrainMesh::GetMeshZ(float x, float y) const
     float bottomLeft = rows[0].mPoints[left - rows[0].mStart].mZ;
     KEPT bottomRight = rows[0].mPoints[left - rows[0].mStart + 1].mZ;
     float topRight = rows[1].mPoints[left - rows[1].mStart + 1].mZ;
+#ifdef PORT
+    float diagonal = topRight * across + bottomLeft * rest;     // before the two are stored
+#endif
     bottomLeft *= rest;
     topRight *= across;
+#ifndef PORT
     float diagonal = bottomLeft + topRight;         // on it, above x
+#endif
     if (up >= across) {
         KEPT at = (up - across) / rest;
         return (rows[1].mPoints[left - rows[1].mStart].mZ * rest + topRight) * at + (1.0f - at) * diagonal;
@@ -1241,13 +1251,28 @@ bool GETerrainMesh::DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, fl
             if (result) {
                 // the place as corner + s * (middle - corner) + ... in x and y
                 line.GetPointAt(at, point);
+#ifdef PORT
+                // all of it is in registers but the two x and, for the last product, everything
+                KEPT insideX = point.GetX() - corner.GetX();
+                KEPT insideY = point.GetY() - corner.GetY();
+                KEPT exactAcrossY = last.GetY() - middle.GetY();
+                KEPT exactBesideY = corner.GetY() - middle.GetY();
+#endif
                 GEVector inside(point.GetX() - corner.GetX(), point.GetY() - corner.GetY(), 0.0f);
                 GEVector across(last.GetX() - middle.GetX(), last.GetY() - middle.GetY(), 0.0f);
-                KEPT determinant = across.GetY() * inside.GetX() - inside.GetY() * across.GetX();
+#ifdef PORT
+                KEPT determinant = exactAcrossY * insideX - insideY * across.GetX();
+#else
+                float determinant = across.GetY() * inside.GetX() - inside.GetY() * across.GetX();
+#endif
                 if (determinant != 0.0f) {
                     float scale = 1.0f / determinant;
                     GEVector beside(corner.GetX() - middle.GetX(), corner.GetY() - middle.GetY(), 0.0f);
-                    KEPT along = (beside.GetY() * inside.GetX() - inside.GetY() * beside.GetX()) * scale;
+#ifdef PORT
+                    KEPT along = (exactBesideY * insideX - insideY * beside.GetX()) * (1.0f / determinant);
+#else
+                    float along = (beside.GetY() * inside.GetX() - inside.GetY() * beside.GetX()) * scale;
+#endif
                     KEPT beyond = (beside.GetY() * across.GetX() - across.GetY() * beside.GetX()) * scale;
                     if (beyond >= 0.99999f && along >= -1e-5f && along <= 1.0001f) {
                         result = true;

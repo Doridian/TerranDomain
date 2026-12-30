@@ -56,7 +56,7 @@ public:
 #endif
 
     KEPT GetMagnitude() const { return UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ)); }
-    KEPT GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
+    KEPT GetMagnitudeSquared() const { KEPT square = mX * mX + mY * mY + mZ * mZ; return square; }
     void Normalize();
 
     float GetX() const { return mX; }

@@ -132,18 +132,18 @@ void GETransformation::Apply(const GETransformation &other, GETransformation &re
     float b22 = other.mElements[2][2];
     float b23 = other.mElements[2][3];
 
-    result.mElements[0][0] = a00 * b00 + a01 * b10 + a02 * b20;
-    result.mElements[0][1] = a00 * b01 + a01 * b11 + a02 * b21;
-    result.mElements[0][2] = a00 * b02 + a01 * b12 + a02 * b22;
-    result.mElements[0][3] = a00 * b03 + a01 * b13 + a02 * b23 + a03;
-    result.mElements[1][0] = a10 * b00 + a11 * b10 + a12 * b20;
-    result.mElements[1][1] = a10 * b01 + a11 * b11 + a12 * b21;
-    result.mElements[1][2] = a10 * b02 + a11 * b12 + a12 * b22;
-    result.mElements[1][3] = a10 * b03 + a11 * b13 + a12 * b23 + a13;
-    result.mElements[2][0] = a20 * b00 + a21 * b10 + a22 * b20;
-    result.mElements[2][1] = a20 * b01 + a21 * b11 + a22 * b21;
-    result.mElements[2][2] = a20 * b02 + a21 * b12 + a22 * b22;
-    result.mElements[2][3] = a20 * b03 + a21 * b13 + a22 * b23 + a23;
+    result.mElements[0][0] = a02 * b20 + a01 * b10 + a00 * b00;
+    result.mElements[0][1] = a02 * b21 + a01 * b11 + a00 * b01;
+    result.mElements[0][2] = a02 * b22 + a01 * b12 + a00 * b02;
+    result.mElements[0][3] = a02 * b23 + a01 * b13 + a00 * b03 + a03;
+    result.mElements[1][0] = a12 * b20 + a11 * b10 + a10 * b00;
+    result.mElements[1][1] = a12 * b21 + a11 * b11 + a10 * b01;
+    result.mElements[1][2] = a12 * b22 + a11 * b12 + a10 * b02;
+    result.mElements[1][3] = a12 * b23 + a11 * b13 + a10 * b03 + a13;
+    result.mElements[2][0] = a22 * b20 + a21 * b10 + a20 * b00;
+    result.mElements[2][1] = a22 * b21 + a21 * b11 + a20 * b01;
+    result.mElements[2][2] = a22 * b22 + a21 * b12 + a20 * b02;
+    result.mElements[2][3] = a22 * b23 + a21 * b13 + a20 * b03 + a23;
     result.mElements[3][0] = other.mElements[3][0];
     result.mElements[3][1] = other.mElements[3][1];
     result.mElements[3][2] = other.mElements[3][2];
@@ -387,14 +387,14 @@ void GETransformation::SetOrientationPYR(float yaw, float pitch, float roll)
 
 void GETransformation::SetOrientationRPY(float yaw, float pitch, float roll)
 {
-    const float &cosYaw = UMCos(yaw);
+    const KEPT &cosYaw = UMCos(yaw);
     float sinYaw = UMSin(yaw);
     float minusSinYaw = -sinYaw;
     float cosPitch = UMCos(pitch);
     float sinPitch = UMSin(pitch);
     float cosRoll = UMCos(roll);
     KEPT sinRoll = UMSin(roll);
-    const float &minusSinRoll = -sinRoll;
+    const KEPT &minusSinRoll = -sinRoll;
     KEPT first = minusSinRoll * sinPitch;
     float second = cosRoll * sinPitch;
 
@@ -414,13 +414,13 @@ void GETransformation::SetOrientationRYP(float yaw, float pitch, float roll)
     float cosYaw = UMCos(yaw);
     float sinYaw = UMSin(yaw);
     float minusSinYaw = -sinYaw;
-    const float &cosPitch = UMCos(pitch);
+    const KEPT &cosPitch = UMCos(pitch);
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
     KEPT sinRoll = UMSin(roll);
     KEPT minusSinRoll = -sinRoll;
-    const float &first = cosRoll * minusSinYaw;
+    const KEPT &first = cosRoll * minusSinYaw;
     float second = sinRoll * minusSinYaw;
 
     mElements[0][0] = cosRoll * cosYaw;

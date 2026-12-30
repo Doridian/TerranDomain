@@ -80,13 +80,13 @@ U2DPoint<T> U2DPolygon<T>::GetProjectedPoint(const U2DPoint<T> &point, float cos
     GEVector toEnd;
     GEVector toPoint;
     if (!(start == end) && !(point == start) && !(point == end)) {
-        toPoint.SetX((float)point.GetX() - (float)start.GetX());
-        toPoint.SetY((float)point.GetY() - (float)start.GetY());
+        toPoint.SetX((KEPT)point.GetX() - (KEPT)start.GetX());
+        toPoint.SetY((KEPT)point.GetY() - (KEPT)start.GetY());
         toPoint.Normalize();
-        toEnd.SetX((float)end.GetX() - (float)start.GetX());
-        toEnd.SetY((float)end.GetY() - (float)start.GetY());
+        toEnd.SetX((KEPT)end.GetX() - (KEPT)start.GetX());
+        toEnd.SetY((KEPT)end.GetY() - (KEPT)start.GetY());
         toEnd.Normalize();
-        float distance = start.FUN_004120d7(point) * cosine;
+        KEPT distance = start.FUN_004120d7(point) * cosine;
         result.SetX((T)(toEnd.GetX() * distance + start.GetX()));
         result.SetY((T)(toEnd.GetY() * distance + start.GetY()));
     }
@@ -204,7 +204,7 @@ U2DPoint<T> U2DPolygon<T>::GetClosestVertex(const U2DPoint<T> &point) const
         T least = point.DistanceToSquared(mPoints.back());
         result = mPoints.back();
         for (S32 i = mPoints.size() - 2; i >= 0; i--) {
-            T distance = point.DistanceToSquared(mPoints[i]);
+            KEPT_OF(T) distance = point.DistanceToSquared(mPoints[i]);
             if (distance < least) {
                 least = distance;
                 result = mPoints[i];
@@ -222,7 +222,7 @@ S32 U2DPolygon<T>::GetClosestVertexIndex(const U2DPoint<T> &point) const
         T least = point.DistanceToSquared(mPoints.back());
         result = mPoints.size() - 1;
         for (S32 i = mPoints.size() - 2; i >= 0; i--) {
-            T distance = point.DistanceToSquared(mPoints[i]);
+            KEPT_OF(T) distance = point.DistanceToSquared(mPoints[i]);
             if (distance < least) {
                 least = distance;
                 result = i;
@@ -292,8 +292,8 @@ bool U2DPolygon<T>::Contains(const U2DPoint<T> &point) const
             bool isRight = (corner.GetY() > 0) != (previous.GetY() > 0);
             bool isLeft = (corner.GetY() < 0) != (previous.GetY() < 0);
             if (isRight || isLeft) {
-                float x = (float)(corner.GetX() * previous.GetY() - previous.GetX() * corner.GetY()) /
-                          (float)(previous.GetY() - corner.GetY());
+                float x = (KEPT)(corner.GetX() * previous.GetY() - previous.GetX() * corner.GetY()) /
+                          (KEPT)(previous.GetY() - corner.GetY());
                 if (isRight && x > 0.0f)
                     rightCrossings++;
                 if (isLeft && x < 0.0f)
@@ -311,9 +311,18 @@ void U2DPolygon<T>::ComputeCenter()
 {
     U2DPoint<float> center;
     S32 count = mPoints.size();
+#ifdef PORT
+    KEPT x = 0.0f;
+#endif
     for (S32 i = count - 1; i >= 0; i--) {
-        center.SetX(center.GetX() + mPoints[i].GetX() / (float)count);
-        center.SetY(center.GetY() + mPoints[i].GetY() / (float)count);
+#ifdef PORT
+        // x stays in the register until the last, y doesn't
+        x += mPoints[i].GetX() / (KEPT)count;
+        center.SetX(x);
+#else
+        center.SetX(center.GetX() + mPoints[i].GetX() / (KEPT)count);
+#endif
+        center.SetY(center.GetY() + mPoints[i].GetY() / (KEPT)count);
     }
     U2DSetFromFloat(mCenter, center);
 }

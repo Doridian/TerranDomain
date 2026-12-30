@@ -25,8 +25,8 @@ struct Memory {                                 // zeros
 
 GERectangle RandomRectangle(Test &t)
 {
-    float left = (float)t.Random(0, 1000);
-    float top = (float)t.Random(0, 1000);
+    float left = (KEPT)t.Random(0, 1000);
+    float top = (KEPT)t.Random(0, 1000);
     float right = left + t.Random(1, 1000);
     return GERectangle(left, top, right, top + t.Random(1, 1000));
 }

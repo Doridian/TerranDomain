@@ -44,8 +44,13 @@ private:
         }
         bool IsNearer(const IndexedPoint &point, const IndexedPoint &other) const
         {
+#ifdef PORT
+            T pointX = point.mPoint.GetX() - mFirst.GetX();     // the only one that's stored
+            KEPT_OF(T) x = UMAbs(pointX) - UMAbs(other.mPoint.GetX() - mFirst.GetX());
+#else
             T x = UMAbs(point.mPoint.GetX() - mFirst.GetX()) - UMAbs(other.mPoint.GetX() - mFirst.GetX());
-            T y = UMAbs(point.mPoint.GetY() - mFirst.GetY()) - UMAbs(other.mPoint.GetY() - mFirst.GetY());
+#endif
+            KEPT_OF(T) y = UMAbs(point.mPoint.GetY() - mFirst.GetY()) - UMAbs(other.mPoint.GetY() - mFirst.GetY());
             if (x < 0 || y < 0) {
                 point.mIsRemoved = true;
                 return true;

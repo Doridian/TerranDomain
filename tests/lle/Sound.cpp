@@ -145,7 +145,7 @@ void PutManager()
         sTest->Put(sCategories[i].mInstanceCount);
 }
 
-float RandomVolume()
+KEPT RandomVolume()
 {
     switch (sTest->Random(0, 5)) {
     case 0:

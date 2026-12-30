@@ -152,7 +152,7 @@ void U2DConvexHull<T>::AddTileRows(const GE3DLine &line, Rows &rows) const
         } else {
             rows.insert(Row(y, std::pair<S32, S32>(x, x)));
         }
-        edge.SetStart(GE3DPoint(x + edgeOffset, (float)y, 0.0f));
+        edge.SetStart(GE3DPoint(x + edgeOffset, (KEPT)y, 0.0f));
         if (line.IntersectsIn2D(edge, at, edgeAt) && edgeAt >= -0.00001f && edgeAt <= 1.0001f)
             x += stepX;
         else

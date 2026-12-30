@@ -3,6 +3,7 @@
 
   tools/kept.py [--apply] SOURCE...               sources of the module $TD_MODULE
   tools/kept.py [--apply] --by SOURCE HEADER...    headers' inline functions, as that source has them
+  tools/kept.py --show FUNCTION SOURCE             what the FPU computes in a function: in which order, and what's stored
 
 VC6's own listing of a source that matches the original says so: a local variable with a place in memory has a name
 there, and is rounded when it's stored; one without never is. The port's has to be a double then: KEPT (Types.h).
@@ -59,7 +60,8 @@ def end_of(lines: list[str], start: int) -> int:
 
 
 def look(mod: modules.Module, cpp: Path, apply: bool, by: Path | None = None) -> int:
-    lines = cpp.read_text().split("\n")
+    before = cpp.read_text().split("\n")
+    lines = list(before)
     kept: set[int] = set()
     seen: set[int] = set()
     for segment in re.split(r"^_TEXT\tSEGMENT|^;\tCOMDAT", listing(mod, by or cpp), flags=re.M):
@@ -109,9 +111,144 @@ def look(mod: modules.Module, cpp: Path, apply: bool, by: Path | None = None) ->
     for i in kept_returns:
         lines[i] = RETURNS.sub(r"\1KEPT \2", lines[i])
     lines = [re.sub(r"(?<!\w)\(float\)", "(KEPT)", line) for line in lines]
+    # what is only for the port says itself what it rounds
+    is_port = False
+    for i, line in enumerate(before):
+        is_port = line.startswith("#ifdef PORT") or (is_port and not line.startswith(("#else", "#endif")))
+        if is_port:
+            lines[i] = line
     if apply:
         cpp.write_text("\n".join(lines))
     return len(kept) + len(kept_returns)
+
+
+# --- --show
+
+X87 = {"add": "+", "sub": "-", "mul": "*", "div": "/"}
+
+
+class Fpu:
+    """Goes through a function's listing with formulas for the values. Of code that is reached from several places it
+    knows the FPU's stack as the first of them left it."""
+
+    def __init__(self) -> None:
+        self.stack: list[str] = []
+        self.registers: dict[str, str] = {"ecx": "this"}
+        self.pushed = ""                                # what was stored for the next call
+        self.at: dict[str, list[str]] = {}
+        self.line = "?"
+        self.is_reached = True
+
+    def say(self, text: str) -> None:
+        print(f"  {self.line:>5}  {text}")
+
+    def pop(self) -> str:
+        return self.stack.pop() if self.stack else "?"
+
+    def st(self, i: int) -> str:
+        return self.stack[-1 - i] if i < len(self.stack) else "?"
+
+    def name(self, operand: str) -> str:
+        if real := re.search(r"__real@(\d)@(\w+)", operand):
+            digits = real.group(2)
+            power = int(digits[:4], 16)
+            value = int(digits[4:].ljust(16, "0"), 16) / 2**63 * 2.0 ** ((power & 0x7fff) - 16383)
+            return f"{-value if power & 0x8000 else value:.9g}"
+        if local := re.search(r"_(\w+)\$\d*(?:\[\w+([+-]\d+)?[^\]]*\])?", operand):
+            return local.group(1) + (local.group(2) or "" if "esp" not in operand else "")
+        if temporary := re.search(r"\$T\d+(?:\[\w+([+-]\d+)?\])?", operand):
+            return temporary.group(0).split("[")[0] + (temporary.group(1) or "")
+        if temporary := re.search(r"(-?\d+)\+\[(e[bs]p)\]", operand):
+            return f"[{temporary[2]}{int(temporary[1]):+}]"
+        if place := re.search(r"\[(.*)\]", operand):
+            return "[" + re.sub(r"\b(e[a-d]x|e[sd]i)\b", lambda m: self.registers.get(m[1], m[1]), place.group(1)) + "]"
+        return operand.replace("DWORD PTR ", "")
+
+    def step(self, code: str, operands: str) -> None:
+        parts = [part.strip() for part in operands.split(",")] if operands else []
+        registers = [int(i) for i in re.findall(r"ST\((\d)\)", operands)]
+        if code in ("fldz", "fld1"):
+            self.stack.append(code[3:].replace("z", "0"))
+        elif code in ("fld", "fild"):
+            self.stack.append(self.st(registers[0]) if registers else self.name(parts[0]))
+        elif code in ("fst", "fstp", "fist", "fistp"):
+            if registers:
+                if registers[0] < len(self.stack):
+                    self.stack[-1 - registers[0]] = self.st(0)
+            else:
+                how = "" if "QWORD" in operands else "round " if code[1] == "i" else "float "
+                self.say(f"{self.name(parts[0])} = {how}{self.st(0)}")
+                if "esp" in parts[0] and "$" not in parts[0]:
+                    self.pushed = self.st(0)
+            if code[-1] == "p":
+                self.pop()
+        elif code in ("fcom", "fcomp", "fcompp", "fucompp", "ftst", "ficom", "ficomp"):
+            other = "0" if code == "ftst" else self.name(parts[0]) if parts and not registers else self.st((registers or [1])[0])
+            self.say(f"compare {self.st(0)}  with  {other}")
+            for _ in range(len(code) - len(code.rstrip("p"))):
+                self.pop()
+        elif code in ("fchs", "fabs", "fsqrt"):
+            self.stack.append({"fchs": "-", "fabs": "abs", "fsqrt": "sqrt"}[code] + f"({self.pop()})")
+        elif code == "fxch" and len(self.stack) > (i := (registers or [1])[-1]):
+            self.stack[-1], self.stack[-1 - i] = self.stack[-1 - i], self.stack[-1]
+        elif match_ := re.fullmatch(r"fi?(add|sub|mul|div)(r?)(p?)", code):
+            sign, is_reversed, pops = X87[match_[1]], bool(match_[2]), bool(match_[3])
+            into = registers[0] if registers else 0
+            first = self.st(into)
+            second = self.st(registers[1]) if registers else self.name(parts[0])
+            if is_reversed:
+                first, second = second, first
+            if into < len(self.stack):
+                self.stack[-1 - into] = f"({first} {sign} {second})"
+            if pops:
+                self.pop()
+        elif code == "call":
+            called = operands.replace("DWORD PTR ", "").replace("__imp_", "")
+            short = re.match(r"\?*(\w+)", called)
+            if called == "_sqrt":
+                self.stack.append(f"sqrt({self.pushed})")
+            elif re.search(r"@@(?:Y[AG]|[A-Z]{1,2}[BA]?[EAI])[MN]", called):
+                self.stack.append(f"{short[1] if short else called}(..)")
+            elif not called.startswith("?"):
+                self.say(f"call {called}")
+        elif code == "mov" and re.fullmatch(r"e[a-d]x|e[sd]i", parts[0]):
+            self.registers[parts[0]] = self.registers.get(parts[1], self.name(parts[1]))
+        elif code == "mov" and "DWORD PTR" in parts[0] and "$" in parts[0]:
+            self.say(f"{self.name(parts[0])} = {self.registers.get(parts[1], parts[1])}")
+        elif code[0] == "j" and operands:
+            self.at.setdefault(parts[0].replace("SHORT ", ""), list(self.stack))
+            self.is_reached = code != "jmp"
+        elif code == "ret":
+            if self.stack:
+                self.say(f"return {self.st(0)}")
+            self.is_reached = False
+
+
+def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
+    lines = cpp.read_text().split("\n")
+    shown = 0
+    for name, body in re.findall(r"^(\S+) PROC NEAR.*?$(.*?)^\S+ ENDP", listing(mod, cpp), re.M | re.S):
+        if not re.search(rf"\b{re.escape(wanted)}\b|\?{re.escape(wanted)}@", name):
+            continue
+        shown += 1
+        print(name)
+        fpu = Fpu()
+        for text in body.split("\n"):
+            if source := re.match(r"; (\d+) +: (.*)", text):
+                at = int(source[1])
+                fpu.line = source[1]
+                if at <= len(lines) and lines[at - 1].strip() and lines[at - 1].strip() == source[2].strip():
+                    print(f"{at:>5}: {source[2].strip()}")
+            elif label := re.match(r"(\$\w+):", text):
+                if label[1] in fpu.at and not fpu.is_reached:
+                    fpu.stack = list(fpu.at[label[1]])
+                fpu.is_reached = True
+                fpu.say(f"{label[1]}:")
+            elif code := re.match(r"\t(\w+)(?:\t([^;]*))?", text):
+                if code[1][0] == "j" and code[2]:
+                    fpu.say(f"{code[1]} {code[2].strip()}")
+                fpu.step(code[1], (code[2] or "").strip())
+    return shown
 
 
 def main() -> int:
@@ -119,8 +256,11 @@ def main() -> int:
     ap.add_argument("sources", nargs="+", type=Path)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--by", type=Path)
+    ap.add_argument("--show", metavar="FUNCTION")
     args = ap.parse_args()
     mod = modules.current()
+    if args.show:
+        return 0 if sum([show(mod, p.resolve(), args.show) for p in args.sources]) else 1
     print(f"kept: {sum(look(mod, p.resolve(), args.apply, args.by and args.by.resolve()) for p in args.sources)} to be doubles in the port")
     return 0
 

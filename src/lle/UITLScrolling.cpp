@@ -162,8 +162,13 @@ void UITLScrolling::ScrollText(U32 time, U32 endDelay)
 
     if (GetLineCount() > GetNumberLinesDisplayed()) {
         startDelay = URound(time / GetLineCount() * (GetNumberLinesDisplayed() * 0.5f));
+#ifdef PORT
+        float height = GetTextRectangle().GetHeight();          // stored, as it waits for the other
+        KEPT seconds = (GetLineCount() - height / (S32)GetGEText()->GetFont()->GetHeight()) * 2.0f;
+#else
         float seconds = (GetLineCount() - GetTextRectangle().GetHeight() / (S32)GetGEText()->GetFont()->GetHeight())
                       * 2.0f;
+#endif
         delay = time - URound(seconds * 1000.0f) - startDelay;
     } else {
         startDelay = time;
