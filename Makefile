@@ -85,10 +85,12 @@ ssa-extract:
 # src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared:
 # each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files); so do
 # the helpers they call that have no name, or they are in helpers.tsv. For a whole module also hints which
-# equivalents ask something else than the original (tools/jumps.py), which don't make it fail. Only what has
+# equivalents ask something else than the original (tools/jumps.py), which don't make it fail, and checks what the
+# variables start with that config/ has no address for (tools/values.py). Only what has
 # changed is compiled and compared; AGAIN=1: everything
 match:
 	$(PY) tools/match.py $(SRC) $(if $(V),-v) $(if $(AGAIN),--again)
+	$(if $(SRC),,$(PY) tools/values.py)
 	$(if $(SRC),,$(PY) tools/jumps.py --hints)
 
 # whether the equivalents go the original's way at every jump, on symbols (docs/DECOMPILING.md): NAME="0044b30d"

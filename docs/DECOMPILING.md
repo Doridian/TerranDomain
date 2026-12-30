@@ -186,7 +186,9 @@ apart. Strings and floats have no names to compare, so their values are
 compared: a wrong constant is `reloc`, not `match`.
 
 It compares the starting values of variables too, where their address is known
-(exported, or `data` in `config/<module>/symbols.tsv`). `make match` prints the
+(exported, or `data` in `config/<module>/symbols.tsv`). For those that have none and are
+defined in another source than the function's, a function that matches byte for byte says where the
+original has them (`tools/values.py`, part of `make match`). `make match` prints the
 number of distinct functions: an inline one is compiled into every object that
 uses it.
 

@@ -61,7 +61,7 @@ bool EEUCMissile::FUN_00605c01(EEComplexUnit *unit)
     return result;
 }
 
-const float kHigher = 0.5f;
+const float kHigher = 0.3f;
 
 // Over any part of it
 bool FUN_00605d3c(EEComplexUnit *unit, EEUnit *target)
