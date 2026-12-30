@@ -151,7 +151,7 @@ U2DPoint<T> U2DPoint<T>::FUN_005e04d1(float cosine, const U2DPoint &start, const
         line.SetX((KEPT)end.GetX() - (KEPT)start.GetX());
         line.SetY((KEPT)end.GetY() - (KEPT)start.GetY());
         line.Normalize();
-        float along = start.FUN_004120d7(result) * cosine;
+        KEPT along = start.FUN_004120d7(result) * cosine;
         result.SetX(line.GetX() * along + start.GetX());
         result.SetY(line.GetY() * along + start.GetY());
     }
