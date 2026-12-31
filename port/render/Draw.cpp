@@ -158,6 +158,7 @@ void RenderRasterizer::Submit(U32 screen, U32 kind, const RenderVertex *vertices
     mState.mFogStart = fog.mStart;
     mState.mFogEnd = fog.mEnd;
     mState.mIsLit = state->mLighting == 1;
+    mState.mIsLitFinely = mState.mIsLit && gLook.mHasFineLight;
     mState.mAmbient[0] = mComputedAmbientColor.GetRed();
     mState.mAmbient[1] = mComputedAmbientColor.GetGreen();
     mState.mAmbient[2] = mComputedAmbientColor.GetBlue();

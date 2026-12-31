@@ -25,8 +25,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
+      # SDL, FFmpeg and the other libraries take most of the time to build, and only change with flake.nix
+      - uses: actions/cache@v6
+        id: libraries
+        with:
+          path: ~/web-libraries
+          key: web-libraries-${{ hashFiles('flake.nix', 'flake.lock') }}
       - name: The page, by flake.nix's Emscripten
         run: TD_JOBS=4 python3 -I tools/port.py build --web terrandomain
+        env:
+          NIX_CONFIG: extra-substituters = file:///home/runner/web-libraries?trusted=true
+      - name: Keep the libraries
+        if: steps.libraries.outputs.cache-hit != 'true'
+        run: nix develop .#web --command printenv TD_WEB TD_WEB_FONTS TD_WEB_LICENSES | tr ';' '\n' | xargs nix copy --to file://$HOME/web-libraries
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -166,7 +166,7 @@ player's own files. The original's look stays available.
 - [x] Smooth edges and sharp ground (multisampling, anisotropic filtering)
 - [x] View distance
 - [x] Shadows
-- [ ] Lighting
+- [x] Lighting
 - [x] Water
 
 **Playing without the original's files** is where this leads, for skirmish and

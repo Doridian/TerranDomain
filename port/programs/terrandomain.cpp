@@ -100,8 +100,8 @@ int main(int count, char **arguments)
         fprintf(stderr, "terrandomain: TD_FIX: no fix %s\n", unknown);
         return 2;
     }
-    if (!SetLook(Variable("TD_LOOK", "all").c_str())) {
-        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges, sharp, far, shadows and waves with + or - before them\n");
+    if (!SetLook(("all," + Variable("TD_LOOK", "")).c_str())) {
+        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges, sharp, far, shadows, waves and light with + or - before them\n");
         return 2;
     }
     WriteFirstSettings(own + "/settings.txt");

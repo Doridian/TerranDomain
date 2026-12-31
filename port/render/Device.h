@@ -63,6 +63,7 @@ struct RenderState {
     U32 mMagFilter;
     U32 mMipFilter;
     float mMipBias;
+    bool mIsLitFinely;          // for each pixel
     U32 mShadow;
     RenderMatrix mToShadow;     // from the camera's space to the shadows' picture, for kShadowReceive
     float mShadowRest;          // of the color, where there is no light, for what isn't lit here

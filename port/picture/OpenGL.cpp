@@ -58,7 +58,7 @@ layout(location = 2) in vec4 aColor;                    // blue, green, red, alp
 layout(location = 3) in vec2 aCoordinate;
 uniform mat4 uWorld, uView, uProjection;
 uniform vec2 uPixel;                                    // 1 / the view's size
-uniform bool uIsLit, uIsMaterialUsed;
+uniform bool uIsLit, uIsMaterialUsed, uIsFine;          // fine: the other shader does it, for each pixel
 uniform vec3 uAmbient;
 uniform vec4 uMaterial;
 uniform vec4 uLights[8];                                // the place or the way to it, and 1 for a place; 2 for none
@@ -71,6 +71,7 @@ out vec4 vColor;                                        // go, the width of thei
 out vec3 vDark;                                         // the color in a shadow
 out vec4 vShadow;                                       // the place in their picture, and the distance
 out vec3 vPlace;                                        // in the camera's space
+out vec3 vNormal;                                       // in the world
 out vec2 vCoordinate;
 out float vClear;                                       // of fog
 
@@ -91,8 +92,9 @@ void main()
         vec3 normal = turn * aNormal;
         if (dot(normal, normal) > 0.0)
             normal = normalize(normal) * sign(dot(uWorld[0].xyz, turn[0]));
+        vNormal = normal;
         vec3 light = uAmbient;
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 8 && !uIsFine; i++) {
             vec3 way = uLights[i].xyz;
             float amount = 1.0;
             if (uLights[i].w > 1.5)
@@ -108,10 +110,12 @@ void main()
                 way = normalize(way);
             light += uLightColors[i] * (amount * max(dot(normal, way), 0.0));
         }
-        vColor = clamp(vec4(material.rgb * light, material.a), 0.0, 1.0);
+        vColor = uIsFine ? material : clamp(vec4(material.rgb * light, material.a), 0.0, 1.0);
         vDark = clamp(material.rgb * uAmbient, 0.0, 1.0);
-    } else
+    } else {
         vDark = vColor.rgb * uShadow.y;
+        vNormal = vec3(0.0);
+    }
     vPlace = view.xyz;
     vec4 shadow = uToShadow * view;
     vShadow = vec4(shadow.x * 0.5 + 0.5, 0.5 - shadow.y * 0.5, shadow.z, view.z);
@@ -127,6 +131,11 @@ uniform vec3 uFogColor;
 uniform bool uHasFog;
 uniform highp sampler2DShadow uShadows;
 uniform vec4 uShadow;
+uniform bool uIsFine;
+uniform vec3 uAmbient;
+uniform vec4 uLights[8];
+uniform vec3 uLightColors[8];
+in vec3 vNormal;
 in vec4 vColor;
 in vec3 vDark;
 in vec4 vShadow;
@@ -197,7 +206,15 @@ void main()
 {
     vec4 color = vColor;
     float light = uShadow.x != 0.0 ? GetLight() : 1.0;
-    if (light < 1.0)
+    if (uIsFine) {
+        vec3 normal = dot(vNormal, vNormal) > 0.0 ? normalize(vNormal) : vec3(0.0);
+        vec3 all = uAmbient * (0.95 + 0.15 * normal.z);         // more of it comes from above
+        for (int i = 0; i < 8; i++) {
+            if (uLights[i].w == 0.0)
+                all += uLightColors[i] * (light * max(dot(normal, normalize(uLights[i].xyz)), 0.0));
+        }
+        color = clamp(vec4(vColor.rgb * all, vColor.a), 0.0, 1.0);
+    } else if (light < 1.0)
         color.rgb = mix(vDark, vColor.rgb, light);
     vec4 lit = color;
     if (uStage.x != 0) {
@@ -324,7 +341,7 @@ private:
     struct {
         GLint mWorld, mView, mProjection, mPixel, mIsLit, mIsMaterialUsed, mAmbient, mMaterial, mLights, mLightColors,
             mAttenuations, mFog, mStage, mAlphaTest, mBias, mFogColor, mHasFog,
-            mToShadow, mShadow, mFromView, mWater;
+            mToShadow, mShadow, mFromView, mWater, mIsFine;
     } mAt;
 };
 
@@ -414,7 +431,7 @@ bool OpenGLDevice::Start()
     mAt = { At("uWorld"), At("uView"), At("uProjection"), At("uPixel"), At("uIsLit"), At("uIsMaterialUsed"),
             At("uAmbient"), At("uMaterial"), At("uLights"), At("uLightColors"), At("uAttenuations"), At("uFog"),
             At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog"),
-            At("uToShadow"), At("uShadow"), At("uFromView"), At("uWater") };
+            At("uToShadow"), At("uShadow"), At("uFromView"), At("uWater"), At("uIsFine") };
     gl.Uniform1i(At("uShadows"), 1);
     mShadows = mShadowFramebuffer = 0;
     mNoShadows = MakeShadows(1);
@@ -725,6 +742,7 @@ void OpenGLDevice::SetStates(const RenderState &state)
     gl.UniformMatrix4fv(mAt.mProjection, 1, GL_FALSE, state.mProjection.mElements);
     gl.Uniform2f(mAt.mPixel, 1.0f / state.mViewport[2], 1.0f / state.mViewport[3]);
     gl.Uniform1i(mAt.mIsLit, state.mIsLit);
+    bool isFine = state.mIsLitFinely && state.mShadow != kShadowCast;
     if (state.mIsLit) {
         float lights[kRenderLights][4], colors[kRenderLights][3], attenuations[kRenderLights][4];
         for (U32 i = 0; i < kRenderLights; i++) {
@@ -734,6 +752,8 @@ void OpenGLDevice::SetStates(const RenderState &state)
                 colors[i][j] = light.mColor[j];
                 attenuations[i][j] = light.mAttenuation[j];
             }
+            if (light.mIsOn && !light.mIsDirectional)
+                isFine = false;                 // the other shader has those
             lights[i][3] = !light.mIsOn ? 2.0f : light.mIsDirectional ? 0.0f : 1.0f;
             attenuations[i][3] = light.mRange;
         }
@@ -744,6 +764,7 @@ void OpenGLDevice::SetStates(const RenderState &state)
         gl.Uniform3fv(mAt.mLightColors, kRenderLights, colors[0]);
         gl.Uniform4fv(mAt.mAttenuations, kRenderLights, attenuations[0]);
     }
+    gl.Uniform1i(mAt.mIsFine, isFine);
     gl.Uniform1i(mAt.mHasFog, state.mHasFog);
     gl.Uniform2f(mAt.mFog, state.mFogEnd, state.mFogEnd != state.mFogStart ? 1.0f / (state.mFogEnd - state.mFogStart) : 0.0f);
     gl.Uniform3fv(mAt.mFogColor, 1, state.mFogColor);

@@ -326,7 +326,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows` or `-waves` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows`, `-waves` or `-light` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -368,6 +368,10 @@ setting for shadows turns both off.
 - A low sun makes shadows no longer than what casts them is high; they end 90 tiles away.
 - Hills cast none.
 - What is just outside the view casts none, so a tree's shadow comes into view with the tree.
+
+**Light** (`light`). The sun is the only light the game sets. It's computed for each pixel of a model instead of each of its points, and what comes from
+everywhere is a little brighter from above than from below, so that things in the shade have a shape too. The ground's stays the original's,
+by its points.
 
 **Water** (`waves`). The original's animated textures and the slow swell stay; over them the shader makes finer waves, which reflect the
 colours of the sky (the horizon's and the one above it) more the flatter one looks at them, and glitter where they mirror the sun. Waves smaller than a
