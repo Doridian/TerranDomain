@@ -18,6 +18,7 @@
 #include <string.h>
 
 enum { kTextures = 24 };
+enum { kOriginalPoints = 101 };              // kVisiblePoints, which is larger in the port
 
 // --- a mesh of this side
 
@@ -155,18 +156,33 @@ public:
             mTest.Put(row.mTiles, row.mLength * sizeof(GETerrainMesh::GETMTile));
         }
     }
+    // where one of the visible points would be in the original's array
+    U32 GetPlace(U32 place) { return place / kVisiblePoints * kOriginalPoints + place % kVisiblePoints; }
+    void PutVisibility(bool (&isVisible)[kVisiblePoints][kVisiblePoints])
+    {
+        static bool sOriginal[kOriginalPoints][kOriginalPoints];
+        for (U32 x = 0; x < kVisiblePoints; x++) {
+            for (U32 y = 0; y < kVisiblePoints; y++) {
+                if (x < kOriginalPoints && y < kOriginalPoints)
+                    sOriginal[x][y] = isVisible[x][y];
+                else if (isVisible[x][y])
+                    mTest.Put(-1);
+            }
+        }
+        mTest.Put(sOriginal, sizeof sOriginal);
+    }
     void PutVertex(GETerrainMesh::GETMRenderVertex *vertex)
     {
         U32 size = sizeof(GETerrainMesh::GETMRenderVertex);
         U32 at = (char *)vertex - (char *)mMesh->mTerrainVertices;
         if (at < sizeof mMesh->mTerrainVertices) {
-            mTest.Put(at / size);
+            mTest.Put(GetPlace(at / size));
             mTest.Put(at % size);
             return;
         }
         at = (char *)vertex - (char *)mMesh->mWaterVertices;
         if (at < sizeof mMesh->mWaterVertices) {
-            mTest.Put(100000 + at / size);
+            mTest.Put(100000 + GetPlace(at / size));
             mTest.Put(at % size);
             return;
         }
@@ -221,8 +237,8 @@ public:
         mTest.Put(&mMesh->mVisibleWidth, 4 * sizeof(U32));
         mTest.Put(mMesh->mVisiblePolyCount);
         mTest.Put(mMesh->mVisibleTileCount);
-        mTest.Put(mMesh->mTerrainPointVisibility, sizeof mMesh->mTerrainPointVisibility);
-        mTest.Put(mMesh->mWaterPointVisibility, sizeof mMesh->mWaterPointVisibility);
+        PutVisibility(mMesh->mTerrainPointVisibility);
+        PutVisibility(mMesh->mWaterPointVisibility);
     }
 
     Test &mTest;
@@ -262,9 +278,9 @@ DIFFTEST(TerrainConstruct, "??0GETerrainMesh@@QAE@XZ")
         // from the colours to the vertices, but the fractal and the rows
         t.PutFloats(&mesh->mWaterColor, BYTES_TO(mesh, mWaterColor, mRightPlane));
         t.PutOwn(mesh->mTerrainPolygons, sizeof mesh->mTerrainPolygons);
-        t.PutFloats(mesh->mTerrainVertices, sizeof mesh->mTerrainVertices);
+        t.PutFloats(mesh->mTerrainVertices, kOriginalPoints * kOriginalPoints * sizeof(GETerrainMesh::GETMRenderVertex));
         t.PutOwn(mesh->mWaterPolygons, sizeof mesh->mWaterPolygons);
-        t.PutFloats(mesh->mWaterVertices, sizeof mesh->mWaterVertices);
+        t.PutFloats(mesh->mWaterVertices, kOriginalPoints * kOriginalPoints * sizeof(GETerrainMesh::GETMRenderVertex));
         t.Put(mesh->mFractal->mSquareDimension);
         t.Put(mesh->mPointRows == 0);
         t.Put(mesh->mTileRows == 0);
