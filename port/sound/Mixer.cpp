@@ -41,6 +41,7 @@ struct Channel {
 static std::mutex sLock;            // for all below, which the output's thread uses, too
 static Channel sChannels[kChannels];
 static U32 sChannelCount;
+static std::vector<SoundSource *> sSources;
 static float sMasterVolume = 1.0f;  // as it was set
 static float sVolume = 1.0f;        // and as it sounds
 
@@ -125,8 +126,25 @@ void SoundMix(float *to, unsigned int frames)
         if (sChannels[i].mIsPlaying)
             MixChannel(sChannels[i], to, frames);
     }
+    for (SoundSource *source : sSources)
+        source->Mix(to, frames);
     for (U32 i = 0; i < frames * 2; i++)
         to[i] = min(1.0f, max(-1.0f, to[i]));
+}
+
+void SoundAddSource(SoundSource *source)
+{
+    std::lock_guard<std::mutex> lock(sLock);
+    sSources.push_back(source);
+}
+
+void SoundRemoveSource(SoundSource *source)
+{
+    std::lock_guard<std::mutex> lock(sLock);
+    for (size_t i = sSources.size(); i-- > 0;) {
+        if (sSources[i] == source)
+            sSources.erase(sSources.begin() + i);
+    }
 }
 
 // --- the plug-in's functions

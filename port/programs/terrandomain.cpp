@@ -11,6 +11,7 @@
 #include "../picture/Window.h"
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
+#include "../film/Film.h"
 #include "../silent/Plugins.h"
 #include "../sound/Mixer.h"
 
@@ -47,6 +48,7 @@ int main(int count, char **arguments)
     std::string own = Variable("XDG_DATA_HOME", Variable("HOME", ".") + "/.local/share") + "/terrandomain/game";
     std::string switches;
     const char *script = NULL;
+    bool hasFilms = true;
     WindowOptions options = { 1024, 768, false, true };
     for (int i = 1; i < count; i++) {
         std::string argument = arguments[i];
@@ -63,8 +65,10 @@ int main(int count, char **arguments)
             options.mIsFullScreen = true;
         else if (argument == "--hidden")
             options.mIsShown = false;
+        else if (argument == "--no-films")
+            hasFilms = false;
         else if (argument.compare(0, 2, "--") == 0) {
-            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [SWITCH...]\n");
+            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [SWITCH...]\n");
             return 2;
         } else
             switches += (switches.empty() ? "" : " ") + argument;
@@ -85,6 +89,10 @@ int main(int count, char **arguments)
     if (!options.mIsShown && getenv("SDL_AUDIO_DRIVER") == NULL)
         setenv("SDL_AUDIO_DRIVER", "dummy", 0);     // nor is it heard
     SoundRegister();
+#ifdef TD_HAS_FILM
+    if (hasFilms)
+        FilmRegister();
+#endif
     SilentRegisterNetwork();
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);

@@ -2,6 +2,7 @@
 
 #include "Arrays.h"
 #include "Screen.h"
+#include "Movie.h"
 #include "Surface.h"
 
 #include "../platform/Modules.h"
@@ -258,11 +259,17 @@ bool RenderRasterizer::CanDoCurrentState(GETexture *texture, U32 screen)
     return true;
 }
 
-GEMovie *RenderRasterizer::CreateMovie(const FSFileSpec &file, U32) { return new NoMovie(file, false); }
-
-GEMovie *RenderRasterizer::CreateMovie(const FSFileSpec &file, U32, const GERectangle &, bool isLooping)
+static GEMovie *Play(const FSFileSpec &file, U32 screen, bool isLooping)
 {
-    return new NoMovie(file, isLooping);
+    GEMovie *movie = gRenderDevice != NULL ? RenderMovie::Open(file, screen, isLooping) : NULL;
+    return movie != NULL ? movie : new NoMovie(file, isLooping);
+}
+
+GEMovie *RenderRasterizer::CreateMovie(const FSFileSpec &file, U32 screen) { return Play(file, screen, false); }
+
+GEMovie *RenderRasterizer::CreateMovie(const FSFileSpec &file, U32 screen, const GERectangle &, bool isLooping)
+{
+    return Play(file, screen, isLooping);
 }
 
 GEPolygonArray *RenderRasterizer::CreatePolygonArray(U32 size) { return new RenderPolygons(size); }

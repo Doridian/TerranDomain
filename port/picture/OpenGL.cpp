@@ -332,7 +332,8 @@ void OpenGLDevice::Upload(RenderSurface *surface, Picture &picture, bool isKeyed
 void OpenGLDevice::UseTarget(RenderSurface *target)
 {
     Picture &picture = mPictures[target];
-    if (picture.mTexture == 0 || picture.mChanges != target->GetChanges())
+    bool isNew = picture.mTexture == 0;
+    if (isNew || picture.mChanges != target->GetChanges())
         Upload(target, picture, false);
     if (picture.mFramebuffer == 0) {
         gl.GenFramebuffers(1, &picture.mFramebuffer);
@@ -344,8 +345,11 @@ void OpenGLDevice::UseTarget(RenderSurface *target)
         gl.FramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, picture.mDepth);
         if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
             fprintf(stderr, "OpenGL: can't draw on a surface of %u x %u\n", target->GetWidth(), target->GetHeight());
-    } else
+    } else {
         gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mFramebuffer);
+        if (isNew)          // its first one was exchanged for none
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, picture.mTexture, 0);
+    }
 }
 
 void OpenGLDevice::UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom)
