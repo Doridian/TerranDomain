@@ -6,17 +6,30 @@
         `play` has to crash in it as the original does with no fix, and to play all its ticks with only this one, and with
         all. A fix without a recording is an error. The recordings are written with tools/orders.py.
 
+        What isn't a crash is looked for in a dump of the game's state on one tick (SEEN). The fixes of what computer players
+        decide are tried with recordings of the original (CHANGED), which have to go another way with them: that the bug is
+        met there, not that what comes of it is better.
+
+        A recording that saves a game over an older one (SAVES) is played as on a full disk, too: with a limit for the size of
+        a file. Without the fix the older one is lost, with it it stays. Only natively, as Wine and Node have files of their
+        own to write; on every platform the new game has to take the old one's place when nothing is wrong.
+
         With $TD_WINDOWS and $TD_WEB_BUILD it's the other platforms' `play` (docs/PORT.md). WebAssembly can read address 0,
         so what the original's bugs do there is chance, and only the plays with the fix are made.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import re
+import resource
 import shutil
+import signal
+import struct
 import subprocess
 import sys
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -30,32 +43,108 @@ OUT = nativeplay.OUT / "fixes"
 FIXES = re.findall(r"^FIX\((\w+),", (replay.ROOT / "src" / "common" / "Fixes.def").read_text(), re.M)
 
 
-def play(path: Path, fixes: str) -> str:
-    """How the recording ends: `ticks` if all are played, else what the program ended with."""
+
+
+def units(dump: str, unit_class: int) -> list[tuple[float, float]]:
+    """Where the units of a class are, in tiles."""
+    found = []
+    for line in dump.splitlines():
+        if f"\tclass={unit_class:x}\t" in line and "\tplayer=1\t" in line:
+            location = [struct.unpack("f", struct.pack("I", int(v, 16)))[0] for v in re.findall(r"mModel\.mLocation=(\w+)", line)]
+            found.append((location[3], location[7]))
+    return found
+
+
+# on which tick, and what is seen there without the fix and isn't with it
+SEEN: dict[str, tuple[int, Callable[[str], bool]]] = {
+    # the citizen beside the farther granary, which has been found first
+    "CitizensUseTheNearestGranary": (2010, lambda dump: any(23 < x < 25 and 43 < y < 45 for x, y in units(dump, 32))),
+    # tanks (dbobjects' row 392) in and before the gap
+    "LargeUnitsWaitInAJam": (3000, lambda dump: any(35 < y < 45 for _, y in units(dump, 392))),
+    # 2^31 ms and more
+    "ComputersAdvanceInTheirOwnTime": (200, lambda dump: bool(re.search(r"mNextEpochAdvanceTime=[89a-f]\w{7}\b", dump))),
+}
+CHANGED = {         # the recording in config/ee/replay, and its ticks
+    "ShotsAimAheadOnSlopes": ("arsenal-land", 600),
+    "TownsThreatsAreWeighed": ("arsenal-land", 1500),
+    "DefendersAreAsManyAsNeeded": ("deathmatch", 10500),
+    "ComputersChooseWhomToAttack": ("deathmatch", 15100),
+}
+SAVES = "FailedSaveKeepsTheOldOne"      # the recording, and the game it saves
+OLD = b"an older game"
+FULL = 50_000                           # bytes: more than the hashes and the log, less than a saved game
+
+
+def full_disk() -> None:
+    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)       # so that writing fails
+    resource.setrlimit(resource.RLIMIT_FSIZE, (FULL, FULL))
+
+
+def play(path: Path, fixes: str, is_full: bool = False, ticks: int = 0, what: str = "") -> str:
+    """How the recording ends: `ticks` if all are played, else what the program ended with. For one that saves, what's there."""
     rec = replay.load(path)
-    own = OUT / f"{path.stem} {fixes}"
+    own = OUT / f"{what or path.stem} {fixes}"
     nativeplay.write_recording(rec, own, own / "recording")     # makes the directory, then the file in it
+    saved = own / nativeplay.SAVED / SAVES
+    if path.stem == SAVES:
+        saved.parent.mkdir(parents=True)
+        saved.write_bytes(OLD)
     start, env = port.command("play")
+    command = [*start, replay.ROOT / "orig" / "ee", own, own / "recording", own / "hashes", str(ticks or rec.ticks)]
+    if path.stem in SEEN:
+        tick = str(SEEN[path.stem][0])
+        command += [tick, tick, own / "dump"]
     with open(own / "log", "w") as log:
-        code = subprocess.run([*start, replay.ROOT / "orig" / "ee", own, own / "recording", own / "hashes", str(rec.ticks)],
-                              env={**env, "TD_FIX": fixes}, stdout=log, stderr=log, timeout=300).returncode
+        code = subprocess.run(command,
+                              env={**env, "TD_FIX": fixes}, stdout=log, stderr=log, timeout=300,
+                              preexec_fn=full_disk if is_full else None).returncode
     last = replay.last_line(own / "hashes").split("\t")
     if last[0] == "end":
         end = last[2]
     else:       # by a signal, or on Windows with an access violation, 0xc0000005, of which Wine hands on the last byte
         crashed = code & 0xff == 5 if os.environ.get("TD_WINDOWS") else code < 0
         end = "crash" if crashed else f"ended with {code}"
-    if end in ("ticks", "crash"):
+    if end == "ticks" and path.stem == SAVES:
+        there = sorted(p.name for p in saved.parent.iterdir())
+        end = "lost" if not saved.exists() or not saved.read_bytes() else "the old game" if saved.read_bytes() == OLD \
+            else "the new game" if saved.stat().st_size > FULL else "a part of the new game"
+        if there != [SAVES] and end != "lost":
+            end += f", and {there}"
+    if end == "ticks" and path.stem in SEEN:
+        end = "seen" if SEEN[path.stem][1]((own / "dump").read_text()) else "not seen"
+    if end == "ticks" and ticks:
+        end = hashlib.sha1((own / "hashes").read_bytes().rpartition(b"\nend")[0]).hexdigest()
+    if len(end) == 40 or end in ("ticks", "crash", "seen", "not seen", "lost", "the old game", "the new game", "a part of the new game"):
         shutil.rmtree(own)
     return end
 
 
 def check(path: Path) -> list[str]:
     name = path.stem.split("-")[0]
+    if name == SAVES:
+        lines = [f"{name}: with {fixes}: {end}" for fixes in ("none", "all") if (end := play(path, fixes)) != "the new game"]
+        if not os.environ.get("TD_WINDOWS") and not os.environ.get("TD_WEB_BUILD"):
+            if (end := play(path, "none", is_full=True)) == "the old game":
+                lines.append(f"{name}: with none, on a full disk: {end}")
+            if (end := play(path, f"none,+{name}", is_full=True)) != "the old game":
+                lines.append(f"{name}: with it, on a full disk: {end}")
+        return lines
+    if name in SEEN:
+        wanted = {"none": "seen", f"none,+{name}": "not seen", "all": "not seen"}
+        return [f"{name}: with {fixes}: {end}, not {want}" for fixes, want in wanted.items() if (end := play(path, fixes)) != want]
     wanted = {"none": "crash", f"none,+{name}": "ticks", "all": "ticks"}
     if os.environ.get("TD_WEB_BUILD"):
         del wanted["none"]
     return [f"{path.stem}: with {fixes}: {end}, not {want}" for fixes, want in wanted.items() if (end := play(path, fixes)) != want]
+
+
+def check_changed(name: str) -> list[str]:
+    recording, ticks = CHANGED[name]
+    path = replay.ROOT / "config" / "ee" / "replay" / f"{recording}.tsv"
+    ends = [play(path, fixes, ticks=ticks, what=name) for fixes in ("none", f"none,+{name}")]
+    if any(len(end) != 40 for end in ends):
+        return [f"{name}: {recording} ends with {ends[0]}, and with the fix {ends[1]}"]
+    return [f"{name}: {recording} is the same with it"] if ends[0] == ends[1] else []
 
 
 def main() -> None:
@@ -65,12 +154,14 @@ def main() -> None:
     args = parser.parse_args()
     paths = [p for p in sorted(TESTS.glob("*.tsv")) if not args.names or p.stem.split("-")[0] in args.names]
     tested = {p.stem.split("-")[0] for p in paths}
+    changed = [n for n in CHANGED if not args.names or n in args.names]
+    tested |= set(changed)
     wrong = [f"{n}: no recording in tests/fixes" for n in args.names or FIXES if n not in tested]
     wrong += [f"{n}: not in Fixes.def" for n in sorted(tested - set(FIXES))]
     if not wrong:
         with ThreadPoolExecutor(args.jobs) as pool:
-            wrong = [line for lines in pool.map(check, paths) for line in lines]
-    print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths)} recordings")
+            wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed)] for line in lines]
+    print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings")
     sys.exit(1 if wrong else 0)
 
 

@@ -464,6 +464,9 @@ each one behind it stop too, for good.
   and **19 of the 24 gave up** in or before the gap, from 18 to 39 s after the
   start. Most of them were gone within half a second of their first failed search.
 
+With the port's fix (`LargeUnitsWaitInAJam`) all 24 of 1.5 tiles are through after 2000 ticks, and stand; without it 9 stay in and before the
+gap (`make fixtest NAME=LargeUnitsWaitInAJam`).
+
 The same test with 120 clubmen: all arrived, no search around, at most 26 %
 longer.
 

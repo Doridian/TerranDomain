@@ -152,6 +152,7 @@ LONG CompareFileTime(const FILETIME *, const FILETIME *);
 #define FILE_BEGIN 0
 #define FILE_CURRENT 1
 #define FILE_END 2
+#define MOVEFILE_REPLACE_EXISTING 1
 #define FILE_ATTRIBUTE_READONLY 0x00000001
 #define FILE_ATTRIBUTE_DIRECTORY 0x00000010
 #define FILE_ATTRIBUTE_NORMAL 0x00000080
@@ -183,6 +184,7 @@ DWORD GetFileAttributes(LPCSTR path);
 BOOL GetFileAttributesEx(LPCSTR path, GET_FILEEX_INFO_LEVELS, void *);
 BOOL SetFileAttributes(LPCSTR path, DWORD);
 BOOL CopyFile(LPCSTR from, LPCSTR to, BOOL keep);
+BOOL MoveFileEx(LPCSTR from, LPCSTR to, DWORD flags);
 BOOL DeleteFile(LPCSTR path);
 BOOL CreateDirectory(LPCSTR path, void *);
 BOOL RemoveDirectory(LPCSTR path);

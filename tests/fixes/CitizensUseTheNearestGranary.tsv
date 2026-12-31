@@ -1,0 +1,17 @@
+# A citizen builds and works a farm between two granaries, nearer to the second
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	2100
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe00340000000000c44100002a4201
+order	8	0	Hack A New Unit	006bfffe00340000000000c44100003a4201
+order	8	0	Hack A New Unit	006bfffe00200000000000b4410000424201
+order	16	0	Replant Farms	0081fffe0006000001
+order	72	1	Select Unit	0048fffe010b000001
+order	80	0	Repair Unit	0057fffe010c00000100

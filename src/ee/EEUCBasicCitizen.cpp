@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUCBasicCitizen.h"
 
+#include "../common/Fixes.h"
 #include "../lle/UMath.h"
 #include "Class_0052aa81.h"
 #include "EEAIContinentManager.h"
@@ -243,6 +244,17 @@ EEComplexUnit *EEUCBasicCitizen::FUN_005ff597(EEComplexUnit *unit, bool withoutL
                     unit->SetResourceAmount(0);
                     unit->SetResource((*i)->GetResource());
                 }
+#ifdef PORT
+                if (IsFixed(kFixCitizensUseTheNearestGranary) && nearest != NULL
+                    && (float)unit->FUN_00489d06(*i) >= unit->FUN_00406d5e(nearest))
+                    continue;
+                if (IsFixed(kFixCitizensUseTheNearestGranary) && (*i)->mHitPoints > 0 && (*i)->GetComplexUnit()->mUnknown340
+                    && (*i)->GetComplexUnit()->FUN_00489d06(target) <= 20.0f) {
+                    nearest = (*i)->GetComplexUnit();
+                    isGranary = true;
+                    continue;
+                }
+#endif
                 if ((*i)->mHitPoints > 0 && (*i)->GetComplexUnit()->mUnknown340
                     && (nearest == NULL || (float)unit->FUN_00489d06(*i) < unit->FUN_00489d06(*i))
                     && (*i)->GetComplexUnit()->FUN_00489d06(target) <= 20.0f) {

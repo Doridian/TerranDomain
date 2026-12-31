@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPCombatManager.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -377,6 +378,10 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                 S32 forClaim = mPlayer->mAttackEnemyChance;
                 S32 forRevenge = mPlayer->mAttackEnemyChance + mPlayer->mAttackClaimResourceChance;
                 KEPT drawn = gPhysicsThread->mRandom.Generate();
+#ifdef PORT
+                if (IsFixed(kFixComputersChooseWhomToAttack))
+                    drawn *= 100.0f;
+#endif
 
                 if (claim != NULL && nearest != NULL && revenge != NULL) {
                     if (drawn > forClaim) {

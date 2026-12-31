@@ -70,7 +70,8 @@ S32 EEE2DExhaustTrail::Slot14()
     U32 frame = mPictures[0].mDrawnFrame;
     U32 firstFrame = mPictures[0].mGraphic->mFirstFrames[0];
     U32 frameCount = mPictures[0].mGraphic->mFrameCounts[0];
-    float scale = ((KEPT)frame - firstFrame) / frameCount * size * 6.0f + size;
+    KEPT scale = ((KEPT)frame - firstFrame) / frameCount * size * 6.0f;
+    scale += size;
     S32 result = keseOK;
     U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 count = mPictures.size();

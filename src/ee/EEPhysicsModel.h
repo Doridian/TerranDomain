@@ -66,6 +66,9 @@ public:
     virtual void FUN_005498c4(EEComplexUnit *unit);
     virtual bool FUN_00549179(EEComplexUnit *unit, EEComplexUnit *other);
     virtual bool FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other);
+#ifdef PORT
+    static bool IsFarFromItsGoal(EEComplexUnit *unit);
+#endif
     virtual void FUN_0054d136(EEComplexUnit *unit) {}
     virtual void FUN_00549e61(EEComplexUnit *unit);
     virtual void FUN_0054de35(EEComplexUnit *unit) {}

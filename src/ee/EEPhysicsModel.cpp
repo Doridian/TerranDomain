@@ -1,5 +1,6 @@
 #include "EEPhysicsModel.h"
 
+#include "../common/Fixes.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GE3DPlane.h"
@@ -388,6 +389,15 @@ void EEPhysicsModel::FUN_00548920(EEComplexUnit *unit, float &velocity, float &y
     yaw = current * time + from;
 }
 
+#ifdef PORT
+// Where it has a longer way than among those that have arrived already, and would push them for good
+bool EEPhysicsModel::IsFarFromItsGoal(EEComplexUnit *unit)
+{
+    float left = 0.0f;
+    return unit->FUN_005ec655(left) == 0 && left > 6.0f;
+}
+#endif
+
 bool EEPhysicsModel::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
 {
     GEVector ahead(0.0f, 1.0f, 0.0f);
@@ -492,6 +502,15 @@ bool EEPhysicsModel::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
             other->SetUnknown234(other->GetUnknown234() + pushY);
         } else {
             if (unit->GetVelocity() > 0.0f && isBehind) {
+#ifdef PORT
+                // far from where it goes it stops, and looks for a way again at the next touch
+                if (unit->mCollisionState == 2 && IsFixed(kFixLargeUnitsWaitInAJam) && IsFarFromItsGoal(unit)) {
+                    unit->FUN_005eff37(NULL);
+                    unit->mCollisionResolutionCount = 0.0f;
+                    unit->FUN_0054a55b(0.0f);
+                    unit->SetCollisionState(0);
+                } else
+#endif
                 if (unit->mCollisionState == 2) {
                     // it has already looked for a way round, and there was none: it gives up
                     unit->FUN_005eff37(NULL);

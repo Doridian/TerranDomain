@@ -616,6 +616,23 @@ BOOL CopyFile(LPCSTR from, LPCSTR to, BOOL keep)
     return TRUE;
 }
 
+// Replaces a file that's there, whatever the flags say: nobody asks for the other
+BOOL MoveFileEx(LPCSTR from, LPCSTR to, DWORD)
+{
+    Place source = Parse(from);
+    Place target = Parse(to);
+    fs::path sourcePath;
+    fs::path targetPath;
+    bool isWritable = false;
+    std::error_code error;
+    if (!Find(source, sourcePath, &isWritable))
+        return FailNotThere(source);
+    if (!isWritable || !FindToWrite(target, targetPath))
+        return Fail(kErrorAccessDenied);
+    fs::rename(sourcePath, targetPath, error);
+    return error ? Fail(ErrorOf(error.value())) : TRUE;
+}
+
 BOOL DeleteFile(LPCSTR path)
 {
     Place place = Parse(path);

@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPDefenseCommander.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -426,6 +427,11 @@ bool EECPDefenseCommander::FUN_00474835(std::vector<EECPAttackSubGroup *> &group
         if (town != NULL) {
             FUN_00475270(package->mPlayer, package->mTown, threats, strongest);
             for (at = threats.begin(); at != threats.end(); ++at)
+#ifdef PORT
+                if (IsFixed(kFixDefendersAreAsManyAsNeeded))
+                    open += (*at).second.mAttack - (*at).second.mDefense;
+                else
+#endif
                 open = (*at).second.mAttack - (*at).second.mDefense;
             for (S32 i = groups.size() - 1; i >= 0; i--) {
                 EECPAttackSubGroup *group = groups[i];
@@ -847,6 +853,10 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                         if (distance < range) {
                             U32 power = army->mPower;
                             S32 more = distance / range * power;
+#ifdef PORT
+                            if (IsFixed(kFixTownsThreatsAreWeighed))
+                                more = (1.0f - distance / range) * power;
+#endif
 
                             danger += more + power;
                             if (withThreats) {
@@ -855,6 +865,10 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                                 if (at != threats.end()) {
                                     (*at).second.mAttack += more;
                                 } else {
+#ifdef PORT
+                                    if (IsFixed(kFixTownsThreatsAreWeighed))
+                                        threat.mAttack = threat.mDefense = 0;
+#endif
                                     threat.mTile = nearest;
                                     threat.mAttack = more;
                                     threats.insert(std::make_pair(nearest, threat));
@@ -864,11 +878,20 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                     } else {
                         danger += (S32)(army->mPower * 2.0f);
                         if (withThreats) {
+#ifdef PORT
+                            // the army's, not what was nearest to the one before
+                            if (IsFixed(kFixTownsThreatsAreWeighed))
+                                nearest = army->mHull.GetCenter();
+#endif
                             nearest = town->mHull.GetClosestVertex(nearest);
                             at = threats.find(nearest);
                             if (at != threats.end()) {
                                 (*at).second.mAttack += (S32)(army->mPower * 1.5f);
                             } else {
+#ifdef PORT
+                                if (IsFixed(kFixTownsThreatsAreWeighed))
+                                    threat.mAttack = threat.mDefense = 0;
+#endif
                                 threat.mAttack = army->mPower * 1.5f;
                                 threat.mTile = nearest;
                                 threats.insert(std::make_pair(nearest, threat));
@@ -898,6 +921,10 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                     if (distance < kNear) {
                         KEPT part = distance * (float)(1.0f / kNear);
                         S32 less = part * army->mPower;
+#ifdef PORT
+                        if (IsFixed(kFixTownsThreatsAreWeighed))
+                            less = (1.0f - part) * army->mPower;
+#endif
 
                         danger -= less;
                         if (withThreats) {
@@ -906,6 +933,10 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                             if (at != threats.end()) {
                                 (*at).second.mDefense += less;
                             } else {
+#ifdef PORT
+                                if (IsFixed(kFixTownsThreatsAreWeighed))
+                                    threat.mAttack = threat.mDefense = 0;
+#endif
                                 threat.mTile = nearest;
                                 threat.mDefense = less;
                                 threats.insert(std::make_pair(nearest, threat));

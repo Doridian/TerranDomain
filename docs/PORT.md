@@ -383,7 +383,7 @@ Each step ends with something that runs and is compared. No step needs the next 
 7. **Windows** *(done, but for a try on a real one)*, **then the browser** *(done, in Chromium)*. Windows is the same code with another compiler and is worth building from step 2 on. *Test:
    the recordings on both, compared with each other.* The browser has threads, too, as workers.
 8. **The bugs** (docs/BUGS.md), after the tag that says "as the original" (`port-original`), each with a switch (below).
-   *Begun: the first five of its first twenty, which crash the game.*
+   *Thirteen of its first twenty are done; four come with the network, one is a rule for the settings, two turned out to be none.*
 
 From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
 what the original gets away with, such as reading behind an array, isn't the same there.
@@ -396,15 +396,15 @@ all of them off the port stays the original, tick for tick.
 
 - **One place**, `src/common/Fixes.def`, a line for each fix: its name, whether it changes the simulation, and the address in
   [BUGS.md](BUGS.md). The enumeration, the names for the command line and the list of defaults all come from it.
-  `FIX(IdleUnitsSeeEnemies, sim, 0x005f0f7e)` for one. The name says what is right with the fix, not what was wrong.
+  `FIX(LargeUnitsWaitInAJam, sim, "ee:00548a3c")` for one. The name says what is right with the fix, not what was wrong.
 - **In the code** a fix stands beside the original's line, as `fix` does already ([HOOK.md](HOOK.md)), but in the port only:
-  `#ifdef PORT`, and in it `if (IsFixed(kFixIdleUnitsSeeEnemies))`, with the original's
+  `#ifdef PORT`, and in it `if (IsFixed(kFixLargeUnitsWaitInAJam))`, with the original's
   way in the `else`. `make match` never sees it. `IsFixed` reads one bit of a set that is filled before a game starts.
   One bug that is in several functions is one fix with one name.
 - **All on for a player**, and there is nothing in the options: these are mistakes, not matters of taste. What people may want
   to choose, such as computer players that cheat, is a rule of the game and belongs to its settings.
 - **All off for a recording of the original.** `play` has none and `terrandomain` has all, but for `TD_FIX` in the environment, which takes `all`,
-  `none`, or names with `+` and `-` before them. `none,+IdleUnitsSeeEnemies` tries one alone, which also tells which of them a difference comes from.
+  `none`, or names with `+` and `-` before them. `none,+LargeUnitsWaitInAJam` tries one alone, which also tells which of them a difference comes from.
 - **The two kinds.** Those that don't change the simulation (a sound, a form, a saved game that isn't lost) are each
   machine's own. Those that do are part of a game, like its seed: set when it starts and never changed while it
   runs, written in its saved games and recordings, sent by the host with the other settings, and in the checksum. Whoever has a

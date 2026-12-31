@@ -7,6 +7,7 @@
 #include <time.h>
 #include <vector>
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSChunk.h"
@@ -297,6 +298,10 @@ static S32 FUN_00540b4a(FSFileSpec &file, bool isLoading, const UString &name, c
     file.SetDirectory(gStartupDirectory + directory);
     file.SetFile(name);
     U32 access = isLoading ? kfsaRead : kfsaWrite;
+#ifdef PORT
+    if (!isLoading && IsFixed(kFixFailedSaveKeepsTheOldOne))
+        return keseOK;                  // FUN_00540da3 makes it
+#endif
     if (access == kfsaWrite) {
         file.Delete();
         result = file.Create();
@@ -366,6 +371,37 @@ static S32 FUN_00540d3b(FSFile &file, S32 startsGame, EEGameState &state)
     return result;
 }
 
+#ifdef PORT
+// Writes a file beside this one, which only takes its place when it's whole
+static S32 SaveInPlaceOf(const FSFile &file, FSMemoryFile &memory)
+{
+    FSFileSpec part;
+    part.SetVolume(file.GetVolume());
+    part.SetDirectory(file.GetDirectory());
+    part.SetFile(file.GetFile() + ".new");
+    UString place = file.GetVolume() + file.GetDirectory() + file.GetFile();
+    part.Delete();                      // one that was left
+    S32 result = part.Create();
+    if (result == keseOK)
+        result = part.Open(kfsaWrite);
+    if (result != keseOK) {
+        gResource->GetString(0x2741, DAT_00919ae8);
+        return result;
+    }
+    result = memory.Save(part);
+    S32 closed = part.Close();
+    if (result == keseOK)
+        result = closed;
+    if (result == keseOK && !MoveFileEx(place + ".new", place, MOVEFILE_REPLACE_EXISTING))
+        result = kErrorNative;
+    if (result != keseOK) {
+        part.Delete();
+        gResource->GetString(0x2742, DAT_00919ae8);
+    }
+    return result;
+}
+#endif
+
 static S32 FUN_00540da3(FSFile &file, U32 time)
 {
     FSMemoryFile memory(1024, true, 1000);
@@ -382,6 +418,11 @@ static S32 FUN_00540da3(FSFile &file, U32 time)
     debug.FSBasicFile::Delete();
     S32 result = FUN_0054086a(name, time, &memory, &memory);
     if (result == keseOK) {
+#ifdef PORT
+        if (IsFixed(kFixFailedSaveKeepsTheOldOne))
+            result = SaveInPlaceOf(file, memory);
+        else
+#endif
         result = memory.Save(file);
         if (result == keseOK)
             result = file.Close();

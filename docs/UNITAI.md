@@ -155,7 +155,7 @@ behaviour says.
 game time from the goal's start.
 
 **`Idle`** has a throttle of 350 ms that is the wrong way round
-(docs/BUGS.md): it's evaluated every tick.
+(docs/BUGS.md): it's evaluated every tick. No unit was seen to go blind by it.
 
 **The code sets states too**, by id (005efcf0): orders and goals begin with
 `PrepareToMove` or `InitialAttackState`, damage sets `UnderAttack` (006172bc,

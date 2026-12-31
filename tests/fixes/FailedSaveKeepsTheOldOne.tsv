@@ -1,0 +1,11 @@
+# A game is saved over an older one, on a full disk
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	64
+order	48	1	Load Or Save Game	0064fffe000001000000000000000000000000001a0000004661696c6564536176654b656570735468654f6c644f6e650000

@@ -1,5 +1,6 @@
 #include "EECPCivilizationManager.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
@@ -963,6 +964,11 @@ S32 EECPCivilizationManager::FUN_0046dc72(U32 major, U32 minor, FSFile &file)
 void EECPCivilizationManager::SetNextEpochAdvanceTime(U32 time, bool isActual)
 {
     float factor = DAT_008d0f40;
+#ifdef PORT
+    // which nothing sets. What it was to be isn't known: with 1 it keeps to its own minutes
+    if (IsFixed(kFixComputersAdvanceInTheirOwnTime))
+        factor = 1.0f;
+#endif
     S32 epoch = mPlayer->mTechTree->GetCurrentEpoch();
 
     if (isActual) {

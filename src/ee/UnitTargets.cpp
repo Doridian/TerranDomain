@@ -3,6 +3,7 @@
 // Units and what they go after (UnitFunctions.h): whether it is in range, seen
 // and allowed, and where to aim at.
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 #include "../lle/GEVector.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
@@ -73,9 +74,19 @@ void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
             GEVector back(from.GetX() - at.GetX(), from.GetY() - at.GetY(), from.GetZ() - at.GetZ());
             KEPT backX = from.GetX() - at.GetX();
             KEPT square = backX * backX + back.GetY() * back.GetY();
+#ifdef PORT
+            if (IsFixed(kFixShotsAimAheadOnSlopes))
+                square += back.GetZ() * back.GetZ();
+            else
+#endif
             square += back.GetZ() + back.GetZ();
             float length = UMFastMath::Sqrt(square);
             KEPT product = way.GetX() * back.GetX() + way.GetY() * back.GetY();
+#ifdef PORT
+            if (IsFixed(kFixShotsAimAheadOnSlopes))
+                product += way.GetZ() * back.GetZ();
+            else
+#endif
             product += way.GetZ() + back.GetZ();
             cosine = (float)product / (length * UMFastMath::Sqrt(SQUARE(way.GetX()) + SQUARE(way.GetY()) + SQUARE(way.GetZ())));
         }
