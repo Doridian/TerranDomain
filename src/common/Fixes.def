@@ -1,0 +1,7 @@
+// The original's bugs that the port fixes (docs/PORT.md, "Fixes that can be switched"), a line for each: its name, which
+// says what is right with it; sim if it changes the simulation, own if it's each machine's own; and where docs/BUGS.md has it.
+FIX(UnitsGoneAreLeftOut, sim, "ee:004bcd9d")
+FIX(RallyPointWithoutSelection, sim, "ee:004be5fc")
+FIX(LastUnitLeavesItsGroup, sim, "ee:005df0fc")
+FIX(FlagsOfNoPatrolAreLeftAlone, sim, "ee:004b2f61")
+FIX(RallyPointOnFirstPatrolFlag, sim, "ee:0060a9cf")

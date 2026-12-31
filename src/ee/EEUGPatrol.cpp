@@ -1,5 +1,6 @@
 #include "EEUGPatrol.h"
 
+#include "../common/Fixes.h"
 #include "../lle/FSFile.h"
 #include "../lle/UWideString.h"
 #include "EEComplexUnit.h"
@@ -95,6 +96,14 @@ void EEUGPatrol::FUN_0060aaa1(UWideString &text)
 
 void EEUGPatrol::FUN_0060aaf0(GE3DPoint &location)
 {
+#ifdef PORT
+    if (mCurrentPatrolPoint == NULL && IsFixed(kFixRallyPointOnFirstPatrolFlag)) {
+        EEComplexUnit *first = mPatrolGroup != NULL ? mPatrolGroup->FUN_0055274c(NULL) : NULL;
+        if (first != NULL)
+            first->FUN_00616b0c(location);
+        return;
+    }
+#endif
     mCurrentPatrolPoint->FUN_00616b0c(location);
 }
 

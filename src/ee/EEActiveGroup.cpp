@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEActiveGroup.h"
 
+#include "../common/Fixes.h"
 #include "../lle/UMath.h"
 #include "EEAIContinentManager.h"
 #include "EEAutoPathRequest.h"
@@ -609,6 +610,11 @@ void EEActiveGroup::FUN_005dd18b(EESelectedGroup *source, S32 order, EEActiveGro
         if (unit->mIsValid && unit->mHitPoints > 0 && FUN_005dd2d8(unit, kind)) {
             if (unit->mActiveGroup != NULL)
                 unit->mActiveGroup->FUN_005f6e9e(unit);
+#ifdef PORT
+            // it wouldn't be taken in
+            if (unit->mClass->mIndex == kUnitClass182 && IsFixed(kFixLastUnitLeavesItsGroup))
+                continue;
+#endif
             unit->FUN_005e15a6(this);
             FUN_005f62fd(unit);
         }
@@ -1315,6 +1321,14 @@ void EEActiveGroup::FUN_005dee6a(S32 x, S32 y)
 
 void EEActiveGroup::FUN_005f6e9e(EEComplexUnit *unit)
 {
+#ifdef PORT
+    // the unit's reference may be the last one
+    struct Holder {
+        Holder(EEActiveGroup *group) : mGroup(group) { if (mGroup != NULL) mGroup->Reference(); }
+        ~Holder() { if (mGroup != NULL) mGroup->Dereference(); }
+        EEActiveGroup *mGroup;
+    } holder(IsFixed(kFixLastUnitLeavesItsGroup) ? this : NULL);
+#endif
     EEGroup::FUN_005f6e9e(unit);
     unit->ClearActiveGroup();
     mLocations.erase(unit->GetUnitID());

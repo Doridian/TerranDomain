@@ -1,0 +1,14 @@
+# A rally point on the first flag of a patrol, drawn: the orders have the interface's serial
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	400
+order	24	1	Unselect All Units	004bfffe01
+order	32	0	Add Patrol Point	0072fffe010000c04100004042
+order	48	1	Select Unit	0048fffe0000000001
+order	56	0	Set Rally Goal	0066fffe000000c04100004042060000010000000100

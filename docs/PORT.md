@@ -382,41 +382,41 @@ Each step ends with something that runs and is compared. No step needs the next 
    build. Not tried: a film in a scenario, because the game has none, and a game with others, which needs a transport.
 7. **Windows** *(done, but for a try on a real one)*, **then the browser** *(done, in Chromium)*. Windows is the same code with another compiler and is worth building from step 2 on. *Test:
    the recordings on both, compared with each other.* The browser has threads, too, as workers.
-8. **The bugs** (docs/BUGS.md), after the tag that says "as the original", each with a switch (below).
+8. **The bugs** (docs/BUGS.md), after the tag that says "as the original" (`port-original`), each with a switch (below).
+   *Begun: the first five of its first twenty, which crash the game.*
 
 From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
 what the original gets away with, such as reading behind an array, isn't the same there.
 
 ## Fixes that can be switched
 
-A proposal; nothing of it is written yet. Once bugs are fixed, the port no longer does what the original does, and the recordings,
+Once bugs are fixed, the port no longer does what the original does, and the recordings,
 which are the only test of the whole, would be worth nothing. So every fix can be turned off, and with
 all of them off the port stays the original, tick for tick.
 
 - **One place**, `src/common/Fixes.def`, a line for each fix: its name, whether it changes the simulation, and the address in
   [BUGS.md](BUGS.md). The enumeration, the names for the command line and the list of defaults all come from it.
   `FIX(IdleUnitsSeeEnemies, sim, 0x005f0f7e)` for one. The name says what is right with the fix, not what was wrong.
-- **In the code** a fix stands beside the original's line, as `fix` does already ([HOOK.md](HOOK.md)):
-  `#if defined(PORT) || defined(TD_FIXES)`, and in it `if (IsFixed(kFixIdleUnitsSeeEnemies))`, with the original's
+- **In the code** a fix stands beside the original's line, as `fix` does already ([HOOK.md](HOOK.md)), but in the port only:
+  `#ifdef PORT`, and in it `if (IsFixed(kFixIdleUnitsSeeEnemies))`, with the original's
   way in the `else`. `make match` never sees it. `IsFixed` reads one bit of a set that is filled before a game starts.
   One bug that is in several functions is one fix with one name.
 - **All on for a player**, and there is nothing in the options: these are mistakes, not matters of taste. What people may want
   to choose, such as computer players that cheat, is a rule of the game and belongs to its settings.
-- **All off for a recording of the original.** `replay.py` says so, by `TD_FIX=none` in the environment, which takes `all`,
-  `none`, or names with `+` and `-` before them. `none,+IdleUnitsSeeEnemies` tries one alone, and `replay.py check --bisect` can halve the set
-  of fixes to find the one that a difference comes from, as it does with functions.
+- **All off for a recording of the original.** `play` has none and `terrandomain` has all, but for `TD_FIX` in the environment, which takes `all`,
+  `none`, or names with `+` and `-` before them. `none,+IdleUnitsSeeEnemies` tries one alone, which also tells which of them a difference comes from.
 - **The two kinds.** Those that don't change the simulation (a sound, a form, a saved game that isn't lost) are each
   machine's own. Those that do are part of a game, like its seed: set when it starts and never changed while it
   runs, written in its saved games and recordings, sent by the host with the other settings, and in the checksum. Whoever has a
   version that doesn't know one of them can't join, and is told so. BUGS.md's last column says which kind a fix is.
+  That is still to come: it matters when two versions of the port with other fixes meet, so with the network (ROADMAP.md, phase 6).
 - **A crash's fix counts as one that changes the simulation**, though no recording can show it: the original has no ticks after
   the crash. But a machine without it would be out of the game where the others go on.
-- **The two fixes there are** (ee:00540bed, lle:10057f9d) stay on in the hook even with `none`: without them it doesn't run under
-  Wine. They get a third kind, `always`.
+- **The two fixes that the hook needs** (ee:00540bed, lle:10057f9d) have no switch: without them it doesn't run under Wine.
 - **A saved game of the original** has no list of fixes. A player who loads one gets all of them, a recording none.
 - **What isn't a fix** has no switch: limits that are lifted (the size of the window, more units), and what the platform asks for.
 
-**The test of a fix** is a recording that shows the bug. With `none` it has to go as the original does, with only this
+**The test of a fix** is a recording that shows the bug, in `tests/fixes/` under the fix's name: `make fixtest` plays it natively. (`tools/fixtest.py` with `TD_WINDOWS=1` or `TD_WEB_BUILD=1` does it on the others; WebAssembly can read address 0, so there only the fix is tested, not the crash.) With `none` it has to go as the original does, with only this
 fix it has to differ, for the first time where the bug shows, or go on where the original crashed; and all other recordings that don't meet
 the bug have to stay the same. Recordings with `all` have no original to compare with. Their hashes are ours, made anew with each fix, and
 tell only whether two machines, compilers or versions agree.

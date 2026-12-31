@@ -87,6 +87,7 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, the curren
 | `--size WxH`, `--fullscreen` | the window's size; the picture is scaled to it. The game's resolution is in its settings, and the menus' is always 1024x768, as in the original |
 | `--no-films` | starts without the introduction. Escape, the space bar or a click skips one film |
 | `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown, and no sound |
+| `TD_FIX` | in the environment: which of the original's bugs are fixed (`src/common/Fixes.def`), `all` if it isn't set; `none` plays as the original does, `-NAME` leaves one out ([PORT.md](PORT.md#fixes-that-can-be-switched)) |
 | other switches | the original's, below |
 
 For Windows: `make port WINDOWS=1` ([PORT.md](PORT.md), "For Windows"). `build/port/windows/` then has `terrandomain.exe` and its

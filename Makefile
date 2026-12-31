@@ -216,6 +216,12 @@ portplay: port
 	$(PY) tools/nativeplay.py $(if $(JOBS),--jobs $(JOBS)) $(if $(SANITIZE),--sanitize) $(REC)
 	$(if $(SAVES),$(PY) tools/nativesaves.py $(if $(JOBS),--jobs $(JOBS)) $(REC))
 
+# the port's fixes of the original's bugs, each by a recording that meets its bug (docs/PORT.md, "Fixes that can be
+# switched"; NAME=fix, JOBS=n)
+.PHONY: fixtest
+fixtest: port
+	$(PY) tools/fixtest.py $(NAME) $(if $(JOBS),--jobs $(JOBS))
+
 # the native game, in a window (docs/RUNNING.md, "The port"; ARGS="--fullscreen")
 .PHONY: terrandomain
 terrandomain: port

@@ -1,0 +1,15 @@
+# Such a flag is sent on patrol
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	400
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe00df0000000000c0410000404201
+order	24	0	Add Patrol Point	0072fffe000000f04100004042
+order	24	1	Select These Units	0096fffe0101000000c5010000
+order	32	0	Patrol	0073fffe0101000001

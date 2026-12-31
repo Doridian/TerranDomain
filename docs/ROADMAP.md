@@ -95,7 +95,8 @@ with is in docs/PORT.md. Done, and the same as the original's: the engine withou
 tests of its functions), the random maps, and the simulation (all recorded games on every tick, and saved games field by
 field). The window, the renderer, the keyboard and the mouse are there, and the game can be played (docs/RUNNING.md, "The
 port"), with sound, music and films. It runs on Windows, too, as far as Wine
-shows, and on a page in Chromium. Next: the bugs.
+shows, and on a page in Chromium. That state is tagged `port-original`. Now the bugs are
+fixed, each with a switch (docs/PORT.md, "Fixes that can be switched").
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits

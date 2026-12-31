@@ -16,6 +16,7 @@
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
 #include "../film/Film.h"
+#include "../../src/common/Fixes.h"
 #include "../music/Music.h"
 #include "../silent/Plugins.h"
 #include "../sound/Mixer.h"
@@ -91,6 +92,11 @@ int main(int count, char **arguments)
     PlatformMount('C', game, false);
     if (PlatformFindFile("C:\\Language.dll").empty()) {
         fprintf(stderr, "terrandomain: %s isn't Empire Earth's directory: give it with --game\n", game.c_str());
+        return 2;
+    }
+    const char *unknown;
+    if (!SetFixes(Variable("TD_FIX", "all").c_str(), &unknown)) {
+        fprintf(stderr, "terrandomain: TD_FIX: no fix %s\n", unknown);
         return 2;
     }
     WriteFirstSettings(own + "/settings.txt");

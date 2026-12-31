@@ -1,0 +1,14 @@
+# A passenger that is gone
+start	random
+option	Map Type	Small Islands
+option	Map Size	0
+option	Starting Epoch	12
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+computers	1
+ticks	400
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe007100000000001a420000fc4101
+order	24	1	Select Unit	0048fffe0101000001
+order	32	0	Load Transport	0067fffe01060000019909000100

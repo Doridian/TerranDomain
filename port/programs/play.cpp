@@ -10,6 +10,7 @@
 
 #include <windows.h>
 
+#include "../../src/common/Fixes.h"
 #include "../RandomMaps.h"
 #include "../Replay.h"
 #include "../platform/Modules.h"
@@ -42,6 +43,11 @@ int main(int count, char **arguments)
 {
     if (count != 6 && count != 8 && count != 9) {
         fprintf(stderr, "play GAME OWN RECORDING HASHES TICKS [FIRST LAST DUMP | PICTURES EVERY]\n");
+        return 2;
+    }
+    const char *fixes = getenv("TD_FIX"), *unknown;         // else none: as the original
+    if (fixes != NULL && !SetFixes(fixes, &unknown)) {
+        fprintf(stderr, "play: TD_FIX: no fix %s\n", unknown);
         return 2;
     }
     std::string own = arguments[2];

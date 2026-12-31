@@ -1,5 +1,6 @@
 #define U2DPOINT_INLINE
 #include "CivilizationBuilder.h"
+#include "../common/Fixes.h"
 #include "EEMessages.h"
 
 #include <windows.h>
@@ -637,6 +638,10 @@ void EEMAddPatrolPoint::Execute()
 
     if (first != NULL) {
         if (first->mClass->mIndex == kUnitClassdf) {
+#ifdef PORT
+            if (first->mUnknown1c4 == NULL && IsFixed(kFixFlagsOfNoPatrolAreLeftAlone))
+                return;
+#endif
             first->mUnknown1c4->FUN_005528d3(mPoint, player->mPlayerNumber, first);
         } else {
             EEUGPatrol *current = dynamic_cast<EEUGPatrol *>(first->GetCurrentGoal());
@@ -1384,6 +1389,10 @@ void EEMChangeFormation::Execute()
     EESelectedGroup *selection = player->mSelection;
     EEFormation *formation = EEFormation::FUN_004d7cfc((EEFormationKind)mFormation);
 
+#ifdef PORT
+    if (formation == NULL && IsFixed(kFixUnitsGoneAreLeftOut))
+        return;
+#endif
     formation->mUnknown5c = mField_14;
     selection->FUN_005f707b(formation);
     if (selection->mSavedGroup != NULL)
@@ -3667,6 +3676,10 @@ void EEMLoadTransport::Execute()
                         passengers.push_back(unit);
                 }
             } else {
+#ifdef PORT
+                if (EEWorld::DAT_00918300.GetUnit(mPassengerID) == NULL && IsFixed(kFixUnitsGoneAreLeftOut))
+                    return;
+#endif
                 passengers.push_back(EEWorld::DAT_00918300.GetUnit(mPassengerID)->GetComplexUnit());
             }
             dynamic_cast<EEUCTransport *>(transport->GetClass())->FUN_0060a1fe(&passengers, transport, &others);
@@ -4067,6 +4080,10 @@ void EEMPatrol::Execute()
     if (start != NULL && first != NULL) {
         if (first->mClass->mIndex == kUnitClassdf) {
             EEPPatrolGroup *patrol = first->mUnknown1c4;
+#ifdef PORT
+            if (patrol == NULL && IsFixed(kFixFlagsOfNoPatrolAreLeftAlone))
+                return;
+#endif
             point.SetX((KEPT)start->mTileX);
             point.SetY((KEPT)start->mTileY);
             patrol->FUN_00552616(point, player->mPlayerNumber);
@@ -5476,6 +5493,10 @@ void EEMSelectTheseUnits::Execute()
     selection->FUN_005f6dfc();
     for (std::vector<U32>::iterator id = mUnitIDs.begin(); id != mUnitIDs.end(); ++id) {
         EEUnit *unit = EEWorld::DAT_00918300.GetUnit(*id);
+#ifdef PORT
+        if (unit == NULL && IsFixed(kFixUnitsGoneAreLeftOut))
+            continue;
+#endif
         selection->FUN_005f62fd(unit->mComplexUnit);
     }
 }
@@ -6198,6 +6219,9 @@ void EEMSetRallyGoal::Execute()
                 }
                 if (effect != 0) {
                     FUN_004b12a2(selection, effectTarget, number, effect, 1);
+#ifdef PORT
+                    if (selection->FUN_004039d7() != NULL || !IsFixed(kFixRallyPointWithoutSelection))
+#endif
                     player->FUN_00558f45(selection->FUN_004039d7());
                 }
             }
