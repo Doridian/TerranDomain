@@ -14,4 +14,5 @@ when it comes in.
 | --- | --- | --- |
 | SDL 3 | not here: the port is linked with the system's or `flake.nix`'s | zlib license |
 | FreeType | the same | FreeType License (or GPL 2) |
+| mpg123 (the library) | the same | LGPL 2.1 |
 | libjpeg-turbo | the same | IJG and BSD 3-clause licenses |

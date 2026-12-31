@@ -57,7 +57,7 @@ file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
 add_library(render STATIC ${render})
 target_link_libraries(render PUBLIC engine)
 
-# the device that draws, where there is SDL3
+# the device that draws and the sound, where there is SDL3
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL3 IMPORTED_TARGET sdl3)
 if(SDL3_FOUND)
@@ -65,6 +65,12 @@ if(SDL3_FOUND)
     add_library(picture STATIC ${picture})
     target_link_libraries(picture PUBLIC render PkgConfig::SDL3)
     target_compile_definitions(picture PUBLIC TD_HAS_PICTURE)
+
+    pkg_check_modules(MPG123 REQUIRED IMPORTED_TARGET libmpg123)
+    file(GLOB sound CONFIGURE_DEPENDS sound/*.cpp)
+    add_library(sound STATIC ${sound})
+    target_link_libraries(sound PUBLIC engine PkgConfig::SDL3 PkgConfig::MPG123)
+    target_compile_definitions(sound PUBLIC TD_HAS_SOUND)
 endif()
 
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
@@ -86,7 +92,8 @@ target_link_libraries(play PRIVATE silent)
 target_link_libraries(terrandomain PRIVATE silent)
 if(SDL3_FOUND)
     target_link_libraries(play PRIVATE picture)
-    target_link_libraries(terrandomain PRIVATE picture)
+    target_link_libraries(terrandomain PRIVATE picture sound)
+    target_link_libraries(sounds PRIVATE sound)
 endif()
 
 # the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:

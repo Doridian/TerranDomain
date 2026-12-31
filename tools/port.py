@@ -41,7 +41,7 @@ def environment() -> dict[str, str]:
     """This one, if it has what the build needs, else flake.nix's."""
     env = dict(os.environ)
     if shutil.which("cmake") and shutil.which("pkg-config") and shutil.which("clang++") \
-            and subprocess.run(["pkg-config", "--exists", "libjpeg", "freetype2", *(["sdl3"] if shutil.which("nix") else [])]).returncode == 0:
+            and subprocess.run(["pkg-config", "--exists", "libjpeg", "freetype2", *(["sdl3", "libmpg123"] if shutil.which("nix") else [])]).returncode == 0:
         return env
     if not shutil.which("nix"):
         raise SystemExit("port: needs cmake, clang, and libjpeg-turbo and FreeType with their headers (or Nix, for flake.nix)")
@@ -196,6 +196,64 @@ def test_textures(sanitize: bool) -> str:
     assert seen == files.keys(), f"not the same files: {sorted(seen ^ files.keys())[:5]}"
     assert not wrong, f"{len(wrong)} of {len(files)} textures differ: {wrong[:5]}"
     return f"{images} images of {len(files)} textures are the same"
+
+
+RATES = [44100, 48000, 32000]
+KILOBITS = {1: [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], 2: [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]}
+
+
+def _sound(data: bytes) -> tuple[int, int, int, str]:
+    """A wave file's or an MP3's rate, channels, frames, and the checksum of a wave file's values in 16 bits."""
+    if data[:4] == b"RIFF":
+        at, kind = 12, (0, 0, 0, 0, 0, 0)
+        while at + 8 <= len(data):
+            size = struct.unpack_from("<I", data, at + 4)[0]
+            if data[at:at + 4] == b"fmt ":
+                kind = struct.unpack_from("<HHIIHH", data, at + 8)
+            if data[at:at + 4] == b"data":
+                values = data[at + 8:at + 8 + size]
+                if kind[5] == 8:
+                    values = b"".join(struct.pack("<h", (v - 128) * 256) for v in values)
+                return kind[2], kind[1], len(values) // 2 // kind[1], f"{zlib.crc32(values):08x}"
+            at += 8 + size + size % 2
+        raise ValueError("no data")
+    at = 0
+    if data[:3] == b"ID3":
+        at = 10 + sum((b & 127) << 7 * (3 - i) for i, b in enumerate(data[6:10]))
+    found, rate, channels = 0, 0, 0
+    while at + 4 <= len(data):
+        head = int.from_bytes(data[at:at + 4])
+        version = {3: 1, 2: 2, 0: 4}.get(head >> 19 & 3)
+        if head >> 21 != 0x7ff or version is None or head >> 17 & 3 != 1 or head >> 12 & 15 in (0, 15) or head >> 10 & 3 == 3:
+            at += 1
+            continue
+        rate, channels = RATES[head >> 10 & 3] // version, 1 if head >> 6 & 3 == 3 else 2
+        frames = 1152 if version == 1 else 576
+        found += frames
+        at += frames // 8 * KILOBITS[min(version, 2)][head >> 12 & 15] * 1000 // rate + (head >> 9 & 1)
+    return rate, channels, found, ""
+
+
+def test_sounds(sanitize: bool) -> str:
+    """Every sound, as the port's mixer reads it: a wave file's values, an MP3's rate and length."""
+    files = {**_game_members(".wav"), **_game_members(".mp3")}
+    seen, wrong, speech = set(), [], 0
+    for line in run(sanitize, "sounds", str(GAME)):
+        archive, name, *said = line.split("\t")
+        what = f"{archive}\t{name}".lower()
+        seen.add(what)
+        rate, channels, frames, checksum = _sound(files[what])
+        good = said[:2] == [str(rate), str(channels)]
+        if checksum:
+            good = good and said[2:] == [str(frames), checksum]
+        else:           # but for the silence that an encoder adds, and a part of a frame at the end
+            speech += 1
+            good = good and -3000 <= int(said[2]) - frames <= 1152 and 0 < float(said[3]) <= 1
+        if not good:
+            wrong.append(f"{name}: {said}, {(rate, channels, frames, checksum)}")
+    assert seen == files.keys(), f"not the same files: {sorted(seen ^ files.keys())[:5]}"
+    assert not wrong, f"{len(wrong)} of {len(files)} sounds differ: {wrong[:5]}"
+    return f"{len(files) - speech} wave files are the same, {speech} MP3s are as long as they should be"
 
 
 def test_maps(sanitize: bool) -> str:

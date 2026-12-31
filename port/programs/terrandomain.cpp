@@ -12,6 +12,7 @@
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
 #include "../silent/Plugins.h"
+#include "../sound/Mixer.h"
 
 void RenderRegister();
 void RandomMapsRegister();
@@ -81,7 +82,9 @@ int main(int count, char **arguments)
         return 1;
     RenderRegister();
     RandomMapsRegister();
-    SilentRegisterSound();
+    if (!options.mIsShown && getenv("SDL_AUDIO_DRIVER") == NULL)
+        setenv("SDL_AUDIO_DRIVER", "dummy", 0);     // nor is it heard
+    SoundRegister();
     SilentRegisterNetwork();
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);
