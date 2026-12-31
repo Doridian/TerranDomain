@@ -1,6 +1,7 @@
 // The engine's network plug-in (src/lle/NEProtocol.h) over datagrams (docs/NETWORK.md, "The port's transport"). The
-// engine's messages may be lost or come twice: it sees to that itself. What this adds is who a datagram is from, games
-// that are found on the local network, and files in order and whole.
+// engine would do with messages that are lost or come twice, but takes its time: it waits for two rounds and more before it
+// asks again, and everybody with it. Here they come once and in order, sent again as soon as one is missed. What else this
+// adds is who a datagram is from, games that are found on the local network, and files in order and whole.
 #include "Network.h"
 
 #include "Sockets.h"
@@ -8,6 +9,8 @@
 #include <atomic>
 #include <chrono>
 #include <deque>
+#include <functional>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <stdlib.h>
@@ -19,8 +22,10 @@
 #include "../platform/Modules.h"
 #include "../../src/lle/ErrorSystem.h"
 #include "../../src/lle/NEMessages.h"
+#include "../../src/lle/NEPacket.h"
 #include "../../src/lle/NEProtocol.h"
 #include "../../src/lle/NEProtocolConfiguration.h"
+#include "../../src/lle/NESynchronousServer.h"
 #include "../../src/lle/TSLocks.h"
 #include "../../src/lle/UString.h"
 
@@ -33,17 +38,21 @@ static const U32 kLargest = 1400;                   // of a datagram
 static const U32 kMostWaiting = 1024;               // messages that nobody has taken: more are dropped
 static const U32 kWindow = 32;                      // pieces of files on their way at once
 static const U32 kMostPieces = 256;                 // that wait: then who sends does, too
+static const U32 kBeforeMessage = 12;                // bytes after the client's number
+static const U32 kMostAhead = 32;                   // messages after one that is missing, which are kept and told of
 static const std::chrono::milliseconds kAgain(200); // for a piece, or for "I am ready for files"
 static const std::chrono::milliseconds kSearchEvery(1000), kForgetAfter(3500), kNameSearch(400);
+static const std::chrono::milliseconds kLinger(300); // for the last messages, before a socket goes
 
 // Every datagram: "TD", kVersion, a kind. All numbers are little-endian
-enum { kVersion = 1 };
+enum { kVersion = 2 };
 enum Kind {
     kSearch,                    // u32 a number, the service
     kFound,                     // u32 the same, u8 the service's length, the service, the name
-    kMessage,                   // u64 the client, the engine's message
+    kMessage,                   // u64 the client, u32 what it has, u32 what of those after it (Stream), u32 its number, the engine's message
     kPiece,                     // u64 the client, u32 its number, what is in it
-    kHasPieces                  // u64 the client, u32 how many it has: it wants the one with that number
+    kHasPieces,                 // u64 the client, u32 how many it has: it wants the one with that number
+    kHasMessages                // u64 the client, u32 and u32 as in a message
 };
 
 static void Put(Bytes &bytes, uint64_t value, U32 size)
@@ -115,7 +124,7 @@ private:
         unsigned char data[kLargest];
         while (!mIsStopping) {
             NetworkAddress from;
-            size_t size = mSocket->Receive(data, sizeof(data), from, 20);
+            size_t size = mSocket->Receive(data, sizeof(data), from, 5);
             if (size >= 4 && data[0] == 'T' && data[1] == 'D' && data[2] == kVersion)
                 Hear((Kind)data[3], data + 4, (U32)size - 4, from);
             Pass();
@@ -137,8 +146,6 @@ struct Waiting {
 
     void Put(U32 slot, const unsigned char *data, U32 size, TSEvent *event)
     {
-        if (mAll.size() >= kMostWaiting)
-            return;
         Each each = { slot, Bytes(data, data + size) };
         mAll.push_back(each);
         event->Set();
@@ -163,7 +170,139 @@ struct Waiting {
         return kErrorNoMoreFiles;
     }
 
+    bool IsFull() const { return mAll.size() >= kMostWaiting; }
+
     std::deque<Each> mAll;
+};
+
+// The messages between a client and the server, one way and the other: each has a number and comes once and in order.
+// Both tell with each message how many they have, all before a missing one, and which of the 32 after that one; or by itself,
+// if there is nothing to send. What isn't told of after a round trip's time, or was overtaken, is sent again.
+class Stream {
+public:
+    Stream() : mFirst(0), mExpected(0), mRoundTrip(100), mOwes(false) {}
+
+    // Gives the datagram's rest, from the client's number on
+    void Send(const unsigned char *data, U32 size, const std::function<void(Kind, const Bytes &)> &send)
+    {
+        if (mSent.size() >= kMostWaiting)           // nobody is there any more: the engine finds out
+            return;
+        Each each = { Bytes(data, data + size), Clock::now(), 0, false };
+        mSent.push_back(each);
+        if (mSent.size() <= kMostAhead)
+            SendOne(mSent.size() - 1, send);
+    }
+
+    bool HasAllArrived() const { return mSent.empty(); }
+
+    // A message of this kind that is still on its way
+    bool HasSent(unsigned char type) const
+    {
+        for (const Each &each : mSent)
+            if (each.mBytes[1] == type)
+                return true;
+        return false;
+    }
+
+    // What a datagram has after the client's number. False if it's none
+    bool Hear(Kind kind, const unsigned char *data, U32 size, const std::function<void(const Bytes &)> &take,
+              const std::function<void(Kind, const Bytes &)> &send)
+    {
+        if (size < 8)
+            return false;
+        HearHas((U32)Get(data, 4), (U32)Get(data + 4, 4), send);
+        if (kind != kMessage)
+            return true;
+        if (size < 12 + 4)                          // the engine's header
+            return false;
+        U32 ahead = (U32)Get(data + 8, 4) - mExpected;
+        mOwes = true;
+        if (ahead < kMostAhead)
+            mAhead.insert(std::make_pair(mExpected + ahead, Bytes(data + 12, data + size)));
+        for (std::map<U32, Bytes>::iterator at; (at = mAhead.find(mExpected)) != mAhead.end(); mExpected++) {
+            take(at->second);
+            mAhead.erase(at);
+        }
+        return true;
+    }
+
+    void Pass(const std::function<void(Kind, const Bytes &)> &send)
+    {
+        Clock::time_point now = Clock::now();
+        for (size_t i = 0; i < mSent.size() && i < kMostAhead; i++) {
+            Each &each = mSent[i];
+            U32 wait = min(mRoundTrip * 3 / 2 + 20, 500u) << min(each.mTimes / 2, 2u);
+            if (!each.mHasArrived && (each.mTimes == 0 || now - each.mTime > std::chrono::milliseconds(wait)))
+                SendOne(i, send);
+        }
+        if (mOwes)
+            send(kHasMessages, Has());
+    }
+
+private:
+    struct Each {
+        Bytes mBytes;
+        Clock::time_point mTime;
+        U32 mTimes;                 // it was sent
+        bool mHasArrived;
+    };
+
+    Bytes Has()
+    {
+        Bytes bytes;
+        U32 after = 0;
+        for (const std::pair<const U32, Bytes> &each : mAhead)
+            after |= 1u << (each.first - mExpected);
+        ::Put(bytes, mExpected, 4);
+        ::Put(bytes, after, 4);
+        mOwes = false;
+        return bytes;
+    }
+
+    void SendOne(size_t index, const std::function<void(Kind, const Bytes &)> &send)
+    {
+        Each &each = mSent[index];
+        Bytes bytes = Has();
+        ::Put(bytes, mFirst + index, 4);
+        bytes.insert(bytes.end(), each.mBytes.begin(), each.mBytes.end());
+        each.mTime = Clock::now();
+        each.mTimes++;
+        send(kMessage, bytes);
+    }
+
+    void Arrived(Each &each)
+    {
+        if (!each.mHasArrived && each.mTimes == 1) {    // of one sent twice nobody knows which arrived
+            U32 took = (U32)std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - each.mTime).count();
+            mRoundTrip = (mRoundTrip * 7 + min(took, 2000u)) / 8;
+        }
+        each.mHasArrived = true;
+    }
+
+    void HearHas(U32 expected, U32 after, const std::function<void(Kind, const Bytes &)> &send)
+    {
+        U32 had = expected - mFirst;
+        if (had > mSent.size())                     // an old one
+            return;
+        for (U32 i = 0; i < had; i++) {
+            Arrived(mSent.front());
+            mSent.pop_front();
+        }
+        mFirst = expected;
+        for (U32 i = 0; i < kMostAhead && i < mSent.size(); i++) {
+            if ((after >> i & 1) != 0)
+                Arrived(mSent[i]);
+            else if (after >> i != 0 && mSent[i].mTimes != 0 && Clock::now() - mSent[i].mTime > std::chrono::milliseconds(mRoundTrip))
+                SendOne(i, send);
+        }
+    }
+
+    std::deque<Each> mSent;         // that haven't arrived, or after one that hasn't
+    U32 mFirst;                     // the first one's number
+    U32 mExpected;
+    std::map<U32, Bytes> mAhead;
+    U32 mRoundTrip;                 // milliseconds
+    bool mOwes;                     // to tell what it has
 };
 
 // --- a client
@@ -171,13 +310,21 @@ struct Waiting {
 class Client : public Listener {
 public:
     Client(const NetworkAddress &server, TSEvent *input) : mServer(server), mInput(input), mID(NetworkGetRandom()), mPieces(NULL), mPieceCount(0) {}
-    ~Client() { Stop(); }
+    ~Client()
+    {
+        Clock::time_point until = Clock::now() + kLinger;
+        while (Clock::now() < until && !HasAllArrived())
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        Stop();
+    }
 
     bool SendMessage(const unsigned char *data, U32 size)
     {
-        Bytes bytes = Begin(kMessage, mID);
-        bytes.insert(bytes.end(), data, data + size);
-        return Send(mServer, bytes);
+        std::lock_guard<std::mutex> lock(mAccess);
+        // the engine asks again after 10 s, but whoever becomes the host by then shall hear it once
+        if (data[1] != kNEMClientConnectionRequest || !mStream.HasSent(data[1]))
+            mStream.Send(data, size, [this](Kind kind, const Bytes &bytes) { SendRest(kind, bytes); });
+        return true;
     }
 
     S32 Receive(U32 size, unsigned char *data, U32 &received)
@@ -211,9 +358,12 @@ private:
         if (size < 8 || Get(data, 8) != mID)
             return;
         std::lock_guard<std::mutex> lock(mAccess);
-        if (kind == kMessage && size > 8)
-            mWaiting.Put(0, data + 8, size - 8, mInput);
-        else if (kind == kPiece && size > 12 && mPieces != NULL) {
+        if (kind == kMessage || kind == kHasMessages) {
+            if (!mWaiting.IsFull())
+                mStream.Hear(kind, data + 8, size - 8,
+                             [this](const Bytes &bytes) { mWaiting.Put(0, bytes.data(), (U32)bytes.size(), mInput); },
+                             [this](Kind kind, const Bytes &bytes) { SendRest(kind, bytes); });
+        } else if (kind == kPiece && size > 12 && mPieces != NULL) {
             if (Get(data + 8, 4) == mPieceCount && mFiles.size() < kMostPieces * kLargest) {
                 mPieceCount++;
                 mFiles.insert(mFiles.end(), data + 12, data + size);
@@ -227,8 +377,22 @@ private:
     virtual void Pass()
     {
         std::lock_guard<std::mutex> lock(mAccess);
+        mStream.Pass([this](Kind kind, const Bytes &bytes) { SendRest(kind, bytes); });
         if (mPieces != NULL && Clock::now() - mTold > (mPieceCount == 0 ? kAgain : 10 * kAgain))
             TellPieces();
+    }
+
+    bool HasAllArrived()
+    {
+        std::lock_guard<std::mutex> lock(mAccess);
+        return mStream.HasAllArrived();
+    }
+
+    void SendRest(Kind kind, const Bytes &rest)
+    {
+        Bytes bytes = Begin(kind, mID);
+        bytes.insert(bytes.end(), rest.begin(), rest.end());
+        Send(mServer, bytes);
     }
 
     void TellPieces()
@@ -243,6 +407,7 @@ private:
     NetworkAddress mServer;
     TSEvent *mInput;
     uint64_t mID;
+    Stream mStream;
     Waiting mWaiting;
     TSEvent *mPieces;                   // NULL: no files
     U32 mPieceCount;
@@ -259,7 +424,13 @@ public:
     {
     }
 
-    ~Server() { Stop(); }
+    ~Server()
+    {
+        Clock::time_point until = Clock::now() + kLinger;
+        while (Clock::now() < until && !HasAllArrived())
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        Stop();
+    }
 
     void AllowNew(bool allow) { mAllowsNew = allow; }
 
@@ -268,9 +439,9 @@ public:
         std::lock_guard<std::mutex> lock(mAccess);
         if (slot >= mClients.size() || mClients[slot].mIsGone)
             return false;
-        Bytes bytes = Begin(kMessage, mClients[slot].mID);
-        bytes.insert(bytes.end(), data, data + size);
-        return Send(mClients[slot].mAddress, bytes);
+        Each &client = mClients[slot];
+        client.mStream.Send(data, size, [&](Kind kind, const Bytes &bytes) { SendRest(client, kind, bytes); });
+        return true;
     }
 
     S32 Receive(U32 size, unsigned char *data, U32 &received, U32 &slot)
@@ -333,7 +504,24 @@ private:
         U32 mFirstPiece;                // the number of the first that it may not have yet
         std::deque<Bytes> mPieces;      // from that one on
         Clock::time_point mSent;
+        Stream mStream;
     };
+
+    bool HasAllArrived()
+    {
+        std::lock_guard<std::mutex> lock(mAccess);
+        for (const Each &client : mClients)
+            if (!client.mIsGone && !client.mStream.HasAllArrived())
+                return false;
+        return true;
+    }
+
+    void SendRest(Each &client, Kind kind, const Bytes &rest)
+    {
+        Bytes bytes = Begin(kind, client.mID);
+        bytes.insert(bytes.end(), rest.begin(), rest.end());
+        Send(client.mAddress, bytes);
+    }
 
     void SendPiece(Each &client, U32 index)
     {
@@ -357,20 +545,25 @@ private:
         size -= 8;
         std::lock_guard<std::mutex> lock(mAccess);
         U32 slot = 0;
-        while (slot < mClients.size() && (mClients[slot].mID != id || mClients[slot].mIsGone))
+        while (slot < mClients.size() && mClients[slot].mID != id)
             slot++;
+        if (slot < mClients.size() && mClients[slot].mIsGone)       // who comes back has a new number
+            return;
         if (slot == mClients.size()) {
             // somebody new begins with asking to join, or to come back
-            if (kind != kMessage || size < 4 || !mAllowsNew || slot >= kNESlotServer
-                || (data[1] != kNEMClientConnectionRequest && data[1] != kNEMClientReconnectionRequest))
+            if (kind != kMessage || size < kBeforeMessage + 4 || !mAllowsNew || slot >= kNESlotServer || Get(data + 8, 4) != 0
+                || (data[kBeforeMessage + 1] != kNEMClientConnectionRequest && data[kBeforeMessage + 1] != kNEMClientReconnectionRequest))
                 return;
-            Each made = { id, from, false, false, 0, std::deque<Bytes>(), Clock::time_point() };
+            Each made = { id, from, false, false, 0, std::deque<Bytes>(), Clock::time_point(), Stream() };
             mClients.push_back(made);
         }
         Each &client = mClients[slot];
         client.mAddress = from;
-        if (kind == kMessage && size > 0) {
-            mWaiting.Put(slot, data, size, mInput);
+        if (kind == kMessage || kind == kHasMessages) {
+            if (!mWaiting.IsFull())
+                client.mStream.Hear(kind, data, size,
+                                    [&](const Bytes &bytes) { mWaiting.Put(slot, bytes.data(), (U32)bytes.size(), mInput); },
+                                    [&](Kind kind, const Bytes &bytes) { SendRest(client, kind, bytes); });
         } else if (kind == kHasPieces && size >= 4) {
             client.mTakesFiles = true;
             U32 had = (U32)Get(data, 4) - client.mFirstPiece;
@@ -388,6 +581,8 @@ private:
         std::lock_guard<std::mutex> lock(mAccess);
         Clock::time_point now = Clock::now();
         for (Each &client : mClients) {
+            if (!client.mIsGone)
+                client.mStream.Pass([&](Kind kind, const Bytes &bytes) { SendRest(client, kind, bytes); });
             if (client.mIsGone || client.mPieces.empty() || now - client.mSent < kAgain)
                 continue;
             for (U32 i = 0; i < kWindow && i < client.mPieces.size(); i++)
@@ -740,5 +935,6 @@ void NetworkRegister()
         sPort = (U16)atoi(port);
     if (const char *loss = getenv("TD_LOSS"))
         sLoss = min((U32)atoi(loss), 50u);
+    NESynchronousServer::SetMaxTickSize(NEPacket::kLargest);
     PlatformAddPlugin("TCP Protocol.dll", Find);
 }

@@ -559,22 +559,25 @@ and the firewall helper aren't part of them.
 unchanged. It doesn't talk to the original. The menu's "Multiplayer" opens the older forms, as WON's lobby isn't there:
 games on the local network, joining by address, hosting. "Play on Internet" does nothing yet.
 
-Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Each begins with `TD`, a version (1) and a kind:
+Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Each begins with `TD`, a version (2) and a kind:
 
 | kind | what | then |
 | --- | --- | --- |
 | 0 | search | u32 a number, the service |
 | 1 | found | u32 the same number, u8 the service's length, the service, the game's name |
-| 2 | message | u64 the client, the engine's message |
+| 2 | message | u64 the client, u32 and u32 what the sender has (as in 5), u32 the message's number, the engine's message |
 | 3 | piece of a file | u64 the client, u32 its number, the bytes |
 | 4 | has pieces | u64 the client, u32 how many; it wants the one with that number |
+| 5 | has messages | u64 the client, u32 how many messages it has, up to the first that is missing, u32 a bit for each of the 32 after that one |
 
+- **Messages** come once and in order. One that the other end hasn't told of after about one and a half round trips, or that later
+  ones have overtaken, is sent again. The engine would do with lost messages, too, but it waits for at least two of its intervals before it
+  sends a tick again, and everybody waits with it: with a tenth of all datagrams lost, a game of `make nettest` took ten times as long.
 - **A client is a random number of 64 bits**, not an address: two players behind one address are two, and one whose address changes
   stays the same. Both ends take only messages with that number.
 - **Files** go the same way, 32 pieces on their way at once, sent again after 200 ms without an answer.
 - **A search** goes to everybody on the network and to this computer each second; a game not heard of for 3.5 s is dropped.
-- Nothing is encrypted, and what the engine trusts in a message it still trusts (below). So it's for a network of people who know each other
-  until that is done.
+- Nothing is encrypted.
 
 ## A game of several copies
 
@@ -588,13 +591,22 @@ For the first the server's interval is 8 ms, or 1 s when it is more than six tic
 
 ## What a port has to check
 
-The original trusts every packet. The places are in [BUGS.md](BUGS.md); what
-they come to:
+The original trusts every packet. The places are in [BUGS.md](BUGS.md).
 
-- give the import functions the end of the packet, and refuse a message that goes over it;
-- refuse an unknown type instead of going on, and inputs inside inputs;
-- set the "from" of the messages in a response, too;
-- check a transfer's size against 1024, end its name, and allow no path in it.
+Done, in `src/lle/NEPacket.cpp` and where it's called, for every packet and without a switch, as no recording has any:
+
+- the import functions get a copy of the packet with zeros behind it, ask for what has a length of its own (texts, lists) whether it's
+  there, and a message that goes past the packet's end is refused;
+- an unknown type is refused, as are ticks and answers inside of others, and messages that are never sent like this (a
+  physics tick, a piece of a file). The original stops at an unknown type with a failed check, so one byte from anybody ended the game;
+- the messages in an answer are from the slot that the answer is from, and an answer that comes twice has its messages taken once;
+- a piece of a file is at most 1024 bytes, and a file's name is a plain one: no folder, no drive, not hidden;
+- a client's answer has only as many orders as fit into a packet, which is 1200 bytes now, both ways.
+
+`make packets` tries a hundred thousand made-up packets with the sanitizers, and CI three times as many without them.
+
+Still to come:
+
 - take a message only from who may send it (*From* above), and drop **D**
   outside of the editor;
 - in an order that names a player, take the sender's number instead, and check

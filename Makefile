@@ -229,6 +229,12 @@ nettest: port
 	$(PY) tools/nativenet.py --random 7:20 --ticks 4000 $(if $(COPIES),--copies "$(COPIES)") $(if $(LOSS),--loss $(LOSS)) \
 	  $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
+# made-up packets for the messages' import functions, with the sanitizers (docs/NETWORK.md, "What a port has to check"; SEED=n)
+.PHONY: packets
+packets:
+	$(MAKE) port SANITIZE=1
+	ASAN_OPTIONS=detect_leaks=0 build/port/sanitize/packets $(or $(SEED),1) 100000
+
 # the native game, in a window (docs/RUNNING.md, "The port"; ARGS="--fullscreen")
 .PHONY: terrandomain
 terrandomain: port

@@ -15,8 +15,6 @@ void FUN_0067e81d() {}
 void FUN_0067dcef() {}
 void FUN_0067c6a0(bool) {}
 
-// The tests have the players set up beforehand, as WON's lobby did
-bool gHasLobbyStarted;
 bool FUN_0067f2a5(bool isStarted) { return isStarted && gHasLobbyStarted; }
 
 const UWideString &FUN_0067d702(NEProtocol *protocol, U32 adapter) { return protocol->GetLocalAddress(adapter); }

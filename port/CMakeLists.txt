@@ -132,6 +132,7 @@ foreach(source IN LISTS programs)
     endif()
 endforeach()
 target_link_libraries(play PRIVATE silent network)
+target_link_libraries(packets PRIVATE silent)
 target_link_libraries(terrandomain PRIVATE silent network)
 set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)

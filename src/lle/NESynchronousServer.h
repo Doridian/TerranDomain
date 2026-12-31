@@ -171,6 +171,7 @@ public:
     U32 GetSendInterval() const { return mSendInterval; }
 #ifdef PORT
     bool GetIsWaitingForSomebody() const { return mTuningState > 1; }
+    static void SetMaxTickSize(U32 size) { sMaxTickSize = size; }
 #endif
     void SetSendInterval(U32 interval)
     {
@@ -258,6 +259,9 @@ private:
             mPTsPerCT = 0xfe;
     }
 
+#ifdef PORT
+    static U32 sMaxTickSize;
+#endif
     NECDIServer mDebugInfo;
     UWideString mName;
     std::deque<NEMessage *> mIncomingPlayerInputs;      // for the next tick

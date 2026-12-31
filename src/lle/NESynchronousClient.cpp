@@ -1,6 +1,7 @@
 #include "NESynchronousClient.h"
 
 #include "ErrorSystem.h"
+#include "NEPacket.h"
 #include "FSFileSpec.h"
 #include "NELagLossSimulator.h"
 #include "NEMessages.h"
@@ -12,6 +13,7 @@
 #include "UString.h"
 
 #include <float.h>
+#include <string.h>
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -27,7 +29,28 @@ enum {
     kSilenceMaximum = 75000             // then the server is lost
 };
 
+#ifdef PORT
+enum { kReceiveBufferSize = NEPacket::kLargest };
+#else
 enum { kReceiveBufferSize = 0x240 };
+#endif
+
+#ifdef PORT
+// The server adds it to a tick only if the tick has room for it (its kTickSizeMargin)
+enum { kLargestInput = NEPacket::kLargest - 100 };
+
+// A name in the game's folder, and nothing that leads out of it
+static bool IsPlainFileName(const char *name, U32 size)
+{
+    if ((S32)size <= 0 || memchr(name, 0, size) == NULL || name[0] == 0 || name[0] == '.')
+        return false;
+    for (; *name != 0; name++) {
+        if ((unsigned char)*name < ' ' || strchr("/\\:*?\"<>|", *name) != NULL)
+            return false;
+    }
+    return true;
+}
+#endif
 
 NESynchronousClient::NESynchronousClient()
 {
@@ -297,7 +320,22 @@ void NESynchronousClient::ProcessCommunicationsTickMessage(NEMCommunicationsTick
             mOutgoingMessagesLock->Enter();
             if (!IsMigrating()) {
                 // what doesn't fit waits for the next one
+#ifdef PORT
+                // The original goes by their count only, and an answer that the server's buffer doesn't hold is lost
+                U32 size = response->ExportSize();
+#endif
                 while (mOutgoingMessages.size() > 0) {
+#ifdef PORT
+                    U32 inputSize = mOutgoingMessages.front()->ExportSize();
+                    if (inputSize > kLargestInput) {        // it fits in no tick either
+                        mOutgoingMessages.front()->Dereference();
+                        mOutgoingMessages.pop_front();
+                        continue;
+                    }
+                    if (size + inputSize > NEPacket::kLargest)
+                        break;
+                    size += inputSize;
+#endif
                     if (response->AddPlayerInput(mOutgoingMessages.front()) != keseOK)
                         break;
                     mOutgoingMessages.pop_front();
@@ -424,7 +462,11 @@ U32 NESynchronousClient::Receive(void *inClientObject)
                     U32 size;
                     result = client->mConnection->Receive(sizeof(packet), packet, size);
                     if (result == keseOK) {
+#ifdef PORT
+                        NEMessage *message = NEPacket::ConvertToMessage(packet, size);
+#else
                         NEMessage *message = NEMessage::ConvertMemoryToMessage(packet);
+#endif
                         if (message != NULL) {
                             client->mIncomingMessagesLock->Enter();
                             client->mIncomingMessages.push_back(message);
@@ -479,6 +521,15 @@ U32 NESynchronousClient::Receive(void *inClientObject)
                     data += sizeof(xferID);
                     memcpy(&fileID, data, sizeof(fileID));
                     data += sizeof(fileID);
+#ifdef PORT
+                    if (file != NULL) {                     // the last one never came to its end
+                        file->Close();
+                        file->Delete();
+                        delete file;
+                        file = NULL;
+                    }
+                    if (IsPlainFileName((const char *)data, message->GetDataSize() - sizeof(xferID) - sizeof(fileID)))
+#endif
                     file = client->OpenIncomingFile(UWideString((char *)data), fileID);
                     if (file == NULL) {
                         unsigned char slot = client->GetUISlotNumber();

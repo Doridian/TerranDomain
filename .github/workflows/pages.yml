@@ -37,7 +37,11 @@ jobs:
           NIX_CONFIG: extra-substituters = file:///home/runner/web-libraries?trusted=true
       - name: Keep the libraries
         if: steps.libraries.outputs.cache-hit != 'true'
-        run: nix develop .#web --command printenv TD_WEB TD_WEB_FONTS TD_WEB_LICENSES | tr ';' '\n' | xargs nix copy --to file://$HOME/web-libraries
+        continue-on-error: true         # the page is there without it
+        # Nix's daemon, which is root, has made the folder when it looked for something in it
+        run: |
+          sudo chown -R "$USER" ~/web-libraries
+          nix develop .#web --command printenv TD_WEB TD_WEB_FONTS TD_WEB_LICENSES | tr ';' '\n' | xargs nix copy --to file://$HOME/web-libraries
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

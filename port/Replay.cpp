@@ -29,6 +29,7 @@
 #include <vector>
 
 Replay *gReplay;
+bool gHasLobbyStarted;                              // the tests set the players up beforehand, as WON's lobby did
 
 enum { kTicksPerSecond = 25, kTicksPerCT = 8, kFormMainScreen = 12, kTriggersVersion = 231 };
 
@@ -47,6 +48,7 @@ struct Order {
 struct Storm {
     U32 mTick;
     S32 mKind;
+    bool mIsMade;
 };
 
 static FILE *sDump;
@@ -174,7 +176,7 @@ bool Recording::Read(const Line &line)
     } else if (kind == "campaign") {
         mCampaign = line[1];
     } else if (kind == "storm" && line.size() >= 3) {
-        Storm storm = { NumberOf(line[1]), (S32)NumberOf(line[2]) };
+        Storm storm = { NumberOf(line[1]), (S32)NumberOf(line[2]), false };
         mStorms.push_back(storm);
     } else if (kind == "triggers" && line.size() >= 3) {
         mTriggersTick = NumberOf(line[1]);
@@ -330,9 +332,12 @@ void Recording::MakeStorms()
 {
     EEEnvironmentManager *weather = EEWorld::DAT_00918300.mEnvironment;
     weather->FUN_005244a9(true);                    // off without the dialog of a game's settings, and after loading
-    for (size_t i = 0; i < mStorms.size(); i++)
-        if (mStorms[i].mTick == mTicks)
-            weather->mStorms.push_back(new EEEMStorm(mStorms[i].mKind, weather));
+    for (size_t i = 0; i < mStorms.size(); i++) {
+        if (mStorms[i].mTick != mTicks || mStorms[i].mIsMade)
+            continue;
+        mStorms[i].mIsMade = true;                  // over the network this comes round while the tick is waited for
+        weather->mStorms.push_back(new EEEMStorm(mStorms[i].mKind, weather));
+    }
 }
 
 // A scenario's, for this game, as the editor loads them alone

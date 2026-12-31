@@ -197,6 +197,24 @@ void NEMessageManager::ProcessLocally(NEMessage *message)
     }
 }
 
+#ifdef PORT
+bool NEMessageManager::HasAnswered(NEMessage *response)
+{
+    bool hasAnswered = false;
+    mMessagesLock->Enter();
+    for (U32 i = 0; i < kSentMessages; i++) {
+        NEMessage *sent = mSentMessages[i].mMessage;
+        if (sent == NULL || !sent->IsResponse(response))
+            continue;
+        std::map<unsigned char, bool>::iterator at = mSentMessages[i].mAnswered.find(response->GetOriginatingSlot());
+        hasAnswered = at == mSentMessages[i].mAnswered.end() || at->second;
+        break;
+    }
+    mMessagesLock->Leave();
+    return hasAnswered;
+}
+#endif
+
 S32 NEMessageManager::LogResponse(NEMessage *message)
 {
     mMessagesLock->Enter();
@@ -290,7 +308,9 @@ bool NEMessageManager::ProcessXfers()
                 id = kXferAborted;
                 size = 0;
                 message = new NEMXferMessage(id, NULL, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                 payload = new unsigned char[message->ExportSize()];
+#endif
                 message->ExportMessage(&payload, size);
                 message->Dereference();
                 mServer->mServer->XferSendTo(file->mSlot, payload, size);
@@ -317,7 +337,9 @@ bool NEMessageManager::ProcessXfers()
                         memcpy(data + 8, (const char *)file->mFile.GetFile(), size);
                         size += 8;
                         message = new NEMXferMessage(id, data, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                         payload = new unsigned char[message->ExportSize()];
+#endif
                         message->ExportMessage(&payload, size);
                         S32 result = mServer->mServer->XferSendTo(file->mSlot, payload, size);
                         message->Dereference();
@@ -342,7 +364,9 @@ bool NEMessageManager::ProcessXfers()
                         file->mSent += read;
                         id = kXferData;
                         message = new NEMXferMessage(id, data, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                         payload = new unsigned char[message->ExportSize()];
+#endif
                         message->ExportMessage(&payload, size);
                         message->Dereference();
                         if (mServer->mServer->XferSendTo(file->mSlot, payload, size) == keseOK) {
@@ -351,7 +375,9 @@ bool NEMessageManager::ProcessXfers()
                                 size = 0;
                                 id = kXferEnd;
                                 message = new NEMXferMessage(id, NULL, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                                 payload = new unsigned char[message->ExportSize()];
+#endif
                                 message->ExportMessage(&payload, size);
                                 message->Dereference();
                                 mServer->mServer->XferSendTo(file->mSlot, payload, size);
@@ -374,8 +400,13 @@ bool NEMessageManager::ProcessXfers()
                             delete[] payload;
                             size = 0;
                             id = kXferEnd;
+#ifdef PORT
+                            id = kXferAborted;              // the end would say that it's whole
+#endif
                             message = new NEMXferMessage(id, NULL, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                             payload = new unsigned char[message->ExportSize()];
+#endif
                             message->ExportMessage(&payload, size);
                             message->Dereference();
                             mServer->mServer->XferSendTo(file->mSlot, payload, size);
@@ -389,9 +420,14 @@ bool NEMessageManager::ProcessXfers()
                         }
                     } else {
                         id = kXferEnd;
+#ifdef PORT
+                            id = kXferAborted;              // the end would say that it's whole
+#endif
                         size = 0;
                         message = new NEMXferMessage(id, NULL, size);
+#ifndef PORT                                    // lost: ExportMessage makes one itself
                         payload = new unsigned char[message->ExportSize()];
+#endif
                         message->ExportMessage(&payload, size);
                         message->Dereference();
                         mServer->mServer->XferSendTo(file->mSlot, payload, size);

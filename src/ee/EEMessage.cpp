@@ -64,6 +64,7 @@
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitBehavior.h"
+#include "../lle/NEPacket.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitPicker.h"
@@ -624,6 +625,12 @@ NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
         message = new EEMSetUnitBehavior(inMemory);
         break;
     default:
+#ifdef PORT
+        if (NEPacket::IsReading()) {
+            NEPacket::Refuse();
+            break;
+        }
+#endif
         VERIFY(1205, "Undefined message type" == NULL);
         break;
     }
@@ -5535,6 +5542,10 @@ void EEMSelectTheseUnits::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mSelectionSerial);
     U32 numUnits;
     IMPORT(numUnits);
+#ifdef PORT
+    if (numUnits > NEPacket::kLargest || !NEPacket::HasRoom(inPayloadPointer + theLocation, numUnits * sizeof(U32)))
+        return;
+#endif
     for (U32 i = 0; i < numUnits; i++) {
         U32 unitID;
         IMPORT(unitID);
@@ -5670,6 +5681,10 @@ void EEMSelectUnits::FUN_004bd2c4(const unsigned char *packed, unsigned char siz
     U32 high = 0;
     U32 position = 1;
     unitIDs.clear();
+#ifdef PORT
+    if (size < 2)
+        return;
+#endif
     U32 player = packed[0] << 24;
     do {
         U32 kind = packed[position] >> 6;
@@ -5697,9 +5712,17 @@ void EEMSelectUnits::FUN_004bd2c4(const unsigned char *packed, unsigned char siz
         }
         position++;
         for (U32 i = 0; i < count; i++) {
+#ifdef PORT
+            if (position >= size)
+                return;
+#endif
             unitIDs.push_back(packed[position] | high);
             position++;
         }
+#ifdef PORT
+        if (position >= size)               // the original goes on past its end if it isn't met
+            return;
+#endif
     } while (position != size);
 }
 

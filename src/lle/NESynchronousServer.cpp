@@ -1,6 +1,7 @@
 #include "NESynchronousServer.h"
 
 #include "ErrorSystem.h"
+#include "NEPacket.h"
 #include "FSFileSpec.h"
 #include "NEMessageManager.h"
 #include "NEMessages.h"
@@ -30,10 +31,21 @@ enum {
 };
 
 enum {
+#ifdef PORT
+    kReceiveBufferSize = NEPacket::kLargest,
+#else
     kReceiveBufferSize = 0x200,
+#endif
     kMaxTickSize = 0x240,               // what the clients' receive buffers hold
     kTickSizeMargin = 0x1c
 };
+
+#ifdef PORT
+U32 NESynchronousServer::sMaxTickSize = kMaxTickSize;       // until there is a transport that takes more
+#define MOST_IN_TICK sMaxTickSize
+#else
+#define MOST_IN_TICK kMaxTickSize
+#endif
 
 // What TuneForSlowNetwork does about the last tick next time
 enum {
@@ -382,10 +394,21 @@ void NESynchronousServer::PauseGame()
 // An input keeps the originating slot that its sender wrote in it
 void NESynchronousServer::ProcessCommunicationsTickResponse(NEMCommunicationsTickResponse *response)
 {
+#ifdef PORT
+    // Asked again, a client sends the same answer again, with the same inputs
+    bool isRepeated = mMessageManager->HasAnswered(response);
+#endif
     for (U32 i = 0; i < response->GetNumberOfPlayerInputs(); i++) {
         NEMessage *message;
+#ifdef PORT
+        if (isRepeated)
+            break;
+#endif
         if (response->GetPlayerInput(i, message) == keseOK) {
             message->Reference();
+#ifdef PORT
+            message->SetOriginatingSlot(response->GetOriginatingSlot());
+#endif
             mRecordPlayback->Process(message);
         }
     }
@@ -432,7 +455,11 @@ void NESynchronousServer::ProcessPendingPlayerInputs()
     U32 received;
     U32 slot;
     if (mServer->ReceiveFrom(sizeof(buffer), buffer, received, slot) == keseOK) {
+#ifdef PORT
+        NEMessage *message = NEPacket::ConvertToMessage(buffer, received);
+#else
         NEMessage *message = NEMessage::ConvertMemoryToMessage(buffer);
+#endif
         if (message != NULL) {
             message->SetOriginatingSlot((unsigned char)slot);
             mRecordPlayback->Process(message);
@@ -607,7 +634,7 @@ void NESynchronousServer::SendCommunicationsTick(bool generateChecksum, bool tun
                 mIncomingPlayerInputsLock->Enter();
                 while (mIncomingPlayerInputs.size() > 0) {
                     NEMessage *input = mIncomingPlayerInputs.front();
-                    if (input->ExportSize() + size + kTickSizeMargin >= kMaxTickSize)
+                    if (input->ExportSize() + size + kTickSizeMargin >= MOST_IN_TICK)
                         break;
                     mIncomingPlayerInputs.pop_front();
                     message->AddPlayerInput(input);
@@ -1198,7 +1225,11 @@ U32 NESynchronousServer::Xfer(void *inServerObject)
         case WAIT_OBJECT_0 + 1:
             server->mXferStuffWaitingToGoEvent->Clear();
             isAnyLeft = true;
+#ifdef PORT
+            timeout = 1;                // the transport lets nobody send more than there is room for
+#else
             timeout = 500;
+#endif
             break;
         case WAIT_TIMEOUT:
             if (isAnyLeft) {

@@ -27,3 +27,4 @@ twice DllMain	nothing: a plug-in's own, and the port links them in
 twice PIMGetName	each plug-in's own; the port asks them by another name, or makes what they make itself
 twice PIMGetType	the same
 twice PIMIsValid	the same
+random_orders*	hook/ee/orders.cpp, for the tests

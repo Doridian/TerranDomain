@@ -1,4 +1,5 @@
 #include "UWideString.h"
+#include "NEPacket.h"
 
 #include "ESChecksum.h"
 #include "FSFile.h"
@@ -385,6 +386,16 @@ UWideString UWideString::GetIndexedSubstring(U32 first, U32 last) const
 U32 UWideString::Import(unsigned char *buffer)
 {
     U32 size;
+#ifdef PORT
+    // it ends in two zeros, so that half a character before them doesn't take the end along
+    if (NEPacket::HasRoom(buffer, 4)) {
+        memcpy(&size, buffer, sizeof size);
+        if (NEPacket::HasRoom(buffer + 4, size) && (size < 2 || buffer[size + 2] != 0 || buffer[size + 3] != 0))
+            NEPacket::Refuse();
+    }
+    if (NEPacket::IsRefused())
+        return 4;
+#endif
     unsigned char *text = buffer + 4;
     U32 length = _tcsclen((char *)text);
     memcpy(&size, buffer, sizeof size);

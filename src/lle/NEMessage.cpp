@@ -1,6 +1,7 @@
 #include "NEMessages.h"
 
 #include "ErrorSystem.h"
+#include "NEPacket.h"
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -140,6 +141,12 @@ NEMessage *NEMessage::BuildNEMessage(unsigned char *payload)
         message = new NEMXferStatus(payload);
         break;
     default:
+#ifdef PORT
+        if (NEPacket::IsReading()) {
+            NEPacket::Refuse();
+            break;
+        }
+#endif
         VERIFY(229, "Undefined message type" == NULL);
         break;
     }
@@ -504,7 +511,11 @@ void NEMPlayerInput::ExportMessage(unsigned char **payload, U32 &size)
             mPlayerInputs[i]->ExportMessage(&input, inputSize);
             memcpy(*payload + theLocation, input, inputSize);
             theLocation += inputSize;
+#ifdef PORT
+            delete[] input;
+#else
             delete input;
+#endif
         }
         VERIFY(0x39c, theLocation == theMessageSize);
         size = theMessageSize;
@@ -519,7 +530,23 @@ void NEMPlayerInput::ImportMessage(unsigned char *inPayloadPointer)
     memcpy(&count, inPayloadPointer + theLocation, sizeof(count));
     theLocation += sizeof(count);
     for (; count > 0; count--) {
+#ifdef PORT
+        const unsigned char *input = inPayloadPointer + theLocation;
+        if (!NEPacket::HasRoom(input, kHeaderSize))
+            return;
+        if (NEPacket::IsReading()
+            && (!NEPacket::IsSent(input[1]) || input[1] == kNEMCommunicationsTick || input[1] == kNEMCommunicationsTickResponse)) {
+            NEPacket::Refuse();
+            return;
+        }
+#endif
         NEMessage *message = NEMessage::ConvertMemoryToMessage(inPayloadPointer + theLocation);
+#ifdef PORT
+        if (message == NULL) {              // without its size nobody knows where the next one begins
+            NEPacket::Refuse();
+            return;
+        }
+#endif
         if (message != NULL) {
             theLocation += message->ExportSize();
             mPlayerInputs.push_back(message);
@@ -1166,6 +1193,9 @@ void NEMXferMessage::ImportMessage(unsigned char *inPayloadPointer)
     theLocation += sizeof(mDataSize);
     memset(mData, 0, sizeof(mData));
     memcpy(mData, inPayloadPointer + theLocation, sizeof(mData));
+#ifdef PORT
+    mDataSize = mDataSize < sizeof(mData) ? mDataSize : sizeof(mData);
+#endif
 }
 
 bool NEMXferMessage::IsResponse(NEMessage *)

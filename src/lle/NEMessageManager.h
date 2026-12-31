@@ -84,6 +84,9 @@ public:
     S32 Resend(U32 number);                     // to those who haven't answered
 
     S32 LogResponse(NEMessage *message);
+#ifdef PORT
+    bool HasAnswered(NEMessage *response);      // that slot, and the same message, before
+#endif
     void LogTimes(unsigned char slot, U32 lastCTProcessed, unsigned short physicsTickTime);
     unsigned char CountUnanswered(U32 number);
     // who hasn't answered; knessPlayerSlotNotAvailable after the last

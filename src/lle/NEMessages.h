@@ -697,8 +697,15 @@ public:
         : NEMessage(kNEMXferMessage), mDataSize(dataSize), mID(id)
     {
         memset(mData, 0, sizeof(mData));
+#ifdef PORT
+        if (mDataSize > sizeof(mData))
+            mDataSize = sizeof(mData);
+        if (mDataSize > 0)
+            memcpy(mData, data, mDataSize);
+#else
         if (dataSize > 0)
             memcpy(mData, data, dataSize);
+#endif
     }
     NEMXferMessage(unsigned char *payload) { ImportMessage(payload); }
 
