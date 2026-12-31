@@ -49,6 +49,7 @@ cmake, clang, libjpeg-turbo, FreeType and SDL3 come from `flake.nix` where they 
 | `port/platform/` | what of Windows the engine needs, over the standard library (`Host.h` has the few calls of the system): files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
 | `port/render/` | the renderer in the place of `src/dx7`: turns models, ground, text and pictures into triangles for a `RenderDevice` (`Device.h`), with one kind of vertex and Direct3D 7's states as they were set. Without a device it draws nothing, as for the recordings |
 | `port/picture/` | the device, OpenGL ES 3.0 or OpenGL 3.3, and the window, keyboard and mouse, both with SDL3. Only built where there is SDL3 |
+| `port/network/` | the network plug-in, over datagrams ([NETWORK.md](NETWORK.md), "The port's transport") |
 | `port/silent/` | a sound system and a network that say yes |
 | `port/Replay.cpp`, `port/StateHash.cpp` | the recordings in place of the player and the clock, and the hashes of the state |
 | `port/programs/` | a program for each step: `archives`, `media`, `maps`, `play`, and the game itself, `terrandomain` ([RUNNING.md](RUNNING.md), "The port") |

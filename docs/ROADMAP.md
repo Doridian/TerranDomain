@@ -141,6 +141,12 @@ trusts from the network without a check is checked.
   Microsoft's C library; the port needs its own fixed arithmetic for the
   simulation, with the recordings (docs/REPLAY.md) as its test.
 
+- [x] The local network: hosting, a list of games, joining by address ([NETWORK.md](NETWORK.md), "The port's transport")
+- [ ] A test of several copies, compared after every tick
+- [ ] What the original trusts from the network is checked
+- [ ] The network's bugs of [BUGS.md](BUGS.md)
+- [ ] The internet and the browser: the server, direct or over a relay
+
 ## A better computer player
 
 One that plays by the player's rules (no resources, sight or speed that a

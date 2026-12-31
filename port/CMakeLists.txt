@@ -105,6 +105,14 @@ file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
 add_library(game STATIC ${game} Inlines.cpp Replay.cpp Smooth.cpp StateHash.cpp)
 target_link_libraries(game PUBLIC engine)
 
+# the sockets see the system's headers, not include/'s
+add_library(sockets STATIC network/Sockets.cpp)
+if(WIN32)
+    target_link_libraries(sockets PUBLIC ws2_32)
+endif()
+add_library(network STATIC network/Network.cpp)
+target_link_libraries(network PUBLIC engine sockets)
+
 file(GLOB silent CONFIGURE_DEPENDS silent/*.cpp)
 add_library(silent OBJECT ${silent})
 target_link_libraries(silent PUBLIC game)
@@ -123,7 +131,7 @@ foreach(source IN LISTS programs)
     endif()
 endforeach()
 target_link_libraries(play PRIVATE silent)
-target_link_libraries(terrandomain PRIVATE silent)
+target_link_libraries(terrandomain PRIVATE silent network)
 set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)
     if(NOT EMSCRIPTEN)          # Node has nothing to draw with

@@ -19,7 +19,7 @@
 #include "../../src/common/Fixes.h"
 #include "../../src/common/Look.h"
 #include "../music/Music.h"
-#include "../silent/Plugins.h"
+#include "../network/Network.h"
 #include "../sound/Mixer.h"
 
 void RenderRegister();
@@ -116,7 +116,7 @@ int main(int count, char **arguments)
     if (hasFilms)
         FilmRegister();
 #endif
-    SilentRegisterNetwork();
+    NetworkRegister();
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);
     PlatformSaveRegistry();

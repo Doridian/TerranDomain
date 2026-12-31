@@ -553,6 +553,29 @@ of the same name.
 above, so a port only needs those, or `NEProtocol` with another transport. The lobby
 and the firewall helper aren't part of them.
 
+## The port's transport
+
+`port/network/` has the port's own plug-in in the place of `tcp`, with the same 30 functions, so the engine's messages above it are
+unchanged. It doesn't talk to the original. The menu's "Multiplayer" opens the older forms, as WON's lobby isn't there:
+games on the local network, joining by address, hosting. "Play on Internet" does nothing yet.
+
+Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Each begins with `TD`, a version (1) and a kind:
+
+| kind | what | then |
+| --- | --- | --- |
+| 0 | search | u32 a number, the service |
+| 1 | found | u32 the same number, u8 the service's length, the service, the game's name |
+| 2 | message | u64 the client, the engine's message |
+| 3 | piece of a file | u64 the client, u32 its number, the bytes |
+| 4 | has pieces | u64 the client, u32 how many; it wants the one with that number |
+
+- **A client is a random number of 64 bits**, not an address: two players behind one address are two, and one whose address changes
+  stays the same. Both ends take only messages with that number.
+- **Files** go the same way, 32 pieces on their way at once, sent again after 200 ms without an answer.
+- **A search** goes to everybody on the network and to this computer each second; a game not heard of for 3.5 s is dropped.
+- Nothing is encrypted, and what the engine trusts in a message it still trusts (below). So it's for a network of people who know each other
+  until that is done.
+
 ## What a port has to check
 
 The original trusts every packet. The places are in [BUGS.md](BUGS.md); what
