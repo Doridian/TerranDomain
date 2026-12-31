@@ -1606,8 +1606,16 @@ void EERenderObject::FUN_005047b2()
     if (!DAT_00918ea8.mValues.mUnknown5b5) {
         DAT_00919794->SetFog(1, screen);
         DAT_00919794->SetFogColor(color, screen);
+#ifdef PORT
+        float farthest = DAT_00919470.GetRearClippingDistance();
+        float depth = kFogStartPerStep * DAT_00918ea8.mValues.mZoomLock + kFogStart;
+        if (gLook.mSeesFar && farthest >= kLookDistance)        // it's as much of the distance as in the original
+            depth *= farthest / EECameraControl::DAT_0082c704;
+        DAT_00919794->SetFogRange(farthest - depth, farthest, screen);
+#else
         DAT_00919794->SetFogRange(DAT_00919470.GetRearClippingDistance() - (kFogStartPerStep * DAT_00918ea8.mValues.mZoomLock + kFogStart),
                                   DAT_00919470.GetRearClippingDistance(), screen);
+#endif
         DAT_00919794->SetFogType(1, screen);
     } else {
         DAT_00919794->SetFog(0, screen);

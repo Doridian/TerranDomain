@@ -326,7 +326,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges` or `-sharp` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp` or `-far` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -353,6 +353,11 @@ Measured at 750 pictures a second: scrolling goes at 45 to 50 tiles a second fro
 clears the depths to the first thing that is flat; the interface has none, as its edges would become half transparent. Textures
 seen at a flat angle are filtered along it (anisotropic filtering, 8 times). What is cut out of a texture by its alpha
 has the same edges as before.
+
+**Further** (`far`). One sees 110 tiles far instead of 35, with the fog over the same share of the distance, and the wheel goes on to twice the
+original's farthest camera, looking down at the same angle: the zoom ends at 2, not 1. A game starts as before. At 32:9
+12,300 triangles of ground were seen at once, where the original has room for 12,000 and the port for 64,000. The editor
+and pictures of maps are unchanged.
 
 ## Sound, films and music
 

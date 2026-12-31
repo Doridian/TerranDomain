@@ -1150,7 +1150,11 @@ S32 EEUIEHotKeyZoom::ProcessEvent(UIForm *, UIEntity *)
                 zoom -= step;
             else
                 zoom += step;
+#ifdef PORT
+            EEWorld::DAT_00918300.GetCamera().FUN_0051f2f3(CLAMP(zoom, 0.0f, LookGetMostZoom()));
+#else
             EEWorld::DAT_00918300.GetCamera().FUN_0051f2f3(CLAMP(zoom, 0.0f, 1.0f));
+#endif
         }
     }
     return 0;

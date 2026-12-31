@@ -10,6 +10,7 @@ struct Look {
     bool mFillsWindow;              // the picture has the window's own pixels, menus included, and shows more to the sides
     bool mIsSmooth;                 // units move between two ticks
     bool mHasSmoothEdges;           // multisampling
+    bool mSeesFar;                  // the ground goes on to the horizon, and the camera can go twice as far away
     bool mIsSharp;                  // textures that are seen at a flat angle, such as the ground's, aren't blurred
 
     // the picture's size while it fills the window, else 0
@@ -39,7 +40,12 @@ inline U32 LookGetPlainWidth(U32 width, U32 height) { return width - LookGetExce
 // The field of view for `original`, which is right at 4:3: as much from top to bottom, and more to the sides
 float LookGetFieldOfView(float original);
 
-// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp"); false if there is no such name
+// How far one sees, where the original has `original`; and how far the camera's zoom goes, which ends at 1 in the original
+const float kLookDistance = 110.0f;
+inline float LookGetDistance(float original) { return gLook.mSeesFar && original < kLookDistance ? kLookDistance : original; }
+inline float LookGetMostZoom() { return gLook.mSeesFar ? 2.0f : 1.0f; }
+
+// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far"); false if there is no such name
 bool SetLook(const char *which);
 #endif
 

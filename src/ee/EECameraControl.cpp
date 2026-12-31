@@ -168,6 +168,10 @@ void EECameraControl::FUN_0051ce31()
             farthest = DAT_0082c70c;
         else
             farthest = DAT_0082c704;
+#ifdef PORT
+        if (!DAT_0091986c && !DAT_009128c9)             // neither the editor nor a map's picture
+            farthest = LookGetDistance(farthest);
+#endif
         DAT_00919470.SetRearClippingDistance(farthest);
     } else {
         float nearest = DAT_0082c6f4;
@@ -397,6 +401,10 @@ KEPT EECameraControl::FUN_0051da2d(float zoom, U32 mode)
     GEVector direction;
     KEPT pitch = 0.0f;
 
+#ifdef PORT
+    if (zoom > 1.0f)            // further away it looks down as at 1
+        zoom = 1.0f;
+#endif
     if (mode == kCameraUsual) {
         KEPT at = 1.0f - (KEPT)pow(1.0f - zoom, 1.0);
         pitch = (DAT_00913284 - DAT_00913288) * at + DAT_00913288;

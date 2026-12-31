@@ -101,7 +101,7 @@ int main(int count, char **arguments)
         return 2;
     }
     if (!SetLook(Variable("TD_LOOK", "all").c_str())) {
-        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges and sharp with + or - before them\n");
+        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges, sharp and far with + or - before them\n");
         return 2;
     }
     WriteFirstSettings(own + "/settings.txt");

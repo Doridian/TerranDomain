@@ -28,6 +28,9 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // Our names
 const U32 kFirstSavedGroup = 212;               // the buttons of the groups
@@ -284,8 +287,13 @@ S32 EEUIEWheelZoom::ProcessEvent(UIForm *, UIEntity *)
                 zoom -= wheel->GetNormalizedValue() * 0.05f;
                 if (zoom < 0.0f)
                     zoom = 0.0f;
+#ifdef PORT
+                else if (zoom > LookGetMostZoom())
+                    zoom = LookGetMostZoom();
+#else
                 else if (zoom > 1.0f)
                     zoom = 1.0f;
+#endif
                 EEWorld::DAT_00918300.GetCamera().FUN_0051f2f3(zoom);
             }
         }
