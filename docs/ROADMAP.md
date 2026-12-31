@@ -167,7 +167,7 @@ player's own files. The original's look stays available.
 - [x] View distance
 - [x] Shadows
 - [ ] Lighting
-- [ ] Water
+- [x] Water
 
 **Playing without the original's files** is where this leads, for skirmish and
 multiplayer; the campaigns always need them. Decided on 2026-12-27: the

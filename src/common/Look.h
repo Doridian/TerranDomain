@@ -11,6 +11,7 @@ struct Look {
     bool mIsSmooth;                 // units move between two ticks
     bool mHasSmoothEdges;           // multisampling
     bool mHasShadows;               // cast by the light, on the ground and on each other, in place of painted ones
+    bool mHasWaves;                 // on the water, which reflects the sky and the light
     bool mSeesFar;                  // the ground goes on to the horizon, and the camera can go twice as far away
     bool mIsSharp;                  // textures that are seen at a flat angle, such as the ground's, aren't blurred
 
@@ -32,6 +33,9 @@ struct Look {
     // Whether what is drawn from now on has shadows on it, and the share of its colour that is left in them, for what
     // has its light already
     void (*mUseShadows)(bool isOn, float rest);
+
+    // what the water is under; NULL without a renderer
+    void (*mSetSky)(const float *lightDirection, const float *lightColor, const float *horizon, const float *top);
 };
 
 extern Look gLook;
@@ -54,7 +58,7 @@ const float kLookDistance = 110.0f;
 inline float LookGetDistance(float original) { return gLook.mSeesFar && original < kLookDistance ? kLookDistance : original; }
 inline float LookGetMostZoom() { return gLook.mSeesFar ? 2.0f : 1.0f; }
 
-// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far", "shadows"); false if there is no such name
+// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far", "shadows", "waves"); false if there is no such name
 bool SetLook(const char *which);
 #endif
 

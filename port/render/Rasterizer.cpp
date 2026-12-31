@@ -61,6 +61,16 @@ S32 RenderRasterizer::ActivateRasterizer()
         gLook.mAddMode = [](U32 width, U32 height) { sScreen->SetOwnSize(width, height); };
     }
     OfferShadows();
+    static RenderState *sState;
+    sState = &mState;
+    gLook.mSetSky = [](const float *lightDirection, const float *lightColor, const float *horizon, const float *top) {
+        for (U32 i = 0; i < 3; i++) {
+            sState->mToSun[i] = -lightDirection[i];
+            sState->mSunColor[i] = lightColor[i];
+            sState->mSkyColors[0][i] = horizon[i];
+            sState->mSkyColors[1][i] = top[i];
+        }
+    };
     return keseOK;
 }
 

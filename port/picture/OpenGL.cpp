@@ -70,6 +70,7 @@ uniform vec4 uShadow;                                   // 1 for shadows, what i
 out vec4 vColor;                                        // go, the width of their edges
 out vec3 vDark;                                         // the color in a shadow
 out vec4 vShadow;                                       // the place in their picture, and the distance
+out vec3 vPlace;                                        // in the camera's space
 out vec2 vCoordinate;
 out float vClear;                                       // of fog
 
@@ -111,6 +112,7 @@ void main()
         vDark = clamp(material.rgb * uAmbient, 0.0, 1.0);
     } else
         vDark = vColor.rgb * uShadow.y;
+    vPlace = view.xyz;
     vec4 shadow = uToShadow * view;
     vShadow = vec4(shadow.x * 0.5 + 0.5, 0.5 - shadow.y * 0.5, shadow.z, view.z);
 }
@@ -130,7 +132,51 @@ in vec3 vDark;
 in vec4 vShadow;
 in vec2 vCoordinate;
 in float vClear;
+in vec3 vPlace;
+uniform mat4 uFromView;                                 // from the camera's space to the world
+uniform vec4 uWater[4];                                 // the way to the light, and the time, or less than 0 for what
+                                                        // isn't water; the light's color, the horizon's and the sky's
 out vec4 oColor;
+
+// Waves go in these directions, each shorter than the last one. Those shorter than a pixel, or nearly, would only flicker
+vec2 GetSlope(vec2 place, float time)
+{
+    vec2 slope = vec2(0.0);
+    vec2 way = vec2(0.8, 0.6);
+    float often = 1.3;
+    float steep = 0.035;
+    float pixel = length(fwidth(place));
+    for (int i = 0; i < 9; i++) {
+        float seen = 1.0 - smoothstep(0.6, 2.0, pixel * often);
+        float phase = dot(way, place) * often + time * sqrt(often) * 1.6 + float(i) * 1.7;
+        vec2 wave = way * (cos(phase + 1.5 * sin(dot(way.yx, place) * often * 0.37)) * steep * seen);
+        slope += wave;
+        place += wave * 1.5;
+        way = mat2(-0.55, 0.835, -0.835, -0.55) * way;
+        often *= 1.53;
+        steep *= 1.12;
+    }
+    return slope;
+}
+
+vec4 GetWater(vec4 color, float light)
+{
+    vec3 place = (uFromView * vec4(vPlace, 1.0)).xyz;
+    vec3 toEye = normalize(uFromView[3].xyz - place);
+    vec3 normal = normalize(vec3(-GetSlope(place.xy, uWater[0].w), 1.0));
+    // those waves that turn away hide behind others, so that nothing is a mirror altogether
+    float facing = max(dot(normal, toEye), 0.0) * 0.8 + 0.2;
+    float mirrored = 0.04 + 1.6 * pow(1.0 - facing, 5.0);
+    vec3 way = reflect(-toEye, normal);
+    vec3 sky = mix(uWater[2].rgb, uWater[3].rgb, clamp(way.z * 1.6, 0.0, 1.0));
+    float glitter = pow(max(dot(way, uWater[0].xyz), 0.0), 180.0) * light;
+    // where nobody looks now it's darker, as its color is
+    float seen = clamp(max(max(vColor.r, vColor.g), vColor.b) * 1.3, 0.0, 1.0);
+    color.rgb *= 1.0 + dot(normal.xy, uWater[0].xy) * 2.5;
+    color.rgb = mix(color.rgb, sky * seen, mirrored) + uWater[1].rgb * (glitter * seen);
+    color.a = clamp(max(color.a, mirrored) + glitter, 0.0, 1.0) * step(0.004, color.a);
+    return color;
+}
 
 // the share of the light that gets here
 float GetLight()
@@ -150,8 +196,9 @@ float GetLight()
 void main()
 {
     vec4 color = vColor;
-    if (uShadow.x != 0.0)
-        color.rgb = mix(vDark, vColor.rgb, GetLight());
+    float light = uShadow.x != 0.0 ? GetLight() : 1.0;
+    if (light < 1.0)
+        color.rgb = mix(vDark, vColor.rgb, light);
     vec4 lit = color;
     if (uStage.x != 0) {
         vec4 texel = texture(uTexture, vCoordinate, uBias);
@@ -166,6 +213,8 @@ void main()
         || uAlphaTest.x == 3 && alpha != wanted || uAlphaTest.x == 4 && alpha == wanted
         || uAlphaTest.x == 5 && alpha < wanted || uAlphaTest.x == 6 && alpha <= wanted)
         discard;
+    if (uWater[0].w >= 0.0)
+        color = GetWater(color, light);
     if (uHasFog)
         color.rgb = mix(uFogColor, color.rgb, vClear);
     oColor = color;
@@ -275,7 +324,7 @@ private:
     struct {
         GLint mWorld, mView, mProjection, mPixel, mIsLit, mIsMaterialUsed, mAmbient, mMaterial, mLights, mLightColors,
             mAttenuations, mFog, mStage, mAlphaTest, mBias, mFogColor, mHasFog,
-            mToShadow, mShadow;
+            mToShadow, mShadow, mFromView, mWater;
     } mAt;
 };
 
@@ -365,7 +414,7 @@ bool OpenGLDevice::Start()
     mAt = { At("uWorld"), At("uView"), At("uProjection"), At("uPixel"), At("uIsLit"), At("uIsMaterialUsed"),
             At("uAmbient"), At("uMaterial"), At("uLights"), At("uLightColors"), At("uAttenuations"), At("uFog"),
             At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog"),
-            At("uToShadow"), At("uShadow") };
+            At("uToShadow"), At("uShadow"), At("uFromView"), At("uWater") };
     gl.Uniform1i(At("uShadows"), 1);
     mShadows = mShadowFramebuffer = 0;
     mNoShadows = MakeShadows(1);
@@ -653,6 +702,19 @@ void OpenGLDevice::SetStates(const RenderState &state)
     }
     float shadow[4] = { state.mShadow == kShadowReceive ? 1.0f : 0.0f, state.mShadowRest, state.mShadowEnd, state.mShadowBlur };
     gl.Uniform4fv(mAt.mShadow, 1, shadow);
+    float water[4][4] = {};
+    water[0][3] = -1.0f;
+    if (state.mIsWater) {
+        for (U32 i = 0; i < 3; i++) {
+            water[0][i] = state.mToSun[i];
+            water[1][i] = state.mSunColor[i];
+            water[2][i] = state.mSkyColors[0][i];
+            water[3][i] = state.mSkyColors[1][i];
+        }
+        water[0][3] = state.mSeconds;
+        gl.UniformMatrix4fv(mAt.mFromView, 1, GL_FALSE, state.mFromView.mElements);
+    }
+    gl.Uniform4fv(mAt.mWater, state.mIsWater ? 4 : 1, water[0]);
     if (state.mShadow == kShadowReceive) {
         UseShadows(mShadows);
         gl.UniformMatrix4fv(mAt.mToShadow, 1, GL_FALSE, state.mToShadow.mElements);

@@ -89,6 +89,9 @@ GEColor DAT_008d2b98;
 GEVector DAT_008d2aa0[3];
 std::vector<U32> DAT_008d2a90;
 GEColor DAT_008d2a80;
+#ifdef PORT
+GEColor gSkyColor;
+#endif
 GEVector DAT_008d2a70;
 static GELight DAT_008d29f8;    // the sun
 GEViewport DAT_008d2768;

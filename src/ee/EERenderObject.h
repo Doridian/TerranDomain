@@ -298,6 +298,9 @@ public:
 extern GEViewport DAT_008d2768;    // what this frame shows
 extern GEVector DAT_008d2a70;    // where its light goes
 extern GEColor DAT_008d2a80;    // the fog's
+#ifdef PORT
+extern GEColor gSkyColor;       // over the horizon
+#endif
 extern GEVector DAT_008d2aa0[3];    // the sides whose light all units have
 extern GEColor DAT_008d2b98;    // the ambient light's
 extern GEColor DAT_008d2ba8[kTimesOfDay];    // the sun's

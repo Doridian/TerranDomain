@@ -326,7 +326,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far` or `-shadows` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows` or `-waves` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -366,8 +366,12 @@ trees compare with it, and have only the ambient light where something is before
 setting for shadows turns both off.
 
 - A low sun makes shadows no longer than what casts them is high; they end 90 tiles away.
-- Hills cast none, and there are none on water.
+- Hills cast none.
 - What is just outside the view casts none, so a tree's shadow comes into view with the tree.
+
+**Water** (`waves`). The original's animated textures and the slow swell stay; over them the shader makes finer waves, which reflect the
+colours of the sky (the horizon's and the one above it) more the flatter one looks at them, and glitter where they mirror the sun. Waves smaller than a
+pixel are left out, or they would flicker. Shadows fall on the water too. What it doesn't do: reflect units, trees or hills.
 
 ## Sound, films and music
 

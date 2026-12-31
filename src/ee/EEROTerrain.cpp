@@ -669,6 +669,9 @@ void EEROTerrain::FUN_00509219()
     horizon.SetGreen(DAT_00912910[0][index].GetGreen() * rest + DAT_00912910[0][next].GetGreen() * fraction);
     horizon.SetBlue(DAT_00912910[0][index].GetBlue() * rest + DAT_00912910[0][next].GetBlue() * fraction);
     DAT_008d2a80 = horizon;                         // the fog's
+#ifdef PORT
+    gSkyColor = high;
+#endif
     DAT_00912c5c->GetVertexArray(0)->SetColor(top, 16);
     DAT_00912c5c->GetVertexArray(0)->SetColor(top, 17);
     DAT_00912c5c->GetVertexArray(0)->SetColor(top, 18);

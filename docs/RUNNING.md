@@ -85,7 +85,7 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, the curren
 | --- | --- |
 | `--own DIR` | where saved games, settings and logs go; default `~/.local/share/terrandomain/game`. Nothing is written into the game's folder |
 | `--size WxH`, `--fullscreen` | the window's size, which the picture has, too, and follows when it changes |
-| `TD_LOOK` | in the environment: `original` for the original's picture (its resolution from the settings, 4:3, units that move with the ticks), `-fill`, `-smooth`, `-edges`, `-sharp`, `-far` or `-shadows` for one part of that ([PORT.md](PORT.md#the-look)) |
+| `TD_LOOK` | in the environment: `original` for the original's picture (its resolution from the settings, 4:3, units that move with the ticks), `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows` or `-waves` for one part of that ([PORT.md](PORT.md#the-look)) |
 | `--no-films` | starts without the introduction. Escape, the space bar or a click skips one film |
 | `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown, and no sound |
 | `TD_FIX` | in the environment: which of the original's bugs are fixed (`src/common/Fixes.def`), `all` if it isn't set; `none` plays as the original does, `-NAME` leaves one out ([PORT.md](PORT.md#fixes-that-can-be-switched)) |

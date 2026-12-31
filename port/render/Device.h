@@ -68,6 +68,12 @@ struct RenderState {
     float mShadowRest;          // of the color, where there is no light, for what isn't lit here
     float mShadowEnd;           // how far there are any
     float mShadowBlur;          // the width of their edges, as a share of the picture
+    bool mIsWater;              // with waves, which need the rest
+    float mSeconds;
+    RenderMatrix mFromView;     // from the camera's space to the world
+    float mToSun[3];
+    float mSunColor[3];
+    float mSkyColors[2][3];     // at the horizon, and above
     bool mIsKeyed;              // texels of the transparent color aren't drawn
 };
 

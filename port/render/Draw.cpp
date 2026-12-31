@@ -6,6 +6,7 @@
 
 #include "../../src/common/Look.h"
 #include "../../src/lle/ErrorSystem.h"
+#include "../../src/lle/TMTimer.h"
 #include "../../src/lle/GEBitmap.h"
 #include "../../src/lle/GELine.h"
 #include "../../src/lle/GEMaterial.h"
@@ -579,10 +580,16 @@ S32 RenderRasterizer::DrawWater(GETerrainMesh &mesh, U32 screen, bool orthograph
     if (gRenderDevice == NULL || mesh.GetNumVisibleTileRows() == 0)
         return keseOK;
     SetCameraSpace(screen, orthographic);
+    GETransformation fromView(false);
+    mScreens[screen]->GetCamera().Apply(Exchange(), fromView);
+    mState.mFromView = MatrixOf(fromView);
+    mState.mSeconds = (float)(TMGetTime() % 1000000) * 0.001f;
+    mState.mIsWater = gLook.mHasWaves && !orthographic;
     for (U32 i = 0; i < mesh.GetWaterMaterialList().size(); i++) {
         SetTexture(mesh.GetWaterMaterialList()[i].mTexture, screen);
         DrawMaterial(mesh.GetWaterMaterialList()[i].mPolygons, screen);
     }
+    mState.mIsWater = false;
     mHasViewportChanged = true;
     return keseOK;
 }
