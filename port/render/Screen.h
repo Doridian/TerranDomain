@@ -33,9 +33,13 @@ public:
 
     virtual ~RenderScreen() {}
 
+    // offers this size, too, in place of the last one given
+    void SetOwnSize(U32 width, U32 height);
+
 private:
     std::vector<GEVideoMode> mModes;
     U32 mCurrentMode;
+    U32 mUsualModeCount;                        // without the own size's
     GERectangle mDesktopRectangle;
     UString mName;
     bool mIsFullScreen;

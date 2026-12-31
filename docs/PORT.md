@@ -317,12 +317,37 @@ the text.
   system or the folder in `TD_FONTS` has them, else Liberation's, which are as wide, and DejaVu Sans Condensed for Tahoma,
   which is only nearly so.
 - **The mouse** is free: the pointer is where the system has it. It's held only while the game scrolls by dragging.
-- **The window** can have any size; the picture keeps its shape and is scaled. That it gets more to see, menus included, is
-  for later (ROADMAP.md).
+- **The window** can have any size, and the picture follows it ("The look", below).
 - **The threads** are still the original's: the pointer, the drawing and the physics take turns by its locks.
 
 An unsigned index that goes below 0 wraps to the same place in 32 bits and to 4 GB further in 64: `GETerrainMesh::UpdateFogOfWar`
 did at the map's edge. `SANITIZE=1` with `--draw` finds such.
+
+## The look
+
+`terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
+can be compared. `TD_LOOK=original` turns all of it off, `-fill` or `-smooth` one part. None of it changes the simulation.
+
+**The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
+in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
+
+- **Everything is laid out for 4:3** in parts of the window. In a wider one, `UILayoutUtility::CalculateRectangle` works out the
+  place at 4:3, as high as the window, and moves it: menus and dialogs to the middle; what has the whole width keeps that.
+- **The game's own form** goes to the sides (`PlaceAtSides`): the unit's panel and its buttons to the left, the map and the saved
+  groups to the right, the epoch and the resources to the middle. The database doesn't say what belongs where, so it goes by the place.
+  The bars between have more tiles, not wider ones.
+- **Backgrounds of the menus are stretched** over the window: their frame and title are part of the picture.
+- **The view** is as high as at 4:3 and shows more to the sides. The original's 30 degrees are the width's. Units, trees and ground
+  in view have more room for it, up to 32:9.
+- **Narrower than 4:3** the picture stays 4:3, with bars.
+- **The scenario editor** stays at 800x600, scaled, as parts of it are at fixed pixels.
+
+**More pictures than ticks** (`smooth`). The original draws as often as it can, but units and the camera move only with the
+ticks, some 44 a second. `port/Smooth.cpp` keeps the camera and each unit in view (place, turn, frame of its animation, turrets, wheels) as of the
+last two ticks and draws what is between them by the time, so the picture is one tick behind. What leaps isn't mixed. Effects that
+move with the ticks still do so, and what the mouse picks is what is seen.
+
+Measured at 750 pictures a second: scrolling goes at 45 to 50 tiles a second from one picture to the next, and a citizen's walk at 0.77 to 0.78.
 
 ## Sound, films and music
 

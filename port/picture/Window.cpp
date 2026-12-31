@@ -13,6 +13,7 @@
 #include "OpenGL.h"
 
 #include "../platform/Input.h"
+#include "../../src/common/Look.h"
 
 #include <dinput.h>
 
@@ -150,6 +151,14 @@ static void Pump()
         Tell(event);
 }
 
+static void GetWindowSize(U32 &width, U32 &height)
+{
+    int size[2] = { 0, 0 };
+    SDL_GetWindowSizeInPixels(gWindow, &size[0], &size[1]);
+    width = (U32)size[0];
+    height = (U32)size[1];
+}
+
 bool WindowOpen(const WindowOptions &options)
 {
 #if !defined(_WIN32) && !defined(__EMSCRIPTEN__)     // there it needs EGL, or isn't
@@ -165,7 +174,8 @@ bool WindowOpen(const WindowOptions &options)
     }
     SDL_WindowFlags flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
 #ifdef __EMSCRIPTEN__
-    flags = SDL_WINDOW_FILL_DOCUMENT | SDL_WINDOW_HIGH_PIXEL_DENSITY;        // the page's canvas; WebGL.h has the context
+    // the page's canvas, which follows the page's size only if it's resizable; WebGL.h has the context
+    flags = SDL_WINDOW_FILL_DOCUMENT | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
 #endif
     if (options.mIsFullScreen)
         flags |= SDL_WINDOW_FULLSCREEN;
@@ -186,6 +196,7 @@ bool WindowOpen(const WindowOptions &options)
     SDL_HideCursor();                       // the game draws its own
     SDL_StartTextInput(gWindow);
     gPlatformPump = Pump;
+    gLook.mGetWindowSize = GetWindowSize;
     return true;
 }
 

@@ -15,6 +15,9 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 const S32 kFamily46 = 46;                           // anti-aircraft guns and missile towers
 const U32 kUnitCitizen = 32;                        // indices in dbobjects: men and
@@ -255,7 +258,11 @@ EEUnit *EEUnitPicker::FUN_0050ec37(const GE2DPoint &mouse, bool isGathering)
     EEUnit *unit = NULL;
     float perPixel = 1.0f / mViewport.GetHalfWidth();
     float tolerance = kDepthTolerance / (mViewport.GetRearClippingDistance() - mViewport.GetFrontClippingDistance());
+#ifdef PORT
+    float perWidth = 1.0f / (!DAT_0091986c ? LookGetPlainWidth(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight) : kEditorWidth);
+#else
     float perWidth = 1.0f / (!DAT_0091986c ? DAT_00918ea8.mValues.mGameWindowWidth : kEditorWidth);
+#endif
     U32 miss = mCount;
     U32 hit = mCount;
     U32 best = mCount;

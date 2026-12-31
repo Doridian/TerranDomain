@@ -317,6 +317,11 @@ private:
     bool mFieldAt19a;
     bool mUseGDIForText;                                    // on the surface, or as polygons
     bool mUseExclusiveCoords;
+#ifdef PORT
+public:
+    bool mIsAtSides = false;                                // UILayoutUtility: its parts keep to the picture's sides
+private:
+#endif
 
     static ISEntity *sTabKey;
     static ISEntity *sShiftKey;

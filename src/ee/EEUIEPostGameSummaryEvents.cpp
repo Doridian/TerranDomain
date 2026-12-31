@@ -33,6 +33,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "GameReport.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #include <mbstring.h>
 
@@ -940,8 +943,15 @@ static void FUN_005d47bb(UIForm *form, const GEColor &color, U32 player)
     UGraphSeries series;
     UWideString text;
     UIManager *manager = form->GetManager();
+#ifdef PORT
+    GEWindow *window = manager->GetRasterizer()->GetWindow(manager->GetScreen());
+    U32 excess = LookGetExcess(window->GetWidth(), window->GetHeight());
+    float scale = (float)(window->GetWidth() - excess) / form->GetDesignedWidth();
+    float left = scale * 250.0f + excess / 2;
+#else
     float scale = (KEPT)manager->GetRasterizer()->GetWindow(manager->GetScreen())->GetWidth() / form->GetDesignedWidth();
     float left = scale * 250.0f;
+#endif
     EEUIPGSLineGraph *lines = (EEUIPGSLineGraph *)form->GetControl(kGraph);
 
     graph = lines->FUN_0065f036(kStatisticEpoch);
@@ -949,7 +959,11 @@ static void FUN_005d47bb(UIForm *form, const GEColor &color, U32 player)
     EEPGSFormManager *statistics = (EEPGSFormManager *)form->GetFormManager();
     U32 firstEpoch = statistics->mFirstEpoch;
     U32 epochCount = statistics->mLastEpoch - firstEpoch + 1;
+#ifdef PORT
+    KEPT right = scale * 945.0f + excess / 2;
+#else
     KEPT right = scale * 945.0f;
+#endif
     float width = (right - left) / epochCount;
 
     for (U32 i = 0; i < epochCount; i++) {

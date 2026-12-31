@@ -26,9 +26,15 @@ class U2DFractal;
 class UString;
 
 enum {                                          // our names
+#ifdef PORT
+    kVisiblePoints = 257,                       // room for a wide picture
+    kTerrainPolygons = 64000,
+    kWaterPolygons = 26000,
+#else
     kVisiblePoints = 101,                       // the most in a row that are drawn, and the most rows
     kTerrainPolygons = 12000,                   // the most triangles. Nothing checks these limits
     kWaterPolygons = 5000,
+#endif
     kTerrainColors = 256,
     kWaterPatternSize = 33
 };

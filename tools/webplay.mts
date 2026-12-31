@@ -1,10 +1,10 @@
 // Plays the page of the port (docs/PORT.md, "For browsers") in a hidden browser, as somebody would: by the mouse and the
 // keys, with the player's files chosen in the page. Its server sends plain files without any headers of its own, as
 // GitHub Pages does.
-//   node tools/webplay.mts SCRIPT OUT [--keep] [--at URL]
+//   node tools/webplay.mts SCRIPT OUT [--keep] [--at URL] [--size WxH]
 // SCRIPT has lines as port/picture/Window.h's: menu (waits for the first frames), wait MS, move X Y, click X Y, key NAME, type TEXT, picture FILE, speed MS,
 // quit; sound MS, how loud it gets; and stacks, what
-// each thread does; in the pixels of a picture of 1024x768. The pictures and the page's words go to the folder OUT. --keep: the
+// each thread does; size W H, another size for the page. All in the page's pixels, 1024x768 without --size. The pictures and the page's words go to the folder OUT. --keep: the
 // browser's profile stays there, with the game's files in it, and is used again.
 // --at: the page at this address, such as the published one, and not the one built here. With ?argument=--no-films no film
 // takes the first clicks.
@@ -25,6 +25,9 @@ const keeps = process.argv.includes("--keep");
 const elsewhere = process.argv.includes("--at") ? process.argv[process.argv.indexOf("--at") + 1] : undefined;
 if (process.argv.includes("--at") && elsewhere === undefined)
     throw new Error("--at URL");
+const size = process.argv.includes("--size") ? process.argv[process.argv.indexOf("--size") + 1] ?? "" : "1024x768";
+if (!/^\d+x\d+$/.test(size))
+    throw new Error("--size WxH");
 const kKeptPort = 48317;
 const kFolder = "/TerranDomain/";         // not at the top, as on GitHub Pages
 const sleep = (time: number): Promise<void> => new Promise((done) => setTimeout(done, time));
@@ -124,6 +127,10 @@ try {
         throw new Error(`${what}: ${await ask("document.getElementById('state')?.textContent + ' ' + document.getElementById('problem')?.textContent")}`);
     };
     const shown = (id: string): string => `!document.getElementById("${id}").hidden`;
+    const resize = (width: number, height: number): Promise<Answer> =>
+        send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+    const [width = 0, height = 0] = size.split("x").map(Number);
+    await resize(width, height);
     await send("Page.navigate", { url: elsewhere ?? `http://127.0.0.1:${port}${kFolder}${process.env.TD_QUERY ?? ""}` });
     await until(`crossOriginIsolated && (${shown("choose")} || ${shown("ready")})`, "the page has no threads or no menu");
     if (await ask(shown("choose"))) {
@@ -155,6 +162,8 @@ try {
         const name = rest[0] ?? "";
         if (what === "wait")
             await sleep(x);
+        else if (what === "size")
+            await resize(x, y);
         else if (what === "move" || what === "click") {
             await mouse("mouseMoved", x, y);
             await sleep(200);

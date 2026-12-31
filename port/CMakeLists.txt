@@ -102,7 +102,7 @@ if(SDL3_FOUND)
 endif()
 
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
-add_library(game STATIC ${game} Inlines.cpp Replay.cpp StateHash.cpp)
+add_library(game STATIC ${game} Inlines.cpp Replay.cpp Smooth.cpp StateHash.cpp)
 target_link_libraries(game PUBLIC engine)
 
 file(GLOB silent CONFIGURE_DEPENDS silent/*.cpp)

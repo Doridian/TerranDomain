@@ -173,6 +173,9 @@ private:
 
     void FUN_0065f21a(U32 rasterizer, U32 screen);              // another renderer
     void FUN_0065f314(U32 width, U32 height, bool isForced, bool);     // another resolution
+#ifdef PORT
+    void FollowWindow();
+#endif
     void FUN_0065f3f0();                                        // the name of the epoch
     void FUN_0065f44e(const UWideString &first, const UWideString &second);
     void FUN_0065f4c6();                                        // the game has loaded: it starts

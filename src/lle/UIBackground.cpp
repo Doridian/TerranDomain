@@ -34,7 +34,11 @@ void UIBackground::Open()
     screen.SetTop(0.0f);
     screen.SetRight(window->GetWidth() - offset);
     screen.SetBottom(window->GetHeight() - offset);
+#ifdef PORT
+    mLayout.CalculateRectangle(screen, mRectangle, mForm->GetUseExclusiveCoords(), mForm->mIsAtSides, true);
+#else
     mLayout.CalculateRectangle(screen, mRectangle, mForm->GetUseExclusiveCoords());
+#endif
     LoadBackground();
 }
 
@@ -47,7 +51,11 @@ void UIBackground::RelayoutBackground()
     screen.SetTop(0.0f);
     screen.SetRight(window->GetWidth() - 1.0f);
     screen.SetBottom(window->GetHeight() - 1.0f);
+#ifdef PORT
+    mLayout.CalculateRectangle(screen, mRectangle, mForm->GetUseExclusiveCoords(), mForm->mIsAtSides, true);
+#else
     mLayout.CalculateRectangle(screen, mRectangle, mForm->GetUseExclusiveCoords());
+#endif
 }
 
 void UIBackground::SetRectangle(const GERectangle &rectangle)

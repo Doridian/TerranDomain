@@ -10,12 +10,14 @@
 // The modes that the game's settings offer; what the monitor really has is the window's business.
 static const U32 kSizes[][2] = { { 640, 480 }, { 800, 600 }, { 1024, 768 }, { 1152, 864 }, { 1280, 1024 }, { 1600, 1200 } };
 
+static const U32 kDepthCount = 2;
+
 RenderScreen::RenderScreen() : mName("Screen")
 {
-    static const U32 kDepths[] = { 16, 32 };
+    static const U32 kDepths[kDepthCount] = { 16, 32 };
     mCurrentMode = 0;
     mIsFullScreen = false;
-    for (U32 i = 0; i < 2; i++) {
+    for (U32 i = 0; i < kDepthCount; i++) {
         for (U32 j = 0; j < sizeof(kSizes) / sizeof(kSizes[0]); j++) {
             GEVideoMode mode;
             mode.mWidth = kSizes[j][0];
@@ -27,6 +29,17 @@ RenderScreen::RenderScreen() : mName("Screen")
                 mCurrentMode = (U32)mModes.size();
             mModes.push_back(mode);
         }
+    }
+    mUsualModeCount = (U32)mModes.size();
+}
+
+void RenderScreen::SetOwnSize(U32 width, U32 height)
+{
+    mModes.resize(mUsualModeCount + kDepthCount);
+    for (U32 i = 0; i < kDepthCount; i++) {
+        mModes[mUsualModeCount + i] = mModes[i * mUsualModeCount / kDepthCount];
+        mModes[mUsualModeCount + i].mWidth = width;
+        mModes[mUsualModeCount + i].mHeight = height;
     }
 }
 

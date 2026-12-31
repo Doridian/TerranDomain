@@ -25,6 +25,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 const float kFarEnough = 0.02f;             // of the window's width, before the units are told where to look (our name)
 
@@ -177,7 +180,11 @@ S32 EEUICCommandUnits::MouseMove(const GE2DPoint &location)
     GE3DPoint place;
     GE3DLine line;
     float way;
+#ifdef PORT
+    float farEnough = LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight()) * kFarEnough;
+#else
     float farEnough = DAT_009197a4->GetWidth() * kFarEnough;
+#endif
     float distance = location.DistanceToSquared(mStart);
     KEPT scale = 1.0f / DAT_008d2768.GetHalfWidth();
 

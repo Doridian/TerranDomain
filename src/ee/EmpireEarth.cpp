@@ -71,6 +71,9 @@
 #include "EEUnitSet.h"
 #include "EEWorldTable.h"
 #include "RTSMousePointer.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -539,6 +542,20 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
     U32 precision = UMGetFloatingPointPrecision();
     S32 theResult;
 
+#ifdef PORT
+    if (gLook.mFillsWindow) {
+        bool isEditor = width == 800 && height == 600;          // it has parts at fixed pixels, and stays as it is
+
+        if (!isEditor) {
+            LookChooseSize(width, height);
+            DAT_00918ea8.mValues.mGameWindowWidth = width;
+            DAT_00918ea8.mValues.mGameWindowHeight = height;
+        }
+        gLook.mWidth = isEditor ? 0 : width;
+        gLook.mHeight = isEditor ? 0 : height;
+        gLook.mHasZBuffer = hasZBuffer;
+    }
+#endif
     if (gMousePointerThread != NULL) {
         hadPointer = true;
         gMousePointerThread->FUN_0053a0f1();
@@ -622,6 +639,10 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
 // refresh rate above 60 Hz, or just the first
 void FUN_0053590d(U32 width, U32 height, U32 depth, bool wantsRate)
 {
+#ifdef PORT
+    if (gLook.mFillsWindow && gLook.mAddMode != NULL)
+        gLook.mAddMode(width, height);
+#endif
     U32 theModeCount = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->GetModeCount();
     U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 rate = 0;

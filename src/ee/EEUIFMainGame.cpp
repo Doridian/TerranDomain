@@ -278,6 +278,9 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     mUnknown5e2 = false;
     mUnknown5e3 = false;
     SetHasToolTipShadow(false);
+#ifdef PORT
+    mIsAtSides = true;
+#endif
     mUnknown5de = false;
     mUnknown5c0 = kModeUsual;
     mUnknown5c8 = 0;
@@ -502,6 +505,14 @@ EEUIFMainGame::~EEUIFMainGame()
     delete mUnknown4e8;
     SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
+
+#ifdef PORT
+void EEUIFMainGame::FollowSize()
+{
+    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth() - 1.0f,
+                                         (float)DAT_009197a4->GetHeight() - 1.0f));
+}
+#endif
 
 void EEUIFMainGame::Activate()
 {

@@ -30,8 +30,13 @@ class GEModel;
 class GETexture;
 class RTSTile;
 
+#ifdef PORT
+const U32 kMaxRenderUnits = 2048;                   // room for a wide picture
+const U32 kMaxRenderSimpleObjects = 6144;
+#else
 const U32 kMaxRenderUnits = 512;                    // more aren't drawn
 const U32 kMaxRenderSimpleObjects = 1536;
+#endif
 const U32 kEffectListCount = 5;
 const U32 kTimesOfDay = 17;                         // from sunrise to sunrise, each an hour and a half
 

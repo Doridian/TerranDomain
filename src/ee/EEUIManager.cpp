@@ -910,7 +910,11 @@ UIControl *EEUIManager::CreateUserDefinedControl(UIControlsTable &table)
     screen.SetTop(0.0f);
     screen.SetRight(window->GetWidth() - excess);
     screen.SetBottom(window->GetHeight() - excess);
+#ifdef PORT
+    table.GetLayout().CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords(), form->mIsAtSides, false);
+#else
     table.GetLayout().CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords());
+#endif
     table.SetupStringArray(this, strings);
     switch (table.GetControlType()) {
     case kControlMiniMap:

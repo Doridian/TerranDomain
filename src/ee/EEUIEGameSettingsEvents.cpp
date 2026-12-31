@@ -36,6 +36,9 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #include <algorithm>
 #include <stdlib.h>
@@ -486,6 +489,18 @@ static void FUN_005c7296(U32 rasterizer, U32 screen, std::vector<GEVideoMode> &m
             }
         }
     }
+#ifdef PORT
+    // the window's size is the only one, whatever is chosen here
+    if (gLook.mFillsWindow && !modes.empty()) {
+        for (U32 i = 0; i < modes.size(); i++) {
+            if (modes[i].mPixelDepth == 32)
+                modes[0] = modes[i];
+        }
+        modes.resize(1);
+        modes[0].mWidth = DAT_00918ea8.mValues.mGameWindowWidth;
+        modes[0].mHeight = DAT_00918ea8.mValues.mGameWindowHeight;
+    }
+#endif
     std::sort(modes.begin(), modes.end(), GreaterVideoMode());
 }
 

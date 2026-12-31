@@ -121,6 +121,9 @@ public:
     EEUIFMainGame(UIManager *manager, const UIDbDataForms &data);
     virtual ~EEUIFMainGame();
     virtual void Activate();
+#ifdef PORT
+    void FollowSize();                              // after the picture has got another size
+#endif
     virtual void Deactivate();
     virtual S32 UpdateKeyboard();
     virtual S32 UpdateMouse();

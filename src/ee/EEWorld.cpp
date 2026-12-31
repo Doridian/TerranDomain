@@ -59,6 +59,10 @@
 #include "EEUserInterface.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#include "../../port/Smooth.h"
+#endif
 
 #include <algorithm>
 #include <map>
@@ -682,6 +686,10 @@ void EEWorld::FUN_0052e577(const GETransformation &camera, bool always)
     if (always || mScenarioManager == NULL || !mScenarioManager->mUnknown235) {
         RTSWorld::FUN_0053b945(camera);
         DAT_00919470.SetCamera(camera);
+#ifdef PORT
+        if (gLook.mIsSmooth)
+            SmoothSetCamera(camera, false);
+#endif
     }
 }
 

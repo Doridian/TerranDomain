@@ -17,6 +17,7 @@
 #include "../platform/Registry.h"
 #include "../film/Film.h"
 #include "../../src/common/Fixes.h"
+#include "../../src/common/Look.h"
 #include "../music/Music.h"
 #include "../silent/Plugins.h"
 #include "../sound/Mixer.h"
@@ -97,6 +98,10 @@ int main(int count, char **arguments)
     const char *unknown;
     if (!SetFixes(Variable("TD_FIX", "all").c_str(), &unknown)) {
         fprintf(stderr, "terrandomain: TD_FIX: no fix %s\n", unknown);
+        return 2;
+    }
+    if (!SetLook(Variable("TD_LOOK", "all").c_str())) {
+        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill and smooth with + or - before them\n");
         return 2;
     }
     WriteFirstSettings(own + "/settings.txt");

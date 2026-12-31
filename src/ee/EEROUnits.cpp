@@ -20,6 +20,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "MinMax.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 S32 DAT_00912d60;
 
@@ -760,9 +763,15 @@ void EEROUnits::FUN_0050b9a4(RenderLists::UnitMap &units)
 
 void EEROUnits::FUN_0050bc0b()
 {
+#ifdef PORT
+    U32 width = LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight());
+    U32 height = DAT_009197a4->GetHeight();
+    KEPT barWidth;
+#else
     U32 width = DAT_009197a4->GetWidth();
     U32 height = DAT_009197a4->GetHeight();
     KEPT barWidth;
+#endif
     float scale;
     U32 count;
     U32 i;

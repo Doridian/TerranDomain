@@ -161,6 +161,13 @@ and textures (resolution, wide screens, lighting, shadows, water, view
 distance), then new ones that replace them, as a pack that loads beside the
 player's own files. The original's look stays available.
 
+- [x] The window's own resolution, wide screens, menus included ([PORT.md](PORT.md), "The look")
+- [x] As many pictures as the screen shows, with units and the camera moving between ticks
+- [ ] Smooth edges and sharp ground (multisampling, anisotropic filtering)
+- [ ] View distance
+- [ ] Lighting and shadows
+- [ ] Water
+
 **Playing without the original's files** is where this leads, for skirmish and
 multiplayer; the campaigns always need them. Decided on 2026-12-27: the
 project gets texts of its own for the basics (buttons, menus, settings,

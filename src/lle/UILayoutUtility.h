@@ -27,6 +27,12 @@ public:
     // rounded to pixels. With exclusive coordinates, right and bottom are the
     // first pixels outside of it, and one is taken off
     void CalculateRectangle(const GERectangle &container, GERectangle &rectangle, bool useExclusiveCoords) const;
+#ifdef PORT
+    // Laid out for 4:3. In a wider picture nothing is stretched: it goes to the middle as a whole, or, for the game's own
+    // form, each part to the side of the picture that it belongs to
+    void CalculateRectangle(const GERectangle &container, GERectangle &rectangle, bool useExclusiveCoords,
+                            bool isAtSides, bool isBackground) const;
+#endif
 
     float GetBottomOffset() const { return mBottom; }
     U32 GetBottomOffsetType() const { return mBottomType; }

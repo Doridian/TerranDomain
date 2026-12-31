@@ -11,6 +11,9 @@
 #include "../lle/GEWindow.h"
 #include "../lle/UIForm.h"
 #include "../lle/UIManager.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // where the frame's parts are in the texture
 static GERectangle DAT_00942578(57.0f, 0.0f, 64.0f, 64.0f);     // a line
@@ -265,6 +268,10 @@ void EEUIBGenericBackground::FUN_0063edda(GEBitmap *bitmap, const GERectangle &t
 void EEUIBGenericBackground::Open()
 {
     UIBackground::Open();
+#ifdef PORT
+    mFrameWidthScale = (KEPT)LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight()) / mForm->GetDesignedWidth();
+#else
     mFrameWidthScale = (KEPT)DAT_009197a4->GetWidth() / mForm->GetDesignedWidth();
+#endif
     mFrameHeightScale = (KEPT)DAT_009197a4->GetHeight() / mForm->GetDesignedHeight();
 }

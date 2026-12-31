@@ -10,6 +10,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // The parts of the screen that the main form covers
 const float kPanelWidth = 0.17f;
@@ -48,7 +51,13 @@ void EEROUserInterface::FUN_005067d4()
     GERectangle view = DAT_008d2768.GetViewRectangle();
 
     if (!DAT_0091986c && gUIManager->mUnknown12c->mUnknown5c0 != 0x11) {
+#ifdef PORT
+        U32 excess = LookGetExcess(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight);
+        U32 plainWidth = DAT_00918ea8.mValues.mGameWindowWidth - excess;
+        rectangle.SetLeft(plainWidth * kMiddleRight + excess);
+#else
         rectangle.SetLeft(DAT_00918ea8.mValues.mGameWindowWidth * kMiddleRight);
+#endif
         rectangle.SetTop(DAT_00918ea8.mValues.mGameWindowHeight * kPanelTop);
         rectangle.SetRight(view.GetRight());
         rectangle.SetBottom(view.GetBottom());
@@ -56,7 +65,11 @@ void EEROUserInterface::FUN_005067d4()
         if (DAT_00912ff0) {
             rectangle.SetLeft(0.0f);
             rectangle.SetTop(DAT_00918ea8.mValues.mGameWindowHeight * kPanelTop);
+#ifdef PORT
+            rectangle.SetRight(plainWidth * kPanelWidth);
+#else
             rectangle.SetRight(DAT_00918ea8.mValues.mGameWindowWidth * kPanelWidth);
+#endif
             rectangle.SetBottom(view.GetBottom());
             DAT_00919794->ClearZBuffer(0.0f, rectangle, DAT_00918ea8.mValues.mScreenID);
         }

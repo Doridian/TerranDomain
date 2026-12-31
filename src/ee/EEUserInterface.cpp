@@ -83,6 +83,9 @@
 #include "RTSMousePointer.h"
 #include "SavedGames.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #include <imm.h>
 #include <locale.h>
@@ -164,6 +167,10 @@ void EEUserInterface::FUN_0065f314(U32 width, U32 height, bool isForced, bool un
 {
     bool isPointerShown = gMousePointerThread->mIsShown;
 
+#ifdef PORT
+    if (width != 800 || height != 600)
+        LookChooseSize(width, height);
+#endif
     if (width != DAT_009197a4->GetWidth() || height != DAT_009197a4->GetHeight() || isForced) {
         gMousePointerThread->mThread->Post(kMousePointerHide, NULL, NULL, true);
         while (gMousePointerThread->mIsShown)
@@ -181,6 +188,33 @@ void EEUserInterface::FUN_0065f314(U32 width, U32 height, bool isForced, bool un
         }
     }
 }
+
+#ifdef PORT
+// Has the picture follow the window, once that has kept its new size for a moment
+void EEUserInterface::FollowWindow()
+{
+    static U32 sWidth, sHeight, sSince;
+    U32 width = gLook.mWidth;
+    U32 height = gLook.mHeight;
+
+    if (width == 0)
+        return;
+    LookChooseSize(width, height);
+    if (width != sWidth || height != sHeight) {
+        sWidth = width;
+        sHeight = height;
+        sSince = TMGetTime();
+    }
+    if ((width == gLook.mWidth && height == gLook.mHeight) || TMGetTime() - sSince < 200 || gGraphicsThread->IsPaused())
+        return;
+    FUN_00660819();
+    FUN_0065f314(width, height, false, gLook.mHasZBuffer);
+    if (gUIManager->mUnknown12c != NULL)
+        gUIManager->mUnknown12c->FollowSize();
+    gUIManager->RedrawAll();
+    FUN_006622b2();
+}
+#endif
 
 void EEUserInterface::FUN_0065f3f0()
 {
@@ -604,6 +638,9 @@ S32 EEUserInterface::FUN_006603c4(const UString &)
                 EEWorld::DAT_00918300.GetCamera().FUN_0051ee75((time - DAT_009432fc) * 0.001f);
             }
             DAT_009432fc = time;
+#ifdef PORT
+            FollowWindow();
+#endif
             Sleep(1);
         }
     }

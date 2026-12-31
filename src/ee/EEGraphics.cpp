@@ -23,6 +23,10 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "RTSMousePointer.h"
+#ifdef PORT
+#include "../common/Look.h"
+#include "../../port/Smooth.h"
+#endif
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Graphics Thread\\EEGraphics.cpp"
 
@@ -66,6 +70,10 @@ void EEGraphics::FUN_0050fdf0()
         gUIManager->LockUIForCopyData();
         EEWorld::DAT_00918300.mLock->ReadLock();
     }
+#ifdef PORT
+    if (gLook.mIsSmooth && SmoothBeginFrame())
+        DAT_009128cb = false;
+#endif
     DAT_009128ca = false;
     DAT_009128cc = false;
     RTSGraphics::FUN_0050fdf0();

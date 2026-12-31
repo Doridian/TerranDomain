@@ -1,5 +1,7 @@
 #include "Rasterizer.h"
 
+#include "../../src/common/Look.h"
+
 #include "Arrays.h"
 #include "Screen.h"
 #include "Movie.h"
@@ -52,7 +54,12 @@ RenderRasterizer::~RenderRasterizer() {}
 S32 RenderRasterizer::ActivateRasterizer()
 {
     if (mScreens.empty())
-        AddValidScreen(new RenderScreen);
+    {
+        static RenderScreen *sScreen;
+        sScreen = new RenderScreen;
+        AddValidScreen(sScreen);
+        gLook.mAddMode = [](U32 width, U32 height) { sScreen->SetOwnSize(width, height); };
+    }
     return keseOK;
 }
 

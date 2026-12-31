@@ -18,6 +18,9 @@
 #include "EEUIBGenericBackground.h"
 #include "EEUserInterface.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #define CHECK_ERROR(line, condition) \
     if (!(condition)) \
@@ -333,8 +336,13 @@ S32 EEUIFError::DrawBackground(const GERectangle &rectangle)
 void EEUIFError::Open()
 {
     UIForm::Open();
+#ifdef PORT
+    mFrame->SetFrameScale(LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight()) * (1.0f / kDesignedWidth),
+                          DAT_009197a4->GetHeight() * (float)(1.0f / kDesignedHeight));
+#else
     mFrame->SetFrameScale(DAT_009197a4->GetWidth() * (1.0f / kDesignedWidth),
                           DAT_009197a4->GetHeight() * (float)(1.0f / kDesignedHeight));
+#endif
     switch (mKind) {
     case kErrorOK:
         FUN_0064bda9();

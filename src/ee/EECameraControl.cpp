@@ -15,6 +15,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 const float EECameraControl::DAT_0082c6ac = 800.0f;
 const float EECameraControl::DAT_0082c6b0 = 0.785398185f;
@@ -940,7 +943,11 @@ void EECameraControl::FUN_0051ee75(float seconds)
         DAT_00919470.SetOrthographicRectangle(rectangle);
     }
     EEWorld::DAT_00918300.FUN_0053b945(mCamera);
+#ifdef PORT
+    DAT_00919470.SetFieldOfView(LookGetFieldOfView(DAT_0091328c));
+#else
     DAT_00919470.SetFieldOfView(DAT_0091328c);
+#endif
     FUN_0051ce31();
     if (DAT_009428a8 != NULL)
         DAT_009428a8->FUN_00514160();

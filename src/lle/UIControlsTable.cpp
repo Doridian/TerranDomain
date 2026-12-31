@@ -371,7 +371,11 @@ UIControl *UIControlsTable::CreateControl(UIManager *manager)
     screen.SetTop(0.0f);
     screen.SetRight(window->GetWidth() - last);
     screen.SetBottom(window->GetHeight() - last);
+#ifdef PORT
+    mLayout.CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords(), form->mIsAtSides, false);
+#else
     mLayout.CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords());
+#endif
     fontRectangle = rectangle;
     if (form->GetUseExclusiveCoords()) {
         fontRectangle.SetRight(fontRectangle.GetRight() + 1.0f);
@@ -783,7 +787,11 @@ void UIControlsTable::RelayoutControl(UIControl *control, UIManager *manager)
         screen.SetTop(0.0f);
         screen.SetRight(window->GetWidth() - last);
         screen.SetBottom(window->GetHeight() - last);
+#ifdef PORT
+        mLayout.CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords(), form->mIsAtSides, false);
+#else
         mLayout.CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords());
+#endif
         control->SetRectangle(rectangle);
         SetupFont(manager, rectangle, false);
         control->ChangeFont(mFont);

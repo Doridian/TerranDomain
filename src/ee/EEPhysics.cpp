@@ -40,6 +40,8 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Look.h"
+#include "../../port/Smooth.h"
 #include "../../port/Replay.h"
 #endif
 
@@ -509,6 +511,8 @@ void EEPhysics::FUN_00546c63()
 #endif
 {
 #ifdef PORT
+    if (gLook.mIsSmooth)
+        SmoothTick(mIntervalMilliseconds);
     if (gReplay == NULL)
 #endif
     FUN_00547365();

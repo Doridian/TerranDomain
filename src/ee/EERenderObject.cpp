@@ -30,6 +30,10 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../common/Look.h"
+#include "../../port/Smooth.h"
+#endif
 
 #include <algorithm>
 #include <float.h>
@@ -452,6 +456,14 @@ void EERenderObject::FUN_005010a9()
     }
 }
 
+#ifdef PORT
+// The one that this frame is drawn with; a picture of the map has its own (DAT_009128c9)
+static const GETransformation &GetCamera()
+{
+    return gLook.mIsSmooth && !DAT_009128c9 && !DAT_0091986c ? SmoothGetCamera() : EEWorld::DAT_00918300.mUnknown1c;
+}
+#endif
+
 void EERenderObject::FUN_0050130d()
 {
     float timeOfDay = EEWorld::DAT_00918300.mTimeOfDay;
@@ -548,7 +560,11 @@ void EERenderObject::FUN_0050130d()
     }
     DAT_008a7f74 = value;
 
+#ifdef PORT
+    const GETransformation &camera = GetCamera();
+#else
     const GETransformation &camera = EEWorld::DAT_00918300.mUnknown1c;
+#endif
 
     DAT_00919470.SetCamera(camera);
     DAT_00919794->SetViewport(DAT_00919470, DAT_00918ea8.mValues.mScreenID);
@@ -1109,6 +1125,10 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
         object->mState = 0;
         object->mAnimation = 0;
     }
+#ifdef PORT
+    if (gLook.mIsSmooth && unit->mComplexUnit != NULL && !DAT_0091986c)
+        SmoothUnit(*object);
+#endif
     if (map->mTerrainMesh.GetIsWaterTile(x, y) && object->mTransform.GetZ() >= 0.0f) {
         object->mGroundHeight = 0.0f;
     } else {
@@ -1222,7 +1242,11 @@ void EERenderObject::FUN_00503a7f()
 
     if (!DAT_009128cb) {
         FUN_0050130d();
+#ifdef PORT
+        map->GetTerrainMesh().UpdateVisibleTerrain(GetCamera(), viewport, 2, 1, 3, DAT_00918ea8.mValues.mUnknown5b5);
+#else
         map->GetTerrainMesh().UpdateVisibleTerrain(EEWorld::DAT_00918300.mUnknown1c, viewport, 2, 1, 3, DAT_00918ea8.mValues.mUnknown5b5);
+#endif
         FUN_005049d6();
         DAT_00919794->Light(map->GetTerrainMesh(), DAT_00918ea8.mValues.mScreenID);
     }
@@ -1296,7 +1320,11 @@ void EERenderObject::FUN_00503b83()
         frame.mCountsSounds = true;
     else
         frame.mCountsSounds = false;
+#ifdef PORT
+    GetCamera().Apply(forward, direction);
+#else
     EEWorld::DAT_00918300.mUnknown1c.Apply(forward, direction);
+#endif
     frame.mCameraYaw = UMArcTan2(-direction.GetX(), direction.GetY()) - kQuarterPi;
     frame.mUnknownc = DAT_009128f0 = (DAT_009128c9 ? DAT_009128f0 : gPhysicsThread->mTickCalls) + 1;
     frame.mUnitUnderMouse = !DAT_0091986c ? EEUnitPicker::DAT_009125d8.FUN_0050ec37(gMouse->GetLocation(), true) : NULL;

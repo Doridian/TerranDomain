@@ -10,6 +10,9 @@
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 static const S32 kCurrentUser = 0x80000001;    // HKEY_CURRENT_USER
 #define kKey "Software\\SSSI\\Empire Earth"
@@ -881,10 +884,16 @@ S32 Class_0052aa81::FUN_0052aa81()
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Game Bit Depth"), value);
     value = mValues.mNetworkAdapter;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Network Adapter"), value);
+#ifdef PORT
+    if (!gLook.mFillsWindow) {              // else it's the window's, not a setting
+#endif
     value = mValues.mGameWindowHeight;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Game Window Height"), value);
     value = mValues.mGameWindowWidth;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Game Window Width"), value);
+#ifdef PORT
+    }
+#endif
     value = mValues.mScreenID;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Screen ID"), value);
     value = mValues.mTextureBitDepth;

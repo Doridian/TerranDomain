@@ -24,6 +24,9 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // The pictures have a pixel for each on a screen of 800 to 600 (our names)
 #define kPerScreenWidth (float)(1.0f / 800.0f)
@@ -85,7 +88,11 @@ S32 EEUIMiniMap::CopyData()
     GE2DPoint bottomLeft;
     GE2DPoint bottomRight;
     GE2DPoint flare;
+#ifdef PORT
+    float xScale = LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight()) * kPerScreenWidth;
+#else
     float xScale = DAT_009197a4->GetWidth() * kPerScreenWidth;
+#endif
     float yScale = DAT_009197a4->GetHeight() * kPerScreenHeight;
     bool showsEvent = DAT_009428a8->mUnknown12185;
     bool wasShown;
@@ -237,7 +244,11 @@ S32 EEUIMiniMap::MouseLButtonDown()
 S32 EEUIMiniMap::MouseRButtonDown()
 {
     GE2DPoint point;
+#ifdef PORT
+    U32 width = LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight());
+#else
     U32 width = DAT_009197a4->GetWidth();
+#endif
     U32 height = DAT_009197a4->GetHeight();
     U32 modifiers = gISKeyboard->GetModifierState();
     EEAMiniMap *action;
@@ -304,7 +315,11 @@ S32 EEUIMiniMap::MouseMove(const GE2DPoint &)
 void EEUIMiniMap::FUN_0065eafa()
 {
     GE2DPoint point;
+#ifdef PORT
+    U32 width = LookGetPlainWidth(DAT_009197a4->GetWidth(), DAT_009197a4->GetHeight());
+#else
     U32 width = DAT_009197a4->GetWidth();
+#endif
     U32 height = DAT_009197a4->GetHeight();
     EEAMiniMap *action;
 
