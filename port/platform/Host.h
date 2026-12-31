@@ -28,5 +28,6 @@ const void *HostMap(int file, size_t size);
 void HostUnmap(const void *view, size_t size);
 
 unsigned int HostGetProcess();
+[[noreturn]] void HostExit(int code);       // at once, whatever other threads do; what's open is written before
 
 #endif

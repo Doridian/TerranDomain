@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The native build and its tests (make port, make porttest; docs/PORT.md).
 
-  tools/port.py build [--sanitize | --threads | --windows] [TARGET...]   port/ and src/ by clang, into build/port/make/
+  tools/port.py build [--sanitize | --threads | --windows | --web] [TARGET...]   port/ and src/ by clang, into build/port/make/
                                                  (--sanitize: build/port/sanitize/; --threads: build/port/threads/,
                                                  with the sanitizer for data that two threads use;
-                                                 --windows: build/port/windows/, for Windows, by flake.nix's compiler)
+                                                 --windows: build/port/windows/, for Windows, by flake.nix's compiler;
+                                                 --web: build/port/web/, WebAssembly, by its Emscripten)
   tools/port.py test [--sanitize] [NAME...]      what the programs in port/programs/ do with the player's
                                                  files against what our tools read; default all, at once
 
@@ -38,19 +39,19 @@ BUILD = ROOT / "build" / "port"
 GAME = ROOT / "orig" / "ee"
 
 
-def environment(windows: bool = False) -> dict[str, str]:
+def environment(shell: str = "default") -> dict[str, str]:
     """This one, if it has what the build needs, else flake.nix's."""
     env = dict(os.environ)
-    if not windows and shutil.which("cmake") and shutil.which("pkg-config") and shutil.which("clang++") \
+    if shell == "default" and shutil.which("cmake") and shutil.which("pkg-config") and shutil.which("clang++") \
             and subprocess.run(["pkg-config", "--exists", "libjpeg", "freetype2", *(["sdl3", "libmpg123"] if shutil.which("nix") else [])]).returncode == 0:
         return env
     if not shutil.which("nix"):
         raise SystemExit("port: needs cmake, clang, and libjpeg-turbo and FreeType with their headers (or Nix, for flake.nix)")
     wanted = hashlib.sha256((ROOT / "flake.nix").read_bytes() + (ROOT / "flake.lock").read_bytes()).hexdigest()[:16]
-    kept = BUILD / f"environment-{'windows-' if windows else ''}{wanted}.sh"
+    kept = BUILD / f"environment-{'' if shell == 'default' else shell + '-'}{wanted}.sh"
     if not kept.exists():
         BUILD.mkdir(parents=True, exist_ok=True)
-        done = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "print-dev-env", f".#{'windows' if windows else 'default'}"], cwd=ROOT,
+        done = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "print-dev-env", f".#{shell}"], cwd=ROOT,
                               capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"port: nix print-dev-env:\n{done.stderr}")
@@ -59,17 +60,23 @@ def environment(windows: bool = False) -> dict[str, str]:
     return dict(e.split("=", 1) for e in out.stdout.decode(errors="surrogateescape").split("\0") if "=" in e)
 
 
-def folder(sanitize: bool, threads: bool = False, windows: bool = False) -> Path:
-    return BUILD / ("windows" if windows else "threads" if threads else "sanitize" if sanitize else "make")
+def folder(sanitize: bool, threads: bool = False, other: str = "") -> Path:
+    return BUILD / (other or ("threads" if threads else "sanitize" if sanitize else "make"))
 
 
-def build(sanitize: bool, targets: list[str], threads: bool = False, windows: bool = False) -> None:
-    env = environment(windows)
-    at = folder(sanitize, threads, windows)
-    compiler = "x86_64-w64-mingw32-clang" if windows else "clang"
+def build(sanitize: bool, targets: list[str], threads: bool = False, other: str = "") -> None:
+    env = environment(other or "default")
+    at = folder(sanitize, threads, other)
+    compiler = {"windows": "x86_64-w64-mingw32-clang", "web": "emcc"}.get(other, "clang")
+    more = {"windows": ["-DCMAKE_SYSTEM_NAME=Windows"]}.get(other, [])
+    if other == "web":
+        env = web_environment(env)
+        tools = Path(env["EM_CACHE_OF"]).parent
+        more = [f"-DCMAKE_TOOLCHAIN_FILE={tools}/cmake/Modules/Platform/Emscripten.cmake", f"-DCMAKE_FIND_ROOT_PATH={env['TD_WEB']}"]
     if not (at / "build.ninja").exists():
-        done = subprocess.run(["cmake", "-S", str(ROOT / "port"), "-B", str(at), "-G", "Ninja", f"-DCMAKE_CXX_COMPILER={compiler}++",
-                               f"-DCMAKE_C_COMPILER={compiler}", *(["-DCMAKE_SYSTEM_NAME=Windows"] if windows else []), f"-DTD_SANITIZE={'thread' if threads else 'address,undefined' if sanitize else ''}"], env=env,
+        done = subprocess.run(["cmake", "-S", str(ROOT / "port"), "-B", str(at), "-G", "Ninja", f"-DCMAKE_CXX_COMPILER={'em++' if other == 'web' else compiler + '++'}",
+                               f"-DCMAKE_C_COMPILER={compiler}", *more,
+                               f"-DTD_SANITIZE={'thread' if threads else 'address,undefined' if sanitize else ''}"], env=env,
                               capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"port: cmake:\n{done.stdout}{done.stderr}")
@@ -77,9 +84,18 @@ def build(sanitize: bool, targets: list[str], threads: bool = False, windows: bo
                           env=env, capture_output=True, text=True)
     if done.returncode:
         raise SystemExit(f"port: {done.stdout[-6000:]}{done.stderr[-2000:]}")
-    if windows:
+    if other == "windows":
         copy_libraries(at, env)
     print(f"port: built in {at.relative_to(ROOT)}: {[line for line in done.stdout.splitlines() if line.startswith(('[', 'ninja:'))][-1]}")
+
+
+def web_environment(env: dict[str, str]) -> dict[str, str]:
+    """With a copy of Emscripten's cache that it may write into: it builds its C library as it needs it."""
+    cache = BUILD / f"emscripten-{Path(env['EM_CACHE_OF']).parents[2].name[:12]}"
+    if not cache.exists():
+        subprocess.run(["cp", "-r", "--no-preserve=mode", env["EM_CACHE_OF"], str(cache)], check=True)
+    libraries = [f"{at}/lib/pkgconfig" for at in env["TD_WEB"].split(";")]
+    return {**env, "EM_CACHE": str(cache), "PKG_CONFIG_LIBDIR": ":".join(libraries), "PKG_CONFIG_PATH": ""}
 
 
 def copy_libraries(at: Path, env: dict[str, str]) -> None:
@@ -98,17 +114,19 @@ def copy_libraries(at: Path, env: dict[str, str]) -> None:
 
 def command(program: str, sanitize: bool = False) -> tuple[list[str], dict[str, str]]:
     """How to start one of the native build's programs, and in what environment. With $TD_WINDOWS set, it's the build for
-    Windows, by a 64-bit Wine in a prefix of its own."""
+    Windows, by a 64-bit Wine in a prefix of its own; with $TD_WEB_BUILD, that for browsers, by Node."""
+    if os.environ.get("TD_WEB_BUILD"):
+        return ["node", "--stack-size=4000", str(folder(False, other="web") / f"{program}.js")], environment("web")
     if not os.environ.get("TD_WINDOWS"):
         return [str(folder(sanitize) / program)], {**os.environ, "ASAN_OPTIONS": "detect_leaks=0", "UBSAN_OPTIONS": "print_stacktrace=1"}
-    env = environment(windows=True)
+    env = environment("windows")
     prefix = Path(env.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))) / "terrandomain" / "wine-port"
     env |= {"WINEPREFIX": str(prefix), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml,winevulkan,vulkan-1="}
     for display in ("DISPLAY", "WAYLAND_DISPLAY"):
         env.pop(display, None)
     if not prefix.exists():
         subprocess.run(["wineboot", "--init"], env=env, capture_output=True, check=True)
-    return ["wine", str(folder(False, windows=True) / f"{program}.exe")], env
+    return ["wine", str(folder(False, other="windows") / f"{program}.exe")], env
 
 
 def run(sanitize: bool, program: str, *arguments: str, timeout: int = 300) -> list[str]:
@@ -348,9 +366,10 @@ def main() -> int:
     ap.add_argument("--sanitize", action="store_true")
     ap.add_argument("--threads", action="store_true")
     ap.add_argument("--windows", action="store_true")
+    ap.add_argument("--web", action="store_true")
     args = ap.parse_args()
     if args.what == "build":
-        build(args.sanitize, args.names, args.threads, args.windows)
+        build(args.sanitize, args.names, args.threads, "windows" if args.windows else "web" if args.web else "")
         return 0
     return test(args.sanitize, args.names)
 

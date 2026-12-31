@@ -1,5 +1,6 @@
 // Plays a recording, as hook/ee/replay.cpp does in the original: always eight ticks of 40 ms for a communications tick, or
 // as many as there are to the next order, nothing from the clock or the server's own ticks, and a hash after each tick.
+#include "platform/Host.h"
 #include "Replay.h"
 #include "StateHash.h"
 
@@ -185,7 +186,7 @@ void Recording::Finish(const char *why)
     fclose(mHashes);
     if (sDump != NULL)
         fclose(sDump);
-    _Exit(0);
+    HostExit(0);
 }
 
 void Recording::Start()

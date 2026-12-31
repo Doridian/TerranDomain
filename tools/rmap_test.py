@@ -78,8 +78,13 @@ def prepare() -> list[str]:
         if not link.exists():
             link.symlink_to((ROOT / "orig" / "ee" / name).resolve())
     scripts = ROOT / "orig" / "ee" / "Data" / "Random Map Scripts"
-    if not (OUT / "scripts").exists():
-        (OUT / "scripts").symlink_to(scripts.resolve())
+    links = OUT / "scripts"         # a folder of links: Emscripten can't list a folder that is one
+    if links.is_symlink():
+        links.unlink()
+    links.mkdir(exist_ok=True)
+    for script in scripts.resolve().iterdir():      # with the folders, from which the scripts include others
+        if not (links / script.name).exists():
+            (links / script.name).symlink_to(script)
     (OUT / "names.txt").write_text(script_names(scripts), "latin-1")
     (OUT / "keywords.rmv").write_text((ROOT / "tests" / "rmap" / "keywords.txt").read_text())
     names = exports(OUT / ENGINE)

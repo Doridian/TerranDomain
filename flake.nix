@@ -36,6 +36,24 @@
         ];
         enableParallelBuilding = true;
       };
+      # A library for the browser, by its cmake files, with the threads and exceptions of port/CMakeLists.txt
+      web = package: flags: pkgs.stdenvNoCC.mkDerivation {
+        pname = "${package.pname}-web";
+        inherit (package) version src;
+        nativeBuildInputs = [ pkgs.cmake pkgs.emscripten pkgs.ninja pkgs.pkg-config ];
+        dontConfigure = true;
+        dontStrip = true;
+        dontFixup = true;
+        buildPhase = ''
+          export HOME=$TMPDIR EM_CACHE=$TMPDIR/cache
+          cp -r ${pkgs.emscripten}/share/emscripten/cache $EM_CACHE
+          chmod -R u+w $EM_CACHE
+          emcmake cmake -S . -B web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$out -DCMAKE_INSTALL_LIBDIR=lib \
+            -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_FLAGS="-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm" ${flags}
+          ninja -C web -j $NIX_BUILD_CORES
+        '';
+        installPhase = "ninja -C web install";
+      };
     in
     {
       devShells.x86_64-linux.default = (pkgs.mkShell.override { stdenv = llvm.stdenv; }) {
@@ -57,6 +75,15 @@
           # gcc's C++ library, which clang's wrapper doesn't look for
           export NIX_LDFLAGS="$NIX_LDFLAGS -L${windows.stdenv.cc.cc}/x86_64-w64-mingw32/lib"
         '';
+      };
+      # The same for browsers (tools/port.py build --web): WebAssembly, by Emscripten
+      devShells.x86_64-linux.web = pkgs.mkShellNoCC {
+        packages = [ pkgs.cmake pkgs.emscripten pkgs.ninja pkgs.nodejs pkgs.pkg-config ];
+        TD_WEB = pkgs.lib.concatStringsSep ";" [
+          (web pkgs.freetype "-DFT_DISABLE_BZIP2=ON -DFT_DISABLE_BROTLI=ON -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_ZLIB=ON")
+          (web pkgs.libjpeg_turbo "-DENABLE_SHARED=OFF -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF")
+        ];
+        EM_CACHE_OF = "${pkgs.emscripten}/share/emscripten/cache";
       };
     };
 }

@@ -37,6 +37,16 @@ if(WIN32)
     set(CMAKE_CXX_STANDARD_LIBRARIES "${CMAKE_CXX_STANDARD_LIBRARIES} -lmcfgthread -lntdll")
 endif()
 
+if(EMSCRIPTEN)
+    # WebAssembly's own exceptions, and the threads as workers. The first thread is a worker, too, so that it may wait
+    add_compile_options(-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
+    add_link_options(-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -sPROXY_TO_PTHREAD -sEXIT_RUNTIME
+                     -sALLOW_MEMORY_GROWTH -sMAXIMUM_MEMORY=4GB -sINITIAL_MEMORY=512MB -sSTACK_SIZE=8MB
+                     -sDEFAULT_PTHREAD_STACK_SIZE=8MB -Wno-pthreads-mem-growth)
+    # the tests' programs run by Node, on the computer's own files
+    add_link_options(-sENVIRONMENT=node,worker -sNODERAWFS)
+endif()
+
 set(root "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 # everything that includes src/'s headers
@@ -124,7 +134,7 @@ if(SDL3_FOUND)
 endif()
 
 # they put functions of their own in the place of ours in memory, by POSIX' calls
-if(WIN32)
+if(WIN32 OR EMSCRIPTEN)
     return()
 endif()
 

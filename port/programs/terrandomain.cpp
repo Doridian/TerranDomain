@@ -9,6 +9,7 @@
 #include <string>
 
 #include "../picture/Window.h"
+#include "../platform/Host.h"
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
 #include "../film/Film.h"
@@ -100,7 +101,7 @@ int main(int count, char **arguments)
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);
     fflush(stdout);
-    _Exit(0);               // some of the game's threads don't end
+    HostExit(0);               // some of the game's threads don't end
 }
 #else
 #include <stdio.h>

@@ -6,6 +6,13 @@
 #include "Tiles.h"
 #include "../lle/GETransformation.h"
 
+// in the original an iterator is made of a pointer, which not every library has
+#ifdef PORT
+#define IteratorOf(list, pointer) ((list).begin() + ((pointer) - (list).data()))
+#else
+#define IteratorOf(list, pointer) PointList::iterator(pointer)
+#endif
+
 static const float kPushStep = 1.0f;
 
 S32 FUN_10002173(RandomMap &map, float)
@@ -130,7 +137,7 @@ void FUN_1000263c(RandomMap &map, std::vector<RandomMapTeam> &teams, PointList &
             for (j = 0; j < teams[i].GetSize(); j++) {
                 way += FUN_1000adea(left, at, nearest);
                 at = *nearest;
-                left.erase(PointList::iterator(nearest));
+                left.erase(IteratorOf(left, nearest));
             }
             if (!left.empty())
                 way -= FUN_1000adea(left, at, nearest);
@@ -151,7 +158,7 @@ void FUN_1000263c(RandomMap &map, std::vector<RandomMapTeam> &teams, PointList &
             FUN_1000adea(left, at, nearest);
             at = *nearest;
             groups[i].push_back(at);
-            left.erase(PointList::iterator(nearest));
+            left.erase(IteratorOf(left, nearest));
         }
 
     // a group goes to the first team of its size that has none

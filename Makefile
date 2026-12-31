@@ -192,13 +192,17 @@ portlink:
 	$(PY) tools/portlink.py $(if $(V),-v) $(if $(AGAIN),--again)
 
 # the native build: src/ by clang over port/platform/, into build/port/make/ (SANITIZE=1: with clang's sanitizers;
-# WINDOWS=1: for Windows, by Nix, into build/port/windows/. porttest and portplay take it, too, by a 64-bit Wine)
+# WINDOWS=1: for Windows, by Nix, into build/port/windows/. porttest and portplay take it, too, by a 64-bit Wine;
+# WEB=1: WebAssembly, into build/port/web/, likewise, by Node)
 .PHONY: port
 ifdef WINDOWS
 export TD_WINDOWS = 1
 endif
+ifdef WEB
+export TD_WEB_BUILD = 1
+endif
 port:
-	$(PY) tools/port.py build $(if $(SANITIZE),--sanitize) $(if $(WINDOWS),--windows)
+	$(PY) tools/port.py build $(if $(SANITIZE),--sanitize) $(if $(WINDOWS),--windows) $(if $(WEB),--web)
 
 # its programs against our tools, on the player's files (NAME="archives" for some; SANITIZE=1)
 .PHONY: porttest

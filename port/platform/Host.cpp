@@ -3,8 +3,12 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 #ifdef _WIN32
 #include <io.h>
 
@@ -138,3 +142,13 @@ const void *HostMap(int file, size_t size)
 void HostUnmap(const void *view, size_t size) { munmap((void *)view, size); }
 unsigned int HostGetProcess() { return (unsigned int)getpid(); }
 #endif
+
+void HostExit(int code)
+{
+    fflush(NULL);
+#ifdef __EMSCRIPTEN__
+    // the C library's only ends its own worker
+    MAIN_THREAD_EM_ASM({ if (typeof process == 'object') process.exit($0); }, code);
+#endif
+    _Exit(code);
+}

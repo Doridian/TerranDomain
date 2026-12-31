@@ -27,6 +27,17 @@
 
 #include <algorithm>
 
+// The first of a class: VC6's library finds that one, but the standard lets one find any
+#ifdef PORT
+static std::multimap<U32, EEComplexUnit *>::iterator FindFirst(std::multimap<U32, EEComplexUnit *> &units, U32 unitClass)
+{
+    std::multimap<U32, EEComplexUnit *>::iterator at = units.lower_bound(unitClass);
+    return at != units.end() && (*at).first == unitClass ? at : units.end();
+}
+#else
+#define FindFirst(units, unitClass) (units).find(unitClass)
+#endif
+
 const U32 kPatience = 600000;           // (our name) how long a request waits before what's missing is trained
 const S32 kNowhere = -10000;            // (our name) the tile of a unit that's in another
 const S32 kUnloadTries = 21;            // (our name)
@@ -554,7 +565,7 @@ void EECPPersonnel::FUN_0048260c(EECPPersonnelRequest *request)
         if (isMissing && !isLost) {
             if (wanted[i].mUnit != NULL)
                 continue;
-            at = mUnits.find(wanted[i].mUnitClass);
+            at = FindFirst(mUnits, wanted[i].mUnitClass);
             if (at != mUnits.end()) {
                 if (request->FUN_0048166a((*at).second)) {
                     (*at).second->FUN_004fcad3();
@@ -1039,7 +1050,7 @@ void EECPPersonnel::FUN_00483c59(EEComplexUnit *unit)
 
 bool EECPPersonnel::FUN_00483ccb(EEComplexUnit *unit)
 {
-    std::multimap<U32, EEComplexUnit *>::iterator at = mUnits.find(unit->mClass->GetIndex());
+    std::multimap<U32, EEComplexUnit *>::iterator at = FindFirst(mUnits, unit->mClass->GetIndex());
     U32 unitClass = unit->mClass->mIndex;
     bool result = at != mUnits.end();
 

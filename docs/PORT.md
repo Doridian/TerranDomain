@@ -37,6 +37,7 @@ make port                      # port/ and src/ by clang, into build/port/make/ 
 tools/port.py build --threads  # with the sanitizer for data that two threads use, into build/port/threads/
 make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
 make port WINDOWS=1            # for Windows, into build/port/windows/; porttest and portplay take WINDOWS=1, too
+make port WEB=1                # WebAssembly, into build/port/web/, likewise with WEB=1
 make portplay                  # the recorded games, against the original's hashes (docs/REPLAY.md, "Natively"; SAVES=1)
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
 ```
@@ -72,6 +73,16 @@ tests run by a 64-bit Wine, in a prefix of their own (`wine-port`).
 - **FFmpeg** is built with Bink alone.
 - Not there: the tests of the engine's functions (`nativetest.py`), which change code in memory by POSIX' calls.
 - Not tried yet on a real Windows, only by Wine.
+
+### For browsers
+
+`make port WEB=1` makes the programs WebAssembly, by `flake.nix`'s Emscripten, into `build/port/web/`. So far they are those that draw
+nothing, and run by Node: `porttest` and `portplay` take `WEB=1`.
+
+- **The same results** (December 2026): the archives, models, textures and random maps, the 28 recordings on every tick, and 28
+  saved games. It is also the only build with 32 bits, and with clang's own C++ library. That one's `multimap::find` doesn't find the
+  first of equal keys, as VC6's and gcc's do: `src/` may not count on it (`FindFirst` in `EECPPersonnel.cpp`).
+- **The threads are workers** there, and the first one is, too, so that it may wait. A page of its own is to come, with the picture and sound.
 
 A test that is to run natively, too:
 
