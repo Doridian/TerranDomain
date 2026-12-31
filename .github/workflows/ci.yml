@@ -22,7 +22,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - name: The tools' venv from uv.lock, the types of the tools and of the page
         run: |
           UV_PROJECT_ENVIRONMENT=.env uv sync --locked
