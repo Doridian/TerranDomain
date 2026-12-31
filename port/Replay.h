@@ -16,6 +16,7 @@ public:
     virtual bool IsDrawn() const = 0;
 };
 
+extern bool gHasLobbyStarted;                       // the players are agreed on already (silent/Lobby.cpp)
 extern Replay *gReplay;                             // NULL: somebody plays
 
 struct ReplayArguments {
@@ -26,6 +27,12 @@ struct ReplayArguments {
     U32 mLastDumped;
     const char *mDump;                              // or NULL
     void (*mAfterTick)(U32 tick);                   // or NULL; with it, all is drawn
+    // a game of several copies, over the network
+    U32 mPeople;                                    // hosted here, for so many; else 0
+    U32 mNumber;                                    // or the player that this copy is, from 1, in the game at mAddress
+    const char *mAddress;
+    U32 mRandomSeed;                                // with orders at random for this copy's player,
+    U32 mRandomEvery;                               // every so many ticks; 0: none
 };
 
 // false, with the reason on stderr, if the recording can't be read

@@ -10,6 +10,7 @@
 #include <deque>
 #include <memory>
 #include <mutex>
+#include <stdlib.h>
 #include <string>
 #include <string.h>
 #include <thread>
@@ -26,7 +27,8 @@
 typedef std::vector<unsigned char> Bytes;
 typedef std::chrono::steady_clock Clock;
 
-static const U16 kPort = 33334;                     // the original's
+static U16 sPort = 33334;                           // the original's; tests have others
+static U32 sLoss;                                   // of 100 datagrams so many are lost, for tests, and as many come twice
 static const U32 kLargest = 1400;                   // of a datagram
 static const U32 kMostWaiting = 1024;               // messages that nobody has taken: more are dropped
 static const U32 kWindow = 32;                      // pieces of files on their way at once
@@ -97,7 +99,15 @@ protected:
     virtual void Hear(Kind kind, const unsigned char *data, U32 size, const NetworkAddress &from) = 0;
     virtual void Pass() {}                          // time
 
-    bool Send(const NetworkAddress &to, const Bytes &bytes) { return mSocket->Send(to, bytes.data(), bytes.size()); }
+    bool Send(const NetworkAddress &to, const Bytes &bytes)
+    {
+        U32 chance = sLoss != 0 ? (U32)NetworkGetRandom() % 100 : 100;
+        if (chance < sLoss)
+            return true;
+        if (chance < 2 * sLoss)
+            mSocket->Send(to, bytes.data(), bytes.size());
+        return mSocket->Send(to, bytes.data(), bytes.size());
+    }
 
 private:
     void Listen()
@@ -467,7 +477,7 @@ private:
         Put(bytes, mNumber, 4);
         const char *service = mService;
         bytes.insert(bytes.end(), service, service + mService.GetLength());
-        NetworkAddress here = { 0x7f000001, kPort }, all = { kEveryHost, kPort };
+        NetworkAddress here = { 0x7f000001, sPort }, all = { kEveryHost, sPort };
         Send(here, bytes);
         Send(all, bytes);
     }
@@ -540,7 +550,7 @@ static S32 Connect(const UString &address, const UString &, const UWideString &,
     NetworkAddress server;
     if (protocol != kProtocolDatagrams)
         return kErrorNotSupported;
-    if (!NetworkFindAddress((const char *)address, kPort, server))
+    if (!NetworkFindAddress((const char *)address, sPort, server))
         return kErrorNotFound;
     std::shared_ptr<Client> client = std::make_shared<Client>(server, input);
     if (!client->Start(0))
@@ -651,7 +661,7 @@ static S32 Publish(const UString &service, const UWideString &name, U32 protocol
     if (!isHidden && IsNameTaken(service, name))
         return kErrorNative;
     Server *made = new Server(service, name, !isHidden && answersSearches, input);
-    if (!made->Start(kPort)) {
+    if (!made->Start(sPort)) {
         delete made;
         return kErrorNative;
     }
@@ -724,4 +734,11 @@ static FARPROC Find(const char *name)
     return NULL;
 }
 
-void NetworkRegister() { PlatformAddPlugin("TCP Protocol.dll", Find); }
+void NetworkRegister()
+{
+    if (const char *port = getenv("TD_PORT"))
+        sPort = (U16)atoi(port);
+    if (const char *loss = getenv("TD_LOSS"))
+        sLoss = min((U32)atoi(loss), 50u);
+    PlatformAddPlugin("TCP Protocol.dll", Find);
+}

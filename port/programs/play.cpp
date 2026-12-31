@@ -2,6 +2,9 @@
 //   play GAME OWN RECORDING HASHES TICKS [FIRST LAST DUMP]
 //   play GAME OWN RECORDING HASHES TICKS PICTURES EVERY
 // The second draws, too, in a window that isn't shown, and writes a picture to the directory PICTURES every so many ticks.
+//   play --host PEOPLE [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
+//   play --join NUMBER ADDRESS [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
+// These two play the recording's map together, a copy each, over the network (tools/nativenet.py).
 // GAME is the game's directory, which is only read, and OWN another, on top of it, with settings.txt (the registry's
 // values) and what the game writes.
 #include <stdio.h>
@@ -12,6 +15,7 @@
 
 #include "../../src/common/Fixes.h"
 #include "../RandomMaps.h"
+#include "../network/Network.h"
 #include "../Replay.h"
 #include "../platform/Modules.h"
 #include "../platform/Registry.h"
@@ -41,6 +45,21 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int);
 
 int main(int count, char **arguments)
 {
+    ReplayArguments replay = {};
+    for (; count > 2 && strncmp(arguments[1], "--", 2) == 0; count -= 2, arguments += 2) {
+        std::string what = arguments[1];
+        if (what == "--host")
+            replay.mPeople = (U32)atoi(arguments[2]);
+        else if (what == "--join" && count > 3) {
+            replay.mNumber = (U32)atoi(arguments[2]);
+            replay.mAddress = arguments[3];
+            count--, arguments++;
+        } else if (what == "--random" && count > 3) {
+            replay.mRandomSeed = (U32)atoi(arguments[2]);
+            replay.mRandomEvery = (U32)atoi(arguments[3]);
+            count--, arguments++;
+        }
+    }
     if (count != 6 && count != 8 && count != 9) {
         fprintf(stderr, "play GAME OWN RECORDING HASHES TICKS [FIRST LAST DUMP | PICTURES EVERY]\n");
         return 2;
@@ -51,7 +70,9 @@ int main(int count, char **arguments)
         return 2;
     }
     std::string own = arguments[2];
-    ReplayArguments replay = { arguments[3], arguments[4], (U32)atoi(arguments[5]), 0, 0, NULL, NULL };
+    replay.mRecording = arguments[3];
+    replay.mHashes = arguments[4];
+    replay.mTicks = (U32)atoi(arguments[5]);
     if (count == 9) {
         replay.mFirstDumped = atoi(arguments[6]);
         replay.mLastDumped = atoi(arguments[7]);
@@ -76,7 +97,10 @@ int main(int count, char **arguments)
     RenderRegister();
     RandomMapsRegister();
     SilentRegisterSound();
-    SilentRegisterNetwork();
+    if (replay.mPeople != 0 || replay.mNumber != 0)
+        NetworkRegister();
+    else
+        SilentRegisterNetwork();
     if (!ReplayOpen(replay))
         return 2;
     char none[1] = { 0 };

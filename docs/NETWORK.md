@@ -576,6 +576,16 @@ Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Ea
 - Nothing is encrypted, and what the engine trusts in a message it still trusts (below). So it's for a network of people who know each other
   until that is done.
 
+## A game of several copies
+
+`make nettest` (`tools/nativenet.py`) starts two or more copies of the port on this machine. One hosts, the others join by address, and
+they play a recording's map as quickly as they can, each person giving orders at random. Every copy hashes its state after every tick, as in
+a recording, and the tool says after which tick which part of it was first another one. `COPIES="native windows native"` plays Linux against
+Windows (under Wine), `LOSS=10` loses a tenth of all datagrams and sends another tenth twice.
+
+Two things are not as in a real game: every communications tick has eight ticks of 40 ms, and the game goes on without the clock.
+For the first the server's interval is 8 ms, or 1 s when it is more than six ticks ahead of its own simulation.
+
 ## What a port has to check
 
 The original trusts every packet. The places are in [BUGS.md](BUGS.md); what

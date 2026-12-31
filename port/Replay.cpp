@@ -4,7 +4,9 @@
 #include "Replay.h"
 #include "StateHash.h"
 
+#include "../hook/ee/replay.h"
 #include "../src/ee/Class_0052aa81.h"
+#include "../src/ee/EEAJoinOrHostAGame.h"
 #include "../src/ee/EEEMStorm.h"
 #include "../src/ee/EEGameState.h"
 #include "../src/ee/EEMessages.h"
@@ -65,7 +67,7 @@ class Recording : public Replay {
 public:
     explicit Recording(const ReplayArguments &arguments)
         : mArguments(arguments), mHashes(NULL), mSeed(0), mComputers(1), mTriggersTick(0), mNext(0), mTicks(0), mBegun(0),
-          mHasBegun(false), mGameType(kGameTypeRandomMap)
+          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mRandomTick(0)
     {
     }
 
@@ -81,6 +83,11 @@ private:
     void LoadTriggers();
     void HashTick();
     void Finish(const char *why);
+    bool IsTogether() const { return mArguments.mPeople != 0 || mArguments.mNumber != 0; }
+    void Join();
+    static DWORD WINAPI StartTogether(void *recording);
+    void SetPace();
+    void GiveOrders();
 
     ReplayArguments mArguments;
     FILE *mHashes;
@@ -97,6 +104,8 @@ private:
     U32 mBegun;
     bool mHasBegun;
     U32 mGameType;
+    U32 mEnded;                                     // when this copy had all its ticks
+    U32 mRandomTick;                                // of the last orders at random
 };
 
 bool ReplayOpen(const ReplayArguments &arguments)
@@ -186,23 +195,114 @@ void Recording::Finish(const char *why)
     fclose(mHashes);
     if (sDump != NULL)
         fclose(sDump);
-    HostExit(0);
+    if (IsTogether())
+        mEnded = max(TMGetTime(), 1u);              // the others may not be there yet, and need this one's answers
+    else
+        HostExit(0);
+}
+
+// The name of a copy's player: P1 is the host
+static UWideString NameOf(U32 number)
+{
+    char name[8];
+    snprintf(name, sizeof(name), "P%u", number + 1);
+    return UWideString(name);
+}
+
+// As the game's own lobby did it once all was agreed on: the host has the list of players already, and who connects gets
+// the place with his name.
+void Recording::Join()
+{
+    bool isHost = mArguments.mPeople != 0;
+    UWideString name = NameOf(mArguments.mNumber);
+    gHasLobbyStarted = true;
+    DAT_00918ea8.mValues.mSierraUserID = name;          // the world knows this copy's player by them
+    DAT_00918ea8.mValues.mPlayerName = name;
+    EEAction *action = new EEAJoinOrHostAGame(isHost ? EEAJoinOrHostAGame::kHostFromLobby : EEAJoinOrHostAGame::kJoinAddressFromLobby,
+                                              name, UWideString(isHost ? "TerranDomain" : mArguments.mAddress));
+    action->FUN_0040164c();
+    if (DAT_0091984c == NULL || (isHost && !((EEServer *)DAT_0091984c)->GetGameWasPublished()))
+        Finish("no server");
+    gUIManager->mUnknown13c = false;
+    gUIManager->Push(gUIManager->GetFormByID(kFormMainScreen));
+    if (isHost)
+        CreateThread(NULL, 0, StartTogether, this, 0, NULL);
+}
+
+// Once all are there. As the "Start Game" of the lobby's form
+DWORD WINAPI Recording::StartTogether(void *recording)
+{
+    const Recording &self = *(const Recording *)recording;
+    EEGameOptions &options = EEWorld::DAT_00918300.GetGameOptions();
+    for (U32 i = 0; i < self.mArguments.mPeople; i++)
+        while (!options.mPlayers[i].mIsReady)
+            Sleep(20);
+    Sleep(200);                                     // the last one's settings are still on their way
+    EEServer *server = (EEServer *)DAT_0091984c;
+    server->AllowNewPlayers(false);
+    server->SetGameState(2);
+    server->mNumStartLoadingResponses = 0;
+    server->StopPing();
+    server->ResetXfer();
+    server->mLoadingState = 1;
+    server->ProcessGuaranteedLocalUserInput(new EEMStartLoading((unsigned char)self.mArguments.mPeople, self.mSeed), kNESlotAll);
+    return 0;
+}
+
+// The host sends the next tick at once if the simulation keeps up, and not after 350 ms. While somebody's answer is
+// late, the server's own waiting stays.
+void Recording::SetPace()
+{
+    enum { kFast = 8, kSlow = 1000, kAhead = 6 };   // milliseconds, milliseconds, communications ticks
+    if (mArguments.mPeople == 0 || DAT_0091984c == NULL || !DAT_0091984c->IsServer())
+        return;
+    EEServer *server = (EEServer *)DAT_0091984c;
+    if (server->GetIsWaitingForSomebody() || server->GetProcessingSendToAllAndWait())
+        return;
+    U32 ahead = server->GetCurrentCommunicationsTick() - server->GetNumberOfCTsProcessedInPhysics();
+    U32 interval = mEnded != 0 || ahead > kAhead ? kSlow : kFast;
+    if (server->GetSendInterval() != interval)
+        server->SetSendInterval(interval);
+}
+
+// This copy's player, as the interface sends his orders
+void Recording::GiveOrders()
+{
+    static const bool kWithout[256] = { false };
+    RandomOrder orders[16];
+    if (mArguments.mRandomEvery == 0 || mTicks < 100 || mTicks - mRandomTick < mArguments.mRandomEvery)
+        return;
+    mRandomTick = mTicks;
+    U32 count = random_orders(mArguments.mRandomSeed, kWithout, true, orders, 16);
+    for (U32 i = 0; i < count; i++)
+        if (NEMessage *message = NEMessage::ConvertMemoryToMessage(orders[i].bytes))
+            DAT_0091984c->ProcessGuaranteedLocalUserInput(message, kNESlotAll);
 }
 
 void Recording::Start()
 {
-    EEGameOptions &options = EEWorld::DAT_00918300.mUnknown51c;
+    U32 people = max(mArguments.mPeople, 1u);
+    if (IsTogether())                               // these are what the game copies then
+        DAT_00918ea8.mValues.mGameType = kGameTypeRandomMap;
+    EEGameOptions &options = IsTogether() ? DAT_00918ea8.mValues : EEWorld::DAT_00918300.mUnknown51c;
     if (mGameType == kGameTypeRandomMap) {
-        options = DAT_00918ea8.mValues;
+        if (!IsTogether())
+            options = DAT_00918ea8.mValues;
         for (U32 i = 0; i < kNumPlayerOptions; i++) {
             EEPlayerOptions &player = options.mPlayers[i];
-            player.mType = i == 0 ? kPlayerTypeHuman : i <= mComputers ? kPlayerTypeComputer : kPlayerTypeClosed;
+            player.mType = i < people ? kPlayerTypeHuman : i < people + mComputers ? kPlayerTypeComputer : kPlayerTypeClosed;
             player.mPlayer = i;
             player.mColor = kColors[i];
             player.mCivilization = 5;
             player.mField_34 = i == 0;
             player.mIsReady = false;
             player.mField_36 = true;
+            if (IsTogether() && i < people)
+                player.mName = NameOf(i);
+        }
+        if (IsTogether()) {
+            Join();
+            return;
         }
     } else {
         options.FUN_00524ed6();
@@ -286,10 +386,17 @@ static void LookAround()
 // As many as there is time for: the world's lock is left now and then, for the threads that wait for it
 void Recording::Tick(EEPhysics &physics)
 {
+    if (mEnded != 0) {
+        SetPace();
+        if (TMGetTime() - mEnded > 20000)
+            HostExit(0);
+        return;
+    }
     if (!physics.mIsRunning) {
         physics.PlayTick();
         return;
     }
+    SetPace();
     U32 start = TMGetTime();
     U32 turns = 0;
     if (!mHasBegun) {
@@ -316,15 +423,49 @@ void Recording::Tick(EEPhysics &physics)
             }
             if (mArguments.mTicks != 0 && mTicks >= mArguments.mTicks)
                 Finish("ticks");
+            else if (IsTogether())
+                GiveOrders();
+        } else if (IsTogether()) {
+            Sleep(1);                               // the next one comes over the network
         }
-        if (physics.mUnknowne6)
+        SetPace();
+        if (physics.mUnknowne6 && mEnded == 0)
             Finish("over");
+        if (mEnded != 0)
+            return;
         // when it's drawn, a frame every 8 ticks
     } while (physics.mIsRunning && (mArguments.mAfterTick != NULL ? ++turns < 8 : TMGetTime() - start < 100));
 }
 
+// Each communications tick has as many ticks, and as long ones, as in a recording, whatever the server made of it
+static void SetLengths(EEPhysics &physics)
+{
+    for (U32 i = 0; i < physics.mServerMessageQueue.size(); i++) {
+        NEMessage *&message = physics.mServerMessageQueue[i];
+        if (message->GetType() != kNEMPhysicsTick)
+            continue;
+        NEMPhysicsTick *tick = (NEMPhysicsTick *)message;
+        unsigned char ticks = tick->GetPhysicsTicksToPerform();
+        if (ticks == 0 || ticks == 0xff || (ticks == kTicksPerCT && tick->GetPhysicsTicksPerSecond() == kTicksPerSecond))
+            continue;
+        unsigned char most = kTicksPerCT, perSecond = kTicksPerSecond;
+        U32 inputs = tick->GetNumberOfPlayerInputs();
+        bool hasChecksum = tick->GetGenerateChecksum(), isDumping = tick->GetDumpTheWorld();
+        message = new NEMPhysicsTick(most, inputs, perSecond, hasChecksum, isDumping);
+        tick->Dereference();
+    }
+}
+
 void Recording::Take(EEPhysics &physics)
 {
+    if (IsTogether()) {
+        DAT_00918ea8.mValues.mAutoSaveInMilliseconds = 0;
+        physics.mServerMessageQueueLock->Enter();
+        SetLengths(physics);
+        physics.FUN_005470b0();
+        physics.mServerMessageQueueLock->Leave();
+        return;
+    }
     std::vector<NEMessage *> due;
     U32 taken = 0;
     // the game orders its autosaves by way of another thread, on any tick: none

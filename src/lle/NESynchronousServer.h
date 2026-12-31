@@ -169,6 +169,9 @@ public:
     U32 GetRestartCT() const { return mRestartCT; }
     void SetRestartCT(U32 tick) { mRestartCT = tick; }
     U32 GetSendInterval() const { return mSendInterval; }
+#ifdef PORT
+    bool GetIsWaitingForSomebody() const { return mTuningState > 1; }
+#endif
     void SetSendInterval(U32 interval)
     {
         mSendInterval = interval;

@@ -102,7 +102,8 @@ if(SDL3_FOUND)
 endif()
 
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
-add_library(game STATIC ${game} Inlines.cpp Replay.cpp Smooth.cpp StateHash.cpp)
+# orders at random are the harness's
+add_library(game STATIC ${game} Inlines.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
 target_link_libraries(game PUBLIC engine)
 
 # the sockets see the system's headers, not include/'s
@@ -130,7 +131,7 @@ foreach(source IN LISTS programs)
         target_sources(${name} PRIVATE programs/windows.rc)
     endif()
 endforeach()
-target_link_libraries(play PRIVATE silent)
+target_link_libraries(play PRIVATE silent network)
 target_link_libraries(terrandomain PRIVATE silent network)
 set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)

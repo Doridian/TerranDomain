@@ -1,4 +1,5 @@
 // The game's side of WON's lobby where there is none (docs/PORT.md, "The lobby"): it can't be entered, and shows nothing.
+#include "../Replay.h"
 #include "../../src/ee/EEWonNet.h"
 #include "../../src/ee/LobbyWindow.h"
 #include "../../src/ee/WONAPI.h"
@@ -13,7 +14,10 @@ void FUN_0067e811() {}
 void FUN_0067e81d() {}
 void FUN_0067dcef() {}
 void FUN_0067c6a0(bool) {}
-bool FUN_0067f2a5(bool) { return false; }
+
+// The tests have the players set up beforehand, as WON's lobby did
+bool gHasLobbyStarted;
+bool FUN_0067f2a5(bool isStarted) { return isStarted && gHasLobbyStarted; }
 
 const UWideString &FUN_0067d702(NEProtocol *protocol, U32 adapter) { return protocol->GetLocalAddress(adapter); }
 

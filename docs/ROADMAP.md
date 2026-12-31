@@ -142,7 +142,7 @@ trusts from the network without a check is checked.
   simulation, with the recordings (docs/REPLAY.md) as its test.
 
 - [x] The local network: hosting, a list of games, joining by address ([NETWORK.md](NETWORK.md), "The port's transport")
-- [ ] A test of several copies, compared after every tick
+- [x] A test of several copies, compared after every tick (`make nettest`)
 - [ ] What the original trusts from the network is checked
 - [ ] The network's bugs of [BUGS.md](BUGS.md)
 - [ ] The internet and the browser: the server, direct or over a relay
