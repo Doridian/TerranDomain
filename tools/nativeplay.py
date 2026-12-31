@@ -83,7 +83,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("recordings", nargs="*", type=Path)
     parser.add_argument("--ticks", type=int, default=0)
-    parser.add_argument("--jobs", type=int, default=int(os.environ.get("TD_JOBS", "3")))
+    parser.add_argument("--jobs", type=int, help="$TD_JOBS or 3; when it draws, twice that: it mostly sleeps then")
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--draw", action="store_true")
     parser.add_argument("--dump", default="")
@@ -91,7 +91,8 @@ def main() -> None:
     kept = replay.Kept()
     recordings = replay.recordings(args.recordings)
     failed = 0
-    with ThreadPoolExecutor(args.jobs) as pool:
+    jobs = args.jobs or int(os.environ.get("TD_JOBS", "3")) * (2 if args.draw else 1)
+    with ThreadPoolExecutor(jobs) as pool:
         runs = [(rec, pool.submit(play, rec, args.ticks, args.sanitize, args.dump, draw=args.draw)) for rec in recordings]
         for rec, future in runs:
             run, said = future.result()

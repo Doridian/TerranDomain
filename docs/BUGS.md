@@ -17,7 +17,7 @@ They are sorted by what a player notices, the worst first under each heading. Th
   machines of a network game need the same setting. *Yes, where it crashed* differs only where the original doesn't go on
   at all.
 
-461 entries. On 2026-12-27 some forty of them, from all parts, were compared with the source that is ours now: all were so but
+462 entries. On 2026-12-27 some forty of them, from all parts, were compared with the source that is ours now: all were so but
 one, whose cause was described wrongly (ee:00473ce2) and is put right.
 
 ## The twenty most worth fixing first
@@ -396,6 +396,7 @@ What units and buildings do, for people as well as for computer players.
 | ee:0051facd (the list of cheat codes) | Two cheat codes twice in the list | Shows two codes twice: lines 3 and 4 have one new code less than there is room for, and what was there in the line before stays. Lines 5 and 6 empty it, so it was seen there | code | empty the line | no |
 | ee:00520d2e (the cheat code that fills the tanks) | A cheat code does nothing | Sets a flag of an aircraft whose tank is empty (+0x335) only if it's set already, so it does nothing | code | set it always | yes, with the cheat |
 | ee:00641dfe (`EEUICPing`'s constructor) | The bar for the connection has one colour | Asks which piece of the bar it is, to color it, and gives all of them the same green | code | by the piece | no |
+| ee:00538867 (the films of the introduction) | Closing the window or Alt+F4 during the introduction does nothing | Its loop takes the thread's messages and doesn't look at them, `WM_QUIT` among them | code | leave the loop, and the start of the program, at `WM_QUIT` | no |
 
 ## Odd messages and files
 

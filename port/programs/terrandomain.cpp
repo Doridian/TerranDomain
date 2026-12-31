@@ -12,6 +12,7 @@
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
 #include "../film/Film.h"
+#include "../music/Music.h"
 #include "../silent/Plugins.h"
 #include "../sound/Mixer.h"
 
@@ -23,8 +24,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int);
 static void WriteFirstSettings(const std::string &path)
 {
     static const char *kNumbers[][2] = { { "Game Window Width", "1024" }, { "Game Window Height", "768" },
-                                         { "Game Bit Depth", "32" }, { "Texture Bit Depth", "32" },
-                                         { "Music Enabled", "0" } };      // as nothing plays it yet
+                                         { "Game Bit Depth", "32" }, { "Texture Bit Depth", "32" } };
     const char *key = "HKEY_CURRENT_USER\\Software\\SSSI\\Empire Earth";
     std::ifstream there(path);
     if (there.good())
@@ -82,13 +82,14 @@ int main(int count, char **arguments)
     }
     WriteFirstSettings(own + "/settings.txt");
     PlatformOpenRegistry(own + "/settings.txt");
+    if (!options.mIsShown)
+        setenv("SDL_AUDIO_DRIVER", "dummy", 0);     // nor is it heard; before SDL starts, which copies the environment
     if (!WindowOpen(options) || (script != NULL && !WindowPlayScript(script)))
         return 1;
     RenderRegister();
     RandomMapsRegister();
-    if (!options.mIsShown && getenv("SDL_AUDIO_DRIVER") == NULL)
-        setenv("SDL_AUDIO_DRIVER", "dummy", 0);     // nor is it heard
     SoundRegister();
+    MusicRegister();
 #ifdef TD_HAS_FILM
     if (hasFilms)
         FilmRegister();

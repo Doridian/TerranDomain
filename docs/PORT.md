@@ -278,6 +278,41 @@ the text.
 An unsigned index that goes below 0 wraps to the same place in 32 bits and to 4 GB further in 64: `GETerrainMesh::UpdateFogOfWar`
 did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 
+## Sound, films and music
+
+```
+make porttest NAME="sounds music"        # every sound read, every piece played
+build/port/make/tunes orig/ee Balance.sgt 0 60 FILE  # a piece at a level (0 to 3), its seconds; the sound as raw floats
+```
+
+**Sound** (`port/sound/`) is a mixer in the place of `src/mss`, below the interface that `lle` has for its sound plug-ins.
+It has Miles' 32 channels and its levels, as measured, at 44100 Hz (Miles was set to 22050, but the speeches are at 44100). MP3s
+are read by libmpg123, and SDL3 has the output. Without an output, time passes all the same, because the game waits for sounds to end.
+
+**Films** (`port/film/`, `port/render/Movie.cpp`) are read by FFmpeg, which knows Bink. It's optional: a build without it skips the
+films, as `--no-films` does. The game has three, all of the introduction; a scenario can bring its own.
+
+**Music** (`port/music/`) is a player for DirectMusic's files with a synthesizer of our own for DLS, level 1. It stands behind
+`CoCreateInstance`, so `SEConductor` and `SEScore` are the original's, unchanged. It was compared with Microsoft's DirectMusic
+under Wine: at the calmest level all 373 notes that were compared are the same on the tick, and all 19,531 recorded notes of
+"Balance", at all four levels, are explained by the same rules. The loudness without reverb is within 0.5 dB for most tenths of a second.
+
+How the pieces work, as far as the game's eight use it:
+
+- A segment (`.sgt`) has one tempo, chord, band and time signature. Its style (`.sty`) has patterns for the groove levels 1 to
+  4, the game's mood (0 to 3) and one. At the end of a pattern the next is drawn among those of the level, the same one
+  again included. A part of a pattern has 32 variations, drawn as well; only some ten parts have variations that differ.
+- When a segment ends it starts again: the band is applied anew, and notes that sound go on.
+- A note is an octave, a position in the chord, steps in the scale and an accidental. The octave counts from 1.
+- A note may begin before its pattern's bar line, so the next pattern is drawn half a beat early.
+- `AutoTransition` goes on until the next bar line that is more than about a second away, plays one bar of a pattern of the new
+  level, and then the new piece from its start.
+- Volume and velocity are squared (40 log10). Pan is the square root of a side's share, and at least -25 dB. An envelope falls
+  through 96 dB; its attack is linear.
+- The reverb's mix is a crossfade of equal power.
+
+Ours has 64 voices for DirectMusic's 32, and 44100 Hz for its 22050.
+
 ## The order to build it in
 
 Each step ends with something that runs and is compared. No step needs the next one.
@@ -355,5 +390,7 @@ On 2026-12-28, all as recommended.
 | Where the recordings are run | on a machine with the game, before each merge, as now; the hashes stay there | the simulation reads the game's tables, models and maps, so CI can't run it, with hashes or without. CI has the tests of the functions, whose inputs are made up |
 | 32 or 64 bits first | 64 at once | 32 would give the player's column of the hash for nothing, but the types are ready, and it would have to be done twice |
 | Text | UTF-8 inside, the game's files read as the code page that the language of the installation has | `mbs` functions go by the system's locale, which is another on every machine. It touches the interface and names, not the simulation |
+| Films | FFmpeg's libraries, optional | they read Bink; the game can be played without the introduction |
+| Music | a player and synthesizer of our own | nothing free plays segments, and recordings couldn't follow the mood. The instruments are the game's, but for General MIDI's ([RUNNING.md](RUNNING.md), "The port") |
 | Threads | physics and drawing called in turn from one thread, first physics | ([GAMECODE.md](GAMECODE.md), "What a port has to do about it") the browser asks for it, and as far as the recordings show, nothing in the simulation depends on the threads |
 | `src/` or a copy | the same `src/` for VC6 and the port, with `#ifdef PORT` where they part | what matches stays what is ported. Files that go as a whole (`src/dx7`, `src/tcp`, `src/mss`, `IS*`, `SECD`, `SEConductor`) are left out of the build, not changed |

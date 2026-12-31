@@ -256,6 +256,16 @@ def test_sounds(sanitize: bool) -> str:
     return f"{len(files) - speech} wave files are the same, {speech} MP3s are as long as they should be"
 
 
+def test_music(sanitize: bool) -> str:
+    """Every piece at the four levels of excitement: it plays, as loudly as DirectMusic plays them."""
+    lines = [line.split("\t") for line in run(sanitize, "tunes", str(GAME))]
+    pieces = {path.name for path in (GAME / "Data" / "Music").glob("*.sgt")}
+    assert {(name, int(level)) for name, level, *_ in lines} == {(name, level) for name in pieces for level in range(4)}
+    wrong = [line for line in lines if int(line[2]) < 3 or int(line[3]) < 250 or not 0.05 < float(line[4]) < 0.35]
+    assert not wrong, f"these don't sound right: {wrong}"
+    return f"{len(pieces)} pieces play, {sum(int(line[3]) for line in lines)} notes in {len(lines) * 2} minutes of music"
+
+
 def test_maps(sanitize: bool) -> str:
     """Random maps, by src/rmap and by the original's machine code (Wine): the same after every step. TD_SEEDS: how
     many seeds (20), each with three maps."""

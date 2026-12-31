@@ -628,9 +628,9 @@ synthesizer. The game asks for:
   comes on a thread of the conductor's.
 
 `ee`'s `EEMusicManager` runs all that on a thread of its own. There is no library but
-DirectMusic that plays segments. The choices for a port are a player of our own
-for what these files use, over any synthesizer for DLS, or recordings that the
-player makes from their own files. Nothing breaks without music: the
+DirectMusic that plays segments, so the port has a player and a synthesizer of its own
+([PORT.md](PORT.md), "Sound, films and music", which also says how the files work).
+Nothing breaks without music: the
 conductor can be off (`SetConductorState`), which is a setting of the game's.
 
 ### CD audio

@@ -85,10 +85,18 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, the curren
 | --- | --- |
 | `--own DIR` | where saved games, settings and logs go; default `~/.local/share/terrandomain/game`. Nothing is written into the game's folder |
 | `--size WxH`, `--fullscreen` | the window's size; the picture is scaled to it. The game's resolution is in its settings, and the menus' is always 1024x768, as in the original |
-| `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown |
+| `--no-films` | starts without the introduction. Escape, the space bar or a click skips one film |
+| `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown, and no sound |
 | other switches | the original's, below |
 
-`settings.txt` in the own folder has what the original keeps in the registry. No sound, music or films yet.
+`settings.txt` in the own folder has what the original keeps in the registry.
+
+**The music** needs one more file to be complete. A few of its channels (drums, a harp, a choir) are for General MIDI's
+instruments, which came with Windows (`gm.dls`, in `System32\drivers`) and not with the game. The port takes the file in
+`TD_GENERAL_MIDI` (a `.dls` or a `.sf2`), else Windows' own, else a SoundFont where Linux distributions put one
+(`port/music/GeneralMidi.cpp` has the list; Fluid R3 is a free one). Without any, those channels are silent and the rest plays.
+
+Closing the window during the introduction does nothing, as in the original ([BUGS.md](BUGS.md), "The interface").
 
 ## The registry
 

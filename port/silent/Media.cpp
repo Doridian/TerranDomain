@@ -1,9 +1,15 @@
-// A machine without CD drives, volume controls and DirectMusic.
+// A machine without CD drives, volume controls and, unless port/music/ is there, DirectMusic.
 #include <mmsystem.h>
 #include <windows.h>
 
-extern "C" HRESULT CoCreateInstance(REFCLSID, IUnknown *, DWORD, REFIID, void **made)
+#include "Media.h"
+
+bool (*gMakeObject)(REFCLSID, void **);
+
+extern "C" HRESULT CoCreateInstance(REFCLSID what, IUnknown *, DWORD, REFIID, void **made)
 {
+    if (gMakeObject != NULL && gMakeObject(what, made))
+        return S_OK;
     *made = NULL;
     return 0x80040154;                      // no such class
 }
