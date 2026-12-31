@@ -333,8 +333,9 @@ Each step ends with something that runs and is compared. No step needs the next 
    tick, compared section by section.*
 5. *(done)* **The picture**: SDL3's window and input, the renderer. *Test: pictures beside the original's (`tools/run.py`), and the
    recordings again with drawing on: it must not change a hash.*
-6. **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
-   the lists of docs/GAMECODE.md.*
+6. *(done)* **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
+   the lists of docs/GAMECODE.md*: every menu, the editors, a scenario and the end of a game, by scripts in the sanitized
+   build. Not tried: a film in a scenario, because the game has none, and a game with others, which needs a transport.
 7. **Windows, then the browser.** Windows is the same code with another compiler and is worth building from step 2 on. *Test:
    the recordings on both, compared with each other.* The browser needs step 4 without threads that wait for each other.
 8. **The bugs** (docs/BUGS.md), after the tag that says "as the original", each with a switch (below).

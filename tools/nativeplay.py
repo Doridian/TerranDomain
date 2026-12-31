@@ -5,7 +5,9 @@
         each recording (default: all of config/ee/replay/) by build/port's `play`. The original's hashes are those that
         tools/replay.py check keeps in $XDG_DATA_HOME/terrandomain/replay; a recording without them is an error.
         Says the first tick after which the states differ, and in which part. --dump: every field hashed, of these ticks.
-        --draw: with every eighth tick drawn, in a window that isn't shown, the camera going round the units
+        --draw: with every eighth tick drawn, in a window that isn't shown, the camera going round the units.
+        `british` and `future` differ then, in the clock, from about tick 2110 and 1500 on: the end of a cinematic goes by
+        the real clock, in the original as well (docs/BUGS.md, ee:005a1ed2)
 """
 from __future__ import annotations
 

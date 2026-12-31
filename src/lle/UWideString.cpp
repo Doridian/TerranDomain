@@ -146,6 +146,10 @@ UWideString::~UWideString()
 // sDefaultAllocationLength or more
 UWideString &UWideString::operator=(const UWideString &other)
 {
+#ifdef PORT
+    if (this == &other)
+        return *this;           // strcpy may not copy a text onto itself
+#endif
     if (other.mLength == 0) {
         mText[0] = '\0';
         mLength = 0;
