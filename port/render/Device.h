@@ -28,6 +28,9 @@ enum { kRenderLights = 8 };
 enum { kRenderTriangles, kRenderLines, kRenderPoints };
 
 // The states' values are GERasterizer.h's, the texture's GETexture.h's.
+// what a draw has to do with shadows
+enum { kShadowNone, kShadowCast, kShadowReceive };
+
 struct RenderState {
     RenderSurface *mTarget;
     U32 mViewport[4];           // left, top, width, height
@@ -60,6 +63,11 @@ struct RenderState {
     U32 mMagFilter;
     U32 mMipFilter;
     float mMipBias;
+    U32 mShadow;
+    RenderMatrix mToShadow;     // from the camera's space to the shadows' picture, for kShadowReceive
+    float mShadowRest;          // of the color, where there is no light, for what isn't lit here
+    float mShadowEnd;           // how far there are any
+    float mShadowBlur;          // the width of their edges, as a share of the picture
     bool mIsKeyed;              // texels of the transparent color aren't drawn
 };
 
@@ -71,7 +79,9 @@ public:
     virtual void Enter() = 0;
     virtual void Leave() = 0;
 
-    // indices may be NULL
+    // Empties the shadows' picture, which is a square of so many pixels; 0 if there can't be one
+    virtual U32 BeginShadows() = 0;
+    // indices may be NULL. With kShadowCast mTarget and mViewport don't matter
     virtual void Draw(const RenderState &state, U32 kind, const RenderVertex *vertices, U32 vertexCount,
                       const U16 *indices, U32 indexCount) = 0;
     virtual void Clear(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, const float *color) = 0;

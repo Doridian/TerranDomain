@@ -60,6 +60,7 @@ S32 RenderRasterizer::ActivateRasterizer()
         AddValidScreen(sScreen);
         gLook.mAddMode = [](U32 width, U32 height) { sScreen->SetOwnSize(width, height); };
     }
+    OfferShadows();
     return keseOK;
 }
 

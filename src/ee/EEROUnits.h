@@ -35,6 +35,14 @@ public:
     static GETexture *DAT_00912d50;
     static GETexture *DAT_00912d54;
 
+#ifdef PORT
+    // Draws what casts shadows, before the frame, if they are the renderer's (../common/Look.h); and what has them on it is
+    // drawn between two calls of the second one
+    static void DrawShadows();
+    static void UseShadows(bool isOn);
+    static bool HasShadows();
+#endif
+
     // where a point of the world is on the screen
     static void FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result);
 

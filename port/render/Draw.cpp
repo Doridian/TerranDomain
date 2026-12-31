@@ -4,6 +4,7 @@
 
 #include "Surface.h"
 
+#include "../../src/common/Look.h"
 #include "../../src/lle/ErrorSystem.h"
 #include "../../src/lle/GEBitmap.h"
 #include "../../src/lle/GELine.h"
@@ -162,7 +163,18 @@ void RenderRasterizer::Submit(U32 screen, U32 kind, const RenderVertex *vertices
     mState.mIsMaterialUsed = state->mShadingColorSource == kShadingColorMaterial;
     mState.mIsKeyed = state->mColorKeying == 1;
     gRenderDevice->Enter();
-    gRenderDevice->Draw(mState, kind, vertices, vertexCount, indices, indexCount);
+    if (mState.mShadow == kShadowCast) {
+        RenderState state = mState;
+        state.mView = MatrixOf(GETransformation());
+        state.mProjection = mShadowLight;
+        state.mZBuffer = kZBufferWrite | kZBufferTest;
+        state.mZCompare = kCompareLessEqual;
+        state.mCulling = kCullNone;
+        state.mDepths[0] = 0.0f;
+        state.mDepths[1] = 1.0f;
+        gRenderDevice->Draw(state, kind, vertices, vertexCount, indices, indexCount);
+    } else
+        gRenderDevice->Draw(mState, kind, vertices, vertexCount, indices, indexCount);
     gRenderDevice->Leave();
 }
 
@@ -328,8 +340,9 @@ S32 RenderRasterizer::DrawModelHierarchy(GEModel *model, U32 screen, float lodSc
         // a model below another is always drawn in its finest level
         U32 lod = 0;
         if (!isSubModel) {
-            double detail = GetPixelSize(model, viewport, transform, scale, orthographic)
-                * (kLODScreenWidth / viewport->GetViewRectangle().GetWidth()) / lodScale;
+            double detail = GetPixelSize(model, viewport, transform, scale, orthographic) / lodScale;
+            if (!gLook.mIsSharp || viewport->GetViewRectangle().GetWidth() < kLODScreenWidth)
+                detail *= kLODScreenWidth / viewport->GetViewRectangle().GetWidth();    // else by the real pixels
             lod = min((U32)URound((1.0f - min(detail, 1.0)) * model->GetLODCount()), model->GetLODCount() - 1);
         }
         mState.mWorld = MatrixOf(transform);

@@ -14,6 +14,9 @@
 #include "EEAmbientSoundManager.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
+#ifdef PORT
+#include "EEROUnits.h"
+#endif
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEWorld.h"
@@ -379,6 +382,9 @@ void EEROTerrain::FUN_00508390()
     U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 alphaTesting = DAT_00919794->GetAlphaTesting(screen);
 
+#ifdef PORT
+    EEROUnits::DrawShadows();
+#endif
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     DAT_00919794->SetZCompare(kCompareLessEqual, screen);
@@ -387,7 +393,13 @@ void EEROTerrain::FUN_00508390()
     DAT_00919794->SetCulling(kCullNone);
     FUN_00504881();
     FUN_005047b2();
+#ifdef PORT
+    EEROUnits::UseShadows(true);
+#endif
     DAT_00919794->Draw(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), screen, DAT_00918ea8.mValues.mUnknown5b5);
+#ifdef PORT
+    EEROUnits::UseShadows(false);
+#endif
 
     // the sky, at the far end of the z-buffer
     DAT_00919794->SetFog(0, screen);

@@ -91,8 +91,15 @@ private:
                 U32 indexCount = 0);
     void DrawMaterial(std::vector<GETerrainMesh::GETMPolygon *> &polygons, U32 screen);
 
+    // Shadows.cpp
+    void OfferShadows();
+    bool BeginShadows(const float *direction, float distance);
+    void EndShadows();
+    void UseShadows(bool isOn, float rest);
+
     RenderState mState;         // but for what GERasterizer::Screen has
     bool mIsIn3DMode;
+    RenderMatrix mShadowLight;  // from the world to the shadows' picture
     bool mHasViewportChanged;
     float mWaterPhase;
     std::vector<RenderVertex> mVertices;

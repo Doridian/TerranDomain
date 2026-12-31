@@ -31,10 +31,10 @@
     F(BindVertexArray) F(BlendFunc) F(BlitFramebuffer) F(BufferData) F(BufferSubData) F(CheckFramebufferStatus) \
     F(Clear) F(ClearColor) F(ClearDepthf) F(ColorMask) F(CompileShader) F(CreateProgram) F(CreateShader) F(CullFace) \
     F(DeleteFramebuffers) F(DeleteRenderbuffers) F(DeleteTextures) F(DepthFunc) F(DepthMask) F(DepthRangef) F(Disable) \
-    F(DrawArrays) F(DrawElements) F(Enable) F(EnableVertexAttribArray) F(FramebufferRenderbuffer) \
+    F(DrawArrays) F(DrawBuffers) F(DrawElements) F(Enable) F(EnableVertexAttribArray) F(FramebufferRenderbuffer) \
     F(FramebufferTexture2D) F(FrontFace) F(GenBuffers) F(GenFramebuffers) F(GenRenderbuffers) F(GenTextures) \
     F(GenVertexArrays) F(GetIntegerv) F(GetProgramInfoLog) F(GetProgramiv) F(GetShaderInfoLog) F(GetShaderiv) F(GetString) \
-    F(GetUniformLocation) F(LinkProgram) F(PixelStorei) F(ReadPixels) F(RenderbufferStorage) \
+    F(GetUniformLocation) F(LinkProgram) F(PixelStorei) F(PolygonOffset) F(ReadBuffer) F(ReadPixels) F(RenderbufferStorage) \
     F(RenderbufferStorageMultisample) F(Scissor) \
     F(ShaderSource) F(TexImage2D) F(TexParameteri) F(Uniform1f) F(Uniform1i) F(Uniform2f) F(Uniform3fv) F(Uniform4fv) \
     F(Uniform4iv) F(UniformMatrix4fv) F(UseProgram) F(VertexAttribPointer) F(Viewport)
@@ -65,7 +65,11 @@ uniform vec4 uLights[8];                                // the place or the way 
 uniform vec3 uLightColors[8];
 uniform vec4 uAttenuations[8];                          // and the range
 uniform vec2 uFog;                                      // where it ends, and 1 / its length
-out vec4 vColor;
+uniform mat4 uToShadow;                                 // from the camera's space
+uniform vec4 uShadow;                                   // 1 for shadows, what is left of the color in them, how far they
+out vec4 vColor;                                        // go, the width of their edges
+out vec3 vDark;                                         // the color in a shadow
+out vec4 vShadow;                                       // the place in their picture, and the distance
 out vec2 vCoordinate;
 out float vClear;                                       // of fog
 
@@ -104,7 +108,11 @@ void main()
             light += uLightColors[i] * (amount * max(dot(normal, way), 0.0));
         }
         vColor = clamp(vec4(material.rgb * light, material.a), 0.0, 1.0);
-    }
+        vDark = clamp(material.rgb * uAmbient, 0.0, 1.0);
+    } else
+        vDark = vColor.rgb * uShadow.y;
+    vec4 shadow = uToShadow * view;
+    vShadow = vec4(shadow.x * 0.5 + 0.5, 0.5 - shadow.y * 0.5, shadow.z, view.z);
 }
 )";
 
@@ -115,19 +123,41 @@ uniform ivec4 uAlphaTest;                               // the comparison, the n
 uniform float uBias;
 uniform vec3 uFogColor;
 uniform bool uHasFog;
+uniform highp sampler2DShadow uShadows;
+uniform vec4 uShadow;
 in vec4 vColor;
+in vec3 vDark;
+in vec4 vShadow;
 in vec2 vCoordinate;
 in float vClear;
 out vec4 oColor;
 
+// the share of the light that gets here
+float GetLight()
+{
+    vec3 off = abs(vShadow.xyz - 0.5) * 2.0;
+    float end = max(max(off.x, off.y), max(off.z, vShadow.w / uShadow.z));
+    if (end >= 1.0)
+        return 1.0;
+    float light = 0.0;
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++)
+            light += textureLod(uShadows, vShadow.xyz + vec3(float(x), float(y), 0.0) * uShadow.w, 0.0);
+    }
+    return mix(light / 9.0, 1.0, smoothstep(0.85, 1.0, end));
+}
+
 void main()
 {
     vec4 color = vColor;
+    if (uShadow.x != 0.0)
+        color.rgb = mix(vDark, vColor.rgb, GetLight());
+    vec4 lit = color;
     if (uStage.x != 0) {
         vec4 texel = texture(uTexture, vCoordinate, uBias);
         if (uStage.w != 0 && texel.a < 0.5)
             discard;
-        color.rgb = uStage.y == 0 ? vColor.rgb : uStage.y == 1 ? texel.rgb : vColor.rgb * texel.rgb;
+        color.rgb = uStage.y == 0 ? lit.rgb : uStage.y == 1 ? texel.rgb : lit.rgb * texel.rgb;
         color.a = uStage.w != 0 || uStage.z == 0 ? vColor.a : uStage.z == 1 ? texel.a : vColor.a * texel.a;
     }
     int alpha = int(color.a * 255.0 + 0.5);
@@ -161,6 +191,12 @@ void main()
 
 static const GLenum kMaxAnisotropy = 0x84ff;            // of an extension that everything has, so not in the header
 static const GLenum kAnisotropy = 0x84fe;
+static const GLint kMostShadowPixels = 4096;            // of the shadows' picture, on each side
+#ifdef __EMSCRIPTEN__
+static const GLint kShadowPixels = 2048;
+#else
+static const GLint kShadowPixels = kMostShadowPixels;
+#endif
 static const U32 kLeastSmoothed = 256;                  // smaller pictures aren't the game's window
 
 static std::atomic<U32> gShownWidth(1024), gShownHeight(768), gShown(0);
@@ -181,6 +217,7 @@ public:
 
     virtual void Enter();
     virtual void Leave();
+    virtual U32 BeginShadows();
     virtual void Draw(const RenderState &state, U32 kind, const RenderVertex *vertices, U32 vertexCount,
                       const U16 *indices, U32 indexCount);
     virtual void Clear(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, const float *color);
@@ -212,6 +249,8 @@ private:
     void EndSamples(RenderSurface *target, Picture &picture);
     void UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom);
     void SetStates(const RenderState &state);
+    void UseShadows(GLuint texture);
+    GLuint MakeShadows(GLint size);
     void SaveWanted(RenderSurface *surface);
     GLuint MakeProgram(const char *vertexShader, const char *fragmentShader);
     bool Compile(GLuint program, GLenum kind, const char *source);
@@ -228,11 +267,15 @@ private:
     GLuint mProgram, mCopyProgram;
     GLuint mArray, mCopyArray;
     GLint mSamples, mAnisotropy;        // 0 or 1: none
+    GLuint mShadows, mNoShadows, mShadowFramebuffer;    // the picture, one of a pixel for when it's drawn, 0 without
+    GLint mShadowPixels;
+    GLuint mUsedShadows;
     GLuint mBuffers[2];
     U32 mUsed[2];                       // of the buffers, in bytes
     struct {
         GLint mWorld, mView, mProjection, mPixel, mIsLit, mIsMaterialUsed, mAmbient, mMaterial, mLights, mLightColors,
-            mAttenuations, mFog, mStage, mAlphaTest, mBias, mFogColor, mHasFog;
+            mAttenuations, mFog, mStage, mAlphaTest, mBias, mFogColor, mHasFog,
+            mToShadow, mShadow;
     } mAt;
 };
 
@@ -321,7 +364,13 @@ bool OpenGLDevice::Start()
     gl.UseProgram(mProgram);
     mAt = { At("uWorld"), At("uView"), At("uProjection"), At("uPixel"), At("uIsLit"), At("uIsMaterialUsed"),
             At("uAmbient"), At("uMaterial"), At("uLights"), At("uLightColors"), At("uAttenuations"), At("uFog"),
-            At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog") };
+            At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog"),
+            At("uToShadow"), At("uShadow") };
+    gl.Uniform1i(At("uShadows"), 1);
+    mShadows = mShadowFramebuffer = 0;
+    mNoShadows = MakeShadows(1);
+    mUsedShadows = 0;
+    UseShadows(mNoShadows);
     mSamples = mAnisotropy = 0;
     if (gLook.mHasSmoothEdges)
         gl.GetIntegerv(GL_MAX_SAMPLES, &mSamples);
@@ -509,6 +558,63 @@ void OpenGLDevice::ClearDepth(RenderSurface *target, S32 left, S32 top, S32 righ
     gl.Disable(GL_SCISSOR_TEST);
 }
 
+// --- shadows: a picture of depths, which the shader compares with
+
+GLuint OpenGLDevice::MakeShadows(GLint size)
+{
+    GLuint texture;
+    gl.GenTextures(1, &texture);
+    gl.BindTexture(GL_TEXTURE_2D, texture);
+    gl.TexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, size, size, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, NULL);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
+    return texture;
+}
+
+// The one that the shader looks at. It can't be the one that is drawn on
+void OpenGLDevice::UseShadows(GLuint texture)
+{
+    if (texture == mUsedShadows)
+        return;
+    gl.ActiveTexture(GL_TEXTURE1);
+    gl.BindTexture(GL_TEXTURE_2D, texture);
+    gl.ActiveTexture(GL_TEXTURE0);
+    mUsedShadows = texture;
+}
+
+U32 OpenGLDevice::BeginShadows()
+{
+    static const GLenum kNone = GL_NONE;
+    if (mShadowFramebuffer == 0) {
+        gl.GetIntegerv(GL_MAX_TEXTURE_SIZE, &mShadowPixels);
+        mShadowPixels = min(mShadowPixels, kShadowPixels);
+        mShadows = MakeShadows(mShadowPixels);
+        gl.GenFramebuffers(1, &mShadowFramebuffer);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, mShadowFramebuffer);
+        gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, mShadows, 0);
+        gl.DrawBuffers(1, &kNone);
+        gl.ReadBuffer(GL_NONE);
+        if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+            fprintf(stderr, "OpenGL: no shadows, of %d pixels\n", mShadowPixels);
+            mShadowPixels = 0;
+        }
+    }
+    if (mShadowPixels == 0)
+        return 0;
+    UseShadows(mNoShadows);
+    gl.BindFramebuffer(GL_FRAMEBUFFER, mShadowFramebuffer);
+    gl.Disable(GL_SCISSOR_TEST);
+    gl.DepthMask(GL_TRUE);
+    gl.ClearDepthf(1.0f);
+    gl.Clear(GL_DEPTH_BUFFER_BIT);
+    return mShadowPixels;
+}
+
 static void Switch(GLenum what, bool isOn)
 {
     if (isOn)
@@ -537,7 +643,20 @@ void OpenGLDevice::SetStates(const RenderState &state)
     gl.DepthFunc(kCompares[state.mZCompare & 7]);
     Switch(GL_CULL_FACE, state.mCulling == kCullClockwise || state.mCulling == kCullCounterclockwise);
     gl.CullFace(state.mCulling == kCullClockwise ? GL_FRONT : GL_BACK);
-    gl.Viewport(state.mViewport[0], state.mViewport[1], state.mViewport[2], state.mViewport[3]);
+    if (state.mShadow == kShadowCast) {
+        gl.Viewport(0, 0, mShadowPixels, mShadowPixels);
+        gl.PolygonOffset(2.0f, 4.0f);           // or things would shade themselves
+        gl.Enable(GL_POLYGON_OFFSET_FILL);
+    } else {
+        gl.Viewport(state.mViewport[0], state.mViewport[1], state.mViewport[2], state.mViewport[3]);
+        gl.Disable(GL_POLYGON_OFFSET_FILL);
+    }
+    float shadow[4] = { state.mShadow == kShadowReceive ? 1.0f : 0.0f, state.mShadowRest, state.mShadowEnd, state.mShadowBlur };
+    gl.Uniform4fv(mAt.mShadow, 1, shadow);
+    if (state.mShadow == kShadowReceive) {
+        UseShadows(mShadows);
+        gl.UniformMatrix4fv(mAt.mToShadow, 1, GL_FALSE, state.mToShadow.mElements);
+    }
     gl.DepthRangef(state.mDepths[0], state.mDepths[1]);
     gl.UniformMatrix4fv(mAt.mWorld, 1, GL_FALSE, state.mWorld.mElements);
     gl.UniformMatrix4fv(mAt.mView, 1, GL_FALSE, state.mView.mElements);
@@ -578,13 +697,23 @@ void OpenGLDevice::Draw(const RenderState &state, U32 kind, const RenderVertex *
     static const GLenum kAddressings[3] = { GL_CLAMP_TO_EDGE, GL_MIRRORED_REPEAT, GL_REPEAT };
     bool isKeyed = state.mTexture != NULL && state.mIsKeyed && state.mTexture->GetIsTransparencyEnabled();
     GLint stage[4] = { state.mTexture != NULL, (GLint)state.mColorMode, (GLint)state.mAlphaMode, isKeyed };
-    UseTarget(state.mTarget, state.mProjection.mElements[15] == 0.0f);          // in perspective
-    state.mTarget->SetDrawn();
+    bool isCasting = state.mShadow == kShadowCast;
+    bool isInPerspective = state.mProjection.mElements[15] == 0.0f;
+    if (isCasting) {
+        UseShadows(mNoShadows);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, mShadowFramebuffer);
+    } else {
+        UseTarget(state.mTarget, isInPerspective);
+        state.mTarget->SetDrawn();
+    }
     if (state.mTexture != NULL) {
         Picture &picture = mPictures[state.mTexture];
         if (picture.mIsSampled) {
             EndSamples(state.mTexture, picture);
-            UseTarget(state.mTarget, state.mProjection.mElements[15] == 0.0f);
+            if (isCasting)
+                gl.BindFramebuffer(GL_FRAMEBUFFER, mShadowFramebuffer);
+            else
+                UseTarget(state.mTarget, isInPerspective);
         }
         if (picture.mTexture == 0 || picture.mChanges != state.mTexture->GetChanges() || picture.mIsKeyed != isKeyed)
             Upload(state.mTexture, picture, isKeyed);

@@ -77,6 +77,13 @@ DELETED(glDeleteFramebuffers)
 DELETED(glDeleteRenderbuffers)
 #undef DELETED
 
+template <> struct WebGL<&glDrawBuffers> {
+    static void Call(GLsizei count, const GLenum *which)
+    {
+        WebGLQueue([=](const char *data) { glDrawBuffers(count, (const GLenum *)data); }, which, count * sizeof(GLenum));
+    }
+};
+
 #define VALUES(name, type, each) \
     template <> struct WebGL<&name> { \
         static void Call(GLint at, GLsizei count, const type *values) \

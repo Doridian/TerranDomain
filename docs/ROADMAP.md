@@ -165,7 +165,8 @@ player's own files. The original's look stays available.
 - [x] As many pictures as the screen shows, with units and the camera moving between ticks
 - [x] Smooth edges and sharp ground (multisampling, anisotropic filtering)
 - [x] View distance
-- [ ] Lighting and shadows
+- [x] Shadows
+- [ ] Lighting
 - [ ] Water
 
 **Playing without the original's files** is where this leads, for skirmish and

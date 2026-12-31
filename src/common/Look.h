@@ -10,6 +10,7 @@ struct Look {
     bool mFillsWindow;              // the picture has the window's own pixels, menus included, and shows more to the sides
     bool mIsSmooth;                 // units move between two ticks
     bool mHasSmoothEdges;           // multisampling
+    bool mHasShadows;               // cast by the light, on the ground and on each other, in place of painted ones
     bool mSeesFar;                  // the ground goes on to the horizon, and the camera can go twice as far away
     bool mIsSharp;                  // textures that are seen at a flat angle, such as the ground's, aren't blurred
 
@@ -23,6 +24,14 @@ struct Look {
     void (*mGetWindowSize)(U32 &width, U32 &height);
     // has the renderer offer this size, in place of the last one given
     void (*mAddMode)(U32 width, U32 height);
+
+    // Shadows, from the renderer; NULL without one. What is drawn between the first two casts shadows, by a light that goes
+    // in this direction; false if there are none now
+    bool (*mBeginShadows)(const float *direction, float distance);
+    void (*mEndShadows)();
+    // Whether what is drawn from now on has shadows on it, and the share of its colour that is left in them, for what
+    // has its light already
+    void (*mUseShadows)(bool isOn, float rest);
 };
 
 extern Look gLook;
@@ -45,7 +54,7 @@ const float kLookDistance = 110.0f;
 inline float LookGetDistance(float original) { return gLook.mSeesFar && original < kLookDistance ? kLookDistance : original; }
 inline float LookGetMostZoom() { return gLook.mSeesFar ? 2.0f : 1.0f; }
 
-// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far"); false if there is no such name
+// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far", "shadows"); false if there is no such name
 bool SetLook(const char *which);
 #endif
 

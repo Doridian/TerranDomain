@@ -41,6 +41,7 @@ bool SetLook(const char *which)
     } kSwitches[] = {
         { "fill", &Look::mFillsWindow }, { "smooth", &Look::mIsSmooth }, { "edges", &Look::mHasSmoothEdges },
         { "sharp", &Look::mIsSharp }, { "far", &Look::mSeesFar },
+        { "shadows", &Look::mHasShadows },
     };
     std::string all = which;
     for (size_t at = 0; at <= all.size();) {

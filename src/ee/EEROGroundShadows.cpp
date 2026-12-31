@@ -7,6 +7,9 @@
 #include "../lle/UMath.h"
 #include "Class_0052aa81.h"
 #include "EEGraphicObject.h"
+#ifdef PORT
+#include "EEROUnits.h"
+#endif
 #include "EEUnitClass.h"
 #include "EmpireEarth.h"
 
@@ -88,7 +91,11 @@ void EEROGroundShadows::FUN_00508390()
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetShadingColorSource(0, screen);
     DAT_00919794->SetCulling(kCullNone);
+#ifdef PORT
+    if (DAT_00918ea8.mValues.mDisplayShadows && !EEROUnits::HasShadows()) {
+#else
     if (DAT_00918ea8.mValues.mDisplayShadows) {
+#endif
         FUN_00506c21(DAT_008d2cb8.mSimpleShadows);
         FUN_00506d14(DAT_008d2cb8.mUnitShadows);
     }

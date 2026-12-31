@@ -796,6 +796,46 @@ void EEROUnits::FUN_0050bc0b()
         FUN_0050af9b(*DAT_008d2cb8.mSimpleUnderMouse);
 }
 
+#ifdef PORT
+static const float kShadowDistance = 90.0f;
+static bool sHasShadows;                // in this frame
+
+bool EEROUnits::HasShadows() { return sHasShadows; }
+
+void EEROUnits::DrawShadows()
+{
+    float direction[3] = { DAT_008d2a70.GetX(), DAT_008d2a70.GetY(), DAT_008d2a70.GetZ() };
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
+
+    sHasShadows = gLook.mHasShadows && gLook.mBeginShadows != NULL && DAT_00918ea8.mValues.mDisplayShadows
+                  && !DAT_00918ea8.mValues.mUnknown5b5 && !DAT_009128c9 && gLook.mBeginShadows(direction, kShadowDistance);
+    if (!sHasShadows)
+        return;
+
+    U32 alphaTesting = DAT_00919794->GetAlphaTesting(screen);
+    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(screen);
+    EEROUnits units;
+
+    DAT_00919794->SetAlphaTesting(1, screen);
+    DAT_00919794->SetShadingColorSource(kShadingColorMaterial, screen);
+    units.FUN_0050b235(DAT_008d2cb8.mSimpleObjects);
+    units.FUN_0050b9a4(DAT_008d2cb8.mUnits);
+    gLook.mEndShadows();
+    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, screen);
+    DAT_00919794->SetAlphaTesting(alphaTesting, screen);
+}
+
+void EEROUnits::UseShadows(bool isOn)
+{
+    // what is lit already is left with the light that comes from everywhere
+    KEPT ambient = DAT_00912540.mTerrainAmbientIntensity;
+    KEPT sun = DAT_00912540.mTerrainSunIntensity * UMAbs(DAT_008d2a70.GetZ());
+
+    if (sHasShadows)
+        gLook.mUseShadows(isOn, ambient + sun > 0.0f ? ambient / (ambient + sun) : 1.0f);
+}
+#endif
+
 void EEROUnits::FUN_00508390()
 {
     RenderPlacedBuilding building;
@@ -823,10 +863,16 @@ void EEROUnits::FUN_00508390()
     }
     DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00918ea8.mValues.mScreenID);
     FUN_005047b2();
+#ifdef PORT
+    UseShadows(true);
+#endif
     FUN_0050b235(DAT_008d2cb8.mSimpleObjects);
     FUN_0050b9a4(DAT_008d2cb8.mUnits);
     FUN_0050b9a4(DAT_008d2cb8.mTransparentUnits);
     FUN_0050b235(DAT_008d2cb8.mTransparentSimpleObjects);
+#ifdef PORT
+    UseShadows(false);
+#endif
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     for (S32 i = 0; i < buildingCount; i++) {
         building = DAT_008d2cb8.mPlacedBuildings[i];

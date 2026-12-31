@@ -326,7 +326,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp` or `-far` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far` or `-shadows` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -352,12 +352,22 @@ Measured at 750 pictures a second: scrolling goes at 45 to 50 tiles a second fro
 **Smooth edges and sharp ground** (`edges`, `sharp`). In perspective the device draws with four samples for a pixel, from where the game
 clears the depths to the first thing that is flat; the interface has none, as its edges would become half transparent. Textures
 seen at a flat angle are filtered along it (anisotropic filtering, 8 times). What is cut out of a texture by its alpha
-has the same edges as before.
+has the same edges as before. Models are chosen by the pixels they really have, not by those they would have at 800x600, so
+they are finer.
 
 **Further** (`far`). One sees 110 tiles far instead of 35, with the fog over the same share of the distance, and the wheel goes on to twice the
 original's farthest camera, looking down at the same angle: the zoom ends at 2, not 1. A game starts as before. At 32:9
 12,300 triangles of ground were seen at once, where the original has room for 12,000 and the port for 64,000. The editor
 and pictures of maps are unchanged.
+
+**Shadows** (`shadows`). Before a frame, the units and trees in view are drawn once by the game's own functions as the light sees them
+(`EEROUnits::DrawShadows`, `port/render/Shadows.cpp`), into a picture of their depths, 4096 pixels wide, 2048 in a browser. The ground, units and
+trees compare with it, and have only the ambient light where something is before them. The painted shadows aren't drawn then; the
+setting for shadows turns both off.
+
+- A low sun makes shadows no longer than what casts them is high; they end 90 tiles away.
+- Hills cast none, and there are none on water.
+- What is just outside the view casts none, so a tree's shadow comes into view with the tree.
 
 ## Sound, films and music
 

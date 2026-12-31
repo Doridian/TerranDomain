@@ -192,7 +192,9 @@ U32 RTSPhysics::Main(void *inThisPointer)
         }
     }
     physics->mThreadDone->Set();
+#ifndef PORT                    // by now it may be gone
     physics->mTicksToMake;
+#endif
     return 0;
 }
 
