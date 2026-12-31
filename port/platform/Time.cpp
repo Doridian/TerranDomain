@@ -52,7 +52,11 @@ void GetLocalTime(SYSTEMTIME *out)
     std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
     time_t seconds = std::chrono::system_clock::to_time_t(now);
     struct tm parts;
+#ifdef _WIN32
+    localtime_s(&parts, &seconds);
+#else
     localtime_r(&seconds, &parts);
+#endif
     out->wYear = (WORD)(parts.tm_year + 1900);
     out->wMonth = (WORD)(parts.tm_mon + 1);
     out->wDayOfWeek = (WORD)parts.tm_wday;

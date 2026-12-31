@@ -89,6 +89,10 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, the curren
 | `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown, and no sound |
 | other switches | the original's, below |
 
+For Windows: `make port WINDOWS=1` ([PORT.md](PORT.md), "For Windows"). `build/port/windows/` then has `terrandomain.exe` and its
+DLLs. Put them into a folder of their own and start it with `--game`, or in the game's folder without. Its own folder is
+`%LOCALAPPDATA%\TerranDomain\game`.
+
 `settings.txt` in the own folder has what the original keeps in the registry.
 
 **The music** needs one more file to be complete. A few of its channels (drums, a harp, a choir) are for General MIDI's

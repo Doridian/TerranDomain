@@ -298,7 +298,8 @@ HANDLE SetClipboardData(UINT, HANDLE);
 #define RDW_UPDATENOW 0x0100
 #define RDW_FRAME 0x0400
 #define WH_CALLWNDPROC 4
-struct MSG { HWND hwnd; UINT message; WPARAM wParam; LPARAM lParam; DWORD time; POINT pt; };
+struct tagMSG { HWND hwnd; UINT message; WPARAM wParam; LPARAM lParam; DWORD time; POINT pt; };
+typedef tagMSG MSG;
 struct CWPSTRUCT { LPARAM lParam; WPARAM wParam; UINT message; HWND hwnd; };
 struct WINDOWPLACEMENT { UINT length, flags, showCmd; POINT ptMinPosition, ptMaxPosition; RECT rcNormalPosition; };
 typedef LRESULT (*WNDPROC)(HWND, UINT, WPARAM, LPARAM);

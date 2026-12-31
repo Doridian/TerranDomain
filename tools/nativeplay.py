@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import port  # noqa: E402
 import replay  # noqa: E402
 import triggers  # noqa: E402
 
@@ -61,8 +62,8 @@ def play(rec: replay.Recording, ticks: int = 0, sanitize: bool = False, dump: st
         (own / SAVED).mkdir(parents=True)
         shutil.copy(saved, own / SAVED / saved.name)
     hashes.unlink(missing_ok=True)
-    program = ROOT / "build" / "port" / ("sanitize" if sanitize else "make") / "play"
-    command = [program, ROOT / "orig" / "ee", own, path, hashes, str(ticks or rec.ticks)]
+    start, env = port.command("play", sanitize)
+    command = [*start, ROOT / "orig" / "ee", own, path, hashes, str(ticks or rec.ticks)]
     if dump:
         span, _, file = dump.partition(":")
         command += [*span.split("-"), os.path.abspath(file)]
@@ -71,7 +72,7 @@ def play(rec: replay.Recording, ticks: int = 0, sanitize: bool = False, dump: st
     log = OUT / f"{rec.path.stem}.log"
     with open(log, "w") as out:
         try:
-            code = subprocess.run(command, stdout=out, stderr=out, timeout=3600 * (4 if sanitize else 1)).returncode
+            code = subprocess.run(command, stdout=out, stderr=out, env=env, timeout=3600 * (4 if sanitize else 1)).returncode
         except subprocess.TimeoutExpired:
             code = -1
     said = log.read_text(errors="replace").strip()

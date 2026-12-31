@@ -146,10 +146,13 @@ static void Pump()
 
 bool WindowOpen(const WindowOptions &options)
 {
+#ifndef _WIN32                       // there it needs EGL
     if (!options.mIsShown)
         SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "offscreen");
+#endif
     SDL_SetAppMetadata("TerranDomain", NULL, "terrandomain");
-    OpenGLPrepare();
+    if (!options.mIsShown)
+        SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "dummy");        // nor is it heard, unless $SDL_AUDIO_DRIVER says how
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         fprintf(stderr, "window: %s\n", SDL_GetError());
         return false;
@@ -157,12 +160,19 @@ bool WindowOpen(const WindowOptions &options)
     SDL_WindowFlags flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
     if (options.mIsFullScreen)
         flags |= SDL_WINDOW_FULLSCREEN;
-    gWindow = SDL_CreateWindow("TerranDomain", options.mWidth, options.mHeight, flags);
-    if (gWindow == NULL) {
+    if (!options.mIsShown)
+        flags |= SDL_WINDOW_HIDDEN;
+    for (int i = 0; i < 2; i++) {
+        OpenGLPrepare(i == 0);
+        gWindow = SDL_CreateWindow("TerranDomain", options.mWidth, options.mHeight, flags);
+        if (gWindow != NULL && OpenGLStart(gWindow))
+            break;
         fprintf(stderr, "window: %s\n", SDL_GetError());
-        return false;
+        if (gWindow != NULL)
+            SDL_DestroyWindow(gWindow);
+        gWindow = NULL;
     }
-    if (!OpenGLStart(gWindow))
+    if (gWindow == NULL)
         return false;
     SDL_HideCursor();                       // the game draws its own
     SDL_StartTextInput(gWindow);

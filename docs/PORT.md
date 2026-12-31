@@ -36,6 +36,7 @@ that the function only reads, whose exported name has no `const`, and that calle
 make port                      # port/ and src/ by clang, into build/port/make/ (SANITIZE=1: build/port/sanitize/)
 tools/port.py build --threads  # with the sanitizer for data that two threads use, into build/port/threads/
 make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
+make port WINDOWS=1            # for Windows, into build/port/windows/; porttest and portplay take WINDOWS=1, too
 make portplay                  # the recorded games, against the original's hashes (docs/REPLAY.md, "Natively"; SAVES=1)
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
 ```
@@ -44,9 +45,9 @@ cmake, clang, libjpeg-turbo, FreeType and SDL3 come from `flake.nix` where they 
 
 | | |
 | --- | --- |
-| `port/platform/` | what of Windows the engine needs, over POSIX: files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
+| `port/platform/` | what of Windows the engine needs, over the standard library (`Host.h` has the few calls of the system): files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
 | `port/render/` | the renderer in the place of `src/dx7`: turns models, ground, text and pictures into triangles for a `RenderDevice` (`Device.h`), with one kind of vertex and Direct3D 7's states as they were set. Without a device it draws nothing, as for the recordings |
-| `port/picture/` | the device, OpenGL ES 3.0, and the window, keyboard and mouse, both with SDL3. Only built where there is SDL3 |
+| `port/picture/` | the device, OpenGL ES 3.0 or OpenGL 3.3, and the window, keyboard and mouse, both with SDL3. Only built where there is SDL3 |
 | `port/silent/` | a sound system and a network that say yes |
 | `port/Replay.cpp`, `port/StateHash.cpp` | the recordings in place of the player and the clock, and the hashes of the state |
 | `port/programs/` | a program for each step: `archives`, `media`, `maps`, `play`, and the game itself, `terrandomain` ([RUNNING.md](RUNNING.md), "The port") |
@@ -55,6 +56,22 @@ cmake, clang, libjpeg-turbo, FreeType and SDL3 come from `flake.nix` where they 
 
 The programs do as the original or our tools do with all of the game's archives, models and textures, with 300 random maps
 after each of the generator's steps, and in all 110 tests of the engine's functions. The same with clang's sanitizers.
+
+### For Windows
+
+`flake.nix` has a second environment, `windows`: clang with MinGW's libraries and Windows 10's C library, on Linux. The
+programs are for 64 bits, and `build/port/windows/` is all that a player needs: `terrandomain.exe` and the DLLs beside it. The
+tests run by a 64-bit Wine, in a prefix of their own (`wine-port`).
+
+- **The same results** (December 2026): all of `make porttest`, the 28 recordings on every tick, and 28 saved games. The simulation asks the
+  C library for nothing that isn't exact but the cosines and arc cosines of its two tables. Those are rounded to six decimals,
+  and no entry changes if the library is wrong by 64 of the last digits. So Windows' own library does as well as Wine's.
+- **`windows.h` is the port's own there, too.** What needs the real one declares it by hand (`Host.cpp`).
+- **Names of files are UTF-8**, by the programs' manifest (Windows 10 of 2019 and later).
+- **OpenGL 3.3** is taken where a driver has no OpenGL ES.
+- **FFmpeg** is built with Bink alone.
+- Not there: the tests of the engine's functions (`nativetest.py`), which change code in memory by POSIX' calls.
+- Not tried yet on a real Windows, only by Wine.
 
 A test that is to run natively, too:
 
@@ -336,7 +353,7 @@ Each step ends with something that runs and is compared. No step needs the next 
 6. *(done)* **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
    the lists of docs/GAMECODE.md*: every menu, the editors, a scenario and the end of a game, by scripts in the sanitized
    build. Not tried: a film in a scenario, because the game has none, and a game with others, which needs a transport.
-7. **Windows, then the browser.** Windows is the same code with another compiler and is worth building from step 2 on. *Test:
+7. **Windows** *(done, but for a try on a real one)*, **then the browser.** Windows is the same code with another compiler and is worth building from step 2 on. *Test:
    the recordings on both, compared with each other.* The browser needs step 4 without threads that wait for each other.
 8. **The bugs** (docs/BUGS.md), after the tag that says "as the original", each with a switch (below).
 

@@ -44,8 +44,9 @@ static Functions gl;
 
 // Direct3D's pixels have their middle at whole numbers, OpenGL's between them; rows go down in Direct3D, and so they do
 // here in the picture's memory, so y is turned over.
-static const char kVertexShader[] = R"(#version 300 es
-precision highp float;
+static bool sIsES = true;            // or OpenGL 3.3, whose shaders only begin with another line
+
+static const char kVertexShader[] = R"(precision highp float;
 layout(location = 0) in vec3 aPoint;
 layout(location = 1) in vec3 aNormal;
 layout(location = 2) in vec4 aColor;                    // blue, green, red, alpha
@@ -102,8 +103,7 @@ void main()
 }
 )";
 
-static const char kFragmentShader[] = R"(#version 300 es
-precision highp float;
+static const char kFragmentShader[] = R"(precision highp float;
 uniform sampler2D uTexture;
 uniform ivec4 uStage;                                   // textured, color mode, alpha mode, keyed
 uniform ivec4 uAlphaTest;                               // the comparison, the number
@@ -235,7 +235,8 @@ GLuint OpenGLDevice::Compile(GLenum kind, const char *source)
 {
     GLuint shader = gl.CreateShader(kind);
     GLint isFine;
-    gl.ShaderSource(shader, 1, &source, NULL);
+    const char *sources[] = { sIsES ? "#version 300 es\n" : "#version 330 core\n", source };
+    gl.ShaderSource(shader, 2, sources, NULL);
     gl.CompileShader(shader);
     gl.GetShaderiv(shader, GL_COMPILE_STATUS, &isFine);
     if (!isFine) {
@@ -601,13 +602,16 @@ void OpenGLDevice::Forget(RenderSurface *surface)
     mForgotten.push_back(surface);
 }
 
-void OpenGLPrepare()
+void OpenGLPrepare(bool isES)
 {
-    SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, "1");
-    SDL_SetHint(SDL_HINT_VIDEO_FORCE_EGL, "1");
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
+    sIsES = isES;
+#ifndef _WIN32                       // where the drivers have OpenGL ES, but not EGL
+    SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, isES ? "1" : "0");
+    SDL_SetHint(SDL_HINT_VIDEO_FORCE_EGL, isES ? "1" : "0");
+#endif
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, isES ? SDL_GL_CONTEXT_PROFILE_ES : SDL_GL_CONTEXT_PROFILE_CORE);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, isES ? 0 : 3);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
 }
 
@@ -615,7 +619,7 @@ bool OpenGLStart(SDL_Window *window)
 {
     SDL_GLContext context = SDL_GL_CreateContext(window);
     if (context == NULL) {
-        fprintf(stderr, "OpenGL: no OpenGL ES 3.0: %s\n", SDL_GetError());
+        fprintf(stderr, "OpenGL: no OpenGL %s: %s\n", sIsES ? "ES 3.0" : "3.3", SDL_GetError());
         return false;
     }
 #define LOAD(name) \
@@ -628,7 +632,7 @@ bool OpenGLStart(SDL_Window *window)
 #undef LOAD
     OpenGLDevice *device = new OpenGLDevice(window, context);
     device->Enter();
-    fprintf(stderr, "OpenGL: %s\n", (const char *)gl.GetString(GL_RENDERER));
+    fprintf(stderr, "OpenGL%s: %s\n", sIsES ? "" : " 3.3", (const char *)gl.GetString(GL_RENDERER));
     bool isFine = device->Start();
     device->Leave();
     if (isFine)

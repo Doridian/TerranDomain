@@ -1,16 +1,13 @@
-// Windows' files over the standard library and POSIX' calls.
+// Windows' files over the standard library and Host.h.
 // first: they aren't meant for windows.h's min and max
 #include <algorithm>
 #include <errno.h>
-#include <fcntl.h>
 #include <filesystem>
 #include <map>
 #include <mutex>
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #include <vector>
 
+#include "Host.h"
 #include "Platform.h"
 
 namespace fs = std::filesystem;
@@ -207,6 +204,7 @@ static BOOL FailNotThere(const Place &place)
     return Fail(IsParentThere(place) ? kErrorFileNotFound : kErrorPathNotFound);
 }
 
+#ifndef _WIN32                   // whose C library does that
 // A file opened as text: its lines end in CR LF, and what reads and writes it
 // sees LF alone. A control-Z ends it. The places are those in the text, where
 // Windows has the file's, which come out larger.
@@ -246,7 +244,7 @@ public:
             self->mText.replace(self->mPlace, size, data, size);
             rewind(self->mFile);
             self->Put(self->mText.data(), self->mText.size());
-            if (ftruncate(fileno(self->mFile), ftello(self->mFile)) != 0)
+            if (!HostTruncate(fileno(self->mFile), ftello(self->mFile)))
                 return 0;
         }
         self->mPlace += size;
@@ -286,6 +284,7 @@ private:
     size_t mPlace;
     bool mAppends;
 };
+#endif
 
 // the C library's fopen, for src/'s calls of it (msvc.h)
 FILE *td_fopen(const char *path, const char *mode)
@@ -307,11 +306,15 @@ FILE *td_fopen(const char *path, const char *mode)
     }
     if (strchr(mode, 'b') != NULL)
         return file;
+#ifdef _WIN32
+    return file;
+#else
     TextFile *text = new TextFile(file, mode[0] == 'a');
     if (mode[0] == 'r' || (mode[0] == 'a' && strchr(mode, '+') != NULL))
         text->Load();
     cookie_io_functions_t calls = { TextFile::Read, TextFile::Write, TextFile::Seek, TextFile::Close };
     return fopencookie(text, mode, calls);
+#endif
 }
 
 // --- a file that's open
@@ -319,7 +322,7 @@ FILE *td_fopen(const char *path, const char *mode)
 class FileHandle : public PlatformHandle {
 public:
     FileHandle(int file) : mFile(file) {}
-    virtual ~FileHandle() { close(mFile); }
+    virtual ~FileHandle() { HostClose(mFile); }
 
     int mFile;
 };
@@ -335,7 +338,7 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
     Place place = Parse(path);
     fs::path found;
     std::error_code error;
-    int flags = access & GENERIC_WRITE ? access & GENERIC_READ ? O_RDWR : O_WRONLY : O_RDONLY;
+    int flags = (access & GENERIC_WRITE ? kHostWrite : 0) | (access & GENERIC_READ ? kHostRead : 0);
     if (how == CREATE_NEW) {
         if (Find(place, found)) {
             Fail(ERROR_FILE_EXISTS);
@@ -345,7 +348,7 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
             Fail(IsParentThere(place) ? kErrorAccessDenied : kErrorPathNotFound);
             return INVALID_HANDLE_VALUE;
         }
-        flags |= O_CREAT | O_EXCL;
+        flags |= kHostCreate;
     } else if (!Find(place, found)) {
         FailNotThere(place);
         return INVALID_HANDLE_VALUE;
@@ -353,7 +356,7 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
         Fail(kErrorAccessDenied);
         return INVALID_HANDLE_VALUE;
     }
-    int file = open(found.string().c_str(), flags | O_CLOEXEC, 0644);
+    int file = HostOpen(found.string().c_str(), flags);
     if (file < 0) {
         Fail(ErrorOf(errno));
         return INVALID_HANDLE_VALUE;
@@ -365,9 +368,7 @@ BOOL ReadFile(HANDLE handle, void *data, DWORD size, DWORD *done, OVERLAPPED *)
 {
     *done = 0;
     while (*done < size) {
-        ssize_t count = read(FileOf(handle), (char *)data + *done, size - *done);
-        if (count < 0 && errno == EINTR)
-            continue;
+        long count = HostRead(FileOf(handle), (char *)data + *done, size - *done);
         if (count < 0)
             return Fail(ErrorOf(errno));
         if (count == 0)
@@ -381,9 +382,7 @@ BOOL WriteFile(HANDLE handle, const void *data, DWORD size, DWORD *done, OVERLAP
 {
     *done = 0;
     while (*done < size) {
-        ssize_t count = write(FileOf(handle), (const char *)data + *done, size - *done);
-        if (count < 0 && errno == EINTR)
-            continue;
+        long count = HostWrite(FileOf(handle), (const char *)data + *done, size - *done);
         if (count <= 0)
             return Fail(count < 0 ? ErrorOf(errno) : kErrorWrite);
         *done += (DWORD)count;
@@ -393,7 +392,7 @@ BOOL WriteFile(HANDLE handle, const void *data, DWORD size, DWORD *done, OVERLAP
 
 DWORD SetFilePointer(HANDLE handle, LONG by, LONG *, DWORD from)
 {
-    off_t at = lseek(FileOf(handle), by, from == FILE_BEGIN ? SEEK_SET : from == FILE_CURRENT ? SEEK_CUR : SEEK_END);
+    long long at = HostSeek(FileOf(handle), by, from == FILE_BEGIN ? SEEK_SET : from == FILE_CURRENT ? SEEK_CUR : SEEK_END);
     if (at < 0) {
         Fail(errno == EINVAL ? 131 : ErrorOf(errno));       // before the beginning
         return 0xffffffff;
@@ -404,34 +403,33 @@ DWORD SetFilePointer(HANDLE handle, LONG by, LONG *, DWORD from)
 BOOL SetEndOfFile(HANDLE handle)
 {
     int file = FileOf(handle);
-    off_t at = lseek(file, 0, SEEK_CUR);
-    return at >= 0 && ftruncate(file, at) == 0 ? TRUE : Fail(ErrorOf(errno));
+    long long at = HostSeek(file, 0, SEEK_CUR);
+    return at >= 0 && HostTruncate(file, at) ? TRUE : Fail(ErrorOf(errno));
 }
 
 DWORD GetFileSize(HANDLE handle, DWORD *high)
 {
-    struct stat about;
-    if (fstat(FileOf(handle), &about) != 0) {
+    HostFileInfo about;
+    if (!HostGetInfo(FileOf(handle), about)) {
         Fail(ErrorOf(errno));
         return 0xffffffff;
     }
     if (high != NULL)
-        *high = (DWORD)((unsigned long long)about.st_size >> 32);
-    return (DWORD)about.st_size;
+        *high = (DWORD)(about.mSize >> 32);
+    return (DWORD)about.mSize;
 }
 
 // 100 nanoseconds since 1601
-static FILETIME TimeOf(const struct stat &about)
+static FILETIME TimeOf(const HostFileInfo &about)
 {
-    unsigned long long time = ((unsigned long long)about.st_mtim.tv_sec + 11644473600ull) * 10000000ull + about.st_mtim.tv_nsec / 100;
-    FILETIME out = { (DWORD)time, (DWORD)(time >> 32) };
+    FILETIME out = { (DWORD)about.mWritten, (DWORD)(about.mWritten >> 32) };
     return out;
 }
 
 BOOL GetFileTime(HANDLE handle, FILETIME *made, FILETIME *read, FILETIME *written)
 {
-    struct stat about;
-    if (fstat(FileOf(handle), &about) != 0)
+    HostFileInfo about;
+    if (!HostGetInfo(FileOf(handle), about))
         return Fail(ErrorOf(errno));
     if (made != NULL)
         *made = TimeOf(about);
@@ -451,11 +449,11 @@ LONG CompareFileTime(const FILETIME *a, const FILETIME *b)
 
 // --- by path
 
-static DWORD AttributesOf(const struct stat &about)
+static DWORD AttributesOf(const HostFileInfo &about)
 {
-    if (S_ISDIR(about.st_mode))
+    if (about.mIsDirectory)
         return FILE_ATTRIBUTE_DIRECTORY;
-    return about.st_mode & S_IWUSR ? FILE_ATTRIBUTE_NORMAL : FILE_ATTRIBUTE_READONLY;
+    return about.mIsWritable ? FILE_ATTRIBUTE_NORMAL : FILE_ATTRIBUTE_READONLY;
 }
 
 DWORD GetFileAttributes(LPCSTR path)
@@ -469,15 +467,15 @@ BOOL GetFileAttributesEx(LPCSTR path, GET_FILEEX_INFO_LEVELS, void *data)
     WIN32_FILE_ATTRIBUTE_DATA *out = (WIN32_FILE_ATTRIBUTE_DATA *)data;
     Place place = Parse(path);
     fs::path found;
-    struct stat about;
+    HostFileInfo about;
     if (!Find(place, found))
         return FailNotThere(place);
-    if (stat(found.string().c_str(), &about) != 0)
+    if (!HostGetInfo(found.string().c_str(), about))
         return Fail(ErrorOf(errno));
     out->dwFileAttributes = AttributesOf(about);
     out->ftCreationTime = out->ftLastAccessTime = out->ftLastWriteTime = TimeOf(about);
-    out->nFileSizeHigh = (DWORD)((unsigned long long)about.st_size >> 32);
-    out->nFileSizeLow = (DWORD)about.st_size;
+    out->nFileSizeHigh = (DWORD)(about.mSize >> 32);
+    out->nFileSizeLow = (DWORD)about.mSize;
     return TRUE;
 }
 
@@ -576,7 +574,7 @@ DWORD GetTempPath(DWORD size, LPSTR path)
 
 UINT GetTempFileName(LPCSTR directory, LPCSTR prefix, UINT number, LPSTR path)
 {
-    static UINT sNumber = (UINT)getpid();
+    static UINT sNumber = HostGetProcess();
     for (int tries = 0; tries < 65536; tries++) {
         UINT unique = number != 0 ? number : __atomic_add_fetch(&sNumber, 1, __ATOMIC_RELAXED) & 0xffff;
         size_t length = strlen(directory);
@@ -623,14 +621,14 @@ static bool IsMatch(const char *pattern, const char *name)
 
 static bool Describe(const fs::path &file, const std::string &name, WIN32_FIND_DATA &out)
 {
-    struct stat about;
-    if (name.size() >= MAX_PATH || stat(file.string().c_str(), &about) != 0)
+    HostFileInfo about;
+    if (name.size() >= MAX_PATH || !HostGetInfo(file.string().c_str(), about))
         return false;
     memset(&out, 0, sizeof(out));
     out.dwFileAttributes = AttributesOf(about);
     out.ftCreationTime = out.ftLastAccessTime = out.ftLastWriteTime = TimeOf(about);
-    out.nFileSizeHigh = (DWORD)((unsigned long long)about.st_size >> 32);
-    out.nFileSizeLow = (DWORD)about.st_size;
+    out.nFileSizeHigh = (DWORD)(about.mSize >> 32);
+    out.nFileSizeLow = (DWORD)about.mSize;
     strcpy(out.cFileName, name.c_str());
     return true;
 }
@@ -702,12 +700,17 @@ BOOL FindClose(HANDLE handle)
 
 // --- a file as memory
 
+// a view of all of the file, which stays when the mapping or the file is closed
 class MappingHandle : public PlatformHandle {
 public:
-    MappingHandle(int file, size_t size) : mFile(file), mSize(size) {}
-    virtual ~MappingHandle() { close(mFile); }
+    MappingHandle(FileHandle *file, size_t size) : mView(HostMap(file->mFile, size)), mSize(size) {}
+    virtual ~MappingHandle()
+    {
+        if (mView != NULL)
+            HostUnmap(mView, mSize);
+    }
 
-    int mFile;
+    const void *mView;              // until it's given away
     size_t mSize;
 };
 
@@ -715,23 +718,24 @@ static std::map<const void *, size_t> &Views() { static std::map<const void *, s
 
 HANDLE CreateFileMapping(HANDLE handle, void *, DWORD, DWORD, DWORD, LPCSTR)
 {
-    struct stat about;
-    int file = FileOf(handle);
-    if (fstat(file, &about) != 0 || about.st_size == 0) {
+    HostFileInfo about;
+    FileHandle *file = dynamic_cast<FileHandle *>((PlatformHandle *)handle);
+    if (file == NULL || !HostGetInfo(file->mFile, about) || about.mSize == 0) {
         Fail(kErrorInvalidParameter);
         return NULL;
     }
-    return (PlatformHandle *)new MappingHandle(dup(file), (size_t)about.st_size);
+    return (PlatformHandle *)new MappingHandle(file, (size_t)about.mSize);
 }
 
 void *MapViewOfFile(HANDLE handle, DWORD, DWORD, DWORD, DWORD)
 {
     MappingHandle *mapping = dynamic_cast<MappingHandle *>((PlatformHandle *)handle);
-    void *view = mapping != NULL ? mmap(NULL, mapping->mSize, PROT_READ, MAP_PRIVATE, mapping->mFile, 0) : MAP_FAILED;
-    if (view == MAP_FAILED) {
+    void *view = mapping != NULL ? (void *)mapping->mView : NULL;
+    if (view == NULL) {
         Fail(kErrorInvalidParameter);
         return NULL;
     }
+    mapping->mView = NULL;
     std::lock_guard<std::mutex> lock(TheLock());
     Views()[view] = mapping->mSize;
     return view;
@@ -743,7 +747,7 @@ BOOL UnmapViewOfFile(const void *view)
     std::map<const void *, size_t>::iterator found = Views().find(view);
     if (found == Views().end())
         return Fail(kErrorInvalidParameter);
-    munmap((void *)view, found->second);
+    HostUnmap(view, found->second);
     Views().erase(found);
     return TRUE;
 }

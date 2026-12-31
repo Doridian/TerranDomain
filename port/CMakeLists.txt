@@ -29,6 +29,14 @@ if(TD_SANITIZE)
     add_link_options(-fsanitize=${TD_SANITIZE})
 endif()
 
+if(WIN32)
+    # the compiler's own libraries within the program; the others are DLLs, which tools/port.py puts beside it
+    add_link_options(-static)
+    enable_language(RC)
+    set(CMAKE_RC_FLAGS "--preprocessor=${CMAKE_C_COMPILER} --preprocessor-arg=-E --preprocessor-arg=-xc --preprocessor-arg=-DRC_INVOKED")
+    set(CMAKE_CXX_STANDARD_LIBRARIES "${CMAKE_CXX_STANDARD_LIBRARIES} -lmcfgthread -lntdll")
+endif()
+
 set(root "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 # everything that includes src/'s headers
@@ -98,9 +106,13 @@ foreach(source IN LISTS programs)
     get_filename_component(name "${source}" NAME_WE)
     add_executable(${name} "${source}")
     target_link_libraries(${name} PRIVATE render rmap)
+    if(WIN32)
+        target_sources(${name} PRIVATE programs/windows.rc)
+    endif()
 endforeach()
 target_link_libraries(play PRIVATE silent)
 target_link_libraries(terrandomain PRIVATE silent)
+set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)
     target_link_libraries(play PRIVATE picture)
     target_link_libraries(terrandomain PRIVATE picture music)
@@ -109,6 +121,11 @@ if(SDL3_FOUND)
     if(FFMPEG_FOUND)
         target_link_libraries(terrandomain PRIVATE film)
     endif()
+endif()
+
+# they put functions of their own in the place of ours in memory, by POSIX' calls
+if(WIN32)
+    return()
 endif()
 
 # the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:

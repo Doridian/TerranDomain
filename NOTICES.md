@@ -16,4 +16,6 @@ when it comes in.
 | FreeType | the same | FreeType License (or GPL 2) |
 | FFmpeg (its libraries, for the films) | the same | LGPL 2.1; some builds are GPL |
 | mpg123 (the library) | the same | LGPL 2.1 |
+| mcfgthread, and gcc's libstdc++ and libgcc (Windows only) | within the programs, from `flake.nix` | LGPL 3 or GPL 3, with the GCC Runtime Library Exception |
+| libpng, zlib, bzip2, Brotli (Windows only) | DLLs beside the programs, from `flake.nix`; FreeType needs them | libpng, zlib, bzip2 (BSD-like) and MIT licenses |
 | libjpeg-turbo | the same | IJG and BSD 3-clause licenses |

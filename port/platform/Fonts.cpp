@@ -1,13 +1,12 @@
 #include <algorithm>
-#include <dirent.h>
+#include <filesystem>
 #include <map>
 #include <memory>
 #include <mutex>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string>
-#include <strings.h>
-#include <sys/stat.h>
+#include <vector>
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -60,34 +59,31 @@ static std::string Small(std::string text)
 // The first file of a name counts, as the directories are looked at in their order.
 static void Search(const std::string &directory, int depth)
 {
-    DIR *open = opendir(directory.c_str());
-    if (open == NULL)
-        return;
-    std::vector<std::string> names;
-    while (dirent *entry = readdir(open)) {
-        if (entry->d_name[0] != '.')
-            names.push_back(entry->d_name);
-    }
-    closedir(open);
-    std::sort(names.begin(), names.end());
-    for (const std::string &name : names) {
-        std::string path = directory + "/" + name;
-        struct stat about;
-        if (stat(path.c_str(), &about) != 0)
+    std::error_code error;
+    std::vector<std::filesystem::path> files;
+    for (std::filesystem::directory_iterator at(directory, error), end; !error && at != end; at.increment(error))
+        files.push_back(at->path());
+    std::sort(files.begin(), files.end());
+    for (const std::filesystem::path &file : files) {
+        std::string name = file.filename().string();
+        if (name[0] == '.')
             continue;
-        if (S_ISDIR(about.st_mode) && depth > 0)
-            Search(path, depth - 1);
-        else if (S_ISREG(about.st_mode))
-            gFiles.emplace(Small(name), path);
+        if (std::filesystem::is_directory(file, error)) {
+            if (depth > 0)
+                Search(file.string(), depth - 1);
+        } else if (std::filesystem::is_regular_file(file, error))
+            gFiles.emplace(Small(name), file.string());
     }
 }
 
 static void SearchAll()
 {
     const char *own = getenv("TD_FONTS");
-    const char *home = getenv("HOME");
+    const char *home = getenv("HOME"), *windows = getenv("SystemRoot");
     if (own != NULL)
         Search(own, 1);
+    if (windows != NULL)
+        Search(std::string(windows) + "/Fonts", 0);
     if (home != NULL) {
         Search(std::string(home) + "/.local/share/fonts", 4);
         Search(std::string(home) + "/.fonts", 4);

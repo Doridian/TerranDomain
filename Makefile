@@ -191,10 +191,14 @@ portcheck:
 portlink:
 	$(PY) tools/portlink.py $(if $(V),-v) $(if $(AGAIN),--again)
 
-# the native build: src/ by clang over port/platform/, into build/port/make/ (SANITIZE=1: with clang's sanitizers)
+# the native build: src/ by clang over port/platform/, into build/port/make/ (SANITIZE=1: with clang's sanitizers;
+# WINDOWS=1: for Windows, by Nix, into build/port/windows/. porttest and portplay take it, too, by a 64-bit Wine)
 .PHONY: port
+ifdef WINDOWS
+export TD_WINDOWS = 1
+endif
 port:
-	$(PY) tools/port.py build $(if $(SANITIZE),--sanitize)
+	$(PY) tools/port.py build $(if $(SANITIZE),--sanitize) $(if $(WINDOWS),--windows)
 
 # its programs against our tools, on the player's files (NAME="archives" for some; SANITIZE=1)
 .PHONY: porttest

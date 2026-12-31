@@ -1,6 +1,7 @@
 // Windows' registry as a text file: a line for each value, "KEY\tNAME\tnumber\t5" or "...\ttext\t...".
 // Without a file (PlatformOpenRegistry) it's in memory only.
 // first: they aren't meant for windows.h's min and max
+#include <filesystem>
 #include <map>
 #include <mutex>
 #include <vector>
@@ -123,8 +124,9 @@ static void Save()
         }
     }
     bool isWritten = ferror(file) == 0;
+    std::error_code error;
     if (fclose(file) == 0 && isWritten)
-        rename(part.c_str(), TheFile().c_str());
+        std::filesystem::rename(part, TheFile(), error);         // the C library's doesn't replace a file on Windows
 }
 
 struct HKEY__ { std::string mPath; };

@@ -23,7 +23,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <string>
-#include <unistd.h>
 #include <vector>
 
 Replay *gReplay;
@@ -186,7 +185,7 @@ void Recording::Finish(const char *why)
     fclose(mHashes);
     if (sDump != NULL)
         fclose(sDump);
-    _exit(0);
+    _Exit(0);
 }
 
 void Recording::Start()

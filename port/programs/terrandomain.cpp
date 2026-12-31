@@ -1,7 +1,7 @@
 // TerranDomain: Empire Earth, to play.
 //   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--script FILE [--hidden]] [SWITCH...]
 // --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or where the program is started);
-// --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME); the game's own files are only read.
+// --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
 #ifdef TD_HAS_PICTURE
 #include <filesystem>
@@ -45,7 +45,11 @@ int main(int count, char **arguments)
 {
     std::error_code error;
     std::string game = Variable("TD_GAME", std::filesystem::current_path(error).string());
+#ifdef _WIN32
+    std::string own = Variable("LOCALAPPDATA", ".") + "/TerranDomain/game";
+#else
     std::string own = Variable("XDG_DATA_HOME", Variable("HOME", ".") + "/.local/share") + "/terrandomain/game";
+#endif
     std::string switches;
     const char *script = NULL;
     bool hasFilms = true;
@@ -82,8 +86,6 @@ int main(int count, char **arguments)
     }
     WriteFirstSettings(own + "/settings.txt");
     PlatformOpenRegistry(own + "/settings.txt");
-    if (!options.mIsShown)
-        setenv("SDL_AUDIO_DRIVER", "dummy", 0);     // nor is it heard; before SDL starts, which copies the environment
     if (!WindowOpen(options) || (script != NULL && !WindowPlayScript(script)))
         return 1;
     RenderRegister();

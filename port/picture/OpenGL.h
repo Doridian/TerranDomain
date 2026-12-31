@@ -1,12 +1,12 @@
-// The renderer's device on OpenGL ES 3.0, which is WebGL 2, too, with a window of SDL3's.
+// The renderer's device on OpenGL ES 3.0, which is WebGL 2, too, or on OpenGL 3.3, with a window of SDL3's.
 #ifndef TD_PICTURE_OPENGL_H
 #define TD_PICTURE_OPENGL_H
 
 struct SDL_Window;
 
 // Makes gRenderDevice draw in this window, which has to be made with SDL_WINDOW_OPENGL after OpenGLPrepare(). False,
-// with the reason on stderr, if there is no such driver.
-void OpenGLPrepare();
+// with the reason on stderr, if there is no such driver. Where there's no OpenGL ES, OpenGL 3.3 does it as well.
+void OpenGLPrepare(bool isES);
 bool OpenGLStart(SDL_Window *window);
 
 // Where the picture is in the window, in pixels, as large as fits: it keeps its shape. And the picture's own size.
