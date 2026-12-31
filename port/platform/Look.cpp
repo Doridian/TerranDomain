@@ -35,6 +35,13 @@ float LookGetFieldOfView(float original)
 
 bool SetLook(const char *which)
 {
+    static const struct {
+        const char *mName;
+        bool Look::*mSwitch;
+    } kSwitches[] = {
+        { "fill", &Look::mFillsWindow }, { "smooth", &Look::mIsSmooth }, { "edges", &Look::mHasSmoothEdges },
+        { "sharp", &Look::mIsSharp },
+    };
     std::string all = which;
     for (size_t at = 0; at <= all.size();) {
         size_t end = all.find(',', at);
@@ -42,13 +49,17 @@ bool SetLook(const char *which)
             end = all.size();
         std::string word = all.substr(at, end - at);
         at = end + 1;
-        if (word == "original" || word == "all")
-            gLook.mFillsWindow = gLook.mIsSmooth = word == "all";
-        else if (word == "+fill" || word == "-fill")
-            gLook.mFillsWindow = word[0] == '+';
-        else if (word == "+smooth" || word == "-smooth")
-            gLook.mIsSmooth = word[0] == '+';
-        else if (!word.empty())
+        bool isKnown = word.empty();
+        for (const auto &each : kSwitches) {
+            if (word == "original" || word == "all")
+                gLook.*each.mSwitch = word == "all";
+            else if (word.empty() || (word[0] != '+' && word[0] != '-') || word.substr(1) != each.mName)
+                continue;
+            else
+                gLook.*each.mSwitch = word[0] == '+';
+            isKnown = true;
+        }
+        if (!isKnown)
             return false;
     }
     return true;

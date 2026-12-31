@@ -326,7 +326,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill` or `-smooth` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges` or `-sharp` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -348,6 +348,11 @@ last two ticks and draws what is between them by the time, so the picture is one
 move with the ticks still do so, and what the mouse picks is what is seen.
 
 Measured at 750 pictures a second: scrolling goes at 45 to 50 tiles a second from one picture to the next, and a citizen's walk at 0.77 to 0.78.
+
+**Smooth edges and sharp ground** (`edges`, `sharp`). In perspective the device draws with four samples for a pixel, from where the game
+clears the depths to the first thing that is flat; the interface has none, as its edges would become half transparent. Textures
+seen at a flat angle are filtered along it (anisotropic filtering, 8 times). What is cut out of a texture by its alpha
+has the same edges as before.
 
 ## Sound, films and music
 

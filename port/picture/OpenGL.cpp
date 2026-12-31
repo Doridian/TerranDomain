@@ -20,6 +20,7 @@
 #include "../render/Device.h"
 #include "../render/Surface.h"
 
+#include "../../src/common/Look.h"
 #include "../../src/lle/GEPixelFormat.h"
 #include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GETexture.h"
@@ -32,8 +33,9 @@
     F(DeleteFramebuffers) F(DeleteRenderbuffers) F(DeleteTextures) F(DepthFunc) F(DepthMask) F(DepthRangef) F(Disable) \
     F(DrawArrays) F(DrawElements) F(Enable) F(EnableVertexAttribArray) F(FramebufferRenderbuffer) \
     F(FramebufferTexture2D) F(FrontFace) F(GenBuffers) F(GenFramebuffers) F(GenRenderbuffers) F(GenTextures) \
-    F(GenVertexArrays) F(GetProgramInfoLog) F(GetProgramiv) F(GetShaderInfoLog) F(GetShaderiv) F(GetString) \
-    F(GetUniformLocation) F(LinkProgram) F(PixelStorei) F(ReadPixels) F(RenderbufferStorage) F(Scissor) \
+    F(GenVertexArrays) F(GetIntegerv) F(GetProgramInfoLog) F(GetProgramiv) F(GetShaderInfoLog) F(GetShaderiv) F(GetString) \
+    F(GetUniformLocation) F(LinkProgram) F(PixelStorei) F(ReadPixels) F(RenderbufferStorage) \
+    F(RenderbufferStorageMultisample) F(Scissor) \
     F(ShaderSource) F(TexImage2D) F(TexParameteri) F(Uniform1f) F(Uniform1i) F(Uniform2f) F(Uniform3fv) F(Uniform4fv) \
     F(Uniform4iv) F(UniformMatrix4fv) F(UseProgram) F(VertexAttribPointer) F(Viewport)
 
@@ -140,6 +142,27 @@ void main()
 }
 )";
 
+// a picture as it is, onto another of the same size
+static const char kCopyVertexShader[] = R"(void main()
+{
+    gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0);
+}
+)";
+
+static const char kCopyFragmentShader[] = R"(precision highp float;
+uniform sampler2D uTexture;
+out vec4 oColor;
+
+void main()
+{
+    oColor = texelFetch(uTexture, ivec2(gl_FragCoord.xy), 0);
+}
+)";
+
+static const GLenum kMaxAnisotropy = 0x84ff;            // of an extension that everything has, so not in the header
+static const GLenum kAnisotropy = 0x84fe;
+static const U32 kLeastSmoothed = 256;                  // smaller pictures aren't the game's window
+
 static std::atomic<U32> gShownWidth(1024), gShownHeight(768), gShown(0);
 
 unsigned int OpenGLGetShown() { return gShown; }
@@ -173,17 +196,25 @@ private:
         GLuint mTexture = 0;
         GLuint mFramebuffer = 0;
         GLuint mDepth = 0;
+        // The same with several samples for a pixel, of the color and the depth. What is flat goes to the picture
+        // itself, as edges between two pixels would become half transparent here
+        GLuint mSampledFramebuffer = 0;
+        GLuint mSampled[2] = { 0, 0 };
+        bool mIsSampled = false;        // the samples are what counts now
         U32 mChanges = 0;
         bool mIsKeyed = false;
     };
 
     void MakeCurrent(bool isMine);
     void Upload(RenderSurface *surface, Picture &picture, bool isKeyed);
-    void UseTarget(RenderSurface *target);
+    void UseTarget(RenderSurface *target, bool isSampled = false);
+    void BeginSamples(RenderSurface *target);
+    void EndSamples(RenderSurface *target, Picture &picture);
     void UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom);
     void SetStates(const RenderState &state);
     void SaveWanted(RenderSurface *surface);
-    GLuint Compile(GLenum kind, const char *source);
+    GLuint MakeProgram(const char *vertexShader, const char *fragmentShader);
+    bool Compile(GLuint program, GLenum kind, const char *source);
     GLint At(const char *name) { return gl.GetUniformLocation(mProgram, name); }
 
     SDL_Window *mWindow;
@@ -194,8 +225,9 @@ private:
     std::mutex mForgottenAccess;
     std::vector<RenderSurface *> mForgotten;
     std::vector<unsigned char> mPixels;
-    GLuint mProgram;
-    GLuint mArray;
+    GLuint mProgram, mCopyProgram;
+    GLuint mArray, mCopyArray;
+    GLint mSamples, mAnisotropy;        // 0 or 1: none
     GLuint mBuffers[2];
     U32 mUsed[2];                       // of the buffers, in bytes
     struct {
@@ -232,6 +264,8 @@ void OpenGLDevice::Enter()
         gl.DeleteTextures(1, &found->second.mTexture);
         gl.DeleteFramebuffers(1, &found->second.mFramebuffer);
         gl.DeleteRenderbuffers(1, &found->second.mDepth);
+        gl.DeleteFramebuffers(1, &found->second.mSampledFramebuffer);
+        gl.DeleteRenderbuffers(2, found->second.mSampled);
         mPictures.erase(found);
     }
 }
@@ -243,7 +277,7 @@ void OpenGLDevice::Leave()
     mAccess.unlock();
 }
 
-GLuint OpenGLDevice::Compile(GLenum kind, const char *source)
+bool OpenGLDevice::Compile(GLuint program, GLenum kind, const char *source)
 {
     GLuint shader = gl.CreateShader(kind);
     GLint isFine;
@@ -255,30 +289,47 @@ GLuint OpenGLDevice::Compile(GLenum kind, const char *source)
         char text[2000];
         gl.GetShaderInfoLog(shader, sizeof(text), NULL, text);
         fprintf(stderr, "OpenGL: a shader isn't compiled: %s\n", text);
+        return false;
+    }
+    gl.AttachShader(program, shader);
+    return true;
+}
+
+GLuint OpenGLDevice::MakeProgram(const char *vertexShader, const char *fragmentShader)
+{
+    GLint isFine;
+    GLuint program = gl.CreateProgram();
+    if (!Compile(program, GL_VERTEX_SHADER, vertexShader) || !Compile(program, GL_FRAGMENT_SHADER, fragmentShader))
+        return 0;
+    gl.LinkProgram(program);
+    gl.GetProgramiv(program, GL_LINK_STATUS, &isFine);
+    if (!isFine) {
+        char text[2000];
+        gl.GetProgramInfoLog(program, sizeof(text), NULL, text);
+        fprintf(stderr, "OpenGL: the shaders aren't linked: %s\n", text);
         return 0;
     }
-    gl.AttachShader(mProgram, shader);
-    return shader;
+    return program;
 }
 
 bool OpenGLDevice::Start()
 {
-    GLint isFine;
-    mProgram = gl.CreateProgram();
-    if (Compile(GL_VERTEX_SHADER, kVertexShader) == 0 || Compile(GL_FRAGMENT_SHADER, kFragmentShader) == 0)
+    mProgram = MakeProgram(kVertexShader, kFragmentShader);
+    mCopyProgram = MakeProgram(kCopyVertexShader, kCopyFragmentShader);
+    if (mProgram == 0 || mCopyProgram == 0)
         return false;
-    gl.LinkProgram(mProgram);
-    gl.GetProgramiv(mProgram, GL_LINK_STATUS, &isFine);
-    if (!isFine) {
-        char text[2000];
-        gl.GetProgramInfoLog(mProgram, sizeof(text), NULL, text);
-        fprintf(stderr, "OpenGL: the shaders aren't linked: %s\n", text);
-        return false;
-    }
     gl.UseProgram(mProgram);
     mAt = { At("uWorld"), At("uView"), At("uProjection"), At("uPixel"), At("uIsLit"), At("uIsMaterialUsed"),
             At("uAmbient"), At("uMaterial"), At("uLights"), At("uLightColors"), At("uAttenuations"), At("uFog"),
             At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog") };
+    mSamples = mAnisotropy = 0;
+    if (gLook.mHasSmoothEdges)
+        gl.GetIntegerv(GL_MAX_SAMPLES, &mSamples);
+    if (gLook.mIsSharp)
+        gl.GetIntegerv(kMaxAnisotropy, &mAnisotropy);
+    mSamples = min(mSamples, 4);
+    mAnisotropy = min(mAnisotropy, 8);
+    gl.GenVertexArrays(1, &mCopyArray);
     gl.GenVertexArrays(1, &mArray);
     gl.BindVertexArray(mArray);
     gl.GenBuffers(2, mBuffers);
@@ -342,9 +393,69 @@ void OpenGLDevice::Upload(RenderSurface *surface, Picture &picture, bool isKeyed
     picture.mIsKeyed = isKeyed;
 }
 
-void OpenGLDevice::UseTarget(RenderSurface *target)
+// What the picture has becomes what all of its samples have; the depths aren't kept, as this is when they are cleared.
+void OpenGLDevice::BeginSamples(RenderSurface *target)
+{
+    U32 width = target->GetWidth();
+    U32 height = target->GetHeight();
+    UseTarget(target);                  // its texture is there now, and as it should be
+    Picture &picture = mPictures[target];
+    if (picture.mSampledFramebuffer == 0) {
+        static const GLenum kFormats[2] = { GL_RGBA8, GL_DEPTH_COMPONENT24 };
+        static const GLenum kPlaces[2] = { GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT };
+        gl.GenFramebuffers(1, &picture.mSampledFramebuffer);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mSampledFramebuffer);
+        gl.GenRenderbuffers(2, picture.mSampled);
+        for (U32 i = 0; i < 2; i++) {
+            gl.BindRenderbuffer(GL_RENDERBUFFER, picture.mSampled[i]);
+            gl.RenderbufferStorageMultisample(GL_RENDERBUFFER, mSamples, kFormats[i], width, height);
+            gl.FramebufferRenderbuffer(GL_FRAMEBUFFER, kPlaces[i], GL_RENDERBUFFER, picture.mSampled[i]);
+        }
+        if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+            fprintf(stderr, "OpenGL: no samples for a surface of %u x %u\n", width, height);
+            mSamples = 0;
+            return;
+        }
+    }
+    gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mSampledFramebuffer);
+    gl.Disable(GL_BLEND);
+    gl.Disable(GL_DEPTH_TEST);
+    gl.Disable(GL_CULL_FACE);
+    gl.Disable(GL_SCISSOR_TEST);
+    gl.ColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl.Viewport(0, 0, width, height);
+    gl.BindTexture(GL_TEXTURE_2D, picture.mTexture);
+    gl.UseProgram(mCopyProgram);
+    gl.BindVertexArray(mCopyArray);
+    gl.DrawArrays(GL_TRIANGLES, 0, 3);
+    gl.BindVertexArray(mArray);
+    gl.UseProgram(mProgram);
+    picture.mIsSampled = true;
+}
+
+void OpenGLDevice::EndSamples(RenderSurface *target, Picture &picture)
+{
+    U32 width = target->GetWidth();
+    U32 height = target->GetHeight();
+    gl.Disable(GL_SCISSOR_TEST);
+    gl.ColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl.DepthMask(GL_TRUE);
+    gl.BindFramebuffer(GL_READ_FRAMEBUFFER, picture.mSampledFramebuffer);
+    gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, picture.mFramebuffer);
+    gl.BlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT, GL_NEAREST);
+    picture.mIsSampled = false;
+}
+
+void OpenGLDevice::UseTarget(RenderSurface *target, bool isSampled)
 {
     Picture &picture = mPictures[target];
+    if (picture.mIsSampled) {
+        if (isSampled && picture.mChanges == target->GetChanges()) {
+            gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mSampledFramebuffer);
+            return;
+        }
+        EndSamples(target, picture);
+    }
     bool isNew = picture.mTexture == 0;
     if (isNew || picture.mChanges != target->GetChanges())
         Upload(target, picture, false);
@@ -388,7 +499,9 @@ void OpenGLDevice::Clear(RenderSurface *target, S32 left, S32 top, S32 right, S3
 
 void OpenGLDevice::ClearDepth(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, float depth)
 {
-    UseTarget(target);
+    if (mSamples > 1 && !mPictures[target].mIsSampled && target->GetWidth() >= kLeastSmoothed && target->GetHeight() >= kLeastSmoothed)
+        BeginSamples(target);
+    UseTarget(target, true);
     UseScissor(target, left, top, right, bottom);
     gl.DepthMask(GL_TRUE);
     gl.ClearDepthf(depth);
@@ -465,10 +578,14 @@ void OpenGLDevice::Draw(const RenderState &state, U32 kind, const RenderVertex *
     static const GLenum kAddressings[3] = { GL_CLAMP_TO_EDGE, GL_MIRRORED_REPEAT, GL_REPEAT };
     bool isKeyed = state.mTexture != NULL && state.mIsKeyed && state.mTexture->GetIsTransparencyEnabled();
     GLint stage[4] = { state.mTexture != NULL, (GLint)state.mColorMode, (GLint)state.mAlphaMode, isKeyed };
-    UseTarget(state.mTarget);
+    UseTarget(state.mTarget, state.mProjection.mElements[15] == 0.0f);          // in perspective
     state.mTarget->SetDrawn();
     if (state.mTexture != NULL) {
         Picture &picture = mPictures[state.mTexture];
+        if (picture.mIsSampled) {
+            EndSamples(state.mTexture, picture);
+            UseTarget(state.mTarget, state.mProjection.mElements[15] == 0.0f);
+        }
         if (picture.mTexture == 0 || picture.mChanges != state.mTexture->GetChanges() || picture.mIsKeyed != isKeyed)
             Upload(state.mTexture, picture, isKeyed);
         else
@@ -482,6 +599,8 @@ void OpenGLDevice::Draw(const RenderState &state, U32 kind, const RenderVertex *
         gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, state.mMagFilter == kFilterPoint ? GL_NEAREST : GL_LINEAR);
         gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, addressing);
         gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, addressing);
+        if (mAnisotropy > 1)
+            gl.TexParameteri(GL_TEXTURE_2D, kAnisotropy, isPoint || state.mMipFilter == kFilterPoint ? 1 : mAnisotropy);
         gl.Uniform1f(mAt.mBias, state.mMipBias);
     }
     gl.Uniform4iv(mAt.mStage, 1, stage);
@@ -585,6 +704,10 @@ void OpenGLDevice::Exchange(RenderSurface *first, RenderSurface *second)
 {
     Enter();
     Picture *pictures[2] = { &mPictures[first], &mPictures[second] };
+    if (pictures[0]->mIsSampled)
+        EndSamples(first, *pictures[0]);
+    if (pictures[1]->mIsSampled)
+        EndSamples(second, *pictures[1]);
     std::swap(pictures[0]->mTexture, pictures[1]->mTexture);
     std::swap(pictures[0]->mChanges, pictures[1]->mChanges);
     std::swap(pictures[0]->mIsKeyed, pictures[1]->mIsKeyed);

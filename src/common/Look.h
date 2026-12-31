@@ -9,6 +9,8 @@
 struct Look {
     bool mFillsWindow;              // the picture has the window's own pixels, menus included, and shows more to the sides
     bool mIsSmooth;                 // units move between two ticks
+    bool mHasSmoothEdges;           // multisampling
+    bool mIsSharp;                  // textures that are seen at a flat angle, such as the ground's, aren't blurred
 
     // the picture's size while it fills the window, else 0
     U32 mWidth;
@@ -37,7 +39,7 @@ inline U32 LookGetPlainWidth(U32 width, U32 height) { return width - LookGetExce
 // The field of view for `original`, which is right at 4:3: as much from top to bottom, and more to the sides
 float LookGetFieldOfView(float original);
 
-// "original", or names of the above with + and - before them ("fill", "smooth"); false if there is no such name
+// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp"); false if there is no such name
 bool SetLook(const char *which);
 #endif
 

@@ -163,7 +163,7 @@ player's own files. The original's look stays available.
 
 - [x] The window's own resolution, wide screens, menus included ([PORT.md](PORT.md), "The look")
 - [x] As many pictures as the screen shows, with units and the camera moving between ticks
-- [ ] Smooth edges and sharp ground (multisampling, anisotropic filtering)
+- [x] Smooth edges and sharp ground (multisampling, anisotropic filtering)
 - [ ] View distance
 - [ ] Lighting and shadows
 - [ ] Water
