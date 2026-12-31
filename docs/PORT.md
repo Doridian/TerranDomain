@@ -37,7 +37,7 @@ make port                      # port/ and src/ by clang, into build/port/make/ 
 tools/port.py build --threads  # with the sanitizer for data that two threads use, into build/port/threads/
 make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
 make port WINDOWS=1            # for Windows, into build/port/windows/; porttest and portplay take WINDOWS=1, too
-make port WEB=1                # WebAssembly, into build/port/web/, likewise with WEB=1
+make port WEB=1                # WebAssembly and the page, into build/port/web/, likewise with WEB=1
 make portplay                  # the recorded games, against the original's hashes (docs/REPLAY.md, "Natively"; SAVES=1)
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
 ```
@@ -76,13 +76,29 @@ tests run by a 64-bit Wine, in a prefix of their own (`wine-port`).
 
 ### For browsers
 
-`make port WEB=1` makes the programs WebAssembly, by `flake.nix`'s Emscripten, into `build/port/web/`. So far they are those that draw
-nothing, and run by Node: `porttest` and `portplay` take `WEB=1`.
+`make port WEB=1` makes the programs WebAssembly, by `flake.nix`'s Emscripten, into `build/port/web/`. Those that draw nothing run by
+Node: `porttest` and `portplay` take `WEB=1`. The game is a page, `build/port/web/site/`, which any web server can give out
+([RUNNING.md](RUNNING.md), "In a browser").
 
 - **The same results** (December 2026): the archives, models, textures and random maps, the 28 recordings on every tick, and 28
   saved games. It is also the only build with 32 bits, and with clang's own C++ library. That one's `multimap::find` doesn't find the
   first of equal keys, as VC6's and gcc's do: `src/` may not count on it (`FindFirst` in `EECPPersonnel.cpp`).
-- **The threads are workers** there, and the first one is, too, so that it may wait. A page of its own is to come, with the picture and sound.
+- **The threads are workers**, and the first one is, too, so that it may wait. So the game's threads stay as they are, and nothing of the
+  start or the end had to be cut into steps. A browser only gives a page memory that threads share if the server sends two headers
+  (COOP and COEP). Not every server can, GitHub Pages for one: `headers.ts`, a service worker, adds them in the browser.
+- **The files** are copied once from the player's folder into the browser's own storage (OPFS), as `TerranDomain/game`; `TerranDomain/own` has
+  the settings and saved games. Each call of that storage goes to another thread and back, so `Files.cpp` keeps the lists
+  of the game's folders and reads its files by 64 KB, and `Registry.cpp` writes the settings when none changed for a moment.
+- **The picture** is OpenGL ES 3's calls, written to a list by the game's thread and done by the page's (`port/picture/WebGL.h`), one picture
+  each time the browser asks for one.
+- **SDL needs `SDL_PTHREADS`**, which it leaves off for browsers. Without it its locks do nothing, and about every second start lost
+  the mouse and the keyboard.
+- **The page** is `port/web/`, in TypeScript like all scripts (CLAUDE.md): `page.ts` (the menu, the copy), `headers.ts`, and `library.ts` for what C++ asks of it.
+- **Its test** is `node tools/webplay.mts SCRIPT OUT`: Chromium without a window plays a script of clicks and keys on the page and takes
+  pictures. The server gives no headers and has the page in a subfolder, as GitHub Pages. Seen that way (December 2026): the menus, the
+  films, a random map at 60 pictures a second, sound, a game saved, loaded after a new start of the browser, and "Exit Game".
+- **GitHub Pages**: `.github/workflows/pages.yml` builds the page and puts it there, only when it's started by hand. It hasn't run yet.
+- Not tried yet: Firefox and Safari.
 
 A test that is to run natively, too:
 
@@ -364,8 +380,8 @@ Each step ends with something that runs and is compared. No step needs the next 
 6. *(done)* **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
    the lists of docs/GAMECODE.md*: every menu, the editors, a scenario and the end of a game, by scripts in the sanitized
    build. Not tried: a film in a scenario, because the game has none, and a game with others, which needs a transport.
-7. **Windows** *(done, but for a try on a real one)*, **then the browser.** Windows is the same code with another compiler and is worth building from step 2 on. *Test:
-   the recordings on both, compared with each other.* The browser needs step 4 without threads that wait for each other.
+7. **Windows** *(done, but for a try on a real one)*, **then the browser** *(done, in Chromium)*. Windows is the same code with another compiler and is worth building from step 2 on. *Test:
+   the recordings on both, compared with each other.* The browser has threads, too, as workers.
 8. **The bugs** (docs/BUGS.md), after the tag that says "as the original", each with a switch (below).
 
 From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
@@ -421,5 +437,5 @@ On 2026-12-28, all as recommended.
 | Text | UTF-8 inside, the game's files read as the code page that the language of the installation has | `mbs` functions go by the system's locale, which is another on every machine. It touches the interface and names, not the simulation |
 | Films | FFmpeg's libraries, optional | they read Bink; the game can be played without the introduction |
 | Music | a player and synthesizer of our own | nothing free plays segments, and recordings couldn't follow the mood. The instruments are the game's, but for General MIDI's ([RUNNING.md](RUNNING.md), "The port") |
-| Threads | physics and drawing called in turn from one thread, first physics | ([GAMECODE.md](GAMECODE.md), "What a port has to do about it") the browser asks for it, and as far as the recordings show, nothing in the simulation depends on the threads |
+| Threads | the original's, in browsers as workers (2026-12-31; before: physics and drawing in turn on one thread) | they work as they are on all three platforms, on GitHub Pages too, and nothing has to be rewritten |
 | `src/` or a copy | the same `src/` for VC6 and the port, with `#ifdef PORT` where they part | what matches stays what is ported. Files that go as a whole (`src/dx7`, `src/tcp`, `src/mss`, `IS*`, `SECD`, `SEConductor`) are left out of the build, not changed |

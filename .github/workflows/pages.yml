@@ -1,0 +1,33 @@
+# The game's page (docs/PORT.md, "For browsers") on GitHub Pages. Only started by hand: Actions, "pages", "Run workflow".
+# The repository's settings have to name GitHub Actions as the source of its Pages. Nothing of the game is on the page:
+# the player chooses their own copy.
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: The page, by flake.nix's Emscripten
+        run: TD_JOBS=4 python3 -I tools/port.py build --web terrandomain
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/port/web/site
+      - id: deployment
+        uses: actions/deploy-pages@v5

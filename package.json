@@ -1,0 +1,12 @@
+{
+  "name": "terrandomain-web",
+  "private": true,
+  "description": "The TypeScript compiler for the port's page (port/web) and for the tools that Node runs (tools/*.mts): docs/PORT.md, \"For browsers\"",
+  "scripts": {
+    "typecheck": "tsc -p port/web --noEmit && tsc -p port/web/tsconfig.worker.json --noEmit && tsc -p port/web/tsconfig.library.json --noEmit && tsc -p tools"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^7.1.2"
+  }
+}

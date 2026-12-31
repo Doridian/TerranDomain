@@ -90,6 +90,10 @@ Drafts worth keeping go in `scratch/<topic>/` of the main checkout.
 - **Port-safe from the start.** No addresses in the C++. On-disk layouts
   are read through explicit fixed-width readers, never by copying bytes
   into structs that hold pointers. Port-only code is `#ifdef PORT`.
+- **TypeScript, never JavaScript**, for the page (`port/web/`) and tools that
+  Node runs (`tools/*.mts`): strict, checked by `make typecheck`. No scripts
+  in C++ (`EM_ASM`, `EM_JS`) or in HTML; what C++ asks of the page is in
+  `port/web/library.ts`. `tools/guard.py` refuses the rest.
 - **Libraries aren't decompiled**: libjpeg, libpng, zlib, PKWARE's DCL,
   the CRT and Dinkumware's library, Miles, Bink, the WON API. The port
   uses their sources or modern replacements.

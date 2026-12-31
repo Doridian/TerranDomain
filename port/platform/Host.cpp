@@ -7,7 +7,7 @@
 #include <sys/stat.h>
 
 #ifdef __EMSCRIPTEN__
-#include <emscripten.h>
+extern "C" void HostEndProgram(int code);           // port/web/library.ts
 #endif
 #ifdef _WIN32
 #include <io.h>
@@ -147,8 +147,7 @@ void HostExit(int code)
 {
     fflush(NULL);
 #ifdef __EMSCRIPTEN__
-    // the C library's only ends its own worker
-    MAIN_THREAD_EM_ASM({ if (typeof process == 'object') process.exit($0); }, code);
+    HostEndProgram(code);
 #endif
     _Exit(code);
 }

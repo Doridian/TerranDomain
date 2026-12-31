@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import re
 import shutil
 import sys
@@ -135,6 +136,10 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--lines", type=int, default=12)
     args = parser.parse_args()
+    # one at a time: another platform's would use the same folders of the original and its saved games
+    SAVES.mkdir(parents=True, exist_ok=True)
+    turn = open(SAVES / "lock", "w")
+    fcntl.flock(turn, fcntl.LOCK_EX)
     pool, bad = replay.Pool(args.jobs), 0
     instances = list(pool.free)
     recordings = replay.recordings(args.recordings)

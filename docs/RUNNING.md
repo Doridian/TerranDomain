@@ -93,6 +93,19 @@ For Windows: `make port WINDOWS=1` ([PORT.md](PORT.md), "For Windows"). `build/p
 DLLs. Put them into a folder of their own and start it with `--game`, or in the game's folder without. Its own folder is
 `%LOCALAPPDATA%\TerranDomain\game`.
 
+### In a browser
+
+`make port WEB=1` ([PORT.md](PORT.md), "For browsers"), then any web server on this machine for `build/port/web/site/`:
+
+```
+python3 -m http.server -d build/port/web/site 8000 --bind 127.0.0.1    # and open http://127.0.0.1:8000/
+```
+
+The page asks for the game's folder and copies its files, about 400 MB, into the browser's storage. Nothing is sent
+anywhere. Settings and saved games are kept there, too, for this address only: another port or name is another page to the browser. Its
+button for removing the game's files leaves the saved games. From another machine it has to be https. A switch
+goes into the address: `?argument=--no-films`.
+
 `settings.txt` in the own folder has what the original keeps in the registry.
 
 **The music** needs one more file to be complete. A few of its channels (drums, a harp, a choir) are for General MIDI's

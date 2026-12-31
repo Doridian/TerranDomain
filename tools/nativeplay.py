@@ -25,7 +25,8 @@ import replay  # noqa: E402
 import triggers  # noqa: E402
 
 ROOT = replay.ROOT
-OUT = ROOT / "build" / "replay" / "native"
+# a folder for each platform, so that they can be tried at the same time
+OUT = ROOT / "build" / "replay" / ("web" if os.environ.get("TD_WEB_BUILD") else "windows" if os.environ.get("TD_WINDOWS") else "native")
 SAVED = "data/Saved Games"            # as the game spells it
 KEY = "HKEY_CURRENT_USER\\Software\\SSSI\\Empire Earth"
 # as tools/run.py sets them for the original

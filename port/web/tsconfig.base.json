@@ -1,0 +1,15 @@
+{
+  // Plain scripts, no modules: no import or export in them. tools/port.py compiles them into build/port/web-js/
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "esnext",
+    "types": [],
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": "../../build/port/web-js"
+  }
+}

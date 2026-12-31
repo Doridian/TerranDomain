@@ -89,12 +89,47 @@ static Place Parse(const char *path)
     }
 }
 
+// What a directory of a layer that's only read has, by the names without case; of several, the first by name. Kept, as
+// it doesn't change, and asking is slow in a browser.
+struct NameBefore {
+    bool operator()(const std::string &a, const std::string &b) const { return IsNameBefore(a, b); }
+};
+typedef std::map<std::string, std::set<std::string>, NameBefore> Listing;
+
+static std::string NameIn(const fs::path &directory, const std::string &name)
+{
+    static std::mutex &sAccess = *new std::mutex;
+    static std::map<std::string, Listing> &sListings = *new std::map<std::string, Listing>;
+    std::lock_guard<std::mutex> lock(sAccess);
+    std::map<std::string, Listing>::iterator kept = sListings.find(directory.string());
+    if (kept == sListings.end()) {
+        std::error_code error;
+        Listing listing;
+        for (fs::directory_iterator at(directory, error), end; !error && at != end; at.increment(error))
+            listing[at->path().filename().string()].insert(at->path().filename().string());
+        kept = sListings.emplace(directory.string(), std::move(listing)).first;
+    }
+    if (kept->second.empty()) {         // or can't be listed: under Node, a folder that is a link
+        std::error_code error;
+        return fs::exists(directory / name, error) ? name : std::string();
+    }
+    Listing::iterator found = kept->second.find(name);
+    return found == kept->second.end() ? std::string() : found->second.count(name) ? name : *found->second.begin();
+}
+
 // The real path of the first names, as far as they are there: how many.
 static size_t Follow(const Layer &layer, const std::vector<std::string> &names, fs::path &found)
 {
     std::error_code error;
     found = layer.mDirectory;
     for (size_t i = 0; i < names.size(); i++) {
+        if (!layer.mIsWritable) {
+            std::string same = NameIn(found, names[i]);
+            if (same.empty())
+                return i;
+            found /= same;
+            continue;
+        }
         fs::path next = found / names[i];
         if (!fs::exists(next, error)) {
             // another case: the first by name, if there are several
@@ -321,15 +356,76 @@ FILE *td_fopen(const char *path, const char *mode)
 
 class FileHandle : public PlatformHandle {
 public:
-    FileHandle(int file) : mFile(file) {}
+    // isSteady: nobody writes it, so that it can be read by blocks. The archives are asked for four bytes at a time
+    FileHandle(int file, bool isSteady) : mFile(file), mIsSteady(isSteady), mPlace(0), mBlockAt(0) {}
     virtual ~FileHandle() { HostClose(mFile); }
 
+    long Read(void *data, size_t size)
+    {
+        if (!mIsSteady)
+            return HostRead(mFile, data, size);
+        std::lock_guard<std::mutex> lock(mAccess);
+        if (mPlace < mBlockAt || mPlace >= mBlockAt + (long long)mBlock.size()) {
+            bool isLarge = size >= kBlock;
+            mBlockAt = isLarge ? mPlace : mPlace / (long long)kBlock * kBlock;
+            if (HostSeek(mFile, mBlockAt, SEEK_SET) < 0)
+                return -1;
+            if (isLarge) {
+                mBlock.clear();
+                long count = HostRead(mFile, data, size);
+                mPlace += count > 0 ? count : 0;
+                return count;
+            }
+            mBlock.resize(kBlock);
+            long count = HostRead(mFile, mBlock.data(), kBlock);
+            mBlock.resize(count > 0 ? count : 0);
+            if (count < 0)
+                return -1;
+            if (mPlace >= mBlockAt + count)
+                return 0;
+        }
+        size = min(size, (size_t)(mBlockAt + mBlock.size() - mPlace));
+        memcpy(data, &mBlock[(size_t)(mPlace - mBlockAt)], size);
+        mPlace += size;
+        return (long)size;
+    }
+
+    long long Seek(long long by, int from)
+    {
+        if (!mIsSteady)
+            return HostSeek(mFile, by, from);
+        std::lock_guard<std::mutex> lock(mAccess);
+        if (from == SEEK_END) {
+            HostFileInfo about;
+            if (!HostGetInfo(mFile, about))
+                return -1;
+            by += about.mSize;
+        } else if (from == SEEK_CUR)
+            by += mPlace;
+        if (by < 0) {
+            errno = EINVAL;
+            return -1;
+        }
+        return mPlace = by;
+    }
+
     int mFile;
+
+private:
+    enum { kBlock = 1 << 16 };
+
+    bool mIsSteady;
+    std::mutex mAccess;
+    long long mPlace;
+    long long mBlockAt;
+    std::vector<char> mBlock;
 };
+
+static FileHandle *HandleOf(HANDLE handle) { return dynamic_cast<FileHandle *>((PlatformHandle *)handle); }
 
 static int FileOf(HANDLE handle)
 {
-    FileHandle *file = dynamic_cast<FileHandle *>((PlatformHandle *)handle);
+    FileHandle *file = HandleOf(handle);
     return file != NULL ? file->mFile : -1;
 }
 
@@ -338,6 +434,7 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
     Place place = Parse(path);
     fs::path found;
     std::error_code error;
+    bool isWritable = true;
     int flags = (access & GENERIC_WRITE ? kHostWrite : 0) | (access & GENERIC_READ ? kHostRead : 0);
     if (how == CREATE_NEW) {
         if (Find(place, found)) {
@@ -349,7 +446,7 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
             return INVALID_HANDLE_VALUE;
         }
         flags |= kHostCreate;
-    } else if (!Find(place, found)) {
+    } else if (!Find(place, found, &isWritable)) {
         FailNotThere(place);
         return INVALID_HANDLE_VALUE;
     } else if (fs::is_directory(found, error) || (access & GENERIC_WRITE && !FindToChange(place, found))) {
@@ -361,14 +458,17 @@ HANDLE CreateFile(LPCSTR path, DWORD access, DWORD, void *, DWORD how, DWORD, HA
         Fail(ErrorOf(errno));
         return INVALID_HANDLE_VALUE;
     }
-    return (PlatformHandle *)new FileHandle(file);
+    return (PlatformHandle *)new FileHandle(file, !isWritable && !(access & GENERIC_WRITE));
 }
 
 BOOL ReadFile(HANDLE handle, void *data, DWORD size, DWORD *done, OVERLAPPED *)
 {
+    FileHandle *file = HandleOf(handle);
     *done = 0;
+    if (file == NULL)
+        return Fail(kErrorInvalidHandle);
     while (*done < size) {
-        long count = HostRead(FileOf(handle), (char *)data + *done, size - *done);
+        long count = file->Read((char *)data + *done, size - *done);
         if (count < 0)
             return Fail(ErrorOf(errno));
         if (count == 0)
@@ -392,7 +492,12 @@ BOOL WriteFile(HANDLE handle, const void *data, DWORD size, DWORD *done, OVERLAP
 
 DWORD SetFilePointer(HANDLE handle, LONG by, LONG *, DWORD from)
 {
-    long long at = HostSeek(FileOf(handle), by, from == FILE_BEGIN ? SEEK_SET : from == FILE_CURRENT ? SEEK_CUR : SEEK_END);
+    FileHandle *file = HandleOf(handle);
+    if (file == NULL) {
+        Fail(kErrorInvalidHandle);
+        return 0xffffffff;
+    }
+    long long at = file->Seek(by, from == FILE_BEGIN ? SEEK_SET : from == FILE_CURRENT ? SEEK_CUR : SEEK_END);
     if (at < 0) {
         Fail(errno == EINVAL ? 131 : ErrorOf(errno));       // before the beginning
         return 0xffffffff;

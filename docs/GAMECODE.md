@@ -1255,7 +1255,8 @@ steps of 100 ms. The mood rises at once and falls only after 5 seconds.
   pause of the graphics, stop of the physics, preloading.
 - **The loading window** needs no thread: SDL wants windows and events on the main thread. The
   start draws one frame of it between two parts.
-- **In a browser** the main thread may not block: no wait without a limit, no loop with
+- **In a browser** the threads can stay, as workers, and so they do (PORT.md, "For browsers"). Without
+  them, the main thread may not block: no wait without a limit, no loop with
   `Sleep`, no film that plays to its end in one call. So the start becomes a list of steps,
   one for each part, of which every turn of the browser does some; the end of a
   game and of the program likewise, as "asked to stop", "has stopped", "gone". The films are a

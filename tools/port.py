@@ -71,15 +71,19 @@ def build(sanitize: bool, targets: list[str], threads: bool = False, other: str 
     more = {"windows": ["-DCMAKE_SYSTEM_NAME=Windows"]}.get(other, [])
     if other == "web":
         env = web_environment(env)
+        compile_scripts(env)
         tools = Path(env["EM_CACHE_OF"]).parent
         more = [f"-DCMAKE_TOOLCHAIN_FILE={tools}/cmake/Modules/Platform/Emscripten.cmake", f"-DCMAKE_FIND_ROOT_PATH={env['TD_WEB']}"]
-    if not (at / "build.ninja").exists():
-        done = subprocess.run(["cmake", "-S", str(ROOT / "port"), "-B", str(at), "-G", "Ninja", f"-DCMAKE_CXX_COMPILER={'em++' if other == 'web' else compiler + '++'}",
+    # CMake keeps where it found the libraries, so others than last time start it afresh
+    libraries, known = "\n".join(f"{k}={v}" for k, v in sorted(env.items()) if k.startswith("PKG_CONFIG_PATH")), at / "libraries.txt"
+    if not (at / "build.ninja").exists() or not known.exists() or known.read_text() != libraries:
+        done = subprocess.run(["cmake", "--fresh", "-S", str(ROOT / "port"), "-B", str(at), "-G", "Ninja", f"-DCMAKE_CXX_COMPILER={'em++' if other == 'web' else compiler + '++'}",
                                f"-DCMAKE_C_COMPILER={compiler}", *more,
                                f"-DTD_SANITIZE={'thread' if threads else 'address,undefined' if sanitize else ''}"], env=env,
                               capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"port: cmake:\n{done.stdout}{done.stderr}")
+        known.write_text(libraries)
     done = subprocess.run(["nice", "-n", "10", "ninja", "-C", str(at), "-j", os.environ.get("TD_JOBS", "6"), "-k", "0", *targets],
                           env=env, capture_output=True, text=True)
     if done.returncode:
@@ -89,13 +93,24 @@ def build(sanitize: bool, targets: list[str], threads: bool = False, other: str 
     print(f"port: built in {at.relative_to(ROOT)}: {[line for line in done.stdout.splitlines() if line.startswith(('[', 'ninja:'))][-1]}")
 
 
+def compile_scripts(env: dict[str, str]) -> None:
+    """port/web's TypeScript, into build/port/web-js/, by the compiler that package-lock.json names."""
+    tsc = ROOT / "node_modules" / ".bin" / "tsc"
+    if not tsc.exists():
+        subprocess.run(["npm", "ci", "--ignore-scripts"], cwd=ROOT, env=env, capture_output=True, check=True)
+    for config in ("tsconfig.json", "tsconfig.worker.json", "tsconfig.library.json"):
+        done = subprocess.run([str(tsc), "-p", str(ROOT / "port" / "web" / config)], env=env, capture_output=True, text=True)
+        if done.returncode:
+            raise SystemExit(f"port: {done.stdout}{done.stderr}")
+
+
 def web_environment(env: dict[str, str]) -> dict[str, str]:
     """With a copy of Emscripten's cache that it may write into: it builds its C library as it needs it."""
     cache = BUILD / f"emscripten-{Path(env['EM_CACHE_OF']).parents[2].name[:12]}"
     if not cache.exists():
         subprocess.run(["cp", "-r", "--no-preserve=mode", env["EM_CACHE_OF"], str(cache)], check=True)
     libraries = [f"{at}/lib/pkgconfig" for at in env["TD_WEB"].split(";")]
-    return {**env, "EM_CACHE": str(cache), "PKG_CONFIG_LIBDIR": ":".join(libraries), "PKG_CONFIG_PATH": ""}
+    return {**env, "EM_CACHE": str(cache), "PKG_CONFIG_PATH": ":".join(libraries)}
 
 
 def copy_libraries(at: Path, env: dict[str, str]) -> None:

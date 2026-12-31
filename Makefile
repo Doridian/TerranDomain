@@ -241,6 +241,8 @@ netgame: hook
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck: audit-check
 	.env/bin/ty check
+	@test -d node_modules || npm ci --ignore-scripts --no-audit --no-fund
+	npm run --silent typecheck
 
 # tools/audit.py, on objects made for it
 audit-check:

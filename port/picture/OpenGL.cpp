@@ -12,6 +12,9 @@
 #include <vector>
 
 #include "OpenGL.h"
+#ifdef __EMSCRIPTEN__
+#include "WebGL.h"
+#endif
 
 #include "../platform/PixelFormats.h"
 #include "../render/Device.h"
@@ -174,6 +177,7 @@ private:
         bool mIsKeyed = false;
     };
 
+    void MakeCurrent(bool isMine);
     void Upload(RenderSurface *surface, Picture &picture, bool isKeyed);
     void UseTarget(RenderSurface *target);
     void UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom);
@@ -202,11 +206,19 @@ private:
 
 static const U32 kBufferSizes[2] = { 4 << 20, 1 << 20 };
 
+// Only one thread at a time has the context. In a browser it's always the page's (WebGL.h)
+void OpenGLDevice::MakeCurrent(bool isMine)
+{
+#ifndef __EMSCRIPTEN__
+    SDL_GL_MakeCurrent(mWindow, isMine ? mContext : NULL);
+#endif
+}
+
 void OpenGLDevice::Enter()
 {
     mAccess.lock();
     if (mDepth++ == 0)
-        SDL_GL_MakeCurrent(mWindow, mContext);
+        MakeCurrent(true);
     std::vector<RenderSurface *> forgotten;
     {
         std::lock_guard<std::mutex> lock(mForgottenAccess);
@@ -227,7 +239,7 @@ void OpenGLDevice::Enter()
 void OpenGLDevice::Leave()
 {
     if (--mDepth == 0)
-        SDL_GL_MakeCurrent(mWindow, NULL);
+        MakeCurrent(false);
     mAccess.unlock();
 }
 
@@ -560,8 +572,12 @@ void OpenGLDevice::Show(RenderSurface *surface, bool waitsForVSync)
     gl.Clear(GL_COLOR_BUFFER_BIT);
     gl.BlitFramebuffer(0, 0, surface->GetWidth(), surface->GetHeight(), left, height - top, right, height - bottom,
                        GL_COLOR_BUFFER_BIT, place.mWidth == surface->GetWidth() ? GL_NEAREST : GL_LINEAR);
+#ifdef __EMSCRIPTEN__
+    WebGLShow();
+#else
     SDL_GL_SetSwapInterval(waitsForVSync ? 1 : 0);
     SDL_GL_SwapWindow(mWindow);
+#endif
     gShown++;
 }
 
@@ -617,6 +633,14 @@ void OpenGLPrepare(bool isES)
 
 bool OpenGLStart(SDL_Window *window)
 {
+#ifdef __EMSCRIPTEN__
+    SDL_GLContext context = NULL;
+    if (!WebGLStart("#canvas")) {
+        fprintf(stderr, "OpenGL: this browser has no WebGL 2\n");
+        return false;
+    }
+#define LOAD(name) gl.name = WebGL<&gl##name>::Call;
+#else
     SDL_GLContext context = SDL_GL_CreateContext(window);
     if (context == NULL) {
         fprintf(stderr, "OpenGL: no OpenGL %s: %s\n", sIsES ? "ES 3.0" : "3.3", SDL_GetError());
@@ -628,6 +652,7 @@ bool OpenGLStart(SDL_Window *window)
         fprintf(stderr, "OpenGL: the driver has no gl" #name "\n"); \
         return false; \
     }
+#endif
     FUNCTIONS(LOAD)
 #undef LOAD
     OpenGLDevice *device = new OpenGLDevice(window, context);

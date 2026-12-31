@@ -20,7 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - name: The tools' venv from uv.lock, the tools' types
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tools' venv from uv.lock, the types of the tools and of the page
         run: |
           UV_PROJECT_ENVIRONMENT=.env uv sync --locked
           make typecheck

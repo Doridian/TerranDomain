@@ -95,7 +95,7 @@ with is in docs/PORT.md. Done, and the same as the original's: the engine withou
 tests of its functions), the random maps, and the simulation (all recorded games on every tick, and saved games field by
 field). The window, the renderer, the keyboard and the mouse are there, and the game can be played (docs/RUNNING.md, "The
 port"), with sound, music and films. It runs on Windows, too, as far as Wine
-shows. Next: the browser.
+shows, and on a page in Chromium. Next: the bugs.
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits
@@ -108,9 +108,8 @@ video, then the 64-bit build. Fixes for the original's bugs and limits
   exclusive mode). Keeping it inside, for scrolling at the edges, is at most
   an option for full screen.
 - **The browser** is a platform too, after Linux and Windows: the same C++ as
-  WebAssembly, with the player's own files. What that asks of the port from the
-  start: a renderer with a WebGL or WebGPU side, no thread that has to wait for
-  the main one, files read by an interface that can load them as they're needed.
+  WebAssembly, with the player's own files, on a page that GitHub Pages can
+  give out (docs/PORT.md, "For browsers").
 
 **The order**, decided on 2026-12-28: Linux first, then Windows, then the browser, which
 nothing that is built before may rule out. First a port that plays exactly as the

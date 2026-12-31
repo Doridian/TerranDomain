@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerranDomain</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; height: 100%; background: #14110d; color: #e8dcc0; font: 16px/1.5 system-ui, sans-serif; }
+#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; outline: none; }
+main { max-width: 36rem; margin: 0 auto; padding: 12vh 1.5rem 2rem; }
+h1 { font-size: 2rem; margin: 0 0 .5rem; color: #f3d48a; }
+button { font: inherit; padding: .6rem 1.4rem; margin: .5rem .5rem .5rem 0; border: 1px solid #a98a4a; border-radius: 4px;
+         background: #3a2d18; color: inherit; cursor: pointer; }
+button:hover, button:focus-visible { background: #57431f; }
+progress { width: 100%; accent-color: #d6a944; }
+#problem { color: #ffb09a; white-space: pre-wrap; }
+a { color: #d6a944; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main id="menu">
+<h1>TerranDomain</h1>
+<p>A port of Empire Earth. You need the game itself, as GOG's installer puts it on a computer.</p>
+<p id="state">One moment …</p>
+<p id="problem" role="alert"></p>
+<progress id="progress" max="1" value="0" hidden></progress>
+<section id="choose" hidden>
+<p>Choose the game's folder, the one with <code>Language.dll</code>. Its files are copied into this browser's storage on your
+computer, about 400 MB. Nothing is sent anywhere.</p>
+<button id="folder">Choose the game's folder</button>
+<input id="files" type="file" webkitdirectory multiple hidden>
+</section>
+<section id="ready" hidden>
+<button id="play">Play</button>
+<button id="remove">Remove the game's files</button>
+</section>
+<p><small>TerranDomain is free software under the <a href="LICENSE.txt">GNU AGPL</a>, made with
+<a href="licenses.txt">other free software</a>. <a href="https://github.com/Doridian/TerranDomain">Its source</a>.</small></p>
+</main>
+<canvas id="canvas" tabindex="-1"></canvas>
+<script src="page.js"></script>
+</body>
+</html>

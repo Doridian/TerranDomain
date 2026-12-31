@@ -18,9 +18,11 @@
 #include <time.h>
 #include <algorithm>
 #include <deque>
+#include <fstream>
 #include <list>
 #include <map>
 #include <new>
+#include <random>
 #include <set>
 #include <string>
 #include <typeinfo>

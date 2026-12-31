@@ -1,9 +1,11 @@
 // Windows' registry as a text file: a line for each value, "KEY\tNAME\tnumber\t5" or "...\ttext\t...".
 // Without a file (PlatformOpenRegistry) it's in memory only.
 // first: they aren't meant for windows.h's min and max
+#include <chrono>
 #include <filesystem>
 #include <map>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include "Platform.h"
@@ -66,9 +68,14 @@ static DWORD NumberOf(const std::string &data)
     return number;
 }
 
+static bool gIsBehind;
+static void Write();
+
 void PlatformOpenRegistry(const std::string &path)
 {
     std::lock_guard<std::mutex> lock(TheLock());
+    if (gIsBehind && !TheFile().empty())
+        Write();
     TheFile() = path;
     AllKeys().clear();
     FILE *file = (fopen)(path.c_str(), "rb");
@@ -104,11 +111,14 @@ void PlatformOpenRegistry(const std::string &path)
     fclose(file);
 }
 
-// written beside the old one, which it then replaces
-static void Save()
+// gIsBehind: whether the file is behind. The game sets a hundred values one after the other, so it's written when there was none
+// for a moment, and at the end.
+static unsigned int gChanges;
+
+// written beside the old one, which it then replaces. With the lock
+static void Write()
 {
-    if (TheFile().empty())
-        return;
+    gIsBehind = false;
     std::string part = TheFile() + ".new";
     FILE *file = (fopen)(part.c_str(), "wb");
     if (file == NULL)
@@ -127,6 +137,34 @@ static void Save()
     std::error_code error;
     if (fclose(file) == 0 && isWritten)
         std::filesystem::rename(part, TheFile(), error);         // the C library's doesn't replace a file on Windows
+}
+
+static void Save()
+{
+    static bool sHasThread = false;
+    if (TheFile().empty())
+        return;
+    gIsBehind = true;
+    gChanges++;
+    if (sHasThread)
+        return;
+    sHasThread = true;
+    std::thread([]() {
+        for (unsigned int seen = 0;;) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+            std::lock_guard<std::mutex> lock(TheLock());
+            if (gIsBehind && gChanges == seen)
+                Write();
+            seen = gChanges;
+        }
+    }).detach();
+}
+
+void PlatformSaveRegistry()
+{
+    std::lock_guard<std::mutex> lock(TheLock());
+    if (gIsBehind && !TheFile().empty())
+        Write();
 }
 
 struct HKEY__ { std::string mPath; };

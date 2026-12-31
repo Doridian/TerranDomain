@@ -30,17 +30,16 @@
         configurePlatforms = [ ];
         configureFlags = [
           "--enable-cross-compile" "--arch=x86_64" "--target-os=mingw32" "--cross-prefix=x86_64-w64-mingw32-"
-          "--pkg-config=pkg-config" "--host-cc=cc" "--enable-shared" "--disable-static" "--disable-programs" "--disable-doc"
-          "--disable-everything" "--disable-autodetect" "--disable-avdevice" "--disable-avfilter" "--disable-network"
-          "--enable-demuxer=bink" "--enable-decoder=bink,binkaudio_dct,binkaudio_rdft" "--enable-protocol=file"
-        ];
+          "--pkg-config=pkg-config" "--host-cc=cc" "--enable-shared" "--disable-static"
+        ] ++ onlyBink;
         enableParallelBuilding = true;
       };
-      # A library for the browser, by its cmake files, with the threads and exceptions of port/CMakeLists.txt
-      web = package: flags: pkgs.stdenvNoCC.mkDerivation {
+      # A library for the browser, with the threads and exceptions of port/CMakeLists.txt
+      webFlags = "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm";
+      webBuilt = package: build: pkgs.stdenvNoCC.mkDerivation {
         pname = "${package.pname}-web";
         inherit (package) version src;
-        nativeBuildInputs = [ pkgs.cmake pkgs.emscripten pkgs.ninja pkgs.pkg-config ];
+        nativeBuildInputs = [ pkgs.cmake pkgs.emscripten pkgs.ninja pkgs.perl pkgs.pkg-config pkgs.stdenv.cc ];
         dontConfigure = true;
         dontStrip = true;
         dontFixup = true;
@@ -48,12 +47,51 @@
           export HOME=$TMPDIR EM_CACHE=$TMPDIR/cache
           cp -r ${pkgs.emscripten}/share/emscripten/cache $EM_CACHE
           chmod -R u+w $EM_CACHE
-          emcmake cmake -S . -B web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$out -DCMAKE_INSTALL_LIBDIR=lib \
-            -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_FLAGS="-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm" ${flags}
-          ninja -C web -j $NIX_BUILD_CORES
+          ${build}
         '';
-        installPhase = "ninja -C web install";
+        dontInstall = true;
       };
+      # by its cmake files, which are in a folder of it
+      web = package: folder: flags: webBuilt package ''
+        emcmake cmake -S ${folder} -B web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$out -DCMAKE_INSTALL_LIBDIR=lib \
+          -DBUILD_SHARED_LIBS=OFF -DCMAKE_C_FLAGS="${webFlags}" ${flags}
+        ninja -C web -j $NIX_BUILD_CORES install
+      '';
+      # what the films need of FFmpeg, and no more
+      onlyBink = [
+        "--disable-programs" "--disable-doc" "--disable-everything" "--disable-autodetect" "--disable-avdevice"
+        "--disable-avfilter" "--disable-network" "--enable-demuxer=bink"
+        "--enable-decoder=bink,binkaudio_dct,binkaudio_rdft" "--enable-protocol=file"
+      ];
+      webFonts = pkgs.runCommand "web-fonts" { } ''
+        mkdir $out
+        cp ${pkgs.liberation_ttf}/share/fonts/truetype/Liberation{Sans,Serif}-*.ttf $out
+        cp ${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans{,Condensed}{,-Bold,-Oblique,-BoldOblique}.ttf $out
+      '';
+      # The licenses of all that is within the page's program, in one file to go beside it
+      webLicenses = pkgs.runCommand "web-licenses" { } (''
+        add() { for file in "''${@:2}"; do printf '\n\n======== %s: %s\n\n' "$1" "$(basename "$file")"; cat "$file"; done >> $out; }
+        echo "TerranDomain is made with these. Its own license is the GNU AGPL, version 3 or later." > $out
+      '' + pkgs.lib.concatMapStrings ({ package, files }: ''
+        mkdir ${package.pname}
+        (cd ${package.pname}; unpackFile ${package.src})
+        chmod -R u+w ${package.pname}
+        add "${package.pname} ${package.version}" ${pkgs.lib.concatMapStringsSep " " (file: "${package.pname}/*/${file}") files}
+        rm -r ${package.pname}
+      '') [
+        { package = pkgs.sdl3; files = [ "LICENSE.txt" ]; }
+        { package = pkgs.freetype; files = [ "LICENSE.TXT" "docs/FTL.TXT" ]; }
+        { package = pkgs.libjpeg_turbo; files = [ "LICENSE.md" "README.ijg" ]; }
+        { package = pkgs.mpg123; files = [ "COPYING" ]; }
+        { package = pkgs.ffmpeg-headless; files = [ "LICENSE.md" "COPYING.LGPLv2.1" ]; }
+        { package = pkgs.dejavu_fonts.full-ttf; files = [ "LICENSE" ]; }
+        { package = pkgs.liberation_ttf; files = [ "LICENSE" ]; }
+      ] + ''
+        cd ${pkgs.emscripten}/share/emscripten
+        add "Emscripten" LICENSE
+        add "Emscripten's C library, musl" system/lib/libc/musl/COPYRIGHT
+        add "Emscripten's C++ library and runtime, LLVM's" system/lib/libcxx/LICENSE.TXT
+      '');
     in
     {
       devShells.x86_64-linux.default = (pkgs.mkShell.override { stdenv = llvm.stdenv; }) {
@@ -80,9 +118,20 @@
       devShells.x86_64-linux.web = pkgs.mkShellNoCC {
         packages = [ pkgs.cmake pkgs.emscripten pkgs.ninja pkgs.nodejs pkgs.pkg-config ];
         TD_WEB = pkgs.lib.concatStringsSep ";" [
-          (web pkgs.freetype "-DFT_DISABLE_BZIP2=ON -DFT_DISABLE_BROTLI=ON -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_ZLIB=ON")
-          (web pkgs.libjpeg_turbo "-DENABLE_SHARED=OFF -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF")
+          (web pkgs.freetype "." "-DFT_DISABLE_BZIP2=ON -DFT_DISABLE_BROTLI=ON -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_ZLIB=ON")
+          (web pkgs.libjpeg_turbo "." "-DENABLE_SHARED=OFF -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF")
+          (web pkgs.mpg123 "ports/cmake" "-DBUILD_PROGRAMS=OFF -DBUILD_LIBOUT123=OFF")
+          # without SDL_PTHREADS its locks do nothing, and events from the page's thread are lost
+          (web pkgs.sdl3 "." "-DSDL_PTHREADS=ON -DSDL_SHARED=OFF -DSDL_STATIC=ON -DSDL_TESTS=OFF")
+          (webBuilt pkgs.ffmpeg-headless ''
+            emconfigure ./configure --prefix=$out --cc=emcc --cxx=em++ --ar=emar --ranlib=emranlib --nm=emnm --host-cc=cc \
+              --enable-cross-compile --target-os=none --arch=x86_32 --disable-asm --disable-x86asm --disable-stripping \
+              --enable-pthreads --extra-cflags="${webFlags}" --extra-ldflags="${webFlags}" ${pkgs.lib.concatStringsSep " " onlyBink}
+            emmake make -j $NIX_BUILD_CORES install
+          '')
         ];
+        TD_WEB_FONTS = webFonts;
+        TD_WEB_LICENSES = webLicenses;
         EM_CACHE_OF = "${pkgs.emscripten}/share/emscripten/cache";
       };
     };

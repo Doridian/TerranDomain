@@ -1,0 +1,6 @@
+{
+  // the service worker, which has other globals than a page
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022", "WebWorker"] },
+  "files": ["headers.ts"]
+}

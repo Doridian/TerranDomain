@@ -4,6 +4,9 @@
 // --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
 #ifdef TD_HAS_PICTURE
+#ifdef __EMSCRIPTEN__
+#include <emscripten/wasmfs.h>
+#endif
 #include <filesystem>
 #include <fstream>
 #include <string>
@@ -46,7 +49,12 @@ int main(int count, char **arguments)
 {
     std::error_code error;
     std::string game = Variable("TD_GAME", std::filesystem::current_path(error).string());
-#ifdef _WIN32
+#ifdef __EMSCRIPTEN__
+    // what the page has put into the browser's storage (port/web/page.js)
+    wasmfs_create_directory("/player", 0777, wasmfs_create_opfs_backend());
+    game = "/player/TerranDomain/game";
+    std::string own = "/player/TerranDomain/own";
+#elif defined(_WIN32)
     std::string own = Variable("LOCALAPPDATA", ".") + "/TerranDomain/game";
 #else
     std::string own = Variable("XDG_DATA_HOME", Variable("HOME", ".") + "/.local/share") + "/terrandomain/game";
@@ -100,7 +108,7 @@ int main(int count, char **arguments)
     SilentRegisterNetwork();
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);
-    fflush(stdout);
+    PlatformSaveRegistry();
     HostExit(0);               // some of the game's threads don't end
 }
 #else

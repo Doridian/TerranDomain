@@ -1,0 +1,6 @@
+{
+  // the page's script
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable", "DOM.AsyncIterable"] },
+  "files": ["emscripten.d.ts", "page.ts"]
+}

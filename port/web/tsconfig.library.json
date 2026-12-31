@@ -1,0 +1,6 @@
+{
+  // what the C++ calls: a library of Emscripten's (--js-library)
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM"] },
+  "files": ["emscripten.d.ts", "library.ts"]
+}

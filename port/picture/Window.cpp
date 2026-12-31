@@ -1,5 +1,8 @@
 // first, as the game has macros that the standard headers trip over: min and max
 #include <SDL3/SDL.h>
+#ifdef __EMSCRIPTEN__
+#include <emscripten/threading.h>
+#endif
 
 #include <string>
 #include <thread>
@@ -138,6 +141,9 @@ static void Pump()
     SDL_Event event;
     if (!SDL_IsMainThread())
         return;
+#ifdef __EMSCRIPTEN__
+    emscripten_current_thread_process_queued_calls();        // SDL's own, from the page's thread
+#endif
     if (SDL_GetWindowRelativeMouseMode(gWindow) != InputIsPointerHeld())
         SDL_SetWindowRelativeMouseMode(gWindow, InputIsPointerHeld());
     while (SDL_PollEvent(&event))
@@ -146,7 +152,7 @@ static void Pump()
 
 bool WindowOpen(const WindowOptions &options)
 {
-#ifndef _WIN32                       // there it needs EGL
+#if !defined(_WIN32) && !defined(__EMSCRIPTEN__)     // there it needs EGL, or isn't
     if (!options.mIsShown)
         SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "offscreen");
 #endif
@@ -158,6 +164,9 @@ bool WindowOpen(const WindowOptions &options)
         return false;
     }
     SDL_WindowFlags flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
+#ifdef __EMSCRIPTEN__
+    flags = SDL_WINDOW_FILL_DOCUMENT | SDL_WINDOW_HIGH_PIXEL_DENSITY;        // the page's canvas; WebGL.h has the context
+#endif
     if (options.mIsFullScreen)
         flags |= SDL_WINDOW_FULLSCREEN;
     if (!options.mIsShown)

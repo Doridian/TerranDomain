@@ -42,9 +42,8 @@ if(EMSCRIPTEN)
     add_compile_options(-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
     add_link_options(-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -sPROXY_TO_PTHREAD -sEXIT_RUNTIME
                      -sALLOW_MEMORY_GROWTH -sMAXIMUM_MEMORY=4GB -sINITIAL_MEMORY=512MB -sSTACK_SIZE=8MB
-                     -sDEFAULT_PTHREAD_STACK_SIZE=8MB -Wno-pthreads-mem-growth)
-    # the tests' programs run by Node, on the computer's own files
-    add_link_options(-sENVIRONMENT=node,worker -sNODERAWFS)
+                     -sDEFAULT_PTHREAD_STACK_SIZE=8MB -Wno-pthreads-mem-growth
+                     "SHELL:--js-library ${CMAKE_CURRENT_BINARY_DIR}/../web-js/library.js")
 endif()
 
 set(root "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -116,7 +115,10 @@ foreach(source IN LISTS programs)
     get_filename_component(name "${source}" NAME_WE)
     add_executable(${name} "${source}")
     target_link_libraries(${name} PRIVATE render rmap)
-    if(WIN32)
+    if(EMSCRIPTEN AND NOT name STREQUAL terrandomain)
+        # by Node, on the computer's own files
+        target_link_options(${name} PRIVATE -sENVIRONMENT=node,worker -sNODERAWFS)
+    elseif(WIN32)
         target_sources(${name} PRIVATE programs/windows.rc)
     endif()
 endforeach()
@@ -124,13 +126,29 @@ target_link_libraries(play PRIVATE silent)
 target_link_libraries(terrandomain PRIVATE silent)
 set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)
-    target_link_libraries(play PRIVATE picture)
+    if(NOT EMSCRIPTEN)          # Node has nothing to draw with
+        target_link_libraries(play PRIVATE picture)
+    endif()
     target_link_libraries(terrandomain PRIVATE picture music)
     target_link_libraries(sounds PRIVATE sound)
     target_link_libraries(tunes PRIVATE music silent)
     if(FFMPEG_FOUND)
         target_link_libraries(terrandomain PRIVATE film)
     endif()
+endif()
+
+if(EMSCRIPTEN)
+    # the game on a page (web/), with the files in the browser's own storage and free fonts beside it
+    set_target_properties(terrandomain PROPERTIES RUNTIME_OUTPUT_DIRECTORY site
+                          LINK_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/../web-js/page.js;${CMAKE_CURRENT_BINARY_DIR}/../web-js/headers.js;${CMAKE_CURRENT_SOURCE_DIR}/web/index.html")
+    target_link_options(terrandomain PRIVATE -g0 -sENVIRONMENT=web,worker -sWASMFS -sFORCE_FILESYSTEM -sMODULARIZE
+                        -sEXPORT_NAME=startTerranDomain -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sPTHREAD_POOL_SIZE=12
+                        "--preload-file" "$ENV{TD_WEB_FONTS}@/usr/share/fonts")
+    add_custom_command(TARGET terrandomain POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
+                       "${CMAKE_CURRENT_BINARY_DIR}/../web-js/page.js" "${CMAKE_CURRENT_BINARY_DIR}/../web-js/headers.js"
+                       "${CMAKE_CURRENT_SOURCE_DIR}/web/index.html" "${CMAKE_CURRENT_BINARY_DIR}/site"
+                       COMMAND ${CMAKE_COMMAND} -E copy "$ENV{TD_WEB_LICENSES}" "${CMAKE_CURRENT_BINARY_DIR}/site/licenses.txt"
+                       COMMAND ${CMAKE_COMMAND} -E copy "${root}/LICENSE" "${CMAKE_CURRENT_BINARY_DIR}/site/LICENSE.txt")
 endif()
 
 # they put functions of their own in the place of ours in memory, by POSIX' calls
