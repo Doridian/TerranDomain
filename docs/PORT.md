@@ -97,7 +97,9 @@ Node: `porttest` and `portplay` take `WEB=1`. The game is a page, `build/port/we
 - **Its test** is `node tools/webplay.mts SCRIPT OUT`: Chromium without a window plays a script of clicks and keys on the page and takes
   pictures. The server gives no headers and has the page in a subfolder, as GitHub Pages. Seen that way (December 2026): the menus, the
   films, a random map at 60 pictures a second, sound, a game saved, loaded after a new start of the browser, and "Exit Game".
-- **GitHub Pages**: `.github/workflows/pages.yml` builds the page and puts it there, only when it's started by hand. It hasn't run yet.
+- **GitHub Pages**: https://doridian.github.io/TerranDomain/. `.github/workflows/pages.yml` builds the page and puts it there, for every push to
+  `main` that has passed CI, or started by hand. `node tools/webplay.mts SCRIPT OUT --at URL` plays the published one. Seen there on
+  2026-12-31, in Chromium: a random map at 60 pictures a second, sound, a saved game after a new start of the browser.
 - Not tried yet: Firefox and Safari.
 
 A test that is to run natively, too:

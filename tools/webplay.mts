@@ -1,11 +1,13 @@
 // Plays the page of the port (docs/PORT.md, "For browsers") in a hidden browser, as somebody would: by the mouse and the
 // keys, with the player's files chosen in the page. Its server sends plain files without any headers of its own, as
 // GitHub Pages does.
-//   node tools/webplay.mts SCRIPT OUT [--keep]
+//   node tools/webplay.mts SCRIPT OUT [--keep] [--at URL]
 // SCRIPT has lines as port/picture/Window.h's: menu (waits for the first frames), wait MS, move X Y, click X Y, key NAME, type TEXT, picture FILE, speed MS,
 // quit; sound MS, how loud it gets; and stacks, what
 // each thread does; in the pixels of a picture of 1024x768. The pictures and the page's words go to the folder OUT. --keep: the
 // browser's profile stays there, with the game's files in it, and is used again.
+// --at: the page at this address, such as the published one, and not the one built here. With ?argument=--no-films no film
+// takes the first clicks.
 // Needs chromium ($CHROMIUM or in the path).
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -18,8 +20,11 @@ const kSite = join(kRoot, "build/port/web/site");
 const kKinds: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".data": "application/octet-stream" };
 const [script, out] = process.argv.slice(2);
 if (script === undefined || out === undefined)
-    throw new Error("webplay.mts SCRIPT OUT [--keep]");
+    throw new Error("webplay.mts SCRIPT OUT [--keep] [--at URL]");
 const keeps = process.argv.includes("--keep");
+const elsewhere = process.argv.includes("--at") ? process.argv[process.argv.indexOf("--at") + 1] : undefined;
+if (process.argv.includes("--at") && elsewhere === undefined)
+    throw new Error("--at URL");
 const kKeptPort = 48317;
 const kFolder = "/TerranDomain/";         // not at the top, as on GitHub Pages
 const sleep = (time: number): Promise<void> => new Promise((done) => setTimeout(done, time));
@@ -119,7 +124,7 @@ try {
         throw new Error(`${what}: ${await ask("document.getElementById('state')?.textContent + ' ' + document.getElementById('problem')?.textContent")}`);
     };
     const shown = (id: string): string => `!document.getElementById("${id}").hidden`;
-    await send("Page.navigate", { url: `http://127.0.0.1:${port}${kFolder}${process.env.TD_QUERY ?? ""}` });
+    await send("Page.navigate", { url: elsewhere ?? `http://127.0.0.1:${port}${kFolder}${process.env.TD_QUERY ?? ""}` });
     await until(`crossOriginIsolated && (${shown("choose")} || ${shown("ready")})`, "the page has no threads or no menu");
     if (await ask(shown("choose"))) {
         const { root } = await send("DOM.getDocument");

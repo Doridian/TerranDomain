@@ -41,3 +41,13 @@ jobs:
         run: |
           make port PY=python3
           python3 -I tools/nativetest.py
+
+  # main's page, once everything above has passed
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [selftest, typecheck, port]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

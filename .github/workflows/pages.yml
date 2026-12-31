@@ -1,9 +1,11 @@
-# The game's page (docs/PORT.md, "For browsers") on GitHub Pages. Only started by hand: Actions, "pages", "Run workflow".
+# The game's page (docs/PORT.md, "For browsers") on GitHub Pages. ci.yml calls it for every push to main that has
+# passed; it can be started by hand, too: Actions, "pages", "Run workflow".
 # The repository's settings have to name GitHub Actions as the source of its Pages. Nothing of the game is on the page:
 # the player chooses their own copy.
 name: pages
 
 on:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
