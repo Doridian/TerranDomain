@@ -9,6 +9,7 @@
                     --random: every copy gives orders at random for its own player, every so many ticks
                     REC can also be a scenario or saved game (.scn, .ees), which all have or with --send only the host
                     --dump FIRST-LAST: the state of each copy on these ticks, in build/nativenet/REC/1.dump and so on
+                    --fixes: $TD_FIX for each copy, if it isn't the same for all: they can't play together then
                     --loss: of 100 datagrams so many are lost, and as many come twice
 """
 from __future__ import annotations
@@ -72,7 +73,7 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             more = ["--random", str(int(at_random.split(":")[0]) + i), at_random.split(":")[1]] if at_random else []
             who = ["--join", str(i), "127.0.0.1"] if i else ["--host", str(len(copies))]
             who += ["--send", str(out / "go")] if send else []
-            env = {**env, "TD_PORT": str(number), "TD_FIX": fixes or os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
+            env = {**env, "TD_PORT": str(number), "TD_FIX": fixes.split()[i % len(fixes.split())] if fixes else os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
             with open(out / f"{i + 1}.log", "w") as log:
                 running.append(subprocess.Popen(["nice", "-n", "10", *start, *who, *more, str(ROOT / "orig" / "ee"), str(own), str(path),
                                                  str(hashes), str(ticks), *([*dump.split("-"), str(out / f"{i + 1}.dump")] if dump else [])], stdout=log, stderr=log, env=env))
@@ -93,6 +94,8 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             if same < shortest:
                 parts = [p for p, *v in zip(replay.PARTS, *(l.hashes[same] for l in lines)) if len(set(v)) > 1]
                 return same, "differs: " + ", ".join(parts), time.time() - began
+            if any(l.end == "refused" for l in lines):
+                return same, "refused", time.time() - began
             if all(l.end for l in lines):
                 alike = len({(l.end, len(l.hashes)) for l in lines}) == 1
                 return same, lines[0].end if alike else "ends differ", time.time() - began
@@ -154,6 +157,7 @@ def main() -> None:
     parser.add_argument("--ticks", type=int, default=0)
     parser.add_argument("--random", default="")
     parser.add_argument("--dump", default="")
+    parser.add_argument("--fixes", default="")
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--loss", type=int, default=0)
     parser.add_argument("--jobs", type=int, default=2)
@@ -171,7 +175,7 @@ def main() -> None:
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
         games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss,
-                              files.get(rec.path.stem), args.send, args.dump)) for rec in recordings]
+                              files.get(rec.path.stem), args.send, args.dump, args.fixes)) for rec in recordings]
         for rec, game in games:
             same, end, seconds = game.result()
             print(f"{rec.path.stem}: {same} ticks the same, {end} ({seconds:.0f} s)", flush=True)

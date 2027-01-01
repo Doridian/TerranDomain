@@ -13,7 +13,11 @@ void FUN_0067c58f() {}
 void FUN_0067e811() {}
 void FUN_0067e81d() {}
 void FUN_0067dcef() {}
-void FUN_0067c6a0(bool) {}
+void FUN_0067c6a0(bool isJoined)
+{
+    if (!isJoined)
+        gWasRefused = true;
+}
 
 bool FUN_0067f2a5(bool isStarted) { return isStarted && gHasLobbyStarted; }
 

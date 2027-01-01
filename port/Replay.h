@@ -16,6 +16,7 @@ public:
     virtual bool IsDrawn() const = 0;
 };
 
+extern bool gWasRefused;                            // by the host, who has another version, for one
 extern bool gHasLobbyStarted;                       // the players are agreed on already (silent/Lobby.cpp)
 extern Replay *gReplay;                             // NULL: somebody plays
 

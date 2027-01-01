@@ -211,6 +211,11 @@ def main() -> None:
         with ThreadPoolExecutor(args.jobs) as pool:
             wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed),
                                        *pool.map(check_together, together)] for line in lines]
+    if not args.names and not os.environ.get("TD_WINDOWS") and not os.environ.get("TD_WEB_BUILD"):
+        rec = replay.load(nativenet.RECORDINGS / "skirmish.tsv")
+        end = nativenet.play(rec, ["native"] * 2, 100, "", 0, fixes="all all,-CinematicsEndByTicks")[1]
+        if end != "refused":
+            wrong.append(f"two copies with other fixes in a network game: {end}, not refused")
     print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings and {len(together)} network games")
     sys.exit(1 if wrong else 0)
 

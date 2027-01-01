@@ -1,5 +1,6 @@
 #include "../../src/common/Fixes.h"
 
+#include <stdio.h>
 #include <string>
 
 // a program that says nothing plays as the original
@@ -42,6 +43,23 @@ bool SetFixes(const char *which, const char **unknown)
         }
     }
     return true;
+}
+
+std::string GetSimulationMark()
+{
+    unsigned hash = 2166136261u;                                // FNV-1a
+    for (int i = 0; i < kFixCount; i++) {
+        if (!gIsFixed[i] || std::string(kFixes[i].mKind) != "sim")
+            continue;
+        for (const char *c = kFixes[i].mName; ; c++) {
+            hash = (hash ^ (unsigned char)*c) * 16777619u;
+            if (*c == 0)
+                break;
+        }
+    }
+    char mark[32];
+    snprintf(mark, sizeof(mark), "-td%d.%08x", kSimulationVersion, hash);
+    return mark;
 }
 
 void ListFixes(void (*tell)(const char *name, const char *kind, const char *where))

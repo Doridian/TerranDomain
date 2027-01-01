@@ -32,6 +32,7 @@
 #include <vector>
 
 Replay *gReplay;
+bool gWasRefused;
 bool gHasLobbyStarted;                              // the tests set the players up beforehand, as WON's lobby did
 
 enum { kTicksPerSecond = 25, kTicksPerCT = 8, kFormMainScreen = 12, kTriggersVersion = 231 };
@@ -91,6 +92,7 @@ private:
     bool IsTogether() const { return mArguments.mPeople != 0 || mArguments.mNumber != 0; }
     void Join();
     static DWORD WINAPI StartTogether(void *recording);
+    static DWORD WINAPI WaitForRefusal(void *recording);
     void SetPace();
     void GiveOrders();
 
@@ -285,8 +287,15 @@ void Recording::Join()
     }
     gUIManager->mUnknown13c = false;
     gUIManager->Push(gUIManager->GetFormByID(kFormMainScreen));
-    if (isHost)
-        CreateThread(NULL, 0, StartTogether, this, 0, NULL);
+    CreateThread(NULL, 0, isHost ? StartTogether : WaitForRefusal, this, 0, NULL);
+}
+
+DWORD WINAPI Recording::WaitForRefusal(void *recording)
+{
+    while (!gWasRefused)
+        Sleep(20);
+    ((Recording *)recording)->Finish("refused");
+    return 0;
 }
 
 // Once all are there. As the "Start Game" of the lobby's form

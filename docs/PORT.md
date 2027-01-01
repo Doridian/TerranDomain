@@ -463,13 +463,13 @@ all of them off the port stays the original, tick for tick.
   `none`, or names with `+` and `-` before them. `none,+LargeUnitsWaitInAJam` tries one alone, which also tells which of them a difference comes from.
 - **The two kinds.** Those that don't change the simulation (a sound, a form, a saved game that isn't lost) are each
   machine's own. Those that do are part of a game, like its seed: set when it starts and never changed while it
-  runs, written in its saved games and recordings, sent by the host with the other settings, and in the checksum. Whoever has a
-  version that doesn't know one of them can't join, and is told so. BUGS.md's last column says which kind a fix is.
-  That is still to come: it matters when two versions of the port with other fixes meet, so with the network (ROADMAP.md, phase 6).
+  runs. In a network game all need the same ones: a mark of those in force (`GetSimulationMark`) is part of the version that the menu shows
+  and that a host compares, as the original does, and who has another can't join and is told both. `kSimulationVersion` in it goes up with any
+  other change of the simulation. BUGS.md's last column says which kind a fix is.
 - **A crash's fix counts as one that changes the simulation**, though no recording can show it: the original has no ticks after
   the crash. But a machine without it would be out of the game where the others go on.
 - **The two fixes that the hook needs** (ee:00540bed, lle:10057f9d) have no switch: without them it doesn't run under Wine.
-- **A saved game of the original** has no list of fixes. A player who loads one gets all of them, a recording none.
+- **A saved game** has no list of fixes: it goes on with those of who loads it, so a player's with all of them, a recording's with none.
 - **What isn't a fix** has no switch: limits that are lifted (the size of the window, more units), and what the platform asks for.
 
 **The test of a fix** is a recording that shows the bug, in `tests/fixes/` under the fix's name: `make fixtest` plays it natively. (`tools/fixtest.py` with `TD_WINDOWS=1` or `TD_WEB_BUILD=1` does it on the others; WebAssembly can read address 0, so there only the fix is tested, not the crash.) With `none` it has to go as the original does, with only this

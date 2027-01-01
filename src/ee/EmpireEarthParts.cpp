@@ -10,6 +10,7 @@
 #include "EmpireEarth.h"
 #include "EEMiniMap.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSArchive.h"
@@ -646,6 +647,9 @@ static void FUN_00537fe5()
     DAT_00913260 = version.GetIndexedSubstring(version.Find("v"), version.GetLength() - 1);
     sprintf(number, ".%04d", DAT_00919868 & 0x1fff);
     DAT_00913260 += number;
+#ifdef PORT
+    DAT_00913260 += GetSimulationMark().c_str();
+#endif
 }
 
 // the sound and the music
