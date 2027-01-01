@@ -473,6 +473,21 @@ Each step ends with something that runs and is compared. No step needs the next 
 From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
 what the original gets away with, such as reading behind an array, isn't the same there.
 
+## Rules to choose
+
+Three things that the original seems to have meant but never did change how every game plays. They are boxes in the setup of a random map, below
+"Cheat Codes", and off until somebody ticks them. In a network game the host chooses for all, and everybody sees what is chosen.
+
+| box | what it does | where |
+| --- | --- | --- |
+| 125 Ticks a Second | The simulation takes 125 steps a second where the slowest machine needs 2 ms a step or less, in place of 44. Movement and aim are finer, and it costs about three times as much of the processor. With slower machines it's fewer, as before | lle:10055099 |
+| Weather | Rain comes and goes, snow where the ground is cold; a quarter of the storms are heavy. Up to three at once, a new one every two minutes or so for each, for 2 to 5 minutes. These numbers are ours: with the original's it would always rain in three places. It's only to be seen and heard, but for the breath of units, which shows in snow | ee:00524554 |
+| Prices by Building | A technology's price goes by the building that researches it. In the game's table that means 8 entries that are free in their second building, and nothing else: five of farming in the better granary, the Sea King and its upgrade at the airport, and the wealthy citizen at the capitol. The zeros look like an oversight of who filled the table | ee:005bf6b3 |
+
+They are bits of the difficulty (`kRules` in `src/ee/EEGameOptions.h`), as the computer players' rules are, so saved games and messages
+have them without another format, and older saved games have none. The settings keep them as `Rules`. A recording for `play` chooses them with the
+line `rules` and the sum of the bits. `tools/fixtest.py` tries prices and weather; the rate isn't to be seen there, as recordings have their own.
+
 ## Fixes that can be switched
 
 Once bugs are fixed, the port no longer does what the original does, and the recordings,
@@ -489,6 +504,7 @@ all of them off the port stays the original, tick for tick.
 - **All on for a player**, and there is nothing in the options: these are mistakes, not matters of taste. What people may want
   to choose, such as computer players that cheat, is a rule of the game and belongs to its settings (it's in the difficulty,
   [COMPUTERPLAYER.md](COMPUTERPLAYER.md#fair)).
+  So are the [rules to choose](#rules-to-choose).
 - **All off for a recording of the original.** `play` has none and `terrandomain` has all, but for `TD_FIX` in the environment, which takes `all`,
   `none`, or names with `+` and `-` before them. `none,+LargeUnitsWaitInAJam` tries one alone, which also tells which of them a difference comes from.
 - **The two kinds.** Those that don't change the simulation (a sound, a form, a saved game that isn't lost) are each

@@ -216,6 +216,11 @@ public:
     void SetMessageManagerCurrentMessageNumber(U32 number);
     void SetMessageManagerLowestCTs(U32 tick);
 
+#ifdef PORT
+    // as many ticks a second as are meant where the machines are fast: TuneForSlowCPU
+    void SetHasFineTicks(bool hasFineTicks) { mHasFineTicks = hasFineTicks; }
+#endif
+
 protected:
     friend class NEMessageManager;
 
@@ -357,6 +362,9 @@ private:
     bool mUnused205;            // true, and never read
     bool mProcessingSendToAllAndWait;
     bool mLaggingIsSerious;
+#ifdef PORT
+    bool mHasFineTicks;
+#endif
 };
 
 ASSERT_SIZE(NECDIPlayer, 0x1c);

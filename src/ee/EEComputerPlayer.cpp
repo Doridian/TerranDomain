@@ -1108,7 +1108,7 @@ void EEComputerPlayer::FUN_00431697()
 {
     mDifficulty = EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel;
 #ifdef PORT
-    mDifficulty &= ~kComputersPlayFair;
+    mDifficulty &= kDifficultyMask;
     mNextLook = 0;
 #endif
     mUnknownba0 = 0;

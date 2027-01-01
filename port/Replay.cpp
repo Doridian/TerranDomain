@@ -77,7 +77,7 @@ class Recording : public Replay {
 public:
     explicit Recording(const ReplayArguments &arguments)
         : mArguments(arguments), mHashes(NULL), mSeed(0), mComputers(1), mTriggersTick(0), mNext(0), mTicks(0), mBegun(0),
-          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mFair(0), mReportEvery(0), mUnitsEvery(0), mRandomTick(0)
+          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mFair(0), mRules(0), mReportEvery(0), mUnitsEvery(0), mRandomTick(0)
     {
     }
 
@@ -93,6 +93,7 @@ private:
     void LoadTriggers();
     void HashTick();
     void Report() const;
+    void ReportPrices() const;
     void ReportUnits() const;
     void Finish(const char *why);
     bool IsTogether() const { return mArguments.mPeople != 0 || mArguments.mNumber != 0; }
@@ -119,6 +120,8 @@ private:
     U32 mGameType;
     U32 mEnded;                                     // when this copy had all its ticks
     U32 mFair;
+    U32 mRules;                                     // EEGameOptions.h's
+    std::vector<std::pair<U32, U32> > mPrices;      // technologies and where they are researched
     U32 mReportEvery;
     U32 mUnitsEvery;
     U32 mRandomTick;                                // of the last orders at random
@@ -187,6 +190,10 @@ bool Recording::Read(const Line &line)
         mComputers = NumberOf(line[1]);
     } else if (kind == "fair") {                    // the players, by a bit each
         mFair = NumberOf(line[1]);
+    } else if (kind == "rules") {                   // those to choose, by a bit each
+        mRules = NumberOf(line[1]) & kRules;
+    } else if (kind == "price" && line.size() >= 3) {
+        mPrices.push_back(std::make_pair(NumberOf(line[1]), NumberOf(line[2])));
     } else if (kind == "report") {                  // every so many ticks
         mReportEvery = NumberOf(line[1]);
     } else if (kind == "units") {
@@ -381,6 +388,7 @@ void Recording::Start()
     }
     if (IsTogether())                               // these are what the game copies then
         DAT_00918ea8.mValues.mGameType = kGameTypeRandomMap;
+    DAT_00918ea8.mValues.mDifficultyLevel |= mRules;
     EEGameOptions &options = IsTogether() ? DAT_00918ea8.mValues : EEWorld::DAT_00918300.mUnknown51c;
     if (mGameType == kGameTypeRandomMap) {
         if (!IsTogether())
@@ -462,9 +470,25 @@ void Recording::HashTick()
         fflush(mHashes);
 }
 
+// What the first player would pay, for tools/fixtest.py
+void Recording::ReportPrices() const
+{
+    for (size_t i = 0; i < mPrices.size(); i++) {
+        EETechTreeNode *node = EEWorld::DAT_00918300.GetPlayer(1)->GetTechTree()->FUN_004019a1(mPrices[i].first);
+        printf("price\t%u\t%u", mPrices[i].first, mPrices[i].second);
+        for (U32 j = kFood; node != NULL && j < kCostCount; j++)
+            printf("\t%d", node->FUN_005be8b4(j, mPrices[i].second, 1.0f));
+        printf("\n");
+    }
+    fflush(stdout);
+}
+
 // How the players stand, for tools/computers.py
 void Recording::Report() const
 {
+    const std::vector<EEEMStorm *> &storms = EEWorld::DAT_00918300.mEnvironment->mStorms;
+    for (size_t i = 0; i < storms.size(); i++)
+        printf("storm\t%u\t%d\n", mTicks, storms[i]->GetKind());
     for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
         EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(i);
         printf("report\t%u\t%u\t%d\t%d\t%d", mTicks, i, player->mComputerPlayer != NULL && player->mComputerPlayer->PlaysFair(),
@@ -561,6 +585,8 @@ void Recording::Tick(EEPhysics &physics)
             HashTick();
             if (mUnitsEvery != 0 && mTicks % mUnitsEvery == 0)
                 ReportUnits();
+            if (mTicks == 1)
+                ReportPrices();
             if (mReportEvery != 0 && mTicks % mReportEvery == 0)
                 Report();
             if (mArguments.mAfterTick != NULL) {

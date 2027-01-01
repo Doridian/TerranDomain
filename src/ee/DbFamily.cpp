@@ -166,6 +166,7 @@ KEPT EEToHitTable::FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32
 #ifdef PORT
         if ((difficulty & kComputersPlayFair) != 0)
             difficulty = 1;                             // the same for everybody
+        difficulty &= kDifficultyMask;
 #endif
         bool isPerson = first->Slot74() && player != 0;
         bool isOtherPerson = second->Slot74() && otherPlayer != 0;

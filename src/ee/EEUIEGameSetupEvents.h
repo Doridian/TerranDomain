@@ -200,6 +200,22 @@ public:
 
 ASSERT_SIZE(EEUIELEGameCheatCodes, 0xc);
 
+#ifdef PORT
+// The boxes of the rules to choose (EEGameOptions.h) in the form, once it has been read
+void AddRuleBoxes(UIForm *form);
+
+class EEUIELEGameRule : public UIEvent {
+public:
+    explicit EEUIELEGameRule(U32 rule) : mRule(rule) {}
+    virtual ~EEUIELEGameRule() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+private:
+    U32 mRule;
+};
+#endif
+
 class EEUIELEGameDifficulty : public UIEvent {
 public:
     virtual ~EEUIELEGameDifficulty() {}

@@ -384,8 +384,9 @@ at (`mField_b0`), how many there are for each tile and second (`mField_b4`) and 
 - Rain has a sound, by its distance, and thunder every 5 to 14 s, one of two sounds. Nothing is seen of the lightning.
 - A saved game has only the number of drops. They are made again, at random heights.
 
-Neither the game nor a player starts a storm in 2.0: what is left of that in the world's weather takes a random number and
-makes nothing. Storms come only out of saved games and scenarios, so none has been seen here: these two are checked by their code alone.
+The port has weather as a rule to choose ([PORT.md](PORT.md#rules-to-choose)), and rain and snow were seen with it. In the original,
+neither the game nor a player starts a storm in 2.0: what is left of that in the world's weather takes a random number and
+makes nothing. Storms come only out of saved games and scenarios there, so the original's own have not been seen: what the port draws is checked against the code alone.
 
 #### Calamities
 

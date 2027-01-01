@@ -166,6 +166,10 @@ void EEEMStorm::FUN_00523211()
     bounds.SetBottomRight(mFrom);
     GROW_ON_MAP(bounds, 30);
     DAT_00917d00.FUN_004a189c(NULL, EEWorld::DAT_00918300.GetMap(), mFrom, mTo, bounds, way, kSearchBounded, 110, shaper, &tiles);
+#ifdef PORT                                     // from a place to itself: too small to stay, but it has to be somewhere
+    if (tiles.empty())
+        tiles.push_back(mFrom);
+#endif
     if (GetIsRain())
         graphic = EEGraphicEffect::FUN_00404c83(kEffectRain);
     else if (GetIsSnow())
@@ -432,6 +436,10 @@ void EEEMStorm::FUN_00523cf6(U32 time)
 {
     KEPT hour = 10.0f;
     float strength = 0.4f;
+#ifdef PORT
+    if (GetIsHeavy() && (EEWorld::DAT_00918300.mOptions.mDifficultyLevel & kRuleWeather) != 0)
+        strength = 0.8f;
+#endif
 
     if (hour > kNoon) {
         if (hour < kDay) {
@@ -493,7 +501,11 @@ void EEEMStorm::FUN_00523cf6(U32 time)
         mState = kStormSearches;
         break;
     }
+#ifdef PORT                                     // or it would end anew each time, and never be gone
+    if (mEndTime <= time && mState != kStormEnded) {
+#else
     if (mEndTime <= time) {
+#endif
         if (mKind == kStormRain || mKind == kStormHurricane)
             mManager->mColor = DAT_00913358;
         mState = kStormEnds;

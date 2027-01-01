@@ -38,12 +38,22 @@ enum {
 // people (EEComputerPlayer::PlaysFair). Without it they are the original's, and a scenario's always are
 const U32 kComputersPlayFair = 4;
 
+// More of its bits: rules that the original meant to have and that change how a game plays, so they are off until chosen
+// (docs/PORT.md, "Rules to choose")
+enum {
+    kRuleFineTicks = 8,             // 125 ticks a second where the machines can do it, not 44
+    kRulePricesByPlace = 16,        // a technology's price goes by where it's researched
+    kRuleWeather = 32,              // rain and snow come by themselves
+    kRules = kRuleFineTicks | kRulePricesByPlace | kRuleWeather,
+    kDifficultyMask = 3             // and this is the level itself
+};
+
 // The same as a line of the list, and as it's kept in the settings: three levels with the rules of people, then the
 // original's. So a setting from before there was a choice is one of the first three
 const U32 kDifficultyCount = 6;
 inline U32 DifficultyToLine(U32 level)
 {
-    U32 line = (level & ~kComputersPlayFair) + ((level & kComputersPlayFair) != 0 ? 0 : 3);
+    U32 line = (level & kDifficultyMask) + ((level & kComputersPlayFair) != 0 ? 0 : 3);
     return line < kDifficultyCount ? line : 1;
 }
 inline U32 LineToDifficulty(U32 line) { return line < 3 ? line | kComputersPlayFair : line < kDifficultyCount ? line - 3 : 1; }

@@ -13,6 +13,7 @@
                     --fixes: $TD_FIX for each copy, if it isn't the same for all: they can't play together then
                     --server: the guests find the host by the meeting server (server/), and then play directly, where it's
                     ended as soon as the game runs, or through it
+                    --rules: the rules to choose that the host's settings have (EEGameOptions.h), the sum of their bits
                     --loss: of 100 datagrams so many are lost, and as many come twice
 """
 from __future__ import annotations
@@ -197,6 +198,7 @@ def main() -> None:
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--loss", type=int, default=0)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--rules", default="")
     args = parser.parse_args()
     copies = args.copies.replace(",", " ").split()
     if not 2 <= len(copies) <= MOST_PLAYERS or set(copies) - {"native", "windows", "sanitize", "web"}:
@@ -215,6 +217,8 @@ def main() -> None:
             raise replay.ReplayError(f"no random map, or more than {MOST_PLAYERS} players with {len(copies)} copies: "
                                      + " ".join(r.path.stem for r in found if r not in fit))
         recordings += fit
+    if args.rules:
+        recordings = [rec._replace(options={**rec.options, "Rules": args.rules}) for rec in recordings]
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
         games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss,

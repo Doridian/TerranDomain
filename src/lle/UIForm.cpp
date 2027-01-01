@@ -209,6 +209,32 @@ void UIForm::AddCopyDirtyRectangle(const GERectangle &rectangle)
         mCopiedDirtyRectangles.push_back(rectangle);
 }
 
+#ifdef PORT
+U32 UIForm::AddControlPlace()
+{
+    UIControl **controls = new UIControl *[mControlCount + 1];
+    UIControl **drawControls = new UIControl *[mControlCount + 1];
+    std::copy(mControls, mControls + mControlCount, controls);
+    std::copy(mDrawControls, mDrawControls + mControlCount, drawControls);
+    controls[mControlCount] = drawControls[mControlCount] = 0;
+    delete[] mControls;
+    delete[] mDrawControls;
+    mControls = controls;
+    mDrawControls = drawControls;
+    return mControlCount++;
+}
+
+UIControlsTable *UIForm::GetDatabaseControl(U32 index) const
+{
+    for (U32 i = 0; i < mDatabaseControls.size(); i++) {
+        UIControlsTable *table = UIControlsTable::GetUIControlsTable(mDatabaseControls[i].mTableIndex);
+        if (table != 0 && table->GetFormIndex() == (S32)index)
+            return table;
+    }
+    return 0;
+}
+#endif
+
 void UIForm::AddDrawControl(U32 index)
 {
     mDrawControls[index] = mControls[index];

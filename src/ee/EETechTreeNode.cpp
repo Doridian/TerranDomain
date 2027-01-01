@@ -108,6 +108,13 @@ S32 EETechTreeNode::Load(FSFileSpec &file, EETechTree *tree)
     mData->mField_d0 = row.field_d0;
     mData->mField_f5 = row.field_f5;
     mData->mField_f4 = row.field_f4;
+#ifdef PORT
+    mData->mFactors[0] = 1.0f;
+    mData->mFactors[1] = row.field_e4;
+    mData->mFactors[2] = row.field_e8;
+    mData->mFactors[3] = row.field_ec;
+    mData->mFactors[4] = row.field_f0;
+#endif
     for (i = 0; i < mData->mObjects.size(); i++) {
         S32 *costs = new S32[kCostCount];
         KEPT factor;
@@ -161,6 +168,15 @@ S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
     i = mData->mCostsAfter.find(object);
     S32 amount = i != mData->mCostsAfter.end() ? i->second[cost] : mData->mCosts[cost];
 
+#ifdef PORT
+    // the original has lost mCostsAfter by the time anybody asks: see operator=
+    if ((EEWorld::DAT_00918300.mOptions.mDifficultyLevel & kRulePricesByPlace) != 0) {
+        U32 place = std::find(mData->mObjects.begin(), mData->mObjects.end(), object) - mData->mObjects.begin();
+        amount = mData->mCosts[cost];
+        if (place < mData->mObjects.size() && place < sizeof mData->mFactors / sizeof *mData->mFactors)
+            amount = (S32)(amount * mData->mFactors[place]);
+    }
+#endif
     if (mData->mMakesObject) {
         EEUnitClassUpgrade *upgrade = player->GetUpgrade(mData->mObject);
         if (mData->mKind == kTechWonder && mEpoch != 0)

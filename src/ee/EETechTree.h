@@ -77,6 +77,9 @@ struct TechData_005bd8cf {
     bool mField_b5;
     bool mField_f4;
     bool mField_f5;
+#ifdef PORT
+    float mFactors[5];                              // of the costs, for the first of mObjects (kRulePricesByPlace)
+#endif
 };
 
 ASSERT_SIZE(TechData_005bd8cf, 0x80);

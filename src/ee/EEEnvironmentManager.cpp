@@ -6,9 +6,11 @@
 #include "../lle/UFloat.h"
 #include "EEEMStorm.h"
 #include "EEGraphicEffect.h"
+#include "EEMap.h"
 #include "EEPhysics.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "RTSTile.h"
 
 // (our names) tiles a millisecond
 const float kLargestCloudStep = 1.0f / 750000.0f;
@@ -17,6 +19,9 @@ const float kFastestClouds = 1.0f / 700000.0f;
 
 const U32 kEffectRain = 84;                         // (our names)
 const U32 kEffectSnow = 172;
+#ifdef PORT
+const S32 kTerrainCold = 5;                         // EEUnitClass: breath shows there by day, too
+#endif
 const S32 kTagEnvironment = 12;                     // FSPersistent's
 
 EEEnvironmentManager::EEEnvironmentManager()
@@ -183,6 +188,25 @@ void EEEnvironmentManager::FUN_00524554(float timeOfDay, U32 time)
             delete storm;
         }
     }
+#ifdef PORT
+    if ((EEWorld::DAT_00918300.mOptions.mDifficultyLevel & kRuleWeather) != 0) {
+        // With the original's numbers it would always rain in three places: a new one every 25 s, and a storm that is on its
+        // way for 10 to 25 minutes. These are ours: one in two minutes for each that there can be, and for 2 to 5
+        if (mStorms.size() >= mMostStorms || gPhysicsThread->FUN_004446a5() > 0.04f)
+            return;
+        // as much of it is snow as there is ground where breath freezes, and a quarter is heavy
+        S32 last = EEWorld::DAT_00918300.GetMap()->GetSize() - 1;
+        S32 x = gPhysicsThread->FUN_005531c2(0, last);
+        S32 y = gPhysicsThread->FUN_005531c2(0, last);
+        RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
+        bool isCold = tile != NULL && tile->mTerrainType == kTerrainCold;
+        bool isHeavy = gPhysicsThread->FUN_004446a5() < 0.25f;
+        mStorms.push_back(new EEEMStorm(isCold ? (isHeavy ? kStormBlizzard : kStormSnow)
+                                               : (isHeavy ? kStormHurricane : kStormRain), this));
+        mStorms.back()->SetEndTime(time + gPhysicsThread->FUN_005531c2(120, 300) * 1000);
+        return;
+    }
+#endif
     if (mStorms.size() < mMostStorms && gPhysicsThread->FUN_005531a8(0.0001f, 1.0f) <= 0.2f) {
         gPhysicsThread->mRandom.Generate();
         EEGraphicEffect *volatile effect = EEGraphicEffect::FUN_00404c83(kEffectRain);

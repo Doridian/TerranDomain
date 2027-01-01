@@ -109,6 +109,9 @@ NESynchronousServer::NESynchronousServer(unsigned char inMaxPlayers, U32 sendInt
     mLaggingIsSerious = false;
     mIsOOS = false;
     mPTRateTuning = physicsTickRateTuning;
+#ifdef PORT
+    mHasFineTicks = false;
+#endif
     mMessageManager = new NEMessageManager(this);
     mMessageManager->RegisterSlot(kNESlotServer);
     mNextChecksumCT = 40;
@@ -753,6 +756,11 @@ bool NESynchronousServer::TuneForSlowCPU()
     if (time == 0)
         time = 1;
     mPTsPerSecond = (unsigned char)(S32)(1000.0f / (time * mPTRateTuning));
+#ifdef PORT
+    // the original cuts 300, for a fast machine, to a byte first and has 44
+    if (mHasFineTicks && 1000.0f / (time * mPTRateTuning) > mMaxPTsPerSecond)
+        mPTsPerSecond = (unsigned char)min(mMaxPTsPerSecond + 1, 255u);     // over it, as below
+#endif
     if (mPTsPerSecond > mMaxPTsPerSecond) {
         mPTsPerSecond = (unsigned char)mMaxPTsPerSecond;
         if (mSlowCPUCount < 1)

@@ -19,6 +19,9 @@
         What only a network game meets (TOGETHER) is tried with one of several copies (tools/nativenet.py), of a campaign's
         scenario made one for several people as the editor would. Only natively.
 
+        The rules that a game's settings can have (EEGameOptions.h, RULES) are tried, too: each does something, and without any
+        the game is the one it was.
+
         With $TD_WINDOWS and $TD_WEB_BUILD it's the other platforms' `play` (docs/PORT.md). WebAssembly can read address 0,
         so what the original's bugs do there is chance, and only the plays with the fix are made.
 """
@@ -270,6 +273,42 @@ def check_together(name: str) -> list[str]:
     return lines
 
 
+# The bits of EEGameOptions.h, and Irrigation (dbtechtree) in the two buildings that research it: food and wood
+TICKS_RULE, PRICES_RULE, WEATHER_RULE = 8, 16, 32
+IRRIGATION, GRANARY, IMPROVED_GRANARY = 3052, 52, 698
+
+
+def play_rules(rules: int) -> tuple[str, list[tuple[int, ...]], int]:
+    """A random map's hashes, the two prices and how many storms were seen."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    source, own = OUT / f"rules {rules}.tsv", OUT / f"rules {rules}"
+    source.write_text("start\trandom\noption\tMap Size\t1\nseed\t1\ncomputers\t2\nticks\t12000\n")
+    nativeplay.write_recording(replay.load(source), own, own / "recording")
+    with open(own / "recording", "a") as out:
+        out.write(f"rules\t{rules}\nreport\t500\n")
+        out.writelines(f"price\t{IRRIGATION}\t{place}\n" for place in (GRANARY, IMPROVED_GRANARY))
+    start, env = port.command("play")
+    done = subprocess.run([*start, replay.ROOT / "orig" / "ee", own, own / "recording", own / "hashes", "12000"],
+                          env={**env, "TD_FIX": "all"}, capture_output=True, text=True, errors="replace", timeout=300)
+    lines = [line.split("\t") for line in done.stdout.splitlines()]
+    hashes = (own / "hashes").read_text().partition("\nend")[0]
+    shutil.rmtree(own)
+    return hashes, [(int(x[3]), int(x[4])) for x in lines if x[0] == "price"], sum(x[0] == "storm" for x in lines)
+
+
+def check_rules() -> list[str]:
+    with ThreadPoolExecutor(2) as pool:
+        none, prices, weather = pool.map(play_rules, (0, TICKS_RULE | PRICES_RULE, WEATHER_RULE))
+    lines = []
+    if none[1] != [(75, 75), (75, 75)] or none[2]:
+        lines.append(f"without rules: prices {none[1]}, {none[2]} storms")
+    if prices[1] != [(75, 75), (0, 0)]:
+        lines.append(f"prices by building: {prices[1]}")
+    if not weather[2] or weather[0] == none[0]:
+        lines.append(f"weather: {weather[2]} storms")
+    return lines
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*")
@@ -294,6 +333,8 @@ def main() -> None:
         end = nativenet.play(rec, ["native"] * 2, 100, "", 0, fixes="all all,-CinematicsEndByTicks")[1]
         if end != "refused":
             wrong.append(f"two copies with other fixes in a network game: {end}, not refused")
+    if not args.names:
+        wrong += check_rules()
     print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings and {len(together)} network games")
     sys.exit(1 if wrong else 0)
 

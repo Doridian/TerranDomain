@@ -922,7 +922,14 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     DAT_00917d00.FUN_004a332b();
     gUserInterfaceThread->FUN_006620a1(25.0f / 30.0f);
     if (mEnvironment != NULL)
+#ifdef PORT
+        mEnvironment->FUN_005244a9((mOptions.mDifficultyLevel & kRuleWeather) != 0
+                                   || (DAT_00918ea8.mValues.mUnknown5b9 && !DAT_0091984c->GetIsMultiplayerSession()));
+    if (DAT_0091984c->IsServer())
+        ((EEServer *)DAT_0091984c)->SetHasFineTicks((mOptions.mDifficultyLevel & kRuleFineTicks) != 0);
+#else
         mEnvironment->FUN_005244a9(DAT_00918ea8.mValues.mUnknown5b9 && !DAT_0091984c->GetIsMultiplayerSession());
+#endif
     if (mEnvironment != NULL)
         mEnvironment->FUN_005248d4();
     FUN_0053115b(state->mCalamities);

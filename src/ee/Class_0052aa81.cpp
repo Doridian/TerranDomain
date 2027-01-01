@@ -810,6 +810,10 @@ S32 Class_0052aa81::FUN_0052a19a()
         value = 1;
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Difficulty Level"), value);
     }
+#ifdef PORT
+    if (mRegistry.GetRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Rules"), value) == keseOK)
+        mValues.mDifficultyLevel |= value & kRules;
+#endif
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Game Speed"), value);
     if (result == keseOK) {
         mValues.mGameSpeed = value;
@@ -1031,6 +1035,8 @@ S32 Class_0052aa81::FUN_0052b80c()
     value = mValues.mGameVariant;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Game Variant"), value);
 #ifdef PORT
+    value = mValues.mDifficultyLevel & kRules;
+    mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Rules"), value);
     value = DifficultyToLine(mValues.mDifficultyLevel);
 #else
     value = mValues.mDifficultyLevel;

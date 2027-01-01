@@ -25,6 +25,7 @@ class GEBitmap;
 class GEText;
 class ISEntity;
 class UIBackground;
+class UIControlsTable;
 class UIEntity;
 class UIFormManager;
 class UIHotKey;
@@ -107,6 +108,10 @@ public:
     void AddClipRectangle(const GERectangle &rectangle);
     void AddControl(UIControl *control, U32 group);
     void AddDatabaseControl(const UICDatabase &control) { mDatabaseControls.push_back(control); }
+#ifdef PORT
+    U32 AddControlPlace();                                  // an index for one more, before it opens
+    UIControlsTable *GetDatabaseControl(U32 index) const;
+#endif
     void AddDrawControl(U32 index);
     void AddEvent(const UIEventData &event) { mEvents.push_back(event); }
     void AddHotKey(const UIHotKey &hotKey, U32 group);      // a copy of it

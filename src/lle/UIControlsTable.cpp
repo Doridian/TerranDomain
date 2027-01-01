@@ -163,6 +163,29 @@ S32 UIControlsTable::Create(FSFileSpec &file, UIManager *manager)
     return result;
 }
 
+#ifdef PORT
+U32 UIControlsTable::AddCopy(UIForm *form, U32 index, U32 above, U32 steps)
+{
+    UIControlsTable *copy = new UIControlsTable(*form->GetDatabaseControl(index));
+    float down = (copy->mLayout.GetTopOffset() - form->GetDatabaseControl(above)->mLayout.GetTopOffset()) * steps;
+
+    copy->mLayout.SetTop(copy->mLayout.GetTopOffsetType(), copy->mLayout.GetTopOffset() + down);
+    if (copy->mLayout.GetBottomOffsetType() != kLayoutFromOpposite)
+        copy->mLayout.SetBottom(copy->mLayout.GetBottomOffsetType(), copy->mLayout.GetBottomOffset() + down);
+    copy->mID = sUIControlsArray.size();
+    copy->mFormIndex = form->AddControlPlace();
+    copy->mStringTableID = 0;
+    copy->mEvents.clear();
+
+    UICDatabase entry;
+    entry.mTableIndex = sUIControlsArray.size();
+    entry.mControl = 0;
+    sUIControlsArray.push_back(copy);
+    form->AddDatabaseControl(entry);
+    return copy->mFormIndex;
+}
+#endif
+
 UIControl *UIControlsTable::CreateBitmap(UIManager *manager, const GERectangle &rectangle)
 {
     UIForm *form = manager->GetFormByID(mFormID);

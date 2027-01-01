@@ -45,6 +45,9 @@ UWideString FUN_0052306d(S32 kind);
 
 class EEEMStorm {
 public:
+#ifdef PORT
+    void SetEndTime(U32 time) { mEndTime = time; }
+#endif
     EEEMStorm(S32 kind, EEEnvironmentManager *manager);
     virtual ~EEEMStorm();
     virtual S32 Slot04(U32 major, U32 minor, FSFile *file);     // loads it; always keseOK

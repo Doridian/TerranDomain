@@ -52,6 +52,7 @@
 #include <random>
 
 #include "../../port/network/Network.h"
+#include "../lle/UIControlsTable.h"
 #include "EEAAddChatMessage.h"
 #endif
 
@@ -198,6 +199,42 @@ static void GetDifficultyName(U32 line, UWideString &text)
     gResource->GetString(DAT_008afd3c[line % 3], text);
     if (line >= 3)
         text += " (original)";
+}
+#endif
+#ifdef PORT
+static const struct { U32 mRule; const char *mName; } kRuleBoxes[] = {
+    { kRuleFineTicks, "125 Ticks a Second" },
+    { kRuleWeather, "Weather" },
+    { kRulePricesByPlace, "Prices by Building" }
+};
+enum { kRuleCount = sizeof kRuleBoxes / sizeof *kRuleBoxes };
+static U32 sRuleBoxes[kRuleCount][3];           // the box, and the mark and the text in its place for who can't change it
+
+void AddRuleBoxes(UIForm *form)
+{
+    for (U32 i = 0; i < kRuleCount; i++) {
+        sRuleBoxes[i][0] = UIControlsTable::AddCopy(form, kCheatCodes, kLockSpeed, i + 1);
+        sRuleBoxes[i][1] = UIControlsTable::AddCopy(form, kCheatCodesMark, kLockSpeedMark, i + 1);
+        sRuleBoxes[i][2] = UIControlsTable::AddCopy(form, kCheatCodesText, kLockSpeedText, i + 1);
+    }
+}
+
+static void ShowRules(UIForm *form, U32 level, bool canChange)
+{
+    for (U32 i = 0; i < kRuleCount; i++) {
+        UICheckBox *box = (UICheckBox *)form->GetControl(sRuleBoxes[i][0]);
+        UIBitmap *mark = (UIBitmap *)form->GetControl(sRuleBoxes[i][1]);
+        UITextLabel *text = (UITextLabel *)form->GetControl(sRuleBoxes[i][2]);
+        bool isOn = (level & kRuleBoxes[i].mRule) != 0;
+
+        if (box->GetIsChecked() != isOn)
+            box->SetChecked(isOn);
+        mark->SetBitmap(isOn ? gUIManager->GetCheckDownOn() : gUIManager->GetCheckDownOff());
+        text->SetText(UWideString(kRuleBoxes[i].mName));
+        box->SetDisplayMode(canChange ? kDisplayShown : kDisplayHidden);
+        mark->SetDisplayMode(canChange ? kDisplayHidden : kDisplayShown);
+        text->SetDisplayMode(canChange ? kDisplayHidden : kDisplayShown);
+    }
 }
 #endif
 static const S32 DAT_008afd5c[] = { 0x77c0, 0x7a16, 0x77c1, 0x7be1 };   // the speeds'
@@ -1034,6 +1071,14 @@ static void FUN_005cb0a4(UIForm *form)
     form->GetControl(kCheatCodes)->SetTriggerEvent(kTriggerChecked, event);
     form->GetControl(kCheatCodes)->SetTriggerEvent(kTriggerUnchecked, event);
     event->Dereference();
+#ifdef PORT
+    for (U32 i = 0; i < kRuleCount; i++) {
+        event = new EEUIELEGameRule(kRuleBoxes[i].mRule);
+        form->GetControl(sRuleBoxes[i][0])->SetTriggerEvent(kTriggerChecked, event);
+        form->GetControl(sRuleBoxes[i][0])->SetTriggerEvent(kTriggerUnchecked, event);
+        event->Dereference();
+    }
+#endif
     event = new EEUIELEChangeVictory;
     form->GetControl(kVictory)->SetTriggerEvent(kTriggerChecked, event);
     form->GetControl(kVictory)->SetTriggerEvent(kTriggerUnchecked, event);
@@ -2016,6 +2061,9 @@ static void FUN_005cd0f3(const EEGameOptions &options, const EEPlayerOptions &ho
             }
         }
 
+#ifdef PORT
+        ShowRules(form, options.mDifficultyLevel, options.mGameType == kGameTypeRandomMap && isServer && !isReady);
+#endif
         ((UICheckBox *)form->GetControl(kVictory))->SetChecked(true);
         form->GetControl(kVictory)->SetDisplayMode(kDisplayHidden);
         form->GetControl(kVictoryMark)->SetDisplayMode(kDisplayHidden);
@@ -2241,6 +2289,10 @@ static void FUN_005ce77d(UIForm *form)
         gResource->GetString(DAT_008afd6c[i], text);
         ((UIComboBox *)form->GetControl(kGameType))->AppendLine(text);
     }
+#ifdef PORT
+    for (i = 0; i < kRuleCount; i++)
+        ((UICheckBox *)form->GetControl(sRuleBoxes[i][0]))->SetText(UWideString(kRuleBoxes[i].mName), NULL);
+#endif
     for (i = 0; i < kNumPlayerOptions; i++)
         DAT_009411c8[i] = 0;
     SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
@@ -2497,6 +2549,24 @@ S32 EEUIELEGameSpeed::ProcessEvent(UIForm *, UIEntity *entity)
     return 0;
 }
 
+#ifdef PORT
+S32 EEUIELEGameRule::ProcessEvent(UIForm *, UIEntity *entity)
+{
+    EEGameOptions &options = EEWorld::DAT_00918300.GetGameOptions();
+
+    options.mLock->WriteLock();
+    U32 level = ((UICheckBox *)entity)->GetIsChecked() ? options.mDifficultyLevel | mRule : options.mDifficultyLevel & ~mRule;
+    if (level != options.mDifficultyLevel) {
+        DAT_00918ea8.mValues.mDifficultyLevel = level;
+        DAT_0091984c->ProcessGuaranteedLocalUserInput(new EEMGameOptions(kGameOptionDifficultyLevel, level, UWideString("")),
+                                                      kNESlotAll);
+        options.mDifficultyLevel = level;
+    }
+    options.mLock->WriteUnlock();
+    return 0;
+}
+#endif
+
 S32 EEUIELEGameDifficulty::ProcessEvent(UIForm *, UIEntity *entity)
 {
     UIComboBox *list = (UIComboBox *)entity;
@@ -2507,9 +2577,12 @@ S32 EEUIELEGameDifficulty::ProcessEvent(UIForm *, UIEntity *entity)
         index = LineToDifficulty(index);
 #endif
         EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
+#ifdef PORT
+        index |= EEWorld::DAT_00918300.GetGameOptions().mDifficultyLevel & kRules;
+#endif
         if (index != EEWorld::DAT_00918300.GetGameOptions().mDifficultyLevel) {
 #ifdef PORT
-            DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index & ~kComputersPlayFair;
+            DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index & kDifficultyMask;
 #else
             DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index;
 #endif

@@ -148,6 +148,12 @@ public:
     static void DeleteAll();
     static UIControlsTable *GetUIControlsTable(U32 index) { return sUIControlsArray[index]; }
 
+#ifdef PORT
+    // Another one like a form's control, as far below it as it is below a second one, times `steps`, before the form opens.
+    // Gives its index in the form
+    static U32 AddCopy(UIForm *form, U32 index, U32 above, U32 steps);
+#endif
+
     void AddEvent(const UIEventData &event) { mEvents.push_back(event); }
     UIControl *CreateControl(UIManager *manager);
     void CreateControlEvent(UIForm *form);                  // its events, for the control in the form

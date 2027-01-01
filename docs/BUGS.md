@@ -236,8 +236,8 @@ What units and buildings do, for people as well as for computer players.
 
 The port has these fixed (2026-12-31), with a switch where a recording shows it, but for:
 
-- what would change how every game plays, and is to be decided first: lle:10055099 (125 ticks a second in place of 44) and ee:005bf6b3 (some
-  technologies would cost other than they always have)
+- lle:10055099 (125 ticks a second in place of 44) and ee:005bf6b3 (some technologies are free in their second building), which would change how every
+  game plays: they are rules to choose ([PORT.md](PORT.md#rules-to-choose)), off by default
 - what needs a design: ee:0063969a (who shoots at whom), ee:0062d696 ([PATHFINDING.md](PATHFINDING.md)), and the two in the units' scripts
 - ee:0055574d: with "all of them" a building that a scenario gives could no longer make what it makes now
 - ee:00620b3a: who asks takes "none" for "any", so a unit could choose more wrong places, not fewer
@@ -259,7 +259,7 @@ The port has these fixed (2026-12-31), with a switch where a recording shows it,
 | ee:005e979b (a unit takes over another's state) | A unit that becomes another loses the effects of heroes and the like around it, for good or until they are given again (a guess) | Copies the other's two lists of area effects to themselves. The copy clears its target first, so the other unit loses them and this one gets none | code | copy from the other | yes |
 | ee:004a6380, 004a6339 (where a way ends that can't reach its goal) | A unit sent where it can't go stops farther away than it could | Has the open node and the closed node that are nearest to the goal, and takes the one with the smaller total, not the nearer: a unit may stop farther from its goal than it could ([PATHFINDING.md](PATHFINDING.md)) | code, `make difftest` | the nearer one | yes |
 | ee:005db641 (`EEActiveGroup`, places for a walk) | Formations stand and sort a little askew | The direction there is made one of length 1 with x already divided when y is, so it's skewed; that direction is what units and places are sorted by | code, `make difftest` | divide both by the same length | yes |
-| ee:005bf6b3 (`EETechTreeNode`'s assignment, for each player's tree) | Technologies whose price should depend on where they are researched cost the same everywhere | Takes over the other's data, which all trees share, before it empties its own costs after an object, and so empties the shared ones; there's nothing left to copy. A technology costs the same whatever it's asked for, after the first player's tree is made | code, `make difftest` | empty before taking over | yes |
+| ee:005bf6b3 (`EETechTreeNode`'s assignment, for each player's tree) | Technologies whose price should depend on where they are researched cost the same everywhere | Takes over the other's data, which all trees share, before it empties its own costs after an object, and so empties the shared ones; there's nothing left to copy. A technology costs the same whatever it's asked for, after the first player's tree is made. In the table each factor is 1 or 0, so with the right ones 8 of 4426 entries would be free somewhere, and none cheaper or dearer | code, `make difftest` | empty before taking over | yes |
 | ee:004aa638 (`EECCEarthquake`'s tick) | Walls and gates that a temple or the like protects are hurt by earthquakes | A part of a wall or gate that is protected against calamities shows the effect of that and is hurt all the same; other buildings aren't | code, `make difftest` | leave the part out | yes |
 | ee:00630013 (a new target near the old one) | After a kill a unit goes for an enemy that isn't the nearest | Computes how far each is and doesn't use it: it takes the first that will do, not the nearest | code | take the nearest | yes |
 | ee:0063379d (the tiles between two) | Lines of tiles with gaps at corners | Asked for lines without gaps at corners, it leaves some: one of the four patterns puts the next tile where the corner's filling should be, and the joints between steps get none | code | fill the corner | yes |
@@ -350,8 +350,8 @@ The port has these fixed (2026-12-31), or has nothing of the kind: it draws by i
 DirectMusic's ports. A volcano's height, the end of the birds' circling and a forest's kind have no switch, as no recording shows
 them. Not fixed:
 
-- ee:00524554 and 00523cf6: rain and snow that come by themselves, and heavy storms, were never in the game as it was played. Whether they're
-  wanted is to be decided
+- ee:00524554 and 00523cf6: rain and snow that come by themselves, and heavy storms, are a rule to choose ([PORT.md](PORT.md#rules-to-choose)),
+  off by default: they were never in the game as it was played
 - ee:0054bc24: with the last step kept, an aircraft may come to rest beside its place at an airport or on a carrier. To be tried in play
 - lle:1003cd4d's fading by address, and the mark's shadow, which are hardly to be seen
 - rain and snow now have ten times as many drops at most

@@ -185,7 +185,7 @@ EEGameOptions &EEGameOptions::operator=(const EEGameOptions &other)
     else
         mMapSize = 1;
 #ifdef PORT
-    if ((other.mDifficultyLevel & ~kComputersPlayFair) < 3)
+    if ((other.mDifficultyLevel & ~(kComputersPlayFair | kRules)) < 3)
 #else
     if (other.mDifficultyLevel < 3)
 #endif

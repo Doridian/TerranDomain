@@ -19,6 +19,7 @@
 #include "EEUICWonNetGamesBox.h"
 #include "EEUICWonNetRoomsBox.h"
 #include "EEUICWonNetStatBox.h"
+#include "EEUIEGameSetupEvents.h"
 #include "EEUIEMainGameEvents.h"
 #include "EEUIEvents.h"
 #include "EEUIFError.h"
@@ -98,6 +99,9 @@ EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 scr
     RegisterControlEventCallback(FUN_0065a81e);
     RegisterFormEventCallback(FUN_0065a1a5);
     LoadDatabase(DAT_0091978c, UString());
+#ifdef PORT
+    AddRuleBoxes(GetFormByID(26));
+#endif
     mUnknown12c = (EEUIFMainGame *)GetFormByID(11);
     mUnknown13c = false;
     mUnknown130 = NULL;
