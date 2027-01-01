@@ -1491,7 +1491,11 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
         }
         case 4:
             manager->FUN_005a1cda();
+#ifdef PORT
             EEWorld::DAT_00918300.SetGameSpeed(mUnknown134 * (float)(1.0f / 10.0f) + 0.1f);
+#else                                           // VC6 makes it the same, and of the other (mUnknown134 + 1) * 0.1
+            EEWorld::DAT_00918300.SetGameSpeed(mUnknown134 / 10.0f + 0.1f);
+#endif
             break;
         case 5:
 #ifdef PORT

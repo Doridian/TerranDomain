@@ -83,6 +83,10 @@ SEEN: dict[str, tuple[int, Callable[[str], bool]]] = {
 }
 CHANGED = {         # the recording in config/ee/replay, and its ticks
     "RingResourcesAreInTheirRing": ("carry", 10),
+    "WaysAreFoundAtOnce": ("orders-fire", 100),
+    "WaysAreStraight": ("orders-fire", 100),
+    "WaysAreEstimatedWithDiagonals": ("orders-fire", 400),
+    "WaysKnowNewBuildings": ("orders-fire", 100),
     "SinkingShipsTipAsTheyTurn": ("cheats", 600),
     "BirdsStayOnShips": ("cheats", 100),
     "YoungAnimalsHaveTheirOwnTime": ("effects", 2300),

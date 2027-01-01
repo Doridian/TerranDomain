@@ -77,7 +77,7 @@ class Recording : public Replay {
 public:
     explicit Recording(const ReplayArguments &arguments)
         : mArguments(arguments), mHashes(NULL), mSeed(0), mComputers(1), mTriggersTick(0), mNext(0), mTicks(0), mBegun(0),
-          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mFair(0), mReportEvery(0), mRandomTick(0)
+          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mFair(0), mReportEvery(0), mUnitsEvery(0), mRandomTick(0)
     {
     }
 
@@ -93,6 +93,7 @@ private:
     void LoadTriggers();
     void HashTick();
     void Report() const;
+    void ReportUnits() const;
     void Finish(const char *why);
     bool IsTogether() const { return mArguments.mPeople != 0 || mArguments.mNumber != 0; }
     void Join();
@@ -119,6 +120,7 @@ private:
     U32 mEnded;                                     // when this copy had all its ticks
     U32 mFair;
     U32 mReportEvery;
+    U32 mUnitsEvery;
     U32 mRandomTick;                                // of the last orders at random
 };
 
@@ -187,6 +189,8 @@ bool Recording::Read(const Line &line)
         mFair = NumberOf(line[1]);
     } else if (kind == "report") {                  // every so many ticks
         mReportEvery = NumberOf(line[1]);
+    } else if (kind == "units") {
+        mUnitsEvery = NumberOf(line[1]);
     } else if (kind == "file") {
         mFile = line[1];
     } else if (kind == "campaign") {
@@ -485,6 +489,20 @@ void Recording::Report() const
     fflush(stdout);
 }
 
+// Where the players' units are, and what is left of their ways
+void Recording::ReportUnits() const
+{
+    for (RTSUnit *each = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; each != NULL; each = each->mLink->mNext) {
+        EEComplexUnit *unit = ((EEUnit *)each)->GetComplexUnit();
+        if (unit != NULL && unit->mPlayer != NULL && unit->mPlayer->mPlayerNumber != 0 && unit->mTile != NULL
+            && unit->mUpgrade->GetSpeed() > 0.0f)
+            printf("unit\t%u\t%u\t%u\t%u\t%.3f\t%.3f\t%u\t%u\n", mTicks, unit->mPlayer->mPlayerNumber, unit->mUnitID,
+                   unit->mClass->mClassType, unit->GetX(), unit->GetY(), unit->mAction != NULL ? unit->mAction->mState : 0,
+                   (U32)unit->mWaypoints.size());
+    }
+    fflush(stdout);
+}
+
 // As the hook DLL does when it draws: round the units that aren't idle, another every 50 ticks, so that two pictures
 // after the same tick show the same.
 static void LookAround()
@@ -541,6 +559,8 @@ void Recording::Tick(EEPhysics &physics)
         if (physics.mUnknownb4 != before) {
             mTicks++;
             HashTick();
+            if (mUnitsEvery != 0 && mTicks % mUnitsEvery == 0)
+                ReportUnits();
             if (mReportEvery != 0 && mTicks % mReportEvery == 0)
                 Report();
             if (mArguments.mAfterTick != NULL) {

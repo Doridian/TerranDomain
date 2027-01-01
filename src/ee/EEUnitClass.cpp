@@ -2503,6 +2503,21 @@ void EEUnitClass::FUN_006222a8(EEComplexUnit *unit)
     EEUnitGoal *goal = unit->mCurrentGoal;
 
     unit->FUN_005e9770();
+#ifdef PORT
+    // Straight to the real goal, past the graph's places on the way to it. Not in formation, whose places those are, nor
+    // for those that avoid enemies, as the graph does that
+    std::vector<GE3DPoint> whole;
+    EEUnitGoal *last = unit->mUnknown1ec != NULL ? unit->mUnknown1ec : goal;
+    bool isInFormation = unit->mActiveGroup != NULL && unit->mActiveGroup->mFormation != NULL;
+    if (IsFixed(kFixWaysAreFoundAtOnce) && unit->mUpgrade->GetSpeed() > 0.0f && !isInFormation && !unit->GetPlayer()->FUN_0043fee3(unit)) {
+        last->FUN_006283f8(unit, to);
+        if (DAT_00917d00.FindWayAtOnce(unit, unit->GetTilePoint(), U2DPoint<S32>(UMFloor(to.GetX()), UMFloor(to.GetY())), whole)) {
+            unit->DropAutoWaypoints();
+            goal = unit->mCurrentGoal;
+        }
+    }
+    if (whole.empty())                              // where a goal is can depend on when it's asked
+#endif
     goal->FUN_006283f8(unit, to);
     if (mTerrain & kUnitOnWater)
         unit->FUN_005ea17a(true);
@@ -2539,6 +2554,11 @@ void EEUnitClass::FUN_006222a8(EEComplexUnit *unit)
             if (unit->GetPlayer()->FUN_0043fee3(unit))
                 modifier = new EEAIGPModifierEnemyAvoidance(unit->GetPlayer()->GetPlayerNumber());
             goal->mUnknown18++;
+#ifdef PORT
+            if (!whole.empty())
+                DAT_00917d00.TakeWay(unit, U2DPoint<S32>(UMFloor(to.GetX()), UMFloor(to.GetY())), whole);
+            else
+#endif
             DAT_00917d00.FUN_004a1aff(unit, U2DPoint<S32>(unit->mTileX, unit->mTileY),
                                       U2DPoint<S32>(UMFloor(to.GetX()), UMFloor(to.GetY())), 0, priority, isAlone,
                                       modifier);

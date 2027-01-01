@@ -169,6 +169,10 @@ Better pathfinding (why it goes wrong, and what would fit, is in
 docs/PATHFINDING.md), and the comforts of a modern strategy game. As with
 every change to the simulation, all players of a game need the same.
 
+- [x] Whole ways at once, straight ones, and a graph that knows new buildings ([PATHFINDING.md](PATHFINDING.md), "The port's ways")
+- [ ] Room for large units, one search for a group, going around each other
+- [ ] Comforts
+
 ## A remaster
 
 Better graphics: first what the renderer can do with the original's models

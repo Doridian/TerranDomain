@@ -1,5 +1,6 @@
 // The original's bugs that the port fixes (docs/PORT.md, "Fixes that can be switched"), a line for each: its name, which
-// says what is right with it; sim if it changes the simulation, own if it's each machine's own; and where docs/BUGS.md has it.
+// says what is right with it; sim if it changes the simulation, own if it's each machine's own; and where docs/BUGS.md has it
+// (the Ways...: docs/PATHFINDING.md, "The port's ways").
 FIX(UnitsGoneAreLeftOut, sim, "ee:004bcd9d")
 FIX(RallyPointWithoutSelection, sim, "ee:004be5fc")
 FIX(LastUnitLeavesItsGroup, sim, "ee:005df0fc")
@@ -56,6 +57,10 @@ FIX(TilesJoinAllTheirNeighbours, sim, "ee:00426abd")
 FIX(GatesAreOpenForPathsAtOnce, sim, "ee:004a36f3")
 FIX(BigUnitsLookAroundThem, sim, "ee:0041cfff")
 FIX(UnitsMakeWayToTheNearestTile, sim, "ee:004ad368")
+FIX(WaysAreFoundAtOnce, sim, "ee:004a1aff")
+FIX(WaysAreStraight, sim, "ee:004a2b29")
+FIX(WaysAreEstimatedWithDiagonals, sim, "ee:004a648d")
+FIX(WaysKnowNewBuildings, sim, "ee:004a3641")
 FIX(HerdsRestAfterAHunt, sim, "ee:0049f4fb")
 FIX(OpenGatesAreFound, sim, "ee:006311a8")
 FIX(TerrainIsNotTakenForAUnit, sim, "ee:0054e275")

@@ -2405,6 +2405,20 @@ void EEComplexUnit::FUN_005ee965(bool all)
     FUN_005efc8e();
 }
 
+#ifdef PORT
+void EEComplexUnit::DropAutoWaypoints()
+{
+    while (mGoalQueues[0].mGoals.size() > 1) {
+        EEUnitGoal *first = mGoalQueues[0].mGoals.front();
+        if (first->mKind != kGoalLocation || !((EEUGLocation *)first)->mIsAutoWaypoint)
+            break;
+        mGoalQueues[0].FUN_005f5cbb();
+    }
+    FUN_005efc7c();
+    FUN_005efc8e();
+}
+#endif
+
 void EEComplexUnit::FUN_005ee9e3(EEComplexUnit *unit)
 {
     S32 i;

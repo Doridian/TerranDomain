@@ -135,6 +135,12 @@ public:
     void FUN_004a3a54();                                        // counts the destinations
     void FUN_004a3e19();                                        // stops the units that were sent to one too often
     void FUN_004a3f1a();                                        // of those over tiles
+#ifdef PORT
+    // A whole way over the tiles, if the tick has steps left for it and it gets there: from its end, as the machines give it
+    bool FindWayAtOnce(EEComplexUnit *unit, const U2DPoint<S32> &from, const U2DPoint<S32> &to, std::vector<GE3DPoint> &way);
+    void TakeWay(EEComplexUnit *unit, const U2DPoint<S32> &to, std::vector<GE3DPoint> &way);     // the unit goes along it
+    static void Straighten(EEAIAStarPathfindingGoal &goal, std::vector<GE3DPoint> &way);
+#endif
     void FUN_004a668a(EEMap *map, U2DPoint<S32> &place);       // moves a place outside the map onto it
     void FUN_005e7c26(const std::pair<U32, U2DPoint<S32> > &destination) { mUnknownac.push_back(destination); }
 
@@ -154,6 +160,9 @@ public:
     S32 mNextRequest;                                           // d0  the id of the next one
     U32 mChangeTime;                                            // d4  when the graph changes
     bool mIsChangePending;                                      // d8
+#ifdef PORT
+    S32 mStepsLeft;                                             // in this tick, of searches that are done at once
+#endif
 };
 
 ASSERT_SIZE(EEPathManager, 0xdc);

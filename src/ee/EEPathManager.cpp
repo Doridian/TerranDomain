@@ -21,8 +21,18 @@
 #include "EmpireEarth.h"
 #include "../common/Fixes.h"
 
+#include <algorithm>
+
 const S32 kStepsPerTick = 32;                       // of all searches of a kind together (our names)
 const S32 kMostBoundedSteps = 200;
+#ifdef PORT
+// In nodes, never in time: every machine has to find the same
+const S32 kStepsAtOnce = 8192;                      // in a tick, of all ways that are found at once
+const S32 kStepsOfAWay = 4096;                      // of one of them: what needs more is led by the graph
+const S32 kStepsOfTheQueue = 1024;                  // in a tick, for each queue
+const S32 kStepsOfATurn = 256;
+const S32 kLongestLine = 24;                        // tiles that are made straight at a time
+#endif
 
 // Moves a place outside the map onto it
 inline void EEPathManager::FUN_004a668a(EEMap *map, U2DPoint<S32> &place)
@@ -70,6 +80,9 @@ void EEPathManagerNode::FUN_004a09ce(EEAutoPathRequest *request)
 EEPathManager::EEPathManager()
     : mNextCount(0), mNextCheck(0), mUnknowncc(0), mNextRequest(0), mChangeTime(0), mIsChangePending(false)
 {
+#ifdef PORT
+    mStepsLeft = kStepsAtOnce;
+#endif
     mBoundedMachine = NULL;
     mUnknownc8 = 5;
 }
@@ -205,6 +218,16 @@ void EEPathManager::FUN_004a0f1b(EEComplexUnit *unit)
                 if (node != NULL) {
                     node->mGraphMachine->FUN_004a448c(-1);
                     node->mGraphMachine->FUN_004a505e();
+#ifdef PORT
+                    if (IsFixed(kFixWaysAreFoundAtOnce)) {
+                        GraphMachine *machine = (GraphMachine *)node->mGraphMachine;
+                        mGraphSearches.erase(i);
+                        FUN_004a2a4c(node);
+                        FUN_004a33bb(machine);
+                        FUN_004a3476(node);
+                        return;
+                    }
+#endif
                     FUN_004a2a4c(node);
                     FUN_004a3492(unit);
                 }
@@ -223,6 +246,16 @@ void EEPathManager::FUN_004a0f98(EEAutoPathRequest *request)
                 if (node != NULL) {
                     node->mGraphMachine->FUN_004a448c(-1);
                     node->mGraphMachine->FUN_004a505e();
+#ifdef PORT
+                    if (IsFixed(kFixWaysAreFoundAtOnce)) {
+                        GraphMachine *machine = (GraphMachine *)node->mGraphMachine;
+                        mGraphSearches.erase(i);
+                        FUN_004a2a4c(node);
+                        FUN_004a33bb(machine);
+                        FUN_004a3476(node);
+                        return;
+                    }
+#endif
                     FUN_004a2a4c(node);
                     FUN_004a351e(request);
                 }
@@ -240,6 +273,16 @@ void EEPathManager::FUN_004a1015(EEComplexUnit *unit)
     if (node != NULL) {
         node->mMachine->FUN_004a43b7(-1);
         node->mMachine->FUN_004a4fe1();
+#ifdef PORT
+        if (IsFixed(kFixWaysAreFoundAtOnce)) {
+            EEAIAStarMachineBase *machine = node->mMachine;
+            mSearches.erase(std::find(mSearches.begin(), mSearches.end(), node));
+            FUN_004a327e(node);
+            FUN_004a3414(machine);
+            FUN_004a3476(node);
+            return;
+        }
+#endif
         FUN_004a327e(node);
         FUN_004a35aa(unit, true);
     }
@@ -527,6 +570,120 @@ bool EEPathManager::FUN_004a189c(EEComplexUnit *unit, EEMap *map, const U2DPoint
     return isThere;
 }
 
+#ifdef PORT
+// Whether one can go straight from the middle of a tile to that of another, over nothing that costs more than open ground
+static bool IsLineFree(EEAIAStarPathfindingGoal &goal, S32 x, S32 y, S32 toX, S32 toY)
+{
+    S32 width = UMAbs(toX - x);
+    S32 height = UMAbs(toY - y);
+    S32 stepX = toX > x ? 1 : -1;
+    S32 stepY = toY > y ? 1 : -1;
+    S32 side = width - height;              // on which side of the next corner the line goes by
+    while (x != toX || y != toY) {
+        S32 nextX = x;
+        S32 nextY = y;
+        S32 was = side;
+        if (was >= 0) {
+            nextX += stepX;
+            side -= 2 * height;
+        }
+        if (was <= 0) {
+            nextY += stepY;
+            side += 2 * width;
+        }
+        if (was == 0 && (!goal.FUN_0041d4a0(nextX, y, false) || !goal.FUN_0041d4a0(x, nextY, false)))
+            return false;
+        if (!goal.FUN_0041d4a0(nextX, nextY, false) || goal.FUN_004a64b5(x, y, nextX, nextY) != (was == 0 ? 14u : 10u))
+            return false;
+        x = nextX;
+        y = nextY;
+    }
+    return true;
+}
+
+// A way that goes from tile to tile knows eight directions. Where one can go straight, its places are moved onto the line;
+// they stay about a tile apart, as their number is how the scripts and the graph's ways tell what is left
+void EEPathManager::Straighten(EEAIAStarPathfindingGoal &goal, std::vector<GE3DPoint> &way)
+{
+    std::vector<GE3DPoint> straight;
+    S32 at = (S32)way.size() - 1;
+    if (at < 2)
+        return;
+    straight.push_back(way[at]);
+    while (at > 0) {
+        S32 x = UMFloor(way[at].GetX());
+        S32 y = UMFloor(way[at].GetY());
+        S32 next = at - 1;
+        while (next > 0 && at - next < kLongestLine
+               && IsLineFree(goal, x, y, UMFloor(way[next - 1].GetX()), UMFloor(way[next - 1].GetY())))
+            next--;
+        S32 width = UMFloor(way[next].GetX()) - x;
+        S32 height = UMFloor(way[next].GetY()) - y;
+        S32 count = UMAbs(width) > UMAbs(height) ? UMAbs(width) : UMAbs(height);
+        for (S32 i = 1; i < count; i++)
+            straight.push_back(GE3DPoint(way[at].GetX() + (float)(width * i) / (float)count,
+                                         way[at].GetY() + (float)(height * i) / (float)count, 0.0f));
+        straight.push_back(way[next]);
+        at = next;
+    }
+    way.assign(straight.rbegin(), straight.rend());
+}
+
+bool EEPathManager::FindWayAtOnce(EEComplexUnit *unit, const U2DPoint<S32> &from, const U2DPoint<S32> &to,
+                                  std::vector<GE3DPoint> &way)
+{
+    way.clear();
+    if (!IsFixed(kFixWaysAreFoundAtOnce) || mStepsLeft <= 0 || from.GetX() == -10000 || from.GetY() == -10000)
+        return false;
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    U2DPoint<S32> start = from;
+    U2DPoint<S32> end = to;
+    FUN_004a668a(map, start);
+    FUN_004a668a(map, end);
+
+    TileMachine *machine = FUN_004a13ee(unit->GetClass()->mCanEnter[1] ? kSearchWater : kSearchLand, map);
+    EEAIAStarPathfindingGoal &goal = machine->GetGoal();
+    machine->FUN_00421527();
+    machine->FUN_004a43b7(-1);
+    FUN_004a0e2f(machine, unit, start, end);
+    S32 most = mStepsLeft < kStepsOfAWay ? mStepsLeft : kStepsOfAWay;
+    if (machine->FUN_004a4380() > most)
+        machine->FUN_004a4387(most);
+    machine->FUN_004a43d5(start);
+    machine->FUN_004a4394(end.GetX(), end.GetY());
+    machine->mTarget = end;
+    goal.mUnknown54 = end;
+    goal.FUN_0041d67e(unit);
+    machine->mNoCorners = true;
+    machine->FUN_004a4fe1();
+    mStepsLeft -= machine->GetSteps();
+    bool isThere = !goal.mIsPartial;
+    if (isThere) {
+        machine->FUN_004a4357(way);
+        if (IsFixed(kFixWaysAreStraight))
+            Straighten(goal, way);
+    }
+    machine->FUN_004a431b();
+    FUN_004a3414(machine);
+    return isThere && !way.empty();
+}
+
+void EEPathManager::TakeWay(EEComplexUnit *unit, const U2DPoint<S32> &to, std::vector<GE3DPoint> &way)
+{
+    unit->SetUnknown2d4(unit->mUnknown2d4 + 1);
+    if ((!unit->GetPlayer()->Slot74() || unit->GetPlayer()->GetPlayerNumber() == 0) && !unit->mUnknown341 && unit->mUnknown1cc == NULL)
+        FUN_004a0b53(unit, to);
+    FUN_004a35aa(unit, true);
+    unit->FUN_005e9770();
+    unit->SetUnknown33e(true);
+    unit->mUnknown194.clear();
+    unit->FUN_005ee4e6(way, true);
+    unit->FUN_005ee3d2();
+    if (unit->mCurrentGoal != NULL)
+        unit->mCurrentGoal->FUN_00611065(unit);
+}
+#endif
+
 void EEPathManager::FUN_004a1aff(EEComplexUnit *unit, const U2DPoint<S32> &from, const U2DPoint<S32> &to,
                                  bool isInOneTurn, S32 limit, bool withGraph, EEAIGraphPathGoalModifierBase *modifier)
 {
@@ -553,6 +710,13 @@ void EEPathManager::FUN_004a1aff(EEComplexUnit *unit, const U2DPoint<S32> &from,
     if (unit != NULL && !isAlone)
         return;
 
+#ifdef PORT
+    std::vector<GE3DPoint> whole;
+    if (!isInOneTurn && limit <= 0 && !(isRunning && withGraph) && FindWayAtOnce(unit, start, end, whole)) {
+        TakeWay(unit, to, whole);
+        return;
+    }
+#endif
     U32 id = unit->GetClass()->mCanEnter[1] ? kSearchWater : kSearchLand;
     unit->SetUnknown2d4(unit->mUnknown2d4 + 1);
     if ((!unit->GetPlayer()->Slot74() || unit->GetPlayer()->GetPlayerNumber() == 0) && !unit->mUnknown341 && unit->mUnknown1cc == NULL)
@@ -875,6 +1039,10 @@ void EEPathManager::FUN_004a2b29(EEPathManagerNode *node)
     U2DPoint<S32> to;
 
     machine->FUN_004a4357(way);
+#ifdef PORT
+    if (IsFixed(kFixWaysAreStraight) && machine->mID != kSearchBounded)
+        Straighten(((TileMachine *)machine)->GetGoal(), way);
+#endif
     unit->SetUnknown33e(true);
     unit->mUnknown194.clear();
     if (way.size() > unit->mWaypoints.size() && (S32)unit->mWaypoints.size() != 0
@@ -998,6 +1166,9 @@ void EEPathManager::FUN_004a32c0(EEPathManagerNode *node)
 
 void EEPathManager::FUN_004a332b()
 {
+#ifdef PORT
+    mStepsLeft = kStepsAtOnce;
+#endif
     if (mBoundedMachine != NULL)
         mBoundedMachine->FUN_004a431b();
     delete mBoundedMachine;
@@ -1096,6 +1267,15 @@ void EEPathManager::FUN_004a35aa(EEComplexUnit *unit, bool withGraph)
 
 void EEPathManager::FUN_004a3641()
 {
+#ifdef PORT
+    if (IsFixed(kFixWaysKnowNewBuildings)) {
+        // what changed in this tick, as the next one asks for ways
+        const S32 kMostSectors = 16;
+        for (S32 i = 0; i < kMostSectors && mIsChangePending && mGraphSearches.size() == 0; i++)
+            mIsChangePending = !DAT_00917bc8.FUN_004278c3();
+        return;
+    }
+#endif
     if (mChangeTime <= gPhysicsThread->GetTime() && mGraphSearches.size() == 0) {
         if (!DAT_00917bc8.FUN_004278c3())
             mChangeTime = gPhysicsThread->GetTime() + 100;
@@ -1174,6 +1354,9 @@ bool EEPathManager::FUN_004a37a7(const std::vector<GE3DPoint> &way, const std::v
 
 void EEPathManager::FUN_004a396b()
 {
+#ifdef PORT
+    mStepsLeft = kStepsAtOnce;
+#endif
     if (mGraphSearches.size() != 0)
         FUN_004a399b();
     if (mSearches.size() != 0)
@@ -1186,8 +1369,20 @@ void EEPathManager::FUN_004a399b()
 {
     EEPathManagerNode *node = NULL;
     S32 steps = 0;
+#ifdef PORT
+    const S32 kStepsPerTick = IsFixed(kFixWaysAreFoundAtOnce) ? kStepsOfTheQueue : ::kStepsPerTick;
+    const S32 kStepsPerTurn = IsFixed(kFixWaysAreFoundAtOnce) ? kStepsOfATurn : ::kStepsPerTick;
+#else
+    const S32 kStepsPerTurn = kStepsPerTick;
+#endif
     while (mGraphSearches.size() != 0 && steps < kStepsPerTick) {
         node = mGraphSearches.front();
+#ifdef PORT
+        // with what it found the unit asks anew, which takes its search from the queue
+        bool isTaken = IsFixed(kFixWaysAreFoundAtOnce);
+        if (isTaken)
+            mGraphSearches.pop_front();
+#endif
         GraphMachine *machine = (GraphMachine *)node->mGraphMachine;
         machine->FUN_004a505e();
         bool isRunning = machine->GetIsRunning();
@@ -1200,10 +1395,13 @@ void EEPathManager::FUN_004a399b()
         } else {
             steps += machine->mStepsThisTurn;
             U32 stepsPerTurn = machine->FUN_004a4455();
-            if (stepsPerTurn < (U32)kStepsPerTick)
+            if (stepsPerTurn < (U32)kStepsPerTurn)
                 machine->FUN_004a448c(stepsPerTurn + 1);
             mGraphSearches.push_back(node);
         }
+#ifdef PORT
+        if (!isTaken)
+#endif
         mGraphSearches.pop_front();
     }
 }
@@ -1283,8 +1481,20 @@ void EEPathManager::FUN_004a3f1a()
     EEPathManagerNode *node = NULL;
     U32 time = gPhysicsThread->GetTime();
     S32 steps = 0;
+#ifdef PORT
+    const S32 kStepsPerTick = IsFixed(kFixWaysAreFoundAtOnce) ? kStepsOfTheQueue : ::kStepsPerTick;
+    const S32 kStepsPerTurn = IsFixed(kFixWaysAreFoundAtOnce) ? kStepsOfATurn : ::kStepsPerTick;
+#else
+    const S32 kStepsPerTurn = kStepsPerTick;
+#endif
     while (mSearches.size() != 0 && steps < kStepsPerTick) {
         node = mSearches.front();
+#ifdef PORT
+        // with what it found the unit asks anew, which takes its search from the queue
+        bool isTaken = IsFixed(kFixWaysAreFoundAtOnce);
+        if (isTaken)
+            mSearches.pop_front();
+#endif
         TileMachine *machine = (TileMachine *)node->mMachine;
         machine->FUN_004a4fe1();
         bool isRunning = machine->GetIsRunning();
@@ -1297,10 +1507,13 @@ void EEPathManager::FUN_004a3f1a()
         } else {
             steps += machine->mStepsThisTurn;
             U32 stepsPerTurn = machine->FUN_004a4379();
-            if (stepsPerTurn < (U32)kStepsPerTick)
+            if (stepsPerTurn < (U32)kStepsPerTurn)
                 machine->FUN_004a43b7(stepsPerTurn + 1);
             mSearches.push_back(node);
         }
+#ifdef PORT
+        if (!isTaken)
+#endif
         mSearches.pop_front();
     }
     if (mNextCount <= time) {

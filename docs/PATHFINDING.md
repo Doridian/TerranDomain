@@ -622,6 +622,30 @@ would be nothing today. This alone removes the late answers, the
 quick search's wrong starts and most of the partial paths, and is the
 smallest step.
 
+### The port's ways
+
+The first steps of it are in the port, each with a switch ([PORT.md](PORT.md#fixes-that-can-be-switched)), so a recording
+of the original still finds the original's ways:
+
+- `WaysAreFoundAtOnce`: a tick has 8192 nodes for searches that are done within the request, 4096 at most for one.
+  A unit looks first for a way over the tiles to its real goal, past the centres that the graph has put before it, and
+  sets out on the whole way. Only when there is none within that does it go as the original does: the graph, the small
+  search for the first steps, the queue, which has 1024 nodes a tick. Units in formation keep the places of their
+  formation, and a computer player's citizens the graph's way around enemies.
+- `WaysAreStraight`: where a way goes over tiles that cost nothing extra, its places are moved onto the straight line, up to
+  24 tiles at a time. They stay about a tile apart, as the scripts and 005f0844 count them.
+- `WaysAreEstimatedWithDiagonals`: the estimate counts a diagonal step as 14, for the graph and the tiles. It's made
+  a 64th larger, so that of equal ways the one that's nearer to its end goes on. The bounded searches keep the original's,
+  as their few nodes were chosen for it.
+- `WaysKnowNewBuildings`: the graph follows a change in the same tick, up to 16 sectors of it.
+
+**Seen**, on 16 small maps with citizens, the same that arrive without and with them: one by one between places by chance
+the way is 6 % shorter (37.7 tiles, now 35.5), twelve through a gap 3 %, two dozen in both directions 5 %, and they are there
+about as much sooner. With tanks as many arrive as before (114, before 115, of 202), those that do both times 5 to 10 % sooner. Whole games
+of four computer players need 10 % more time for everything.
+
+Not done: room for large units (3 below), one search for a group (4), and going around each other (6).
+
 ### What would fit
 
 In the order in which it pays:

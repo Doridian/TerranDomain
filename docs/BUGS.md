@@ -238,7 +238,7 @@ The port has these fixed (2026-12-31), with a switch where a recording shows it,
 
 - what would change how every game plays, and is to be decided first: lle:10055099 (125 ticks a second in place of 44) and ee:005bf6b3 (some
   technologies would cost other than they always have)
-- what needs a design: ee:0063969a (who shoots at whom), ee:0062d696 and 004a3641 ([PATHFINDING.md](PATHFINDING.md)), and the two in the units' scripts
+- what needs a design: ee:0063969a (who shoots at whom), ee:0062d696 ([PATHFINDING.md](PATHFINDING.md)), and the two in the units' scripts
 - ee:0055574d: with "all of them" a building that a scenario gives could no longer make what it makes now
 - ee:00620b3a: who asks takes "none" for "any", so a unit could choose more wrong places, not fewer
 - ee:0063379d, 0062028b, 005e979b, 005ea87e, 006286af, the plane's order at its airport, and ee:005f0fe9 and 004ac207, which need none

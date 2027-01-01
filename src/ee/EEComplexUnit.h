@@ -638,6 +638,9 @@ public:
     EEComplexUnit *FUN_005ef068(U32 unitID, const GETransformation &location);  // the same by its id
     bool FUN_005ee8ec(EEComplexUnit *unit);                         // one less of mUnknownb4
     void FUN_005ee965(bool all);                                    // drops the way of its order
+#ifdef PORT
+    void DropAutoWaypoints();                               // the places that the graph put before the goal
+#endif
     void FUN_005ef0ad(EEComplexUnit *unit);                         // one less of mUnknownc4
     void FUN_005ef8a8();                                            // it leaves the map, into another unit
     void FUN_005ef9e0(S32 x, S32 y);                                // the waypoint shown for it on a tile is gone

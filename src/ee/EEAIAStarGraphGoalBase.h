@@ -3,9 +3,22 @@
 #ifndef EE_EEAIASTARGRAPHGOALBASE_H
 #define EE_EEAIASTARGRAPHGOALBASE_H
 
+#include "../common/Fixes.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/UMath.h"
+
+#ifdef PORT
+// What a way costs over open ground, by steps of 10 and 14. A little more, so that of ways that cost the same the one that
+// is nearer to its end goes on
+inline S32 EstimateWithDiagonals(S32 x, S32 y)
+{
+    S32 width = UMAbs(x);
+    S32 height = UMAbs(y);
+    S32 estimate = (width + height) * 10 - 6 * (width < height ? width : height);
+    return estimate + estimate / 64;
+}
+#endif
 
 class EEAIAStarGraphMachineBase;
 
@@ -47,7 +60,14 @@ public:
         return (UMAbs(from.GetX() - to.GetX()) + UMAbs(from.GetY() - to.GetY())) * 10;
     }
 
-    static S32 GetEstimate(S32 x, S32 y, S32 toX, S32 toY) { return (UMAbs(x - toX) + UMAbs(y - toY)) * 10; }     // (our name)
+    static S32 GetEstimate(S32 x, S32 y, S32 toX, S32 toY)      // (our name)
+    {
+#ifdef PORT
+        if (IsFixed(kFixWaysAreEstimatedWithDiagonals))
+            return EstimateWithDiagonals(x - toX, y - toY);
+#endif
+        return (UMAbs(x - toX) + UMAbs(y - toY)) * 10;
+    }
     bool IsTurnOver(S32 steps) const { return mStepsPerTurn != -1 && steps >= mStepsPerTurn; }      // (our name)
     bool IsOverLimit(S32 steps) const { return mLimit != -1 && steps >= mLimit; }                   // (our name)
 
