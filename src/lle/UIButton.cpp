@@ -295,3 +295,15 @@ S32 UIButton::UpdateKeyboard()
     }
     return keseOK;
 }
+
+#ifdef PORT
+void UIButton::StretchPictures(float x, float y)
+{
+    if (mNormalBitmap != 0)
+        mNormalBitmap->Stretch(x, y);
+    if (mPressedBitmap != 0 && mPressedBitmap != mNormalBitmap)
+        mPressedBitmap->Stretch(x, y);
+    if (mFocusedBitmap != 0 && mFocusedBitmap != mNormalBitmap && mFocusedBitmap != mPressedBitmap)
+        mFocusedBitmap->Stretch(x, y);
+}
+#endif

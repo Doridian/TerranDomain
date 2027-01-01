@@ -21,6 +21,9 @@ public:
     virtual S32 CopyData();
     virtual S32 DrawPolygons();
     virtual S32 DrawText();
+#ifdef PORT
+    virtual void StretchPictures(float x, float y);
+#endif
 
 protected:
     virtual S32 MouseLButtonDown();

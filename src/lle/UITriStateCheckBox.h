@@ -24,6 +24,9 @@ public:
     virtual S32 DrawText();
     virtual U32 GetType() const { return kControlTriStateCheckBox; }
     virtual void SetLocation(const GE2DPoint &location);
+#ifdef PORT
+    virtual void StretchPictures(float, float) {}       // they are everybody's
+#endif
 
 protected:
     virtual void TabbedTo() { UIButton::TabbedTo(); }

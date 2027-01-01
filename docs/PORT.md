@@ -368,6 +368,8 @@ in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setti
   size for the picture's height, for the fonts of the controls' table (`UIFontTable::GetScaledFont`) and the executable's own
   (`FollowTextSize`), and for what was 20 pixels beside them: drop-downs, scroll bars, check boxes, radio buttons. They don't get
   smaller than four fifths of the original's. Open forms follow when the window's size changes.
+- **Open forms follow the window's size**, in a running game too: `RelayoutControl` moves each control, and `StretchPictures` is for what
+  a control has made for its old size. A control that makes pictures or parts from its rectangle needs its own.
 - **The scenario editor** stays at 800x600, scaled, as parts of it are at fixed pixels.
 
 **More pictures than ticks** (`smooth`). The original draws as often as it can, but units and the camera move only with the

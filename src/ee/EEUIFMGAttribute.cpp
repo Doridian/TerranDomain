@@ -60,3 +60,11 @@ GERectangle EEUIFMGAttribute::FUN_00651218() const
         rectangle = GERectangle(GE2DPoint(mRectangle.GetLeft(), mRectangle.GetTop()), 17.0f, mRectangle.GetHeight());
     return rectangle;
 }
+
+#ifdef PORT
+void EEUIFMGAttribute::StretchPictures(float, float)
+{
+    mCountText->SetLocation(GetRectangle().GetLeft() + GetBorderThickness() * 2.0f,
+                            GetRectangle().GetTop() + GetBorderThickness() * 2.0f);
+}
+#endif

@@ -19,6 +19,9 @@ public:
 
     virtual S32 CopyData();
     virtual S32 DrawPolygons();
+#ifdef PORT
+    virtual void StretchPictures(float x, float y);
+#endif
     virtual bool GetTabable() const { return false; }
 
 protected:

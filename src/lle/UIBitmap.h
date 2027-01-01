@@ -25,6 +25,9 @@ protected:
 
 public:
     virtual S32 UpdateKeyboard() { return 0; }
+#ifdef PORT
+    virtual void StretchPictures(float x, float y);
+#endif
 
     GEBitmap *GetBitmap() const { return mBitmap; }
     void SetBitmap(GEBitmap *bitmap)            // not 0

@@ -635,3 +635,11 @@ void EEUIManager::FUN_0065876d()
     panel->mUnknown18 = 1;
     panel->mUnknown21 = true;
 }
+
+#ifdef PORT
+void EEUIFMGStatusButton::StretchPictures(float x, float y)
+{
+    UIButton::StretchPictures(x, y);
+    mDither->Stretch(x, y);
+}
+#endif

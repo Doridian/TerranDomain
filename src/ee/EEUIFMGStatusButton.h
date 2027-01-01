@@ -56,6 +56,9 @@ public:
     virtual S32 DrawPolygons();
     virtual S32 DrawText();
     virtual bool GetHelpString(UWideString &text) const;
+#ifdef PORT
+    virtual void StretchPictures(float x, float y);
+#endif
 
 protected:
     virtual S32 MouseRButtonDown();

@@ -272,3 +272,11 @@ void EEUICCommandUnits::FUN_00641c7f(const GE2DPoint &mouse)
     } else
         mClick->FUN_00403cf1(0.0f, 0.0f, false, flags, false, 0.0f, false);
 }
+
+#ifdef PORT
+// as small as the constructor makes it, and not the world's size: it's always dirty, and what is under it with it
+void EEUICCommandUnits::StretchPictures(float, float)
+{
+    SetRectangle(GERectangle(DAT_00919470.GetViewRectangle().GetTopLeft(), 2.0f, 2.0f));
+}
+#endif

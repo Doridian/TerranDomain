@@ -192,3 +192,11 @@ void EEUICSelectUnits::FUN_00643852(const GE2DPoint &mouse)
     SetDisplayMode(kDisplayShown);
     UpdateMouse(mouse);
 }
+
+#ifdef PORT
+// as small as the constructor makes it, and not the world's size: it's always dirty, and what is under it with it
+void EEUICSelectUnits::StretchPictures(float, float)
+{
+    SetRectangle(GERectangle(DAT_00919470.GetViewRectangle().GetTopLeft(), 2.0f, 2.0f));
+}
+#endif

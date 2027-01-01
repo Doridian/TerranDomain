@@ -53,6 +53,9 @@ protected:
 
 public:
     virtual S32 UpdateKeyboard();
+#ifdef PORT
+    virtual void StretchPictures(float x, float y);
+#endif
 
 protected:
     virtual void ButtonDown();

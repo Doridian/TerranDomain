@@ -371,3 +371,14 @@ void EEUICUnitIconBar::FUN_00644844()
     }
     SetDirty(true);
 }
+
+#ifdef PORT
+void EEUICUnitIconBar::StretchPictures(float, float y)
+{
+    float width = mPlace.GetWidth();
+
+    mPlace.SetRight((mRectangle.GetWidth() - kPlaces + 1.0f) * 0.04f);      // as the constructor
+    mPlace.SetBottom(mRectangle.GetHeight());
+    mFrame->Stretch((mPlace.GetWidth() + 1.0f) / (width + 1.0f), y);
+}
+#endif

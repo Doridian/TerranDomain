@@ -817,9 +817,28 @@ void UIControlsTable::RelayoutControl(UIControl *control, UIManager *manager)
             return;
         }
 #endif
+#ifdef PORT
+        float x = (rectangle.GetWidth() + 1.0f) / (control->GetRectangle().GetWidth() + 1.0f);
+        float y = (rectangle.GetHeight() + 1.0f) / (control->GetRectangle().GetHeight() + 1.0f);
+#endif
         control->SetRectangle(rectangle);
+#ifdef PORT
+        switch (mControlType) {
+        case kDbTextLabel:
+        case kDbNumberLabel:
+        case kDbHelpLabel:
+        case kDbTextLabel2:
+        case kDbNumberLabel2:
+        case kDbHelpLabelMultiLine:
+            ((UITextLabel *)control)->SetWholeRectangle(rectangle);     // what it fits its text into
+            break;
+        }
+#endif
         SetupFont(manager, rectangle, false);
         control->ChangeFont(mFont);
+#ifdef PORT
+        control->StretchPictures(x, y);
+#endif
         if (mFont != 0) {
             mFont->Dereference();
             mFont = 0;

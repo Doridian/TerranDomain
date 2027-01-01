@@ -118,6 +118,11 @@ public:
     virtual void SetDisplayMode(U32 mode);
     virtual void SetLocation(const GE2DPoint &location);
     virtual void SetRectangle(const GERectangle &rectangle);
+#ifdef PORT
+    // the rectangle and the font have just changed with the picture's size: what was made for the old one, that
+    // many times as large
+    virtual void StretchPictures(float, float) {}
+#endif
 
 protected:
     virtual void TabbedTo() = 0;

@@ -363,3 +363,16 @@ void EEUICPortrait::FUN_0064297d()
     if (hadImprovement != mHasImprovement || hadProduct != mHasProduct)
         mForm->UpdateHelpString();
 }
+
+#ifdef PORT
+void EEUICPortrait::StretchPictures(float x, float y)
+{
+    GEFont *font = UIFontTable::CreateClosestFont(kPortraitFont, (U32)(mRectangle.GetHeight() * 0.5f));
+
+    mPicture->SetLocation(mRectangle.GetTopLeft());
+    mPicture->Stretch(x, y);
+    mText->SetFont(font);
+    font->Dereference();
+    mText->SetLocation(mRectangle.GetTopRight());
+}
+#endif

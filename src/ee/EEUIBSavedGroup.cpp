@@ -182,3 +182,11 @@ void EEUIBSavedGroup::FUN_0063fa2b(EEComplexUnit *unit)
     } else
         mHasGroup = false;
 }
+
+#ifdef PORT
+void EEUIBSavedGroup::StretchPictures(float x, float y)
+{
+    UIButton::StretchPictures(x, y);
+    mPicture->Stretch(x, y);
+}
+#endif

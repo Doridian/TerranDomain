@@ -142,6 +142,9 @@ public:
         mVertexArray->SetTextureCoordinate(leftBottom, 2);
         mVertexArray->SetTextureCoordinate(rightBottom, 3);
     }
+#ifdef PORT
+    void Stretch(float x, float y) { SetXYScale(mXScale * x, mYScale * y); }
+#endif
     void SetXYScale(float x, float y)
     {
         mXScale = x;

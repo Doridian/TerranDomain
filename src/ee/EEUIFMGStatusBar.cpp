@@ -268,3 +268,40 @@ void EEUIFMGStatusBar::FUN_00656fb3(GEBitmap *picture, const GERectangle &rectan
     picture->ComputeStretchedCoordsAndScale(mPicture->GetRectangle(), mPicture->GetRectangle(), rectangle, GetScreenIndex());
     SetDirty(true);
 }
+
+#ifdef PORT
+// its parts, to where the constructor has them in the game
+void EEUIFMGStatusBar::StretchPictures(float, float)
+{
+    const GERectangle &whole = mRectangle;
+    UIForm *form = GetForm();
+    float border = (float)GetBorderThickness();
+    float size = (whole.GetWidth() < whole.GetHeight() ? whole.GetWidth() : whole.GetHeight()) - (border * 2.0f + 0.125f);
+    float inset = whole.GetHeight() * 0.46f;
+    GERectangle place(whole.GetLeft() + border, whole.GetTop() + border, whole.GetLeft() + border + size,
+                      whole.GetTop() + border + size);
+    GEFont *font;
+
+    mPicture->SetRectangle(place);
+    mBar->SetRectangle(GERectangle(whole.GetLeft() + size, whole.GetTop() + inset,
+                                   whole.GetRight() - (border + 2.0f), whole.GetBottom() - inset));
+
+    place = GERectangle(whole.GetLeft() + border, mBar->GetRectangle().GetBottom() + 2.0f, whole.GetRight() - border,
+                        whole.GetBottom() - border);
+    font = UIFontTable::CreateClosestFont(1, place.GetHeight());
+    MAKE_FONT_BITMAP(font);
+    mValue->SetRectangle(place);
+    mValue->ChangeFont(font);
+    font->Dereference();
+
+    place = GERectangle(whole.GetLeft() + border, whole.GetTop() + border + 2.0f, whole.GetRight() - border,
+                        mBar->GetRectangle().GetTop());
+    font = UIFontTable::CreateClosestFont(1, place.GetHeight());
+    MAKE_FONT_BITMAP(font);
+    mUnknown138->SetRectangle(place);
+    mUnknown138->ChangeFont(font);
+    mCountText->SetFont(font);
+    mCountText->SetLocation(whole.GetLeft() + border * 2.0f, whole.GetTop() + border * 2.0f);
+    font->Dereference();
+}
+#endif

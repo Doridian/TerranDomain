@@ -21,6 +21,7 @@ public:
 
 #ifdef PORT
     virtual void ChangeFont(GEFont *font);          // and the box's size, for the new rectangle
+    virtual void StretchPictures(float, float) {}       // they are everybody's
 #endif
     virtual S32 CopyData();
     virtual S32 DrawPolygons();

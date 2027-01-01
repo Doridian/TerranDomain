@@ -73,6 +73,9 @@ public:
     const UWideString &GetText(U32 line) const { return *mLines[line]; }
     S32 GetTextAsInt(U32 line) const { return atoi(*mLines[line]); }
     const GERectangle &GetTextRectangle() const { return mTextRectangle; }
+#ifdef PORT
+    void SetWholeRectangle(const GERectangle &rectangle) { mWholeRectangle = rectangle; }
+#endif
     bool ScrollBarExists() const { return mScrollBar ? true : false; }
     void SetAlignment(U32 alignment) { mAlignment = alignment; }
     void SetFitRectToText(bool fitRectToText);

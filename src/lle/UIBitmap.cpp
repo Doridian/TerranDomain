@@ -2,6 +2,10 @@
 
 #include "ErrorSystem.h"
 #include "GERasterizer.h"
+#ifdef PORT
+#include "UIForm.h"
+#include "UIManager.h"
+#endif
 
 UIBitmap::UIBitmap(U32 id, GEBitmap *bitmap, const GERectangle &rectangle, UIForm *form, U32 index)
     : UIControl(kControlBitmap, id, rectangle, form, index, 0)
@@ -51,3 +55,14 @@ S32 UIBitmap::DrawText()
     mDrawCount--;
     return keseOK;
 }
+
+#ifdef PORT
+void UIBitmap::StretchPictures(float x, float y)
+{
+    UIManager *manager = GetForm()->GetManager();
+
+    // the check marks are everybody's
+    if (mBitmap != 0 && mBitmap != manager->GetCheckDownOn() && mBitmap != manager->GetCheckDownOff())
+        mBitmap->Stretch(x, y);
+}
+#endif

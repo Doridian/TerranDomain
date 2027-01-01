@@ -511,6 +511,7 @@ void EEUIFMainGame::FollowSize()
 {
     mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth() - 1.0f,
                                          (float)DAT_009197a4->GetHeight() - 1.0f));
+    mUnknown5df = true;                         // the selected unit's numbers and pictures are to be shown anew
 }
 #endif
 
