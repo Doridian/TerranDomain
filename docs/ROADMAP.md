@@ -171,7 +171,7 @@ every change to the simulation, all players of a game need the same.
 
 - [x] Whole ways at once, straight ones, and a graph that knows new buildings ([PATHFINDING.md](PATHFINDING.md), "The port's ways")
 - [x] Units that were held up go on, and large ones of a side pass each other (`tools/ways.py` measures it)
-- [ ] Comforts
+- [x] Comforts: health bars, who works and who is idle, keys for all of them ([PORT.md](PORT.md#comforts))
 
 ## A remaster
 

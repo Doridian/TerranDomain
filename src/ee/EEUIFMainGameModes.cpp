@@ -33,6 +33,10 @@
 #include "EmpireEarth.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#include "../common/Look.h"
+#endif
 
 
 // a click with shift stays in the mode; the mode ends when shift is let go (our names)
@@ -554,6 +558,9 @@ S32 FUN_006597ff(const GE2DPoint &mouse, EEUIFMainGame *form)
                     DAT_0091984c->ProcessLocalUserInput(
                         new EEMSetRallyGoal(building->GetUnitID(), GE2DPoint(location.GetX(), location.GetY()), unitID, isQueued),
                         kNESlotAll);
+#ifdef PORT
+                    ComfortsSetRallyOfOthers(*building, GE2DPoint(location.GetX(), location.GetY()), unitID, isQueued);
+#endif
                 }
             } else
                 isOver = true;

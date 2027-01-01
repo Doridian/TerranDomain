@@ -152,6 +152,8 @@ public:
     // Another one like a form's control, as far below it as it is below a second one, times `steps`, before the form opens.
     // Gives its index in the form
     static U32 AddCopy(UIForm *form, U32 index, U32 above, U32 steps);
+    // the same, at a place of its own, in parts of the window
+    static U32 AddCopyAt(UIForm *form, U32 index, float left, float top, float width, float height);
 #endif
 
     void AddEvent(const UIEventData &event) { mEvents.push_back(event); }

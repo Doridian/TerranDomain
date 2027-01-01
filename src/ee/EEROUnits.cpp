@@ -789,6 +789,10 @@ void EEROUnits::FUN_0050bc0b()
     scale = height * kBarHeight;
     DAT_008a81b0 = EE_MAX(2.0f, scale * 2.0f);
     DAT_008a81b4 = EE_MAX(5.0f, scale * 5.0f);
+#ifdef PORT
+    for (i = 0; i < DAT_008d2cb8.mOthersWithBars.size(); i++)
+        FUN_0050b41f(*DAT_008d2cb8.mOthersWithBars[i]);
+#endif
     count = DAT_008d2cb8.mSelectedUnits.size();
     for (i = 0; i < count; i++)
         FUN_0050b41f(*DAT_008d2cb8.mSelectedUnits[i]);

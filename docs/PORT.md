@@ -356,7 +356,7 @@ did at the map's edge. `SANITIZE=1` with `--draw` finds such.
 ## The look
 
 `terrandomain` differs from the original's picture in what `src/common/Look.h` lists; the other programs don't, so that they
-can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows`, `-waves` or `-light` one part. None of it changes the simulation.
+can be compared. `TD_LOOK=original` turns all of it off, `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows`, `-waves`, `-light` or `-comforts` one part. None of it changes the simulation.
 
 **The picture fills the window** (`fill`). It has the window's own pixels, menus included, and follows a window whose size changes,
 in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setting any more: the settings' page offers only the window's.
@@ -478,6 +478,23 @@ Each step ends with something that runs and is compared. No step needs the next 
 
 From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
 what the original gets away with, such as reading behind an array, isn't the same there.
+
+## Comforts
+
+The original has most of what one expects: orders in a queue, saved groups, the next idle citizen, rally points onto a resource, five at once
+with shift, and of several selected buildings the one with the least to do trains the next unit. `port/Comforts.cpp` adds (`TD_LOOK=-comforts` leaves it out):
+
+| what | how |
+| --- | --- |
+| Health bars for units that aren't selected | F6 goes through: only the selected, also the damaged ones, all. The settings keep it (`Health Bars`); at first it's the damaged ones |
+| How many gather each resource, and how many citizens are idle | the numbers left of the pictures at the bottom; the idle in yellow, by the population |
+| All idle citizens; all others that are idle and can move | Ctrl+Tab; Ctrl+`,` |
+| All units of a class on the whole map | Ctrl and a double click. Without Ctrl it's those in sight, as before |
+| One rally point for several buildings | selected together, all get it. In the original it's only the first |
+
+In a browser Ctrl+Tab is the browser's own, except in full screen where it lets the page have it; Tab still goes through them one by one.
+
+None of it is the simulation's: selections and rally points go out as the original's messages, so others in a network game don't notice.
 
 ## Rules to choose
 

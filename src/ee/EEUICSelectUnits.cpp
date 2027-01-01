@@ -18,6 +18,10 @@
 #include "EEUnitPicker.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#include "../common/Look.h"
+#endif
 
 const U32 kLineCount = 8;                       // (our name)
 
@@ -113,6 +117,11 @@ S32 EEUICSelectUnits::MouseLButtonDoublePressed()
     S32 error;
 
     if (unit != NULL && unit->mHitPoints > 0 && unit->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()) {
+#ifdef PORT
+        if (gLook.mHasComforts && flags == EEAMouseClick::kAddsOrRemoves)
+            ComfortsSelectClass(unit->mClass->mIndex);
+        else
+#endif
         mLasso->FUN_0040337d(DAT_008d2768.GetViewRectangle(), flags, unit->mClass->mIndex, unit->mUnitID);
         gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
         SetDisplayMode(kDisplayHidden);

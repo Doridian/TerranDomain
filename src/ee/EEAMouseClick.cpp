@@ -21,6 +21,10 @@
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#include "../common/Look.h"
+#endif
 
 EEAMouseClick::EEAMouseClick() : mMessage(NULL)
 {
@@ -175,6 +179,9 @@ rallyUnitKnown:
                     U32 targetID = unit != NULL ? unit->GetUnitID() : kNoUnit;
                     DAT_0091984c->ProcessLocalUserInput(
                         new EEMSetRallyGoal(building->GetUnitID(), GE2DPoint(x, y), targetID, isQueued), kNESlotAll);
+#ifdef PORT
+                    ComfortsSetRallyOfOthers(*building, GE2DPoint(x, y), targetID, isQueued);
+#endif
                 }
             } else {
                 unit = EEUnitPicker::DAT_009125d8.FUN_0050ec37(mouse, hasCitizens);

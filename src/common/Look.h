@@ -16,6 +16,9 @@ struct Look {
     bool mSeesFar;                  // the ground goes on to the horizon, and the camera can go twice as far away
     bool mIsSharp;                  // textures that are seen at a flat angle, such as the ground's, aren't blurred
 
+    bool mHasComforts;              // port/Comforts.h
+    U32 mBars;                      // whose hit points show: its kBarsOf..., from the settings
+
     // the picture's size while it fills the window, else 0
     U32 mWidth;
     U32 mHeight;
@@ -63,7 +66,7 @@ const float kLookDistance = 110.0f;
 inline float LookGetDistance(float original) { return gLook.mSeesFar && original < kLookDistance ? kLookDistance : original; }
 inline float LookGetMostZoom() { return gLook.mSeesFar ? 2.0f : 1.0f; }
 
-// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far", "shadows", "waves", "light"); false if there is no such name
+// "original", or names of the above with + and - before them ("fill", "smooth", "edges", "sharp", "far", "shadows", "waves", "light", "comforts"); false if there is no such name
 bool SetLook(const char *which);
 #endif
 

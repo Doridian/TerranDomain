@@ -50,6 +50,7 @@ bool SetLook(const char *which)
         { "fill", &Look::mFillsWindow }, { "smooth", &Look::mIsSmooth }, { "edges", &Look::mHasSmoothEdges },
         { "sharp", &Look::mIsSharp }, { "far", &Look::mSeesFar },
         { "shadows", &Look::mHasShadows }, { "waves", &Look::mHasWaves }, { "light", &Look::mHasFineLight },
+        { "comforts", &Look::mHasComforts },
     };
     std::string all = which;
     for (size_t at = 0; at <= all.size();) {

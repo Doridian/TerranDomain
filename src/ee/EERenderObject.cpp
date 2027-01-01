@@ -31,6 +31,9 @@
 #include "EmpireEarth.h"
 #include "../common/Spend.h"
 #ifdef PORT
+#include "../../port/Comforts.h"
+#endif
+#ifdef PORT
 #include "../common/Look.h"
 #include "../../port/Smooth.h"
 #endif
@@ -1028,6 +1031,14 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                 else
                     DAT_00912890 = unit->GetPlayer()->mUnknown468.mName;
             }
+#ifdef PORT
+        } else if (!DAT_0091986c && ComfortsShowBar(*unit)) {
+            object->mHealth[0] = (KEPT)unit->GetHitPoints() / unit->GetUpgrade()->GetHitPoints();
+            object->mPower = -1.0f;
+            DAT_008d2cb8.mOthersWithBars.push_back(object);
+            if (DAT_00912d60)
+                object->mName = complexUnit->mUpgrade->mName;
+#endif
         } else if (DAT_00912d60) {
             object->mName = complexUnit->mUpgrade->mName;
         }
@@ -1317,6 +1328,9 @@ void EERenderObject::FUN_00503b83()
     DAT_008d2cb8.mUnitShadows.clear();
     DAT_008d2cb8.mSelectedSimpleObjects.clear();
     DAT_008d2cb8.mSelectedUnits.clear();
+#ifdef PORT
+    DAT_008d2cb8.mOthersWithBars.clear();
+#endif
     FUN_00500db2();
     DAT_009128a4 = NULL;
     if (!DAT_0091986c) {
@@ -1503,6 +1517,9 @@ void EERenderObject::FUN_005042fe()
     DAT_008d2cb8.mUnitShadows.clear();
     DAT_008d2cb8.mSelectedSimpleObjects.clear();
     DAT_008d2cb8.mSelectedUnits.clear();
+#ifdef PORT
+    DAT_008d2cb8.mOthersWithBars.clear();
+#endif
     DAT_008d2cb8.mUnitCount = 0;
     DAT_008d2cb8.mSimpleCount = 0;
     FUN_00500db2();

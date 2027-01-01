@@ -204,7 +204,7 @@ int main(int count, char **arguments)
         return 2;
     }
     if (!SetLook(("all," + Variable("TD_LOOK", "")).c_str())) {
-        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges, sharp, far, shadows, waves and light with + or - before them\n");
+        fprintf(stderr, "terrandomain: TD_LOOK: original, or fill, smooth, edges, sharp, far, shadows, waves, light and comforts with + or - before them\n");
         return 2;
     }
     WriteFirstSettings(own + "/settings.txt");

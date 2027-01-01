@@ -160,6 +160,9 @@ struct RenderLists {
     RenderSimpleObject *mSimpleUnderMouse;          // 3f87c
     U32 mUnitCount;                                 // 3f880
     U32 mSimpleCount;                               // 3f884
+#ifdef PORT
+    std::vector<RenderUnit *> mOthersWithBars;      // neither selected nor under the mouse
+#endif
 };
 
 ASSERT_SIZE(RenderLists, 0x3f888);

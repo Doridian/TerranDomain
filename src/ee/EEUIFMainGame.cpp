@@ -67,6 +67,10 @@
 #include "EEUIFMGMainGroup.h"
 #include "EEUISCIFormManager.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#include "../common/Look.h"
+#endif
 
 #include <algorithm>
 #include <mbstring.h>
@@ -114,7 +118,7 @@ enum {
     kKeyLeftBracket = 0x1a, kKeyRightBracket = 0x1b, kKeyReturn = 0x1c, kKeyA = 0x1e, kKeyS = 0x1f, kKeyD = 0x20,
     kKeyF = 0x21, kKeyG = 0x22, kKeyH = 0x23, kKeyGrave = 0x29, kKeyZ = 0x2c, kKeyX = 0x2d, kKeyC = 0x2e,
     kKeyV = 0x2f, kKeyB = 0x30, kKeyN = 0x31, kKeyComma = 0x33, kKeyPeriod = 0x34, kKeySpace = 0x39, kKeyF1 = 0x3b,
-    kKeyF2 = 0x3c, kKeyF3 = 0x3d, kKeyF4 = 0x3e, kKeyF5 = 0x3f, kKeyF10 = 0x44, kKeySubtract = 0x4a, kKeyAdd = 0x4e,
+    kKeyF2 = 0x3c, kKeyF3 = 0x3d, kKeyF4 = 0x3e, kKeyF5 = 0x3f, kKeyF6 = 0x40, kKeyF10 = 0x44, kKeySubtract = 0x4a, kKeyAdd = 0x4e,
     kKeyF11 = 0x57, kKeyNumpadEnter = 0x9c, kKeyUp = 0xc8, kKeyPageUp = 0xc9, kKeyLeft = 0xcb, kKeyRight = 0xcd,
     kKeyDown = 0xd0, kKeyDelete = 0xd3,
     kKeyControl = 0xe0,             // either of the two, as the next (UIControl::sControlKey)
@@ -484,6 +488,13 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
               NULL, NULL, new EEUIEMGDisplayOptions, NULL, 0, false);
     AddHotKey(kKeyF11, kNoKey, kNoKey, kNoKey,
               new EEUIEMGToggleGameClock, NULL, NULL, NULL, 0, false);
+#ifdef PORT
+    if (gLook.mHasComforts) {
+        AddHotKey(kKeyTab, kKeyControl, kNoKey, kNoKey, new ComfortSelectIdle(true), NULL, NULL, NULL, 0, false);
+        AddHotKey(kKeyComma, kKeyControl, kNoKey, kNoKey, new ComfortSelectIdle(false), NULL, NULL, NULL, 0, false);
+        AddHotKey(kKeyF6, kNoKey, kNoKey, kNoKey, new ComfortNextBars, NULL, NULL, NULL, 0, false);
+    }
+#endif
     FUN_0064fbb3(0);
     mUnknown5e0 = false;
     mUnknown5df = true;
@@ -1409,6 +1420,9 @@ void EEUIFMainGame::FUN_0064fd4e()
         if (amount != label->GetTextAsInt(0))
             label->SetText(amount);
     }
+#ifdef PORT
+    ComfortsShowNumbers(this);
+#endif
     label = (UITextLabel *)GetControl(kPopulationLabel);
     sprintf(text, "%d/%d", player->FUN_00556e11(false, false), player->FUN_00556ebc(0));
     if (label->GetText(0) != text)

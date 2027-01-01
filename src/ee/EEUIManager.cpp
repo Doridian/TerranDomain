@@ -48,6 +48,9 @@
 #include "../lle/UIGraph.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#endif
 
 #include <windows.h>
 #ifdef PORT
@@ -101,6 +104,7 @@ EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 scr
     LoadDatabase(DAT_0091978c, UString());
 #ifdef PORT
     AddRuleBoxes(GetFormByID(26));
+    ComfortsAddNumbers(GetFormByID(11));
 #endif
     mUnknown12c = (EEUIFMainGame *)GetFormByID(11);
     mUnknown13c = false;

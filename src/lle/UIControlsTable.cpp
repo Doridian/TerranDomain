@@ -184,6 +184,18 @@ U32 UIControlsTable::AddCopy(UIForm *form, U32 index, U32 above, U32 steps)
     form->AddDatabaseControl(entry);
     return copy->mFormIndex;
 }
+
+U32 UIControlsTable::AddCopyAt(UIForm *form, U32 index, float left, float top, float width, float height)
+{
+    U32 copy = AddCopy(form, index, index, 0);
+    UILayoutUtility &layout = form->GetDatabaseControl(copy)->mLayout;
+
+    layout.SetLeft(kLayoutProportional, left);
+    layout.SetTop(kLayoutProportional, top);
+    layout.SetRight(kLayoutProportional, left + width);
+    layout.SetBottom(kLayoutProportional, top + height);
+    return copy;
+}
 #endif
 
 UIControl *UIControlsTable::CreateBitmap(UIManager *manager, const GERectangle &rectangle)

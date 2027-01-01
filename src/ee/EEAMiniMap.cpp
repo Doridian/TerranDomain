@@ -12,6 +12,10 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/Comforts.h"
+#include "../common/Look.h"
+#endif
 
 GETransformation EEAMiniMap::DAT_008cf4a0;
 
@@ -59,6 +63,9 @@ void EEAMiniMap::FUN_00403542()
         message = new EEMSetRallyGoal(selection->FUN_004039d7()->GetUnitID(), GE2DPoint(x + 0.5f, y + 0.5f), kNoUnit,
                                       isQueued);
         DAT_0091984c->ProcessLocalUserInput(message, kNESlotAll);
+#ifdef PORT
+        ComfortsSetRallyOfOthers(*selection->FUN_004039d7(), GE2DPoint(x + 0.5f, y + 0.5f), kNoUnit, isQueued);
+#endif
     } else {
         message = new EEMPathTo(x + 0.5f, y + 0.5f, !isNotForced, true, yaw, isQueued, false);
         DAT_0091984c->ProcessLocalUserInput(message, kNESlotAll);
