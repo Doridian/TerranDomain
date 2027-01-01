@@ -190,7 +190,8 @@ void EEUserInterface::FUN_0065f314(U32 width, U32 height, bool isForced, bool un
 }
 
 #ifdef PORT
-// Has the picture follow the window, once that has kept its new size for a moment
+// Has the picture follow the window, once that has kept its new size for a moment. A message box that
+// is open gets what it says only when it's made, so it is waited for; till then the window shows the picture scaled
 void EEUserInterface::FollowWindow()
 {
     static U32 sWidth, sHeight, sSince;
@@ -205,7 +206,8 @@ void EEUserInterface::FollowWindow()
         sHeight = height;
         sSince = TMGetTime();
     }
-    if ((width == gLook.mWidth && height == gLook.mHeight) || TMGetTime() - sSince < 200 || gGraphicsThread->IsPaused())
+    if ((width == gLook.mWidth && height == gLook.mHeight) || TMGetTime() - sSince < 200 || gGraphicsThread->IsPaused()
+        || gUIManager->HasMessageBox())
         return;
     FUN_00660819();
     FUN_0065f314(width, height, false, gLook.mHasZBuffer);

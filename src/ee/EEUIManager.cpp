@@ -1056,6 +1056,16 @@ void EEUIManager::FUN_0065c618()
     }
 }
 
+#ifdef PORT
+bool EEUIManager::HasMessageBox() const
+{
+    for (U32 i = 0; i < GetFormCount(); i++)
+        if (dynamic_cast<EEUIFError *>(GetFormOfStack(i)) != NULL)
+            return true;
+    return false;
+}
+#endif
+
 void EEUIManager::FUN_0065c634(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword)
 {
     EEUIFError *form = new EEUIFError(this);

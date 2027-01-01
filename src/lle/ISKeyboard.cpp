@@ -144,8 +144,16 @@ void ISKeyboard::Refresh()
                         mKeysDown--;
                         mCurrentStatusData[events[i].dwOfs]++;
                     }
+#ifdef PORT
+                    // not while the other one of its kind is down
+                    mModifierState &= ~modifier;
+                    for (U32 key = 0; modifier != 0 && key < DIK_APPS; key++)
+                        if ((mCurrentStatusData[key] & 1) && ComputeModifierState(key) == modifier)
+                            mModifierState |= modifier;
+#else
                     if (events[i].dwOfs < DIK_APPS)
                         mModifierState ^= modifier;
+#endif
                 }
                 if (mEntities[events[i].dwOfs] != NULL)
                     mEntities[events[i].dwOfs]->CheckForDoublePress();

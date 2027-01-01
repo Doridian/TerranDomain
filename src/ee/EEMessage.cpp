@@ -5280,7 +5280,9 @@ void EEMSavedGroupSelect::Execute()
     player->mSelection->FUN_005f93b0(player->mSavedGroups[mGroup], true);
     if (slot == ownSlot && EEWorld::DAT_00918300.mField_b9e == true) {
         gMouse->mPointer = 0;
+#ifndef PORT                                    // the interface's thread does it with the next line: it may be using the panel now
         panel->FUN_00651a19(panel->FUN_006518bb());
+#endif
         panel->Slot10();
         gUIManager->mUnknown12c->FUN_0064fc01(0);
         gUIManager->mUnknown12c->mUnknown5de = false;

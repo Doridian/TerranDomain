@@ -86,15 +86,25 @@ static void TellText(const char *text)
     }
 }
 
+static float gPointer[2];               // in the picture, as the game was told
+static float gPictureSize[2];           // as it was then
+
+static void TellPointer(float x, float y, const PicturePlace &place)
+{
+    gPointer[0] = max(0.0f, min(x, place.mOwnWidth - 1.0f));
+    gPointer[1] = max(0.0f, min(y, place.mOwnHeight - 1.0f));
+    gPictureSize[0] = place.mOwnWidth;
+    gPictureSize[1] = place.mOwnHeight;
+    InputSetPointer(gPointer[0], gPointer[1]);
+}
+
 static void TellMotion(const SDL_MouseMotionEvent &event)
 {
     PicturePlace place = OpenGLGetPlace(gWindow);
     float density = SDL_GetWindowPixelDensity(gWindow);
     float scale = place.mOwnWidth / place.mWidth;
-    float x = (event.x * density - place.mLeft) * scale;
-    float y = (event.y * density - place.mTop) * scale;
     if (!InputIsPointerHeld())
-        InputSetPointer(max(0.0f, min(x, place.mOwnWidth - 1.0f)), max(0.0f, min(y, place.mOwnHeight - 1.0f)));
+        TellPointer((event.x * density - place.mLeft) * scale, (event.y * density - place.mTop) * scale, place);
     InputMove((LONG)SDL_roundf(event.xrel * density * scale), (LONG)SDL_roundf(event.yrel * density * scale));
 }
 
@@ -149,6 +159,11 @@ static void Pump()
         SDL_SetWindowRelativeMouseMode(gWindow, InputIsPointerHeld());
     while (SDL_PollEvent(&event))
         Tell(event);
+    // A picture of another size: the pointer's old place in it can be beyond its edge, where the game scrolls. Until the
+    // mouse moves, it's where it was, as a part of the picture
+    PicturePlace place = OpenGLGetPlace(gWindow);
+    if (gPictureSize[0] != 0 && !InputIsPointerHeld() && (place.mOwnWidth != gPictureSize[0] || place.mOwnHeight != gPictureSize[1]))
+        TellPointer(gPointer[0] * place.mOwnWidth / gPictureSize[0], gPointer[1] * place.mOwnHeight / gPictureSize[1], place);
 }
 
 static void GetWindowSize(U32 &width, U32 &height)

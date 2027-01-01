@@ -39,6 +39,10 @@ public:
     void FUN_0065c6e5(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
     void FUN_0065c721(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
 
+#ifdef PORT
+    bool HasMessageBox() const;                 // whether one is open
+#endif
+
     // the panel for the selected units shows their orders, or what they can build
     void FUN_00658758();
     void FUN_0065876d();

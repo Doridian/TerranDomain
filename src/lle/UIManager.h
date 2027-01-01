@@ -99,6 +99,9 @@ public:
     GESurface *GetDrawingSurface() const { return mRasterizer->GetSecondarySurface(mScreen); }
     GEFont *GetFont(U32 index) const { return mFonts[index]; }
     U32 GetFormCount() const { return mFormStack.size(); }  // of the stack
+#ifdef PORT
+    UIForm *GetFormOfStack(U32 i) const { return mFormStack[i]; }
+#endif
     static ISEntity *GetLMouseButton() { return sLMouseButton; }
     static bool GetMouseLeftHanded() { return sMouseLeftHanded; }
     static ISEntity *GetMouseWheel() { return sMouseWheel; }

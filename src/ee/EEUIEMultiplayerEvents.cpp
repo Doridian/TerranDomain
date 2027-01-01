@@ -135,6 +135,15 @@ done:
 
 S32 EEUIEMSFormUpdate::ProcessPolledEvent(UIForm *form, UIEntity *)
 {
+#ifdef PORT
+    // what the button does goes by the line that is chosen
+    UIButton *button = (UIButton *)form->GetControl(kStart);
+    UWideString text;
+
+    gResource->GetString(HostsOverInternet(form) ? kStringHost : kStringJoin, text);
+    if (text != button->GetGEText()->GetText())
+        button->SetText(text, button->GetGEText()->GetFont());
+#endif
     EEAction *action = new EEAFindGames((UIListBox<UWideString> *)form->GetControl(kGames));
 
     gUserInterfaceThread->FUN_0066192f(action);
