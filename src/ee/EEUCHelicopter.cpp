@@ -20,12 +20,24 @@
 const float kHighest = 12.0f;
 
 // How high it flies on its way to a place: over all that's between
+#ifdef PORT
 KEPT EEUCHelicopter::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
+    return GetHeightFor(unit, point, mField_1d4);
+}
+
+KEPT EEUCHelicopter::GetHeightFor(EEComplexUnit *unit, GE3DPoint &point, float lowest)
+{
+#else
+KEPT EEUCHelicopter::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+{
+#endif
     std::vector<U2DPoint<S32> > tiles;
     float height = point.GetZ();
     EEMap *map = EEWorld::DAT_00918300.GetMap();
+#ifndef PORT
     float lowest = mField_1d4;
+#endif
     GE3DPoint from;
     unit->mModel.GetLocation().GetPosition(from);
     std::vector<U2DPoint<S32> >::iterator i;

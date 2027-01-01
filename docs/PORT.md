@@ -534,10 +534,18 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **What works**: random maps of all types, the five in space and two of ours with seas on the planets too ([RANDOMMAP.md](RANDOMMAP.md#planets-with-seas)), with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
 - **What is only kept**: fields of its saved games that nothing uses yet are called `mConquest` and the original's offset. They are read and written, so that
   nothing of a file is lost.
-- **Space**: nothing that walks or sails enters it, and no way leads through it. Until there are spaceships, only aircraft get from one planet to another.
-- **What isn't there yet**: spaceships, the powers, its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
+- **Space**: nothing that walks or sails enters it, and no way leads through it but for what flies there.
+- **Spaceships** (`src/aoc/EEUCSpaceship.h`, `EEPMSpaceship.h`) derive from ships, as in the expansion, and find their way like them, at a height of their own. A space dock sends them out
+  into the nearest space behind it. A space transport lands its passengers on the shore of another planet.
+- **Aircraft** have four kinds of airport in place of two: airports, carriers, navy yards (seaplanes) and space carriers (space fighters). One that can't enter space stays over its planet:
+  the next point on its way is moved back to the edge, and it circles to the side that is still over ground.
+- **Planets** are the continents that touch each other without space between them (`EEAIContinentManager::FindPlanets`), worked out from the map, so they aren't in saved games.
+- **The priest tower** is a building that does what priests do. Their functions are compiled a second time for it (`src/aoc/EEUCBuildingAsPriest.cpp`), as the expansion calls them with a
+  class that isn't a priest's.
+- **Not done of these**: capital ships don't rock, and paratroopers' planes and the missile base don't make what they carry.
+- **What isn't there yet**: the powers, its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
 
-`make conquesttest` plays random games and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
+`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 
 ## Fixes that can be switched

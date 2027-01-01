@@ -1803,13 +1803,23 @@ void EEMClearAirportCommands::Execute()
                 unit->FUN_005efcf0(13000);
                 unit->GetClass()->FUN_0061ad41(unit);
                 unit->GetPlayer()->GetAirTrafficControl(unit->GetClass()->GetField_344())->FUN_00542bc2(unit, 0);
+#ifdef PORT
+            } else if (unit->GetClass()->HoldsPlanes() && unit->GetClass()->GetClassType() == kClassBuilding) {
+                for (U32 queue = 0; queue < unit->mGoalQueues.size(); queue++)
+                    unit->GetGoalQueue(queue).FUN_005f5ac9();
+                unit->FUN_005efcf0(13000);
+                unit->GetClass()->FUN_0061ad41(unit);
+                unit->GetPlayer()->GetAirTrafficControl(unit->GetClass()->GetField_344())->FUN_00542bc2(unit, 0);
+            } else if (unit->GetClass()->HoldsPlanes()) {
+#else
             } else if (unit->GetClass()->GetIndex() == 126 || unit->GetClass()->GetIndex() == 127) {
+#endif
                 unit->mGoalQueues[0].FUN_005f5ac9();
                 unit->mGoalQueues[1].FUN_005f5ac9();
                 unit->FUN_005efcf0(13000);
                 unit->GetClass()->FUN_0061ad41(unit);
                 unit->GetPlayer()->GetAirTrafficControl(unit->GetClass()->GetField_344())->FUN_00542bc2(unit, 0);
-            } else if (unit->GetClass()->GetClassType() == kClassAirplane) {
+            } else if (IsPlaneClass(unit->GetClass()->GetClassType())) {
                 unit->GetGoalQueues()[1].FUN_005f5ac9();
             }
             unit->FUN_005efc7c();
@@ -5082,7 +5092,7 @@ void EEMReturnToBase::Execute()
         if (base != NULL) {
             for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
                 EEComplexUnit *unit = selection->FUN_0055d81b(i);
-                if (unit != NULL && unit->mClass->mClassType == kClassAirplane && unit->mFlightTime > 0) {
+                if (unit != NULL && IsPlaneClass(unit->mClass->mClassType) && unit->mFlightTime > 0) {
                     unit->FUN_005f0755(base);
                     if (!mField_14)
                         unit->SetFlightTime(0);
@@ -5362,7 +5372,7 @@ U32 EEMScrambleAircraft::ExportSize()
 void EEMScrambleAircraft::Execute()
 {
     EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(mUnitID);
-    if (unit != NULL && unit->mComplexUnit != NULL && unit->mComplexUnit->mClass->mClassType == kClassAirplane) {
+    if (unit != NULL && unit->mComplexUnit != NULL && IsPlaneClass(unit->mComplexUnit->mClass->mClassType)) {
         EEComplexUnit *aircraft = unit->mComplexUnit;
         EEUGLocation *goal = new EEUGLocation(GE2DPoint(mX, mY), false, false, false, 0.0f, false, 0);
         aircraft->FUN_005e9664(0);
@@ -6132,6 +6142,10 @@ void EEMSetDiplomaticStance::Execute()
     gUserInterfaceThread->FUN_00661e91(player->mColor, player->mName, text, DAT_00917bb0.GetField_10(25), 0);
 }
 
+#ifdef PORT
+const U32 kNavyYard = 65;
+#endif
+
 void EEMSetRallyGoal::Execute()
 {
     std::vector<EEComplexUnit *> units;
@@ -6165,7 +6179,7 @@ void EEMSetRallyGoal::Execute()
                             isKnown = ((EETile *)target->GetTile())->GetDoppelganger(i)->GetUnit() == target;
                     }
                     if (isKnown && EEUUGetIsUnitClassTargetable(target->mClass)
-                        && (source->mClass->mClassType != 3 || source->FUN_004c02a3(target->mClass))) {
+                        && (!IsPlaneClass(source->mClass->mClassType) || source->FUN_004c02a3(target->mClass))) {
                         goal = new EEUGAttackUnit(source, target, true);
                         goals.push_back(goal);
                         effect = kEffectAttack;
@@ -6251,13 +6265,32 @@ void EEMSetRallyGoal::Execute()
                                 unit->FUN_005e9664(3);
                                 unit->FUN_005e9664(2);
                                 unit->FUN_005e9664(1);
+#ifdef PORT
+                                if (IsConquest())
+                                    unit->FUN_005e9664(4);
+#endif
                             }
                             for (it = goals.begin(); it != goals.end(); ++it) {
                                 unit->FUN_004412d4((*it)->FUN_0060a9cf(), 3);
                                 unit->FUN_004412d4((*it)->FUN_0060a9cf(), 2);
                                 unit->FUN_004412d4((*it)->FUN_0060a9cf(), 1);
                             }
-                        } else if (unit->mClass->mClassType == 3) {
+#ifdef PORT
+                            if (IsConquest())
+                                for (it = goals.begin(); it != goals.end(); ++it)
+                                    unit->FUN_004412d4((*it)->FUN_0060a9cf(), 4);
+                        } else if (IsConquest() && index == kNavyYard) {
+                            if (!mIsQueued)
+                                {
+                                unit->FUN_005e9664(0);
+                                unit->FUN_005e9664(1);
+                                unit->FUN_005e9664(2);
+                            }
+                            for (it = goals.begin(); it != goals.end(); ++it)
+                                for (S32 queue = 0; queue < 3; queue++)
+                                    unit->FUN_004412d4((*it)->FUN_0060a9cf(), queue);
+#endif
+                        } else if (IsPlaneClass(unit->mClass->mClassType)) {
                             if (!mIsQueued) {
                                 unit->FUN_005e9664(0);
                                 unit->FUN_005e9664(1);
@@ -6663,7 +6696,7 @@ void EEMStopActiveGroup::Execute()
         for (U32 i = 0; i < count; i++) {
             EEComplexUnit *unit = selection->FUN_0055d81b(i);
             if (unit->mHitPoints > 0) {
-                if (unit->mClass->mClassType == kClassAirplane) {
+                if (IsPlaneClass(unit->mClass->mClassType)) {
                     unit->FUN_005e95d2();
                     unit->FUN_005e9664(0);
                     unit->FUN_005eae25(0);

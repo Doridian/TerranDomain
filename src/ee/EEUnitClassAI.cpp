@@ -50,6 +50,14 @@ bool EEUnitClass::FUN_0061ac11(EEComplexUnit *unit, EEUnitGoal *goal)
         } else {
             target = FUN_0062ebd2(unit);
         }
+#ifdef PORT
+        if (target != NULL && mClassType == kClassPriestTower) {
+            bool isProtected = false;
+            if (target->GetComplexUnit() != NULL
+                && (!CanConvert(unit, target->GetComplexUnit(), &isProtected) || isProtected))
+                target = NULL;
+        }
+#endif
         if (target != NULL) {
             EEUnitGoal *attack = new EEUGAttackUnit(unit, target, false);
             if (goal != NULL && (kind == kGoalLocation || kind == kGoalPatrol || kind == kGoalExplore))
@@ -136,7 +144,11 @@ void EEUnitClass::FUN_0061ad41(EEComplexUnit *unit)
         }
         break;
     case kStateWaitForReload:
+#ifdef PORT
+        if (!(unit->mClass->mTerrain & kUnitInAir) && mClassType != kClassSpaceFighter && unit->mAnimation != 0
+#else
         if (!(unit->mClass->mTerrain & kUnitInAir) && unit->mAnimation != 0
+#endif
             && (!unit->mUpgrade->mField_219 || unit->mAnimation != 8)) {
             unit->SetPhysicsAction(3);
             unit->FUN_005efd6d(0, -1, true);

@@ -186,7 +186,7 @@ static bool FUN_005d9298(EEUnit *unit, U32 kind)
     EEComplexUnit *plane = unit != NULL ? unit->mComplexUnit : NULL;
     bool result = false;
 
-    if (plane != NULL && plane->mClass->mClassType == kClassAirplane && plane->mHitPoints > 0 && plane->mUnknown335
+    if (plane != NULL && IsPlaneClass(plane->mClass->mClassType) && plane->mHitPoints > 0 && plane->mUnknown335
         && !plane->mUnknown33b && plane->mUnknown1cc == NULL
         && (plane->mCurrentGoal == NULL || plane->mCurrentGoal->mKind == kGoalLocation)) {
         S32 family = plane->mClass->mFamily;

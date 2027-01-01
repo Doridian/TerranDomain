@@ -7,7 +7,11 @@
 
 class EEUCNavalTransport : public EEUCTransport {
 public:
+#ifdef PORT
+    EEUCNavalTransport(DbObjectRow &row, S32 model = kPhysicsModelNaval) : EEUCTransport(row, model) {}
+#else
     EEUCNavalTransport(DbObjectRow &row) : EEUCTransport(row, kPhysicsModelNaval) {}
+#endif
     bool FUN_00607751(U16 from, U16 to);                    // whether a ship gets from one continent to another
     virtual void FUN_00608392(GE3DPoint &point);
     virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);

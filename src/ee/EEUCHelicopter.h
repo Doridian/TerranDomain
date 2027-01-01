@@ -7,7 +7,15 @@
 
 class EEUCHelicopter : public EEUnitClass {
 public:
+#ifdef PORT
+    EEUCHelicopter(DbObjectRow &row, EEPhysicsModel *model = EEPhysicsModel::Get(kPhysicsModelHelicopter))
+        : EEUnitClass(1, row, model)
+    {
+    }
+    static KEPT GetHeightFor(EEComplexUnit *unit, GE3DPoint &point, float lowest);      // FUN_00605655 (our name)
+#else
     EEUCHelicopter(DbObjectRow &row) : EEUnitClass(1, row, EEPhysicsModel::Get(kPhysicsModelHelicopter)) {}
+#endif
     virtual ~EEUCHelicopter() {}
     virtual bool Slot10();
     virtual KEPT FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);

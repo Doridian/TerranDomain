@@ -7,7 +7,14 @@
 
 class EEUCNavalBuilding : public EEUCBuilding {
 public:
+#ifdef PORT
+    EEUCNavalBuilding(DbObjectRow &row, EEPhysicsModel *model = EEPhysicsModel::Get(kPhysicsModelNaval))
+        : EEUCBuilding(row, model)
+    {
+    }
+#else
     EEUCNavalBuilding(DbObjectRow &row) : EEUCBuilding(row, EEPhysicsModel::Get(kPhysicsModelNaval)) {}
+#endif
     virtual void FUN_00608392(GE3DPoint &point);
     virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after);

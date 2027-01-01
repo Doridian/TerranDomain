@@ -255,7 +255,12 @@ void EEUICCommandUnits::FUN_00641c7f(const GE2DPoint &mouse)
                 || classType == kClassNavalPriest || classType == kClassNavalCitizen || classType == kClassLand8
                 || classType == kClassLand15 || classType == kClassLandMilitaryHero || classType == kClassLandTransport
                 || classType == kClassHelicopterTransport || classType == kClassNavalTransport
+#ifdef PORT
+                || classType == kClassHelicopterPriest || classType == kClassNavalBuilding
+                || classType == kClassCapitalShip || classType == kClassSpaceTransport || classType == kClassSpaceCarrier)
+#else
                 || classType == kClassHelicopterPriest || classType == kClassNavalBuilding)
+#endif
                 canFace = true;
             else
                 canFace = false;

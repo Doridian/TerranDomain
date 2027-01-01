@@ -159,11 +159,15 @@ void EEGraphicalGoalManager::FUN_004fcdf9(U32 player)
         bool isAirplane = false;
         bool isCarrier = false;
 
-        if (unit->mClass->mClassType == kClassAirplane)
+        if (IsPlaneClass(unit->mClass->mClassType))
             isAirplane = true;
         else if (unit->mClass->mIndex == kUnitAirport)
             isAirport = true;
+#ifdef PORT
+        else if (unit->mClass->HoldsPlanes() && IsShipClass(unit->mClass->mClassType))
+#else
         else if (unit->mClass->IsCarrier())
+#endif
             isCarrier = true;
         else if (unit->mClass->mClassType == kClassBuilding)
             isBuilding = true;

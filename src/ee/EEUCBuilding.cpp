@@ -348,6 +348,11 @@ void EEUCBuilding::FUN_00621259(EEUnit *unit)
     FUN_00636b26(unit);
 }
 
+#ifdef PORT
+const U32 kNavyYard = 65;                   // The Art of Conquest's seaplanes start there
+const S32 kLandsAtNavyYard = 3;             // EEUnitClass::mField_344
+#endif
+
 void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
 {
     GEOrientation orientation(0.0f, 0.0f, 0.0f);
@@ -365,7 +370,7 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
     location.SetX(unit->mTileX + half);
     location.SetY(unit->mTileY + half);
     location.SetZ(unit->mTile->mHeight);
-    if (unit->mClass->mField_344 == 1) {
+    if (IsAirportKind(unit->mClass->mField_344)) {
         switch (unit->mUnknown26c) {
         case 0:
             yaw = 0.0f;
@@ -395,13 +400,25 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
                                    * plane->GetUpgrade()->GetField_e8());
         }
     }
+#ifdef PORT
+    if (unit->mClass->mField_344 == kLandsAtNavyYard) {         // it starts on the water beside it
+        location.SetX(location.GetX() - 2.0f * UMCos(kUMHalfPi - yaw));
+        location.SetY(location.GetY() + 2.0f * UMCos(yaw));
+        location.SetZ(0.0f);
+    }
+#endif
     transformation.SetPosition(location);
     transformation.SetOrientationYPR(yaw, 0.0f, 0.0f);
     plane = unit->FUN_005ef068(id, transformation);
     plane->SetUnknown188(GEOrientation(yaw, 0.0f, 0.0f));
 
     EEUnitGoal *goal = NULL;
+#ifdef PORT
+    bool isEnterprise = unit->mClass->mIndex == kUnitEnterpriseCarrier
+        || (IsConquest() && unit->mClass->HoldsPlanes() && unit->mClass->mClassType != kClassBuilding);
+#else
     bool isEnterprise = unit->mClass->mIndex == kUnitEnterpriseCarrier;
+#endif
     if (plane->FUN_005f3473(1).size() > 0) {
         // its own orders
         for (i = plane->FUN_005f3473(1).begin(); i != plane->FUN_005f3473(1).end(); ++i) {
@@ -431,7 +448,13 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
             goal = unit->FUN_005e154f(1);
         } else {
             S32 family = plane->mClass->mFamily;
-            if (plane->mClass->mClassType == kClassAirplane) {
+#ifdef PORT
+            if (IsConquest() && unit->mClass->mIndex == kNavyYard) {
+                queue = 2;
+                goal = unit->FUN_005e154f(2);
+            } else
+#endif
+            if (IsPlaneClass(plane->mClass->mClassType)) {
     #ifdef PORT
             if (family == 5 || (IsConquest() && family == 57)) {        // space fighters
 #else

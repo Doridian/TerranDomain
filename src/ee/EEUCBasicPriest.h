@@ -20,6 +20,13 @@ public:
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00606844(EEComplexUnit *unit);
     virtual bool FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *);
+#ifdef PORT
+    virtual bool CanConvert(EEComplexUnit *unit, EEUnit *target, bool *isProtected)
+    {
+        return FUN_00600381(unit, target, isProtected);
+    }
+    virtual S32 GetPowerToConvert(EEComplexUnit *unit) { return FUN_005ffeea(unit); }
+#endif
 };
 
 ASSERT_SIZE(EEUCBasicPriest, 0x628);

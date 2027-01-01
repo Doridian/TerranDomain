@@ -61,7 +61,7 @@ void EEPMAirplane::FUN_0054d7ae(EEComplexUnit *unit)
         location = model.GetLocation();
     }
     location.GetPosition(position);
-    if (unitClass->GetField_344() == 2) {
+    if (IsCarrierKind(unitClass->GetField_344())) {
         // from half its size on the ground up to all of it
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
@@ -145,7 +145,7 @@ void EEPMAirplane::FUN_0054da82(EEComplexUnit *unit)
     if (attack != NULL && attack->mTargetUnit == NULL)
         attack = NULL;
 #endif
-    if (unitClass->GetField_344() == 2) {
+    if (IsCarrierKind(unitClass->GetField_344())) {
         // from half its size on the ground up to all of it
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
@@ -260,7 +260,7 @@ S32 EEPMAirplane::FUN_00548645(EEComplexUnit *unit, float distance, float angle)
     else
         carrierVelocity = 0.0f;
     float most = 0.75f * unit->mUpgrade->GetSpeed() + carrierVelocity;
-    bool isOfCarrier = unit->GetClass()->GetField_344() == 2;
+    bool isOfCarrier = IsCarrierKind(unit->GetClass()->GetField_344());
 
     if ((!isOfCarrier && unit->GetWaypointCount() <= 6) || (isOfCarrier && unit->GetWaypointCount() <= 3)) {
         if (unit->GetState() == kStateDescend || unit->GetState() == kStateContinueToDescend
@@ -312,7 +312,7 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
     S32 x;
     S32 y;
 
-    if (unitClass->GetField_344() == 2) {
+    if (IsCarrierKind(unitClass->GetField_344())) {
         // from half its size on the ground up to all of it
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
@@ -418,7 +418,7 @@ bool EEPMAirplane::FUN_0054ba1e(EEComplexUnit *unit)
     float distance;
     bool result = false;
 
-    if (unit->GetClass()->GetField_344() == 2 && carrier != NULL
+    if (IsCarrierKind(unit->GetClass()->GetField_344()) && carrier != NULL
         && (unit->GetState() == kStateTaxi || unit->GetState() == kStateBrake) && unit->mClearanceGranted == true) {
         location = carrier->GetLocation();
         U32 animation = carrier->mAnimation;
@@ -480,7 +480,7 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
         location = model.GetLocation();
     }
     location.GetPosition(position);
-    if (unitClass->GetField_344() == 2) {
+    if (IsCarrierKind(unitClass->GetField_344())) {
         // from half its size on the ground up to all of it
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());

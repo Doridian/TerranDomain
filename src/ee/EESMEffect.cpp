@@ -973,7 +973,7 @@ void EESMEffect::FUN_005af0bb(bool stops)
             if (unit != NULL && unit->mHitPoints > 0) {
                 if (stops == true) {
                     unit->FUN_005eae25(0);
-                    if (unit->GetClass()->mClassType == 3 && unit->GetState() != kStateIdle) {
+                    if (IsPlaneClass(unit->GetClass()->mClassType) && unit->GetState() != kStateIdle) {
                         unit->FUN_005efcf0(kStateCircle);
                         unit->GetClass()->FUN_0061ad41(unit);
                     } else if (unit->GetClass()->mClassType == 25) {
@@ -2232,7 +2232,7 @@ void EESMEffect::FUN_005b1826()
                     }
                     case 1:
                         unit->FUN_005e9664(0);
-                        if (unit->GetClass()->mClassType != kClassAirplane)
+                        if (!IsPlaneClass(unit->GetClass()->mClassType))
                             unit->FUN_005efcf0(kStateIdle);
                         else
                             unit->FUN_005efcf0(kStateCircle);
@@ -2668,7 +2668,7 @@ void EESMEffect::FUN_005b1f5b()
             case kOrderLoad:
             case kOrderUnload:
             case kOrderGarrison:
-                if (first->GetClass()->mClassType == kClassAirplane
+                if (IsPlaneClass(first->GetClass()->mClassType)
                     && first->GetComplexUnit()->GetState() == kStateIdle) {
                     for (j = 0; j < group->FUN_0055d82a(); j++) {
                         EEComplexUnit *unit = group->FUN_0055d81b(j);
@@ -2773,7 +2773,7 @@ void EESMEffect::FUN_005b32cb()
                 AIRCRAFT_BASE_GOES(found, unit);
                 UPDATE_SELECTION(unit);
             } else if ((found->GetTileX() != kNoTile && found->GetTileY() != kNoTile)
-                       || (found->GetClass()->mClassType == kClassAirplane && unit->GetUnknown1d8() != NULL)) {
+                       || (IsPlaneClass(found->GetClass()->mClassType) && unit->GetUnknown1d8() != NULL)) {
                 ofPlayers[EEWorld::DAT_00918300.FUN_0053b85e(found->GetPlayer())].push_back(found);
             } else {
                 // it comes onto the map
@@ -2829,7 +2829,7 @@ void EESMEffect::FUN_005b32cb()
                         }
                         if (IS_AIRCRAFT_BASE(found, unit))
                             unit->GetPlayer()->GetAirTrafficControl(found->GetClass()->mField_344)->FUN_005428b2(unit);
-                        if (found->GetClass()->mClassType == kClassAirplane
+                        if (IsPlaneClass(found->GetClass()->mClassType)
                             && (found->GetComplexUnit()->mFlightTime != 0
                                 || found->GetComplexUnit()->GetUnknown1d4() != NULL))
                             unit->FUN_005efcf0(kStateCircle);
@@ -2873,7 +2873,7 @@ void EESMEffect::FUN_005b32cb()
             switch (mUnknown160) {
             case kOrderUsual:
             case kOrderMove:
-                if (first->GetClass()->mClassType == kClassAirplane
+                if (IsPlaneClass(first->GetClass()->mClassType)
                     && first->GetComplexUnit()->GetState() == kStateIdle) {
                     for (j = 0; j < group->FUN_0055d82a(); j++) {
                         EEComplexUnit *unit = group->FUN_0055d81b(j);

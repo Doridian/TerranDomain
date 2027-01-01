@@ -2,6 +2,9 @@
 #define GE3DPOINT_COMPARE_IMPORTED
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUnitClass.h"
+#ifdef PORT
+#include "../aoc/EEUCSpaceship.h"
+#endif
 
 #include "../common/Fixes.h"
 #include "../lle/ErrorSystem.h"
@@ -346,6 +349,13 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
         || mClassType == kClassSubmergedNaval || mClassType == kClassNavalPriest
         || mClassType == kClassNavalTransport || mClassType == kClassNavalBuilding || mClassType == kClassSeaAnimal)
         mTerrain |= kUnitOnWater;
+#ifdef PORT
+    if (mClassType == kClassCapitalShip || mClassType == kClassSpaceTransport || mClassType == kClassSpaceCarrier
+        || mClassType == kClassSpaceFighter)
+        mTerrain |= kUnitInSpace;
+    if (IsConquest() && mClassType == kClassBuilding && mIndex == 749)
+        mTerrain |= kUnitOnLand;
+#endif
     if (mIndex == 314 || mIndex == 661)
         mField_208 = false;
     EEAnimal *animal = EEAnimal::FUN_004cfad2(mIndex);
@@ -405,6 +415,13 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     case kClassNavalBuilding:
     case kClassMiningBuilding:
     case kClassGate:
+#ifdef PORT
+    case kClassSpaceCarrier:
+        if (HoldsPlanes() || (IsConquest() && mIndex == 749)) {
+            mUnknown4dc = 2;
+            break;
+        }
+#endif
         if (mUnknown61e || mIndex == 67 || mIndex == 126 || mIndex == 127 || mIndex == 66 || mIndex == 606)
             mUnknown4dc = 2;
         else
@@ -418,6 +435,10 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     case kClassSubmergedNaval:
     case kClassLand15:
     case kClassLandMilitaryHero:
+#ifdef PORT
+    case kClassCapitalShip:
+    case kClassSpaceFighter:
+#endif
         mUnknown4dc = 2;
         if (mRange > mLineOfSight)
             mUnknown4dc = 0x8002;
@@ -442,6 +463,14 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     case kClassNavalTransport:
         mUnknown4dc = 0x200;
         break;
+#ifdef PORT
+    case kClassPriestTower:
+        mUnknown4dc = 0x14;
+        break;
+    case kClassSpaceTransport:
+        mUnknown4dc = 0x10000;
+        break;
+#endif
     case kClassResource:
         mUnknown4dc = 8;
         break;
@@ -926,9 +955,22 @@ void EEUnitClass::FUN_0061e11c(EEComplexUnit *unit)
         unit->mUnknown2e8 = next;
 }
 
+#ifdef PORT
+bool EEUnitClass::HoldsPlanes() const
+{
+    if (!IsConquest())
+        return mIndex == kUnitAirport || mIndex == 126 || mIndex == 127;
+    return mField_344 != 0
+        && (mClassType == kClassBuilding || mClassType == kClassNavalBuilding || mClassType == kClassSpaceCarrier);
+}
+#endif
+
 bool EEUnitClass::FUN_0061e3e7(EEUnitClass *unitClass)
 {
     return mField_1e9 && unitClass->mClassType == kClassHelicopterTransport
+#ifdef PORT
+        || mField_1ea && unitClass->mClassType == kClassSpaceTransport
+#endif
         || mField_1e8 && unitClass->mClassType == kClassLandTransport
         || mField_1ea && unitClass->mClassType == kClassNavalTransport
         || mField_2e3 && unitClass->mClassType == kClassFortress
@@ -991,6 +1033,9 @@ KEPT EEUnitClass::FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target)
         || targetType == kClassLandPriest || targetType == kClassBuilding19 || targetType == kClassLand15
         || targetType == kClassLandMilitaryHero || targetType == kClassLandTransport || targetType == kClassFortress
         || targetType == kClassMiningBuilding || targetType == kClassGate;
+#ifdef PORT
+    isTargetOnLand = isTargetOnLand || targetType == kClassPriestTower;
+#endif
     if (isOnLand && isTargetOnLand && target != NULL) {
         KEPT height = isDirect ? unit->mModel.GetLocation().GetZ() : unit->mCruiseAltitude;
         height -= target->mModel.GetLocation().GetZ();
@@ -2403,6 +2448,23 @@ void EEUnitClass::FUN_0062188d()
         case kClassLand15:
             unitClass = new EEUCLand(row);
             break;
+#ifdef PORT
+        case kClassPriestTower:
+            unitClass = new EEUCBuildingPriest(row);
+            break;
+        case kClassCapitalShip:
+            unitClass = new EEUCSpaceship(row);
+            break;
+        case kClassSpaceCarrier:
+            unitClass = new EEUCSpaceBuilding(row);
+            break;
+        case kClassSpaceTransport:
+            unitClass = new EEUCSpaceTransport(row);
+            break;
+        case kClassSpaceFighter:
+            unitClass = new EEUCPlanetSpaceship(row);
+            break;
+#endif
         default:
             unitClass = NULL;
             goto add;
@@ -2537,8 +2599,13 @@ void EEUnitClass::FUN_006222a8(EEComplexUnit *unit)
     if (whole.empty())                              // where a goal is can depend on when it's asked
 #endif
     goal->FUN_006283f8(unit, to);
+#ifdef PORT
+    if (mTerrain & (kUnitOnWater | kUnitInSpace))
+        unit->FUN_005ea17a(true);
+#else
     if (mTerrain & kUnitOnWater)
         unit->FUN_005ea17a(true);
+#endif
     if (unit->mUpgrade->GetSpeed() > 0.0f) {
         GE3DPoint location;
         GEVector ahead(0.0f, 1.0f, 0.0f);
@@ -3576,7 +3643,7 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
                     if (count > most)
                         left = 5000;
                     else {
-                        if (unitClass->mClassType != kClassAirplane) {
+                        if (!IsPlaneClass(unitClass->mClassType)) {
                             if (unitClass->mFamily == 16 && unit->mClass->mIndex != 65)
                                 queue = 2;
                             else
@@ -3607,6 +3674,11 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
                                 }
                             }
                             bool isFound;
+#ifdef PORT
+                            if (unitClass->mTerrain & kUnitInSpace)
+                                isFound = FUN_0062d91e(to, unitClass, unit, hasGoal, place);
+                            else
+#endif
                             if (!(unitClass->mTerrain & kUnitOnWater))
                                 isFound = FUN_0062e1cf(to, unitClass, unit->mTileX, unit->mTileY, mField_194, distance,
                                                        !player->Slot74(), hasGoal, false, place, unit);
@@ -3631,7 +3703,12 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
                                 left = 5000;
                         } else {
                             EEAirTrafficControl *control = player->GetAirTrafficControl(unitClass->GetField_344());
+#ifdef PORT
+                            if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18
+                                && (!IsConquest() || unitClass->mField_1ac <= control->CountPlaces(unit))) {
+#else
                             if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18) {
+#endif
                                 place.SetX(DAT_0082c730);
                                 place.SetY(DAT_0082c730);
                                 made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
@@ -3733,8 +3810,13 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
     }
 
     unit->FUN_005fe930();
+#ifdef PORT
+    if (HoldsPlanes() && mClassType != kClassBuilding)
+        FUN_00625842(unit);
+#else
     if (mIndex == 126 || mIndex == 127)
         FUN_00625842(unit);
+#endif
     FUN_00606844(unit);
     if (unit->GetState() == 6002) {
         S32 left = unit->mRottingAwayTime - gPhysicsThread->mTickMilliseconds;

@@ -27,6 +27,14 @@
 
 // dbterraintype's rows
 const U32 kTerrainWater = 1;
+#ifdef PORT
+// which areas a transport's way is in: FUN_00425f9f's
+#define SHIP_AREAS(container) ((container)->mClass->mTerrain & kUnitInSpace ? EEAIContinentManager::kFindSpaceAreas : 1)
+#define WHICH_AREAS(container) , SHIP_AREAS(container)
+#else
+#define SHIP_AREAS(container) 1
+#define WHICH_AREAS(container)
+#endif
 const U32 kTerrain9 = 9;                    // nothing gets there
 const U32 kTerrain10 = 10;                  // water, too
 
@@ -120,7 +128,11 @@ void EEUCTransport::FUN_00608e7f(EEUnit *container, EEUnit *unit, const U2DPoint
             }
         }
         if (i == tiles.end()) {
+#ifdef PORT
+            if (container->mClass->mClassType != kClassNavalTransport && container->mClass->mClassType != kClassSpaceTransport)
+#else
             if (container->mClass->mClassType != kClassNavalTransport)
+#endif
                 place = U2DPoint<S32>(unit->mTileX, unit->mTileY);
             else
                 place = toward;
@@ -146,6 +158,9 @@ void EEUCTransport::FUN_00608fc8(S32 x, S32 y, std::vector<U2DPoint<S32> > &tile
 bool EEUCTransport::FUN_00609095(EEUnit *container, EEUnit *unit)
 {
     return mClassType == kClassLandTransport && unit->mClass->mField_1e8
+#ifdef PORT
+        || mClassType == kClassSpaceTransport && unit->mClass->mField_1ea
+#endif
         || mClassType == kClassHelicopterTransport && unit->mClass->mField_1e9
         || mClassType == kClassNavalTransport && unit->mClass->mField_1ea
         || mClassType == kClassFortress && unit->mClass->mField_2e3;
@@ -275,12 +290,19 @@ void EEUCTransport::FUN_00609523(EEUnit *container, const U2DPoint<S32> &at, con
     if (tile != NULL) {
     if (tile->mTerrainType == kTerrain10)
         place = at;
+#ifdef PORT
+    else if (tile->mTerrainType == kTerrainWater || tile->mTerrainType == kTerrainSpace) {
+#else
     else if (tile->mTerrainType == kTerrainWater) {
+#endif
         EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(at.GetX(), at.GetY());
         FUN_00608fc8(at.GetX(), at.GetY(), tiles);
         for (std::vector<U2DPoint<S32> >::iterator i = tiles.begin(); i != tiles.end(); ++i) {
             tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(*i);
             if (tile != NULL && tile->mTerrainType != kTerrainWater && tile->mTerrainType != kTerrain9
+#ifdef PORT
+                && tile->mTerrainType != kTerrainSpace
+#endif
                 && DAT_00917bc8.FUN_004264bc((*i).GetX(), (*i).GetY(), continent->GetNumber())
                 && !FUN_00629759(container->GetPlayer(), GetIndex(), tile, false, units)) {
                 EEUnit *between;
@@ -311,8 +333,14 @@ void FUN_006096df(EEUnit *container, const U2DPoint<S32> &tile, const U2DPoint<S
     RTSTile *at = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
 
     if (at != NULL
+#ifdef PORT
+        && (!onWater || container->mClass->mClassType == kClassNavalTransport
+                            && (at->mTerrainType == kTerrainWater || at->mTerrainType == kTerrain10)
+                     || container->mClass->mClassType == kClassSpaceTransport && at->mTerrainType == kTerrainSpace)
+#else
         && (!onWater || container->mClass->mClassType == kClassNavalTransport
                             && (at->mTerrainType == kTerrainWater || at->mTerrainType == kTerrain10))
+#endif
         && !FUN_00629759(container->GetPlayer(), container->GetClass()->GetIndex(), at, false, units)
         && tile.FUN_0041210d(toward) < 25.0f)
         place = tile;
@@ -326,8 +354,14 @@ void FUN_0060979a(EEUnit *container, const U2DPoint<S32> &tile, const U2DPoint<S
     RTSTile *at = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
 
     if (at != NULL
+#ifdef PORT
+        && (!onWater || container->mClass->mClassType == kClassNavalTransport
+                            && (at->mTerrainType == kTerrainWater || at->mTerrainType == kTerrain10)
+                     || container->mClass->mClassType == kClassSpaceTransport && at->mTerrainType == kTerrainSpace)
+#else
         && (!onWater || container->mClass->mClassType == kClassNavalTransport
                             && (at->mTerrainType == kTerrainWater || at->mTerrainType == kTerrain10))
+#endif
         && !FUN_00629759(container->GetPlayer(), container->GetClass()->GetIndex(), at, false, units)) {
         KEPT distance = tile.FUN_0041210d(toward);
         if (distance <= nearest || nearest == 0.0f) {
@@ -343,14 +377,14 @@ void EEUCTransport::FUN_00609869(EEUnit *container, const U2DPoint<S32> &unitsAt
     std::vector<EEUnit *> units;
     std::vector<U2DPoint<S32> > tiles;
     EEAIContinent *containers = DAT_00917bc8.FUN_0041c537(containerAt.GetX(), containerAt.GetY());
-    U16 area = DAT_00917bc8.FUN_00425f9f(unitsAt, 1);
+    U16 area = DAT_00917bc8.FUN_00425f9f(unitsAt, SHIP_AREAS(container));
     float nearest = 0.0f;
 
     place.SetXY(0, 0);
     EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(unitsAt.GetX(), unitsAt.GetY());
     if (continent == containers) {
         if (area != 0) {
-            continent->FUN_004220cb(area, tiles);
+            continent->FUN_004220cb(area, tiles WHICH_AREAS(container));
             S32 count = tiles.size();
             if (count != 0) {
                 bool isThere = false;
@@ -368,11 +402,11 @@ void EEUCTransport::FUN_00609869(EEUnit *container, const U2DPoint<S32> &unitsAt
         } else if (DAT_00917bc8.FUN_004264bc(containerAt.GetX(), containerAt.GetY(), containers->GetNumber()))
             place = containerAt;
     } else if (area != 0) {
-        containers->FUN_004220cb(area, tiles);
+        containers->FUN_004220cb(area, tiles WHICH_AREAS(container));
         if (tiles.size() != 0)
             FUN_00609c7b(container, unitsAt, containerAt, toward, onWater, place);
         else if (DAT_00917bc8.IsConnected(continent, containers)) {
-            continent->FUN_004220cb(area, tiles);
+            continent->FUN_004220cb(area, tiles WHICH_AREAS(container));
             S32 count = tiles.size();
             if (count != 0) {
                 bool isThere = false;
@@ -388,7 +422,7 @@ void EEUCTransport::FUN_00609869(EEUnit *container, const U2DPoint<S32> &unitsAt
                     FUN_006096df(container, unitsAt, toward, onWater, place);
             }
         } else {
-            continent->FUN_004220cb(area, tiles);
+            continent->FUN_004220cb(area, tiles WHICH_AREAS(container));
             S32 count = tiles.size();
             if (count != 0) {
                 bool isThere = false;
@@ -414,8 +448,8 @@ KEPT EEUCTransport::FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt
     std::vector<U2DPoint<S32> > tiles;
     EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(unitsAt.GetX(), unitsAt.GetY());
     EEAIContinent *containers = DAT_00917bc8.FUN_0041c537(containerAt.GetX(), containerAt.GetY());
-    U16 area = DAT_00917bc8.FUN_00425f9f(unitsAt, 1);
-    U16 containersArea = DAT_00917bc8.FUN_00425f9f(containerAt, 1);
+    U16 area = DAT_00917bc8.FUN_00425f9f(unitsAt, SHIP_AREAS(container));
+    U16 containersArea = DAT_00917bc8.FUN_00425f9f(containerAt, SHIP_AREAS(container));
     float result = 0.0f;
     U16 number = 0;
     float nearest = 0.0f;
@@ -423,10 +457,10 @@ KEPT EEUCTransport::FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt
     place.SetXY(kOffTheMap, kOffTheMap);
     if (continent != NULL) {
         if (area != 0 && containers->mKind == 1) {
-            containers->FUN_004220cb(area, tiles);
+            containers->FUN_004220cb(area, tiles WHICH_AREAS(container));
             number = containers->GetNumber();
             if (tiles.size() == 0 && DAT_00917bc8.IsConnected(continent, containers)) {
-                continent->FUN_004220cb(area, tiles);
+                continent->FUN_004220cb(area, tiles WHICH_AREAS(container));
                 S32 count = tiles.size();
                 if (count != 0) {
                     bool isThere = false;
@@ -443,7 +477,7 @@ KEPT EEUCTransport::FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt
                 }
             }
         } else if (containersArea != 0 && continent->mKind == 1) {
-            containers->FUN_004220cb(containersArea, tiles);
+            containers->FUN_004220cb(containersArea, tiles WHICH_AREAS(container));
             number = containers->GetNumber();
         } else {
             EEAIContinent *from = NULL;

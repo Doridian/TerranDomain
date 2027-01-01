@@ -58,6 +58,11 @@ NEMessage *EEAMouseClick::FUN_00403ade(EEGroup *selection, U32 kind, U32 unitID)
         case 0x4000:
             classType = 29;
             break;
+#ifdef PORT
+        case 0x10000:
+            classType = kClassSpaceTransport;
+            break;
+#endif
         }
         EEComplexUnit *transport = selection->FUN_005f658e(classType);
         if (transport != NULL) {
@@ -263,10 +268,16 @@ unitKnown:
                                 if (hasCitizens || unit->GetClass()->mAnimal != 1000)
                                     message = new EEMGatherResource(unit->GetUnitID(), isQueued);
                                 else if (FUN_006631f5(selected)) {
+#ifdef PORT
+                                    if (selected->GetClass()->HoldsPlanes()
+                                        && (selected->GetClass()->GetClassType() == kClassBuilding
+                                            || unit->GetClass()->GetFamily() != 18))
+#else
                                     if (selected->GetClass()->mIndex == kAirport
                                         || ((selected->GetClass()->GetIndex() == 126
                                              || selected->GetClass()->GetIndex() == 127)
                                             && unit->GetClass()->GetFamily() != 18))
+#endif
                                         message = new EEMSetRallyGoal(selected->GetUnitID(), GE2DPoint(x, y),
                                                                       unit->GetUnitID(), isQueued);
                                     else
@@ -294,13 +305,21 @@ unitKnown:
                                     message = FUN_00403ade(selection, 0x200, unit->GetUnitID());
                                 else if ((kinds & 0x4000) == 0x4000)
                                     message = FUN_00403ade(selection, 0x4000, unit->GetUnitID());
+#ifdef PORT
+                                else if ((kinds & 0x10000) == 0x10000)
+                                    message = FUN_00403ade(selection, 0x10000, unit->GetUnitID());
+#endif
                                 else if (unitClass->FUN_00404b37() && unit->mLink != NULL
                                          && unit->GetComplexUnit()->GetUnknown340())
                                     message = new EEMLoadTransport(unit->GetUnitID(), kNoUnit, false);
                                 else if (unitClass->GetIndex() == kUnitPathPoint)
                                     message = new EEMPathTo(x, y, !isNotForced, shouldFace, yaw, isQueued, false);
+#ifdef PORT
+                                else if (unitClass->HoldsPlanes())
+#else
                                 else if (unitClass->GetIndex() == kAirport || unitClass->GetIndex() == 126
                                          || unitClass->GetIndex() == 127)
+#endif
                                     message = new EEMReturnToBase(unit->GetUnitID(), isQueued);
                                 else if (selection->FUN_005f6507(unit->GetComplexUnit()) && isOnMap)
                                     message = new EEMPathTo(x, y, !isNotForced, shouldFace, yaw, isQueued, false);

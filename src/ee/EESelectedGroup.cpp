@@ -223,7 +223,7 @@ void EESelectedGroup::FUN_005f912f()
 
     while (i < FUN_0055d82a()) {
         if (FUN_0055d81b(i)->mIsValid != true && FUN_0055d81b(i)->mTile == NULL
-            && (FUN_0055d81b(i)->mClass->mClassType != kClassAirplane || FUN_0055d81b(i)->mUnknown1d8 == NULL))
+            && (!IsPlaneClass(FUN_0055d81b(i)->mClass->mClassType) || FUN_0055d81b(i)->mUnknown1d8 == NULL))
             FUN_005f6e9e(FUN_0055d81b(i));
         else
             i++;

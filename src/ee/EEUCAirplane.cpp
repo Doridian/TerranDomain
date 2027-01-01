@@ -1,5 +1,8 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUCAirplane.h"
+#ifdef PORT
+#include "EEAIContinentManager.h"
+#endif
 
 #include "../lle/GETransformation.h"
 #include "../lle/SESoundManager.h"
@@ -41,7 +44,6 @@ const float kSoundSlownessSquared = 0.0025f;
 #define kNear 2.5f
 #define kRunway 7.0f          // from the middle of an airport to where it comes down
 #define kOnRunway 0.1f
-const S32 kCarrier = 2;                     // mField_344 of what lands on a carrier
 
 // Whether a number is about nothing (our name)
 #define IS_NOTHING(number) ((number) >= kLeast && (number) <= kMost)
@@ -224,7 +226,7 @@ void EEUCAirplane::FUN_005fb8e7(const GE3DPoint &from, EEComplexUnit *unit)
             unit->FUN_005efcf0(kStateFindUnexploredArea);
             explore->FUN_0060ab08(unit);
             explore->FUN_0060f318(place);
-            if (unit->mClass->mField_344 != kCarrier)
+            if (!IsCarrierKind(unit->mClass->mField_344))
                 unit->FUN_005efcf0(kStateTakeoff);
             else
                 unit->FUN_005efcf0(kStateContinueToTaxi);
@@ -280,6 +282,32 @@ S32 EEUCAirplane::FUN_005fbb59(EEComplexUnit *unit, GE3DPoint &waypoint, float &
     return result;
 }
 
+#ifdef PORT
+// Which way a plane can circle and stay over its planet, if only one will do
+static bool FindSideOverPlanet(EEComplexUnit *unit, S32 *side)
+{
+    const GETransformation &at = unit->mModel.GetLocation();
+    GEVector ahead(0.0f, 1.0f, 0.0f);
+    GEVector way;
+    at.Apply(ahead, way);
+    float length = UMFastMath::Sqrt(way.GetX() * way.GetX() + way.GetY() * way.GetY());
+    if (length == 0.0f || unit->mUpgrade->GetMaxAngularVelocity() == 0.0f)
+        return false;
+    float radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
+    for (S32 i = 2; i > 0; i--) {                       // all of the circle, or half
+        float x = way.GetX() / length * radius * i;
+        float y = way.GetY() / length * radius * i;
+        bool right = DAT_00917bc8.FUN_004256be(unit, UMFloor(at.GetX() + y), UMFloor(at.GetY() - x));
+        bool left = DAT_00917bc8.FUN_004256be(unit, UMFloor(at.GetX() - y), UMFloor(at.GetY() + x));
+        if (right != left) {
+            *side = right ? 0 : 1;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
+
 void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
 {
     GE3DPoint location(0.0f, 0.0f, 0.0f);
@@ -294,16 +322,22 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
     float pan;
     float pitch;
 
+#ifdef PORT
+    S32 side;
+    if (IsConquest() && (unit->GetState() == kStateFly || unit->GetState() == kStateContinueToFly)
+        && !unit->mWaypoints.empty())
+        DAT_00917bc8.KeepOnPlanet(unit, unit->mWaypoints.front().mLocation);
+#endif
     switch (unit->GetState()) {
     case kStateBrake:
 #ifdef PORT
-        if (kind == kCarrier && unit->mUnknown1d4 == NULL) {
+        if (IsCarrierKind(kind) && unit->mUnknown1d4 == NULL) {
             unit->FUN_005efcf0(kStateRequestLanding);
             FUN_0061ad41(unit);
             break;
         }
 #endif
-        if (kind == kCarrier)
+        if (IsCarrierKind(kind))
             FUN_005fcaa8(unit, false);
         // fall through
     case kStateTaxi:
@@ -321,6 +355,11 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
         unit->SetUnknown220(0.0f);
         if (goal != NULL && goal->mKind != kGoalExplore)
             unit->FUN_005eae25(0);
+#ifdef PORT
+        if (IsConquest() && FindSideOverPlanet(unit, &side))
+            unit->SetPhysicsOrder(side);
+        else
+#endif
         if (gPhysicsThread->FUN_004446a5() < 0.5f)
             unit->SetPhysicsOrder(0);
         else
@@ -346,7 +385,7 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
         unit->SetUnknown220(0.0f);
         break;
     case kStateContinueToTaxi:
-        if (kind == kCarrier && unit->mClearanceGranted == true) {
+        if (IsCarrierKind(kind) && unit->mClearanceGranted == true) {
             FUN_005fcec6(unit);
             unit->SetPhysicsAction(0);
             unit->SetPhysicsOrder(5);
@@ -405,7 +444,7 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
             break;
         }
 #endif
-        if (kind == 1) {
+        if (IsAirportKind(kind)) {
             switch (unit->mUnknown1d4->mUnknown26c) {
             case 0:
                 FUN_005fd69d(unit);
@@ -476,7 +515,7 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
                 FUN_005fa38d(unit);
             } else
                 unit->FUN_00616c31(true, false, false);
-        } else if (unit->mClass->mField_344 == 1) {
+        } else if (IsAirportKind(unit->mClass->mField_344)) {
             switch (unit->mUnknown1d4->mUnknown26c) {
             case 0:
                 FUN_005fdfb4(unit);
@@ -809,6 +848,10 @@ void EEUCAirplane::FUN_005fcec6(EEComplexUnit *unit)
         deck.SetZ(end.GetZ());
         point.SetX(0.0f);
         point.SetY(10.0f);
+#ifdef PORT
+        if (mClassType == kClassSpaceFighter)
+            point.SetY(3.0f);
+#endif
         point.SetZ(0.0f);
         deck.Apply(point, place);
         FUN_0061d72c(unit, place.GetX(), place.GetY(), GetField_1d4() * 0.7f, true);
@@ -892,7 +935,7 @@ bool EEUCAirplane::FUN_006213d8(EEComplexUnit *unit, float distance)
 
     unit->FUN_005ec69d(waypoint);
     waypoint.SetZ(0.0f);
-    if (unit->GetState() == kStateBrake && count <= 1 && mField_344 != 2)
+    if (unit->GetState() == kStateBrake && count <= 1 && !IsCarrierKind(mField_344))
         return distance <= 0.05f;
     return waypoint.DistanceToSquared(here) <= 0.25f;
 }
@@ -1207,7 +1250,12 @@ S32 EEUCAirplane::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
     case kTriggerAirtrafficControllerMoved: {
         EEComplexUnit *airport = unit->mUnknown1d4;
         EEUnitGoal *goal = unit->mCurrentGoal;
-        if (airport != NULL && airport->mClass->mField_344 == kCarrier && dynamic_cast<EEUGLocation *>(goal) != NULL)
+#ifdef PORT
+        if (airport != NULL && airport->mClass->HoldsPlanes() && airport->mClass->mClassType != kClassBuilding
+            && dynamic_cast<EEUGLocation *>(goal) != NULL)
+#else
+        if (airport != NULL && IsCarrierKind(airport->mClass->mField_344) && dynamic_cast<EEUGLocation *>(goal) != NULL)
+#endif
             isTrue = FUN_005fe1ee(unit);
         break;
     }
@@ -1241,7 +1289,7 @@ S32 EEUCAirplane::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
     case kTriggerWaypointIsLowerElevation:
         if (FUN_005fbb59(unit, waypoint, rise) == 0) {
             U32 count = unit->mWaypoints.size();
-            if (unit->mClass->mField_344 != kCarrier)
+            if (!IsCarrierKind(unit->mClass->mField_344))
                 isTrue = unit->mUnknown33f && count > 0 && rise < 0.0f;
             else
                 isTrue = count > 0;
@@ -1251,7 +1299,7 @@ S32 EEUCAirplane::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
     case kTriggerWaypointIsSameElevation:
         if (FUN_005fbb59(unit, waypoint, rise) == 0) {
             U32 count = unit->mWaypoints.size();
-            if (unit->mClass->mField_344 != kCarrier)
+            if (!IsCarrierKind(unit->mClass->mField_344))
                 isTrue = unit->mUnknown33f && count > 0 && rise == 0.0f;
             else
                 isTrue = count <= 1;

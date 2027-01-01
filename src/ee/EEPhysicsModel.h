@@ -24,6 +24,9 @@ enum {
     kPhysicsModelBuilding,
     kPhysicsModelSeaAnimal,
     kPhysicsModelAirAnimal,
+#ifdef PORT
+    kPhysicsModelSpaceship,             // The Art of Conquest's
+#endif
     kPhysicsModelCount
 };
 

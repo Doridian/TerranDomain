@@ -72,6 +72,10 @@ public:
     EEComplexUnit *FUN_005fe9ae(U32 index) { return mAirports.begin()[index].mAirport; }
     U32 FUN_005fe9c0() { return mAirports.size(); }     // how many airports it has
 
+#ifdef PORT
+    S32 CountPlaces(EEComplexUnit *airport);            // that are left there, -1 if it isn't one: aoc:0054eaf7
+#endif
+
     std::vector<EEAirport> mAirports;                   // 4
     EEPlayer *mPlayer;                                  // 14
     S32 mUnknown18;                                     // 18  the cargo weight its airports can take

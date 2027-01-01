@@ -27,8 +27,16 @@ public:
     // the tiles of its shore from where there's a way to a path area, or all for 0
     virtual void FUN_004218cb(U16 area, std::vector<U2DPoint<S32> > &tiles);
     // the tiles of its shore that are in reach of ships of one of these areas, or all if there's a 0 among them
+#ifdef PORT
+    virtual void FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles, S32 which = 1);     // FUN_00425f9f's
+#else
     virtual void FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles);
+#endif
+#ifdef PORT
+    virtual void FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S32> > &tiles, S32 which = 1);
+#else
     virtual void FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S32> > &tiles);
+#endif
 
     U16 GetNumber() const { return mNumber; }                   // (our name)
 

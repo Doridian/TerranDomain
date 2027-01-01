@@ -9,6 +9,7 @@
 #include "../lle/UMathTables.h"
 #include "EEAIContinentManager.h"
 #include "EEComplexUnit.h"
+#include "EEMap.h"
 #include "EEUnitClass.h"
 #include "UnitsByNumber.h"
 #include "../common/Fixes.h"
@@ -72,6 +73,34 @@ struct IsOneOf {
     std::vector<U2DPoint<S32> > *mTiles;
 };
 
+#ifdef PORT
+// The nearest open space behind a building, or to a side of that, for ships of space: aoc:0064286a (our name)
+static void FindSpaceBeside(EEComplexUnit *building, float &middleX, float &middleY)
+{
+    const S32 kDistances = 6;
+    const S32 kAngles = 7;
+    const float kAngle = 0.2617994f;                    // 15 degrees
+    const float fromX = middleX;
+    const float fromY = middleY;
+    GETransformation at = building->mModel.GetLocation();
+    GEOrientation orientation;
+    at.ConvertToOrientation(orientation);
+    for (S32 distance = 0; distance < kDistances; distance++) {
+        for (S32 i = 0; i < kAngles * 2; i++) {
+            float angle = orientation.GetYaw() + (i % 2 ? -(i / 2) : i / 2) * kAngle;
+            float x = fromX - UMCos(angle) * distance;
+            float y = fromY - UMSin(angle) * distance;
+            RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(UMFloor(x), UMFloor(y));
+            if (tile != NULL && tile->mTerrainType == kTerrainSpace && !DAT_00917bc8.FUN_0042c4f6(UMFloor(x), UMFloor(y))) {
+                middleX = x;
+                middleY = y;
+                return;
+            }
+        }
+    }
+}
+#endif
+
 // Goes around the building until there's a place, from the direction of from on
 // if isToward, or from where it was last. The place's tile must be of the water
 // that the building is at, the line to it, past the building's own, must be on it and not in what the
@@ -92,6 +121,13 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
     IsOneOf isOwn;
 
     building->FUN_005ec443(middleX, middleY);
+#ifdef PORT
+    const S32 kShipTerrain = (unitClass->mTerrain & kUnitInSpace) ? kUnitInSpace : kUnitOnWater;
+    if (kShipTerrain == kUnitInSpace)
+        FindSpaceBeside(building, middleX, middleY);
+#else
+    const S32 kShipTerrain = kUnitOnWater;
+#endif
     center.SetXYZ(middleX, middleY, 0.0f);
 
     float half = unitClass->mOuterCollisionSphere * 0.5f;
@@ -108,6 +144,10 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
 
     float end = angle + kUMTwoPi;
     U16 water = building->FUN_005ecb38();
+#ifdef PORT
+    if (kShipTerrain == kUnitInSpace)
+        water = DAT_00917bc8.FUN_00425f9f(U2DPoint<S32>(UMFloor(middleX), UMFloor(middleY)), EEAIContinentManager::kFindSpaceAreas);
+#endif
 
     for (; round < kRounds; round++) {
         for (; angle < end; angle = (float)angle + (step + step)) {
@@ -121,7 +161,12 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
             S32 farY = URound((float)(distance + half) * y + middleY);
             S32 tileY = UMFloor(location.GetY());
             S32 tileX = UMFloor(location.GetX());
+#ifdef PORT
+            const S32 kWhich = kShipTerrain == kUnitInSpace ? EEAIContinentManager::kFindSpaceAreas : 1;
+            U16 there = DAT_00917bc8.FUN_00425f9f(U2DPoint<S32>(tileX, tileY), kWhich);
+#else
             U16 there = DAT_00917bc8.FUN_00425f9f(U2DPoint<S32>(tileX, tileY), 1);
+#endif
 
             FUN_0063379d(UMFloor(middleX), UMFloor(middleY), farX, farY, line, true, true);
             FUN_00635629(building, own);
@@ -129,6 +174,15 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
             line.erase(std::remove_if(line.begin(), line.end(), isOwn), line.end());
             if (there != water || water == 0 || !DAT_00917bc8.FUN_0042566f(line) || DAT_00917bc8.FUN_00425601(line))
                 continue;
+#ifdef PORT
+            if (kShipTerrain == kUnitInSpace) {
+                bool isAllSpace = true;
+                for (U32 i = 0; i < line.size() && isAllSpace; i++)
+                    isAllSpace = DAT_00917bc8.FUN_00425f9f(line[i], kWhich) == water;
+                if (!isAllSpace)
+                    continue;
+            }
+#endif
 
             units.clear();
             onTile.clear();
@@ -177,7 +231,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
                 EEUnit *unit = *i;
                 EEUnitClass *kind = unit->mClass;
 
-                isInWay = (unit->mHitPoints > 0 && (kind->mTerrain & kUnitOnWater) && !kind->mField_249
+                isInWay = (unit->mHitPoints > 0 && (kind->mTerrain & kShipTerrain) && !kind->mField_249
                            && kind->mFamily != 18)
                     || (unit != building && (kind->mIndex == kNotBeside65 || kind->mIndex == kNotBeside36));
             }

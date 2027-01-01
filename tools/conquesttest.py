@@ -28,6 +28,7 @@ import ssa  # noqa: E402
 
 CONQUEST = port.GAME.parent / "aoc"
 OUT = nativeplay.OUT / "conquest"
+SPACE = port.ROOT / "config" / "ee" / "conquest" / "space.tsv"
 # the size and the type of the map, the computer players, and the first and the last epoch
 RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
           ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14), ("Small", "Earth", 3, 13, 14),
@@ -40,6 +41,7 @@ class Game(NamedTuple):
     name: str
     start: str                  # the lines of the recording that say what it is
     ticks: int
+    isSpace: bool = False       # config/ee/conquest/space.tsv's
 
 
 def scenarios() -> list[tuple[str, str]]:
@@ -57,19 +59,62 @@ def games(ticks: int) -> list[Game]:
         options = {"Map Size": size, "Map Type": kind, "Starting Epoch": first, "Ending Epoch": last}
         lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), f"computers\t{computers}"]
         out.append(Game(f"{size}-{kind}-{first + 1}".replace(" ", ""), "\n".join(lines), ticks * 4))
+    options = {"Map Size": "Medium", "Map Type": "Small Planets", "Starting Epoch": 14, "Ending Epoch": 14}
+    lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), "computers\t1",
+             *(line for line in SPACE.read_text().splitlines() if not line.startswith("#"))]
+    out.append(Game("Space", "\n".join(lines), 3000, True))
     for campaign, file in scenarios():
         name = re.sub(r"\W+", "-", file.split("_", 1)[1].removesuffix(".scn"))
         out.append(Game(name, f"start\tcampaign\ncampaign\t{campaign}\nfile\t{file}", ticks))
     return out
 
 
-def play(name: str, text: str, sanitize: bool, saved: Path | None = None) -> tuple[str, str, Path]:
+class Seen(NamedTuple):
+    """A unit that moves, at a tick."""
+    tick: int
+    player: int
+    unit: int
+    kind: int                   # its class's type
+    x: float
+    y: float
+
+
+def units(name: str) -> list[Seen]:
+    rows = [line.split("\t") for line in (OUT / f"{name}.log").read_text().splitlines() if line.startswith("unit\t")]
+    return [Seen(int(r[1]), int(r[2]), int(r[3]), int(r[4]), float(r[5]), float(r[6])) for r in rows]
+
+
+def space(before: list[Seen], after: list[Seen]) -> list[str]:
+    """What hasn't happened in space.tsv's battle, before the game is saved and after it's loaded."""
+    MARINE, PLANE, SHIP, TRANSPORT, FIGHTER = 5, 3, 31, 33, 34
+
+    def near(seen: list[Seen], player: int, kind: int, x: float, y: float, distance: float) -> set[int]:
+        return {u.unit for u in seen if (u.player, u.kind) == (player, kind) and abs(u.x - x) <= distance and abs(u.y - y) <= distance}
+
+    def last(seen: list[Seen], player: int, kind: int) -> int:
+        return len({u.unit for u in seen if (u.player, u.kind) == (player, kind) and u.tick == seen[-1].tick})
+
+    tests = {"the corvettes reach the enemy": len(near(before, 1, SHIP, 56, 20, 5)) >= 2,
+             "the enemy's corvettes are destroyed": near(before, 2, SHIP, 57, 15, 5) != set() and last(before, 2, SHIP) == 0,
+             "the fighters reach the enemy": len(near(before, 1, FIGHTER, 57, 20, 5)) == 2,
+             "the planes reach the other planet": len(near(before, 1, PLANE, 85, 64, 6)) == 2,
+             "the marines board": last(before, 1, MARINE) == 1 and last(before, 1, TRANSPORT) == 1,
+             "the tower converts": any(u.tick > 500 for u in before if (u.player, u.kind) == (1, MARINE)),
+             "the marines land": len(near(after, 1, MARINE, 89, 70, 5)) >= 3,
+             "the planes come back": near(after, 1, PLANE, 42, 60, 6) != set()}
+    return [f"not so: {what}" for what, isSo in tests.items() if not isSo]
+
+
+def play(name: str, text: str, sanitize: bool, saved: Path | None = None, watch: bool = False) -> tuple[str, str, Path]:
     """How it ended, its hashes, and its folder."""
     own = OUT / name
     path = OUT / f"{name}.tsv"
     path.write_text(text)
     rec = replay.load(path)
     nativeplay.write_recording(rec, own, OUT / f"{name}.rec")
+    if watch:
+        with (OUT / f"{name}.rec").open("a") as out:
+            out.write("units\t50\n")
     if saved:
         (own / nativeplay.SAVED).mkdir(parents=True)
         shutil.copy(saved, own / nativeplay.SAVED / saved.name)
@@ -91,7 +136,7 @@ def check(game: Game, sanitize: bool) -> list[str]:
     file = f"{name}-saved"
     source = OUT / f"{name}-whole.tsv"
     source.write_text(text)
-    bad, _, own = play(name, coverage.saving(replay.load(source), game.ticks // 2, file), sanitize)
+    bad, _, own = play(name, coverage.saving(replay.load(source), game.ticks // 2, file), sanitize, None, game.isSpace)
     if bad:
         return [bad]
     saved = own / nativeplay.SAVED / file
@@ -106,10 +151,12 @@ def check(game: Game, sanitize: bool) -> list[str]:
     if said["header"]["version"] != max(scn.VERSIONS):
         return [f"saved as version {said['header']['version']}"]
     again = f"start\tsaved\nfile\t{kept.name}\nseed\t1\nticks\t{game.ticks // 2}\n"
-    runs = [play(f"{name}-loaded{i}", again, sanitize, kept) for i in range(2)]
+    runs = [play(f"{name}-loaded{i}", again, sanitize, kept, game.isSpace) for i in range(2)]
     if lines := [f"loaded: {bad}" for bad, _, _ in runs if bad]:
         return lines
-    return [] if runs[0][1] == runs[1][1] else ["loaded twice: not the same"]
+    if runs[0][1] != runs[1][1]:
+        return ["loaded twice: not the same"]
+    return space(units(name), units(f"{name}-loaded0")) if game.isSpace else []
 
 
 def main() -> None:

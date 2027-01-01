@@ -73,16 +73,25 @@ void EEAIContinent::FUN_004218cb(U16 area, std::vector<U2DPoint<S32> > &tiles)
             tiles.push_back(mShore[i]);
 }
 
+#ifdef PORT
+#define WHICH which
+#else
+#define WHICH 1
+#endif
 // whether one of the areas for ships is at a tile beside the shore's
 #define LOOK_BESIDE(dx, dy) \
     if (!isFound) { \
         at.SetXY(mShore[i].GetX() + dx, mShore[i].GetY() + dy); \
         if (DAT_00917bc8.IsOnMap(at.GetX(), at.GetY())) \
             for (S32 j = areas.size() - 1; j >= 0 && !isFound; j--) \
-                isFound = areas[j] == DAT_00917bc8.FUN_00425f9f(at, 1); \
+                isFound = areas[j] == DAT_00917bc8.FUN_00425f9f(at, WHICH); \
     }
 
+#ifdef PORT
+void EEAIContinent::FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S32> > &tiles, S32 which)
+#else
 void EEAIContinent::FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S32> > &tiles)
+#endif
 {
     U2DPoint<S32> at;
     S32 anyCount = 0;
@@ -97,7 +106,15 @@ void EEAIContinent::FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S
         for (i = mShore.size() - 1; i >= 0; i--) {
             EEAIPathArea *area = DAT_00917bc8.FUN_00425f16(mShore[i]);
             U16 ships;
+#ifdef PORT
+            ships = 0;
+            if (area != NULL)
+                ships = which == EEAIContinentManager::kFindSpaceAreas ? DAT_00917bc8.FUN_00425f9f(mShore[i], which)
+                                                                       : area->mShipArea;
+            if (ships != 0) {
+#else
             if (area != NULL && (ships = area->mShipArea) != 0) {
+#endif
                 for (S32 j = areas.size() - 1; j >= 0; j--)
                     if (ships == areas[j]) {
                         tiles.push_back(mShore[i]);
@@ -122,11 +139,19 @@ void EEAIContinent::FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S
         }
 }
 
+#ifdef PORT
+void EEAIContinent::FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles, S32 which)
+#else
 void EEAIContinent::FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles)
+#endif
 {
     std::vector<U16> areas;
     areas.push_back(area);
+#ifdef PORT
+    FUN_00421946(areas, tiles, which);
+#else
     FUN_00421946(areas, tiles);
+#endif
 }
 
 void EEAIContinent::FUN_0042210b(U16 area)

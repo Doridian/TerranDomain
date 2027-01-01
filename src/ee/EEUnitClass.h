@@ -103,8 +103,23 @@ enum {
 enum {
     kUnitInAir = 1,
     kUnitOnLand = 2,
-    kUnitOnWater = 4
+    kUnitOnWater = 4,
+    kUnitInSpace = 8                    // in The Art of Conquest
 };
+
+// EEUnitClass::mField_344 of planes: what they land on. The Art of Conquest adds navy yards and space carriers
+#ifdef PORT
+inline bool IsCarrierKind(S32 kind) { return kind == 2 || kind == 4; }      // (our names)
+inline bool IsAirportKind(S32 kind) { return kind == 1 || kind == 3; }
+// classes that it treats alike: planes, and the buildings that move
+inline bool IsPlaneClass(S32 classType) { return classType == kClassAirplane || classType == kClassSpaceFighter; }
+inline bool IsShipClass(S32 classType) { return classType == kClassNavalBuilding || classType == kClassSpaceCarrier; }
+#else
+#define IsPlaneClass(classType) ((classType) == kClassAirplane)
+#define IsShipClass(classType) ((classType) == kClassNavalBuilding)
+#define IsCarrierKind(kind) ((kind) == 2)
+#define IsAirportKind(kind) ((kind) == 1)
+#endif
 
 // EEUnitClass::mField_bc: how many weapons there are (named by the same check as
 // GetWeapon)
@@ -189,7 +204,12 @@ public:
     bool FUN_00404b37() const                                       // whether its units carry others
     {
         return mClassType == kClassLandTransport || mClassType == kClassHelicopterTransport
+#ifdef PORT
+            || mClassType == kClassNavalTransport || mClassType == kClassFortress
+            || mClassType == kClassSpaceTransport;
+#else
             || mClassType == kClassNavalTransport || mClassType == kClassFortress;
+#endif
     }
     bool FUN_0061e45d(U32 flag);
     void FUN_006238f3(EEComplexUnit *unit);                         // leaves its mField_384
@@ -255,6 +275,12 @@ public:
     U32 GetIndex() const { return mIndex; }
     S32 GetField_348() const { return mField_348; }                 // (our name)
     bool IsCarrier() const { return mIndex == 126 || mIndex == 127; }       // (our name)
+#ifdef PORT
+    bool HoldsPlanes() const;                                       // an airport or a carrier (our name)
+    // what a priest does (our names): EEUCBasicPriest's functions, for The Art of Conquest's towers, too
+    virtual bool CanConvert(EEComplexUnit *unit, EEUnit *target, bool *isProtected) { return false; }
+    virtual S32 GetPowerToConvert(EEComplexUnit *unit) { return 0; }
+#endif
     const float &GetMinRange() const { return mMinRange; }
     bool GetIsBelow() const                                         // whether its units are under water
     {
@@ -312,7 +338,12 @@ public:
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
     bool GetIsPriest() const
     {
+#ifdef PORT
+        return mClassType == kClassLandPriest || mClassType == kClassNavalPriest || mClassType == kClassHelicopterPriest
+            || mClassType == kClassPriestTower;
+#else
         return mClassType == kClassLandPriest || mClassType == kClassNavalPriest || mClassType == kClassHelicopterPriest;
+#endif
     }
     EEUnitBehavior *GetBehavior() const { return mBehavior; }
     KEPT GetConversionPercent() const { return mConversionPercent; }

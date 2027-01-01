@@ -789,8 +789,14 @@ EEUnit *FUN_0062ebee(EEComplexUnit *unit, S32 x, S32 y, float factor)
     area.SetBottom(distance + y);
     area.SetLeft(x - distance);
     area.SetRight(distance + x);
+#ifdef PORT
+    if ((unit->mUpgrade->mAttack != 0.0f || unit->mClass->mClassType == kClassPriestTower)
+        && influence->FUN_0063dad6(player, area) > 0)
+        result = FUN_0062e99d(unit, area, x, y, factor);
+#else
     if (unit->mUpgrade->mAttack != 0.0f && influence->FUN_0063dad6(player, area) > 0)
         result = FUN_0062e99d(unit, area, x, y, factor);
+#endif
     return result;
 }
 

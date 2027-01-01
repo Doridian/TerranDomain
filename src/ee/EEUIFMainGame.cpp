@@ -150,6 +150,9 @@ bool FUN_0062a7b6(U32 selected, U32 flags)
     return ((flags & 0x80) == 0x80 && (selected & 0x400) == 0x400)
         || ((flags & 0x100) == 0x100 && (selected & 0x800) == 0x800)
         || ((flags & 0x200) == 0x200 && (selected & 0x1000) == 0x1000)
+#ifdef PORT
+        || ((flags & 0x10000) == 0x10000 && (selected & 0x1000) == 0x1000)
+#endif
         || ((flags & 0x4000) == 0x4000 && (selected & 0x2000) == 0x2000);
 }
 
@@ -1019,8 +1022,12 @@ static S32 FUN_0064ee0f(EEUnit *unit, U32 flags, bool isHidden)
         EEUnit *attacker = selection->FUN_0055d81b(i);
 
         if (attacker->mLink == NULL || attacker->mComplexUnit->FUN_0042e347() != 0) {
+#ifdef PORT
+            if (attacker->mClass->HoldsPlanes()) {
+#else
             if (attacker->mClass->mIndex == kUnitAirport || attacker->mClass->mIndex == 126
                 || attacker->mClass->mIndex == 127) {
+#endif
                 U32 passengerCount = attacker->mComplexUnit->FUN_0042e347();
 
                 for (U32 j = 0; j < passengerCount; j++) {
@@ -1119,7 +1126,11 @@ S32 EEUIFMainGame::FUN_0064f232(EEUnit *unit, U32 flags, U32 selected, bool isHi
                     break;
                 priest = player->mPredictedSelection->FUN_0055d81b(i);
                 priestClass = dynamic_cast<EEUCBasicPriest *>(priest->GetClass());
+#ifdef PORT
+                if (priest->GetClass()->CanConvert(priest, target, &isPossible))
+#else
                 if (priestClass != NULL && priestClass->FUN_00600381(priest, target, &isPossible))
+#endif
                     canConvert = true;
                 else
                     canConvert = false;

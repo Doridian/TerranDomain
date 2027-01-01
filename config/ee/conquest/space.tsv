@@ -1,0 +1,49 @@
+# The Art of Conquest's units of space, on the map of small planets that tools/conquesttest.py makes: ships cross it,
+# carry marines to another planet and fight, fighters use a carrier, planes an airport, a dock is there, a tower converts
+triggers	100
+area	space	x=53	y=45	left=49	top=41	right=57	bottom=49	is_rect=1	is_point=1
+area	far	x=56	y=14	left=53	top=11	right=59	bottom=17	is_rect=1	is_point=1
+area	land	x=43	y=45	left=42	top=44	right=45	bottom=46	is_rect=1	is_point=1
+area	beside	x=41	y=47	left=40	top=46	right=43	bottom=48	is_rect=1	is_point=1
+area	tower	x=41	y=43	left=41	top=43	right=42	bottom=44	is_rect=1	is_point=1
+area	field	x=37	y=58	left=36	top=57	right=39	bottom=60	is_rect=1	is_point=1
+area	dock	x=54	y=54	left=53	top=53	right=56	bottom=56	is_rect=1	is_point=1
+area	other	x=83	y=64	left=79	top=60	right=87	bottom=68	is_rect=1	is_point=1
+object	capital	players=7	dbobject=730	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	corvette	players=7	dbobject=757	count_from=2	count_to=2	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	transport	players=7	dbobject=756	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	carrier	players=7	dbobject=755	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	fighter	players=7	dbobject=758	count_from=2	count_to=2	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	satellite	players=7	dbobject=735	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
+object	dock	players=7	dbobject=728	count_from=1	count_to=1	field_81=1	in_area=1	area=dock	field_58=7	field_60=7
+object	marine	players=7	dbobject=31	count_from=3	count_to=3	field_81=1	in_area=1	area=land	field_58=7	field_60=7
+object	tower	players=7	dbobject=752	count_from=1	count_to=1	field_81=1	in_area=1	area=tower	field_58=7	field_60=7
+object	airport	players=7	dbobject=66	count_from=1	count_to=1	field_81=1	in_area=1	area=field	field_58=7	field_60=7
+object	plane	players=7	dbobject=816	count_from=2	count_to=2	field_81=1	in_area=1	area=field	field_58=7	field_60=7
+object	enemy	players=8	dbobject=757	count_from=2	count_to=2	field_81=1	in_area=1	area=far	field_58=7	field_60=7
+object	victim	players=8	dbobject=31	count_from=1	count_to=1	field_81=1	in_area=1	area=beside	field_58=7	field_60=7
+object	marines	players=7	dbobject=31	count_to=9	field_81=1	field_58=7	field_60=7
+object	corvettes	players=7	dbobject=757	count_to=9	field_81=1	field_58=7	field_60=7
+object	fighters	players=7	dbobject=758	count_to=9	field_81=1	field_58=7	field_60=7
+object	planes	players=7	dbobject=816	count_to=9	field_81=1	field_58=7	field_60=7
+object	enemies	players=8	dbobject=757	count_to=9	field_81=1	field_58=7	field_60=7
+trigger	all
+effect	1	kind=1	object=capital
+effect	1	kind=1	object=corvette
+effect	1	kind=1	object=transport
+effect	1	kind=1	object=carrier
+effect	1	kind=1	object=fighter
+effect	1	kind=1	object=satellite
+effect	1	kind=1	object=dock
+effect	1	kind=1	object=marine
+effect	1	kind=1	object=tower
+effect	1	kind=1	object=airport
+effect	1	kind=1	object=plane
+effect	1	kind=1	object=enemy
+effect	27	kind=1	object=victim
+effect	6	kind=1	object_action=5	object=marines	field_160=3	object_168=transport
+effect	5	kind=1	object_action=5	object=corvettes	object_168=enemies
+effect	5	kind=1	object_action=5	object=fighters	object_168=enemies
+effect	5	kind=1	object_action=6	object=planes	area_164=other
+effect	45	kind=1	object_action=6	object=transport	field_160=4	area_164=other
+effect	30	kind=1	object_action=5	object=capital	object_168=enemies

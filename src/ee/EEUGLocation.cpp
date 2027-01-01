@@ -199,7 +199,7 @@ S32 EEUGLocation::FUN_006285c3(U32 major, U32 minor, FSFile &file)
 
 void EEUGLocation::FUN_00628690(EEComplexUnit *unit)
 {
-    if (unit->mClass->mClassType != kClassAirplane) {
+    if (!IsPlaneClass(unit->mClass->mClassType)) {
         GE3DPoint location = unit->mModel.GetLocation().GetPosition();
         if (location == mLocation) {
             if (mShouldFace)

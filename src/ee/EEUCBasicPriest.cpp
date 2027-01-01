@@ -152,7 +152,14 @@ bool EEUCBasicPriest::FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *is
         if (targetUpgrade->mField_240 < 1.0f && target->mHitPoints > 0
             && (ammo = mAmmoType, family = targetClass->mFamily, targetClass->FUN_00605664())
             && DAT_008d200c[family][ammo] != 0.0f
+#ifdef PORT
+            && (!(targetClass->mClassType == mClassType
+                  || (mClassType == kClassPriestTower && targetClass->mClassType == kClassLandPriest))
+                || upgrade->mConvertPriest)
+            && unit->mPower >= needed
+#else
             && (targetClass->mClassType != mClassType || upgrade->mConvertPriest) && unit->mPower >= needed
+#endif
             && (!targetClass->Slot54() || upgrade->mConvertBuilding)) {
             result = true;
             if (!unit->mClass->mIsInSet38 && !target->mClass->mIsInSet38) {
@@ -162,6 +169,10 @@ bool EEUCBasicPriest::FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *is
         } else
             result = false;
     }
+#ifdef PORT
+    if (result && mClassType == kClassPriestTower)          // it can't go nearer
+        result = unit->GetIsWithin((EEComplexUnit *)target, upgrade->mRange * upgrade->mRange);
+#endif
     return result;
 }
 
@@ -296,6 +307,7 @@ void EEUCBasicPriest::FUN_00606844(EEComplexUnit *unit)
         FUN_00624d47(unit);
 }
 
+#ifndef EEUCBasicPriest                  // EEUCBuildingAsPriest.cpp defines it
 void EEComplexUnit::FUN_00600822()
 {
     KEPT left = mUnknown22c;
@@ -313,6 +325,7 @@ void EEComplexUnit::FUN_0060086a()
     if (FUN_006178fb()->FUN_0040dd91() != 0)
         mClass->FUN_0062428c(this);
 }
+#endif
 
 // The linker keeps one of all the functions with the same code: these are others' too
 bool EEUCBasicPriest::Slot10()

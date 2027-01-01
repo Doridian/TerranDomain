@@ -1,4 +1,7 @@
 #include "EEPhysicsModel.h"
+#ifdef PORT
+#include "../aoc/EEPMSpaceship.h"
+#endif
 
 #include "../common/Fixes.h"
 #include "../lle/GE2DPoint.h"
@@ -77,6 +80,9 @@ void EEPhysicsModel::FUN_00547f3d()
     DAT_00919bd0[kPhysicsModelBuilding] = new EEPMBuilding;
     DAT_00919bd0[kPhysicsModelSeaAnimal] = new EEPMSeaAnimal;
     DAT_00919bd0[kPhysicsModelAirAnimal] = new EEPMAirAnimal;
+#ifdef PORT
+    DAT_00919bd0[kPhysicsModelSpaceship] = new EEPMSpaceship;
+#endif
     DAT_008abc70 = DAT_00917bb0.GetField_0(79);
 }
 

@@ -181,6 +181,14 @@ public:
         return mUnknownfc[from->GetNumber() * mContinentCount + to->GetNumber()];
     }
     bool FUN_004256be(EEComplexUnit *unit, S32 x, S32 y) const;       // whether the unit can get to a tile
+#ifdef PORT
+    // The Art of Conquest's maps with space (our names)
+    void FindPlanets();
+    U16 GetPlanetAt(S32 x, S32 y) const;                            // 0 in space
+    U16 FindPlanetOf(EEUnit *unit) const;                           // where it's at home
+    bool IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) const;
+    void KeepOnPlanet(EEComplexUnit *unit, GE3DPoint &location) const;      // as near as a plane gets: aoc:0063ca26
+#endif
     U16 FUN_00425f9f(const U2DPoint<S32> &tile, S32 which) const;     // 1 or 2: of the area of the tile
 
     EEAIPathSubSector *GetSubSectorAt(const U2DPoint<S32> &tile) const { return FUN_0042c52f(tile.GetX(), tile.GetY()); }
@@ -254,6 +262,10 @@ public:
     U32 mWidth;                                                 // 128 in tiles
     U32 mHeight;                                                // 12c
     bool mUnknown130;                                           // 130
+#ifdef PORT
+    std::vector<U16> mPlanets;                                  // of each continent: FindPlanets
+    bool mHasSpace = false;
+#endif
 };
 
 extern EEAIContinentManager DAT_00917bc8;

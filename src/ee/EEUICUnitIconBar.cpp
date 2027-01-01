@@ -231,7 +231,11 @@ void EEUICUnitIconBar::FUN_00644393(U32 unitClass, std::vector<U32> &units) cons
 
 static inline bool IsAirfield(U32 unitClass)    // (our name)
 {
+#ifdef PORT
+    return EEUnitClass::FUN_005e7c16(unitClass)->HoldsPlanes();
+#else
     return unitClass == kUnitAirport || unitClass == 126 || unitClass == 127;       // the carriers
+#endif
 }
 
 S32 EEUICUnitIconBar::MouseLButtonUp()

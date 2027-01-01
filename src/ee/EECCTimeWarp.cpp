@@ -162,7 +162,7 @@ void EECCTimeWarp::Slot08(EECalamity *calamity)
             unit->FUN_005e9664(i);
         unit->FUN_005eae25(0);
         unit->FUN_005f01cf(false);
-        if (unit->mClass->GetClassType() == 3)
+        if (IsPlaneClass(unit->mClass->GetClassType()))
             unit->FUN_005efcf0(kStateCircle);
         else
             unit->FUN_005efcf0(kStateIdle);

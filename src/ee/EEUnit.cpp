@@ -646,7 +646,7 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
             if (complex != NULL) {
                 if (complex->mUnknown2ac != 0)
                     complex->mUnknown2ac = 0;
-                if (complex->mClass->mClassType == 3 && complex->mAmmunition > 0 && hitPoints == 1
+                if (IsPlaneClass(complex->mClass->mClassType) && complex->mAmmunition > 0 && hitPoints == 1
                     && complex->mFlightTime != 0)
                     complex->mFlightTime = 0;
             }

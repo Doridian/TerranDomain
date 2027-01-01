@@ -181,6 +181,18 @@ bool EEAIContinentManager::FUN_004256be(EEComplexUnit *unit, S32 x, S32 y) const
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     if (IsOnMap(unit->GetTileX(), unit->GetTileY()) && IsOnMap(x, y)) {
         result = FUN_0042c49a(unit) == GetContinentAt(x, y);
+#ifdef PORT
+        if (complexUnit != NULL && (complexUnit->GetClass()->mTerrain & kUnitInAir) != 0 && mHasSpace
+            && !complexUnit->GetClass()->mCanEnter[kTerrainSpace]) {
+            U16 home = FindPlanetOf(complexUnit);
+            return home != 0 && home == GetPlanetAt(x, y);
+        }
+        if (!result && complexUnit != NULL && complexUnit->GetClass()->mClassType == kClassSpaceFighter)
+            return true;
+        if (!result && complexUnit != NULL && (complexUnit->GetClass()->mTerrain & kUnitInSpace) != 0)
+            return FUN_00425f9f(unit->GetTilePoint(), kFindSpaceAreas) != 0
+                && FUN_00425f9f(unit->GetTilePoint(), kFindSpaceAreas) == FUN_00425f9f(U2DPoint<S32>(x, y), kFindSpaceAreas);
+#endif
         if (!result && complexUnit != NULL) {
             unsigned char terrain = complexUnit->GetClass()->mTerrain;
             if ((terrain & kUnitOnWater) != 0) {
@@ -905,6 +917,111 @@ void EEAIContinentManager::FUN_00423452(EEMap *map)
     FUN_004235f0(machine, map);
 }
 
+#ifdef PORT
+// A planet is all that touches without space between: each continent gets the lowest number of those on its planet
+void EEAIContinentManager::FindPlanets()
+{
+    mHasSpace = false;
+    for (U32 i = 1; i < mContinents.size(); i++)
+        mHasSpace = mHasSpace || (mContinents[i] != NULL && mContinents[i]->mKind == kContinentSpace);
+    mPlanets.assign(mContinentCount, 0);
+    if (!mHasSpace)
+        return;
+    for (S32 i = 1; i < mContinentCount; i++) {
+        if (mPlanets[i] != 0 || mContinents[i] == NULL || mContinents[i]->mKind == kContinentSpace
+            || mContinents[i]->mKind == kContinentOutside)
+            continue;
+        std::vector<U16> left(1, (U16)i);
+        mPlanets[i] = (U16)i;
+        while (!left.empty()) {
+            U16 from = left.back();
+            left.pop_back();
+            for (S32 j = 1; j < mContinentCount; j++) {
+                if (mPlanets[j] == 0 && IsConnected(from, (U16)j) && mContinents[j] != NULL
+                    && mContinents[j]->mKind != kContinentSpace && mContinents[j]->mKind != kContinentOutside) {
+                    mPlanets[j] = (U16)i;
+                    left.push_back((U16)j);
+                }
+            }
+        }
+    }
+}
+
+U16 EEAIContinentManager::GetPlanetAt(S32 x, S32 y) const
+{
+    if (!IsOnMap(x, y))
+        return 0;
+    U16 continent = FUN_00412f4c(x, y);
+    return continent < mPlanets.size() ? mPlanets[continent] : 0;
+}
+
+// That of its airport, or else the nearest to it
+U16 EEAIContinentManager::FindPlanetOf(EEUnit *unit) const
+{
+    const S32 kFarthest = 6;
+    EEComplexUnit *complexUnit = unit->GetComplexUnit();
+    EEComplexUnit *airport = complexUnit != NULL ? complexUnit->mUnknown1d4 : NULL;
+    if (airport != NULL && !airport->mClass->mCanEnter[kTerrainSpace]) {
+        U16 home = GetPlanetAt(airport->mTileX, airport->mTileY);
+        if (home != 0)
+            return home;
+    }
+    U16 planet = GetPlanetAt(unit->mTileX, unit->mTileY);
+    for (S32 distance = 1; distance <= kFarthest && planet == 0; distance++)
+        for (S32 x = -1; x <= 1 && planet == 0; x++)
+            for (S32 y = -1; y <= 1 && planet == 0; y++)
+                planet = GetPlanetAt(unit->mTileX + x * distance, unit->mTileY + y * distance);
+    return planet;
+}
+
+void EEAIContinentManager::KeepOnPlanet(EEComplexUnit *unit, GE3DPoint &location) const
+{
+    const float kNearEnough = 0.5f;
+    if (!mHasSpace || FUN_004256be(unit, UMFloor(location.GetX()), UMFloor(location.GetY())))
+        return;
+    float x = unit->GetX();
+    float y = unit->GetY();
+    bool isFound = FUN_004256be(unit, UMFloor(x), UMFloor(y));
+    for (S32 distance = 1; distance < 10 && !isFound; distance++)
+        for (S32 i = -1; i <= 1 && !isFound; i++)
+            for (S32 j = -1; j <= 1 && !isFound; j++)
+                if (FUN_004256be(unit, UMFloor(unit->GetX() + i * distance), UMFloor(unit->GetY() + j * distance))) {
+                    isFound = true;
+                    x = unit->GetX() + i * distance;
+                    y = unit->GetY() + j * distance;
+                }
+    float toX = location.GetX();
+    float toY = location.GetY();
+    while (isFound && (fabsf(toX - x) >= kNearEnough || fabsf(toY - y) >= kNearEnough)) {
+        float middleX = (x + toX) * 0.5f;
+        float middleY = (y + toY) * 0.5f;
+        if (FUN_004256be(unit, UMFloor(middleX), UMFloor(middleY))) {
+            x = middleX;
+            y = middleY;
+        } else {
+            toX = middleX;
+            toY = middleY;
+        }
+    }
+    location.SetX(x);
+    location.SetY(y);
+}
+
+// Whether a unit can't shoot at a tile for the space between. Ships in space can, and what is made to
+bool EEAIContinentManager::IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) const
+{
+    const U32 kSpaceTurret = 770;
+    EEUnitClass *unitClass = unit->mClass;
+    if (!mHasSpace)
+        return false;
+    if (unitClass->mTerrain & kUnitInAir)
+        return !FUN_004256be(unit, x, y);
+    if ((unitClass->mTerrain & kUnitInSpace) || unitClass->mIndex == kSpaceTurret)
+        return false;
+    return GetPlanetAt(unit->mTileX, unit->mTileY) != GetPlanetAt(x, y);
+}
+#endif
+
 void EEAIContinentManager::FUN_004235f0(ContinentMachine &machine, EEMap *map)
 {
     U2DPoint<S32> beside;
@@ -950,11 +1067,18 @@ void EEAIContinentManager::FUN_004235f0(ContinentMachine &machine, EEMap *map)
         }
     }
 
+#ifdef PORT
+    FindPlanets();
+#endif
     for (S32 i = mUnknown1c.size() - 1; i >= 0; i--) {
         EEAIContinent *continent = GetContinentOf(mUnknown1c[i]);
         if (continent != NULL) {
             continent->mShore.push_back(mUnknown1c[i]);
+#ifdef PORT
+            if (continent->mKind == kContinentWater || continent->mKind == kContinentSpace) {
+#else
             if (continent->mKind == kContinentWater) {
+#endif
                 beside.SetXY(mUnknown1c[i].GetX() - 1, mUnknown1c[i].GetY());
                 FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
                 beside.SetXY(mUnknown1c[i].GetX() - 1, mUnknown1c[i].GetY() + 1);
@@ -2129,12 +2253,17 @@ void EEAIContinentManager::FUN_00428283(EEAIPathSector *sector)
 }
 
 // whether a tile beside one is a shore, or a cliff. (Our name.) A macro: the original has it eight times in the code.
+#ifdef PORT
+#define IS_SPACE(terrain) || (terrain) == kTerrainSpace
+#else
+#define IS_SPACE(terrain)
+#endif
 #define LOOK_FOR_SHORE(getTile) \
     { \
         RTSTile *beside = getTile; \
         if (beside != NULL) { \
             S32 terrain = beside->mTerrainType; \
-            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff); \
+            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff IS_SPACE(terrain)); \
             isNearCliff = isNearCliff || (!isShore && terrain == kTerrainCliff); \
             if (isShore) \
                 goto shore; \
@@ -2145,11 +2274,12 @@ void EEAIContinentManager::FUN_004282b8(EEMap *map, S32 x, S32 y)
 {
     RTSTile *tile = map->FUN_004039ac(x, y);
     bool isNearCliff = false;
-    if (tile != NULL && (tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater)) {
+    if (tile != NULL && (tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater
+                         IS_SPACE(tile->mTerrainType))) {
         RTSTile *first = map->FUN_004039ac(x - 1, y);
         if (first != NULL) {
             S32 terrain = first->mTerrainType;
-            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff);
+            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff IS_SPACE(terrain));
             isNearCliff = !isShore && terrain == kTerrainCliff;
             if (isShore)
                 goto shore;

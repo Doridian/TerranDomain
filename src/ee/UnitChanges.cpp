@@ -81,7 +81,11 @@ bool FUN_0062d65d(EEComplexUnit *priest, EEComplexUnit *target)
 
     if (target != NULL && unitClass->GetIsPriest()) {
         bool unused;
+#ifdef PORT
+        result = unitClass->CanConvert(priest, target, &unused);
+#else
         result = ((EEUCBasicPriest *)unitClass)->FUN_00600381(priest, target, &unused);
+#endif
     }
     return result;
 }
@@ -346,7 +350,7 @@ EEComplexUnit *FUN_00638670(EEUnit *unit, U32 number, bool isCounted)
                 other->FUN_005efd6d(unit->mComplexUnit->mAnimation, -1, false);
             else if (oldClass->mClassType == kClassGate)
                 other->FUN_005efcf0(unit->mComplexUnit->GetState());
-        } else if (oldClass->mClassType == kClassAirplane) {
+        } else if (IsPlaneClass(oldClass->mClassType)) {
             other->FUN_005efcf0(kStateCircle);
         } else {
             other->FUN_005efcf0(kStateIdle);

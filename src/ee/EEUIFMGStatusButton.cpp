@@ -162,7 +162,7 @@ void EEUIFMGStatusButton::ButtonUp()
                 EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[node->mData->mObject];
 
                 if (unitClass != NULL) {
-                    if (unitClass->Slot54() && unitClass->mClassType != kClassNavalBuilding) {
+                    if (unitClass->Slot54() && !IsShipClass(unitClass->mClassType)) {
                         if (node->mData->mKind != kTechWall
                             && !(node->mData->mMakesObject && unitClass->mClassType == kClassGate))
                             ((EEUIFMainGame *)mForm)->FUN_0064f72a(mUnitID, mTechnology);
@@ -323,7 +323,11 @@ bool EEUIFMGStatusButton::GetHelpString(UWideString &text) const
                 gResource->GetString(kStringPower, format);
                 text += format;
                 text += ": ";
+#ifdef PORT
+                sprintf(other, "%d", unit->GetClass()->GetPowerToConvert(unit->GetComplexUnit()));
+#else
                 sprintf(other, "%d", dynamic_cast<EEUCBasicPriest *>(unit->GetClass())->FUN_005ffeea(unit->GetComplexUnit()));
+#endif
                 text += other;
             }
         }
@@ -420,7 +424,7 @@ S32 EEUIFMGStatusButton::MouseRButtonUp()
                 EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[node->mData->mObject];
 
                 if (unitClass != NULL) {
-                    if ((unitClass->Slot54() && unitClass->mClassType != kClassNavalBuilding)
+                    if ((unitClass->Slot54() && !IsShipClass(unitClass->mClassType))
                         || node->mData->mKind == kTechWall || unitClass->mClassType == kClassGate
                         || node->mData->mKind == kTechHeal)
                         canBeFive = false;

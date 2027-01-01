@@ -110,8 +110,12 @@ const S32 kNoWaypoint = 7;                  // an error that has no name
 
 static inline bool HasPlanes(EEUnitClass *unitClass)
 {
+#ifdef PORT
+    return unitClass->HoldsPlanes();
+#else
     return unitClass->mIndex == kUnitAirport || unitClass->mIndex == kUnitEnterpriseCarrier
         || unitClass->mIndex == kUnitNexusCarrier;
+#endif
 }
 
 static inline void LetGo(EEComplexUnit *&unit)
@@ -417,7 +421,12 @@ void EEComplexUnit::FUN_005e8f0e()
                         EEUnitClass *otherClass = unit->mClass;
                         if (unknown5c == otherClass->FUN_006264ed()
                             && isBelow == otherClass->GetIsBelow()
+#ifdef PORT
+                            && !((otherClass->mTerrain ^ unitClass->mTerrain) & (kUnitOnWater | kUnitInSpace))
+                            && otherClass->mClassType != kClassSpaceFighter && unitClass->mClassType != kClassSpaceFighter) {
+#else
                             && !((otherClass->mTerrain ^ unitClass->mTerrain) & kUnitOnWater)) {
+#endif
                             FUN_005e8b77(unit);
                             unit->FUN_005e8b77(this);
                         }
@@ -803,8 +812,13 @@ void EEComplexUnit::FUN_005ea12d(U32 count)
 void EEComplexUnit::FUN_005ea17a(bool isOnTile)
 {
     if (isOnTile) {
+#ifdef PORT
+        if ((mClass->mTerrain & (kUnitOnWater | kUnitInSpace)) && mTile != NULL
+            && (mTile->mTerrainType == 1 || mTile->mTerrainType == 10 || mTile->mTerrainType == kTerrainSpace)) {
+#else
         if ((mClass->mTerrain & kUnitOnWater) && mTile != NULL
             && (mTile->mTerrainType == 1 || mTile->mTerrainType == 10)) {
+#endif
             if (mTile->mUnknown14 < 0 || mClass->mField_7c == 0)
                 mUnknown2e0 = 0;
             else if ((mTile->mUnknown14 > 0 && mClass->mField_7c == 2) || mClass->mField_7c == 1)
@@ -814,9 +828,15 @@ void EEComplexUnit::FUN_005ea17a(bool isOnTile)
             else
                 mUnknown2e0 = 0;
         }
+#ifdef PORT
+    } else {
+        if (mClass->mTerrain & (kUnitOnWater | kUnitInSpace)) {
+            if (mClass->mField_7c == 1)
+#else
     } else {
         if (mClass->mTerrain & kUnitOnWater) {
             if (mClass->mField_7c == 1)
+#endif
                 mUnknown2e0 = 2;
             else if (mClass->mField_7c == 2)
                 mUnknown2e0 = 3;
@@ -1969,7 +1989,7 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
         DAT_00917d00.FUN_004a35aa(this, true);
         FUN_005e9770();
         if (mClass->mField_344 != 0) {
-            if (mClass->mClassType == kClassAirplane)
+            if (IsPlaneClass(mClass->mClassType))
                 GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->mUnknown1c -= mClass->mField_1ac;
             if (mClass->mIndex == kUnitAirport)
                 GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->FUN_00543a92(this);
@@ -2823,7 +2843,11 @@ void EEComplexUnit::FUN_005ef9ff()
                 S32 object = node->mData->mObject;
                 EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(object);
                 factor = player->GetUpgrade(object)->mUnknown94;
-                if (unitClass->mClassType != kClassNavalBuilding && unitClass->mField_344 != 0) {
+#ifdef PORT
+                if (!unitClass->HoldsPlanes() && unitClass->mField_344 != 0) {
+#else
+                if (!IsShipClass(unitClass->mClassType) && unitClass->mField_344 != 0) {
+#endif
                     EEAirTrafficControl *control = GetPlayer()->mAirTrafficControls[unitClass->mField_344 - 1];
                     can = control->mUnknown18 - control->mUnknown1c >= unitClass->mField_1ac;
                 }
@@ -3322,9 +3346,13 @@ void EEComplexUnit::FUN_005f0c73()
     FUN_005e95d2();
     FUN_005e9664(0);
     FUN_005eae25(0);
+#ifdef PORT
+    if (mClass->HoldsPlanes())
+#else
     if (mClass->mIndex == kUnitAirport || IsCarrier(mClass))
+#endif
         GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->FUN_00542bc2(this, 0);
-    if (mClass->mClassType != kClassAirplane)
+    if (!IsPlaneClass(mClass->mClassType))
         FUN_005efcf0(kStateIdle);
     else
         FUN_005efcf0(kStateCircle);
@@ -3378,6 +3406,10 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
     S32 atX;
     EEUnit *between;
     bool is;
+#ifdef PORT
+    if (IsConquest() && !mClass->mField_3b0 && DAT_00917bc8.IsOnOtherPlanet(this, x, y))
+        return false;
+#endif
     if (mClass->mField_3b0) {
         is = FUN_005ecc45(x, y);
     } else if (mClass->mField_dc != NULL
@@ -3408,7 +3440,7 @@ bool EEComplexUnit::GetMoveOrder(EEUGLocation *&order)
 {
     order = NULL;
     if (GetPlayer() == NULL || GetPlayer()->GetPlayerNumber() == 0 || mUpgrade == NULL || mUpgrade->GetSpeed() <= 0.0f
-        || (mClass->mTerrain & (kUnitOnLand | kUnitOnWater)) == 0 || mClass->GetClassType() == kClassAirplane
+        || (mClass->mTerrain & (kUnitOnLand | kUnitOnWater)) == 0 || IsPlaneClass(mClass->GetClassType())
         || GetGoalQueue(0).mGoals.empty() || GetGoalQueue(0).mGoals.back()->mKind != kGoalLocation)
         return false;
     EEUGLocation *last = dynamic_cast<EEUGLocation *>(GetGoalQueue(0).mGoals.back());

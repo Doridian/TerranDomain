@@ -58,8 +58,12 @@ void FUN_006368f4(EEUnit *building)
             for (S32 y = regions.GetTopLeft().GetY(); y <= regions.GetBottomRight().GetY(); y++)
                 table->Add(building->mComplexUnit, x, y);
     }
+#ifdef PORT
+    if (!EEWorld::DAT_00918300.mUnknownb98 && !(building->mClass->HoldsPlanes() && IsShipClass(building->mClass->mClassType))) {
+#else
     if (!EEWorld::DAT_00918300.mUnknownb98 && building->mClass->mIndex != kAircraftCarrier1
         && building->mClass->mIndex != kAircraftCarrier2) {
+#endif
         while (building != NULL) {
             FUN_0062f363(building->mTileX, building->mTileY, building->mClass->mField_194);
             building = building->mLink != NULL ? building->mComplexUnit->mUnknown1d0 : NULL;

@@ -33,8 +33,15 @@ enum EEActiveGroupKind {
     kActiveOnLand,                      // and those with Slot54
     kActiveOnWater,
     kActiveSubmerged,
+#ifdef PORT
+    kActiveInSpace                      // in The Art of Conquest
+#else
     kActiveKindCount
+#endif
 };
+#ifdef PORT
+#define kActiveKindCount (IsConquest() ? kActiveInSpace + 1 : kActiveInSpace)
+#endif
 
 // An average of its units, the highest and the lowest.
 struct EEActiveGroupValue {

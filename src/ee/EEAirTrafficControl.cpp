@@ -43,6 +43,16 @@ EEAirTrafficControl::~EEAirTrafficControl()
     mAirports.clear();
 }
 
+#ifdef PORT
+S32 EEAirTrafficControl::CountPlaces(EEComplexUnit *airport)
+{
+    for (Airport i = mAirports.begin(); i != mAirports.end(); ++i)
+        if (i->mAirport == airport)
+            return FUN_005429be(i);
+    return -1;
+}
+#endif
+
 void EEAirTrafficControl::FUN_005428b2(EEComplexUnit *unit)
 {
     EEAirport airport;
@@ -412,8 +422,8 @@ void EEAirTrafficControl::FUN_00543710(std::vector<EEReplacedUnit> &units)
     for (std::vector<EEReplacedUnit>::iterator unit = units.begin(); unit != units.end(); ++unit) {
         EEComplexUnit *from = unit->mFrom;
         EEComplexUnit *to = unit->mTo;
-        bool wasPlane = from->GetClass()->mClassType == 3;
-        bool isPlane = to->GetClass()->mClassType == 3;
+        bool wasPlane = IsPlaneClass(from->GetClass()->mClassType);
+        bool isPlane = IsPlaneClass(to->GetClass()->mClassType);
 
         if (wasPlane)
             mUnknown1c -= from->GetClass()->mField_1ac;

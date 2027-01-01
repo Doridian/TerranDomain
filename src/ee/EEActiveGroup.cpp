@@ -185,7 +185,7 @@ void EEActiveGroup::FUN_005db641()
         count = FUN_0055d82a();
         for (i = 0; i < count; i++) {
             unit = FUN_0055d81b(i);
-            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+            if (IsPlaneClass(unit->GetClass()->GetClassType()) && unit->GetUnknown1d8() != NULL) {
                 if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
                     unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 0);
                     unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 1);
@@ -207,7 +207,7 @@ void EEActiveGroup::FUN_005db641()
         count = FUN_0055d82a();
         for (i = 0; i < count; i++) {
             unit = FUN_0055d81b(i);
-            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+            if (IsPlaneClass(unit->GetClass()->GetClassType()) && unit->GetUnknown1d8() != NULL) {
                 if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
                     unit->FUN_004412d4(new EEUGLocation(destination, order->GetUnknown1c(), order->GetIsForcedMove(), false,
                                                         0.0f, false, 0), 0);
@@ -513,7 +513,7 @@ void EEActiveGroup::FUN_005db641()
             unit->FUN_005eae25(0);
             unit->FUN_005e9664(0);
             unit->FUN_005f05bd(goal, false, 0);
-            if (unit->GetClass()->GetClassType() == kClassAirplane) {
+            if (IsPlaneClass(unit->GetClass()->GetClassType())) {
                 location.SetZ(unit->GetClass()->GetField_1d4() + location.GetZ());
                 if (unit->GetState() == kStateIdle) {
                     unit->FUN_005efcf0(kStateTakeoff);
@@ -678,6 +678,11 @@ bool EEActiveGroup::FUN_005dd2d8(EEComplexUnit *unit, EEActiveGroupKind kind)
     case kActiveSubmerged:
         isOfKind = (unit->mClass->mTerrain & kUnitOnWater) && unit->mClass->mClassType == kClassSubmergedNaval;
         break;
+#ifdef PORT
+    case kActiveInSpace:
+        isOfKind = (unit->mClass->mTerrain & kUnitInSpace) != 0;
+        break;
+#endif
     }
     return isOfKind;
 }
@@ -807,7 +812,7 @@ void EEActiveGroup::FUN_005dd463()
         for (i = 0; i < count; i++) {
             EEComplexUnit *unit = FUN_0055d81b(i);
             if (unit->GetUnknown335() && unit->GetClass()->GetField_3af()) {
-                if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                if (IsPlaneClass(unit->GetClass()->GetClassType()) && unit->GetUnknown1d8() != NULL) {
                     if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
                         unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
                         unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
@@ -837,7 +842,7 @@ void EEActiveGroup::FUN_005dd463()
             EEComplexUnit *unit = FUN_0055d81b(i);
             if (unit->GetUnknown335()) {
                 bool isAirport = unit->GetClass()->GetIndex() == kUnitClass42;
-                bool isPlane = unit->GetClass()->GetClassType() == kClassAirplane;
+                bool isPlane = IsPlaneClass(unit->GetClass()->GetClassType());
                 bool isOnGround = unit->GetVelocity() == 0.0f || unit->mModel.GetLocation().GetZ() == unit->GetTile()->GetHeight();
                 bool isPriest = unit->GetClass()->GetIsPriest();
                 bool isCarrier = unit->GetClass()->GetField_224() == 15;
@@ -892,7 +897,11 @@ void EEActiveGroup::FUN_005dd463()
                     bool unknown;
                     EEUnit *complexTarget = target->GetComplexUnit();
                     EEUCBasicPriest *priest = dynamic_cast<EEUCBasicPriest *>(unit->GetClass());
+#ifdef PORT
+                    if (complexTarget != NULL && unit->GetClass()->CanConvert(unit, complexTarget, &unknown)) {
+#else
                     if (complexTarget != NULL && priest->FUN_00600381(unit, complexTarget, &unknown)) {
+#endif
                         if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
                             unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
                         } else {
@@ -934,7 +943,7 @@ void EEActiveGroup::FUN_005dd463()
         goal->FUN_004a9a9e()->mModel.GetLocation().GetPosition(location);
         for (i = 0; i < count; i++) {
             EEComplexUnit *unit = FUN_0055d81b(i);
-            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+            if (IsPlaneClass(unit->GetClass()->GetClassType()) && unit->GetUnknown1d8() != NULL) {
                 unit->FUN_005e9664(0);
                 unit->FUN_005e9664(1);
                 unit->FUN_004412d4(new EEUGLocation(location, false, true, false, 0.0f, false, 0), 0);
@@ -966,7 +975,7 @@ void EEActiveGroup::FUN_005dd463()
             EEComplexUnit *unit = FUN_0055d81b(i);
             if (unit->GetUnknown335()) {
                 bool isAirport = unit->GetClass()->GetIndex() == kUnitClass42;
-                bool isPlane = unit->GetClass()->GetClassType() == kClassAirplane;
+                bool isPlane = IsPlaneClass(unit->GetClass()->GetClassType());
                 bool isOnGround = unit->GetVelocity() == 0.0f || unit->mModel.GetLocation().GetZ() == unit->GetTile()->GetHeight();
                 if (isPlane && unit->GetUnknown1d8() != NULL) {
                     unit->FUN_005e9664(0);
@@ -1014,7 +1023,7 @@ void EEActiveGroup::FUN_005dd463()
         for (i = 0; i < count; i++) {
             EEComplexUnit *unit = FUN_0055d81b(i);
             if (unit->GetUnknown335()) {
-                if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                if (IsPlaneClass(unit->GetClass()->GetClassType()) && unit->GetUnknown1d8() != NULL) {
                     EEComplexUnit *point = goal->GetCurrentPatrolPoint();
                     if (point == NULL)
                         point = goal->GetPatrolGroup()->FUN_0055d8ca();
