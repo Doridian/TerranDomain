@@ -491,6 +491,11 @@ void EEHerd::FUN_0049d5f7(EEComplexUnit *unit, U32 time)
                     if (!FUN_0049de9d(young, goal, false, kStatePrepareToMove) && goal != NULL)
                         delete goal;
                     // the original's: it's the parent's time, not the young one's
+#ifdef PORT
+                    if (IsFixed(kFixYoungAnimalsHaveTheirOwnTime))
+                        young->SetUnknown310(gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_b0(), mUnknowna4->GetField_b4()) + time);
+                    else
+#endif
                     unit->SetUnknown310(gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_b0(), mUnknowna4->GetField_b4()) + time);
                 }
             }
@@ -1097,7 +1102,11 @@ U32 EEHerd::FUN_0049f333(U32 time)
     U2DPoint<S32> tile;
     bool result = true;
 
+#ifdef PORT
+    if (mTarget != NULL && mTarget->mHitPoints > 0 && (IsFixed(kFixBirdsStayOnShips) ? mLandingEnd > time : mLandingEnd <= time)) {
+#else
     if (mTarget != NULL && mTarget->mHitPoints > 0 && mLandingEnd <= time) {
+#endif
         tile = mTarget->GetTilePoint();
         if (tile.FUN_0041210d(mTargetTile) > kNearShip) {
             result = FUN_0049cc37();
@@ -1129,6 +1138,10 @@ U32 EEHerd::FUN_0049f405(U32 time)
             mTargetTile = tile;
         }
     }
+#ifdef PORT
+    else
+        result = false;
+#endif
     if (!result) {
         if (mTarget != NULL)
             mTarget->FUN_004fcad3();

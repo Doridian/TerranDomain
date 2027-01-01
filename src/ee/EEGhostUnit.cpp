@@ -486,7 +486,15 @@ void FUN_005f4dda(const GE2DPoint &mouse)
                 if (ghost->mClass->GetIndex() != kUnitAirportRunway) {
                     ghost->FUN_005f4189();
                 } else {
+#ifdef PORT
+                    U32 j = i - 1;              // the original asks all pictures, not only this airport's
+
+                    while (j > 0 && EEWorld::DAT_00918300.GetGhost(j)->mClass->GetIndex() != kUnitAirport)
+                        j--;
+                    for (; j < i; j++) {
+#else
                     for (U32 j = 0; j < i; j++) {
+#endif
                         ghost->mCanBeThere = true;
                         if (!EEWorld::DAT_00918300.mUnknown9c0[j]->mCanBeThere)
                             ghost->mCanBeThere = false;

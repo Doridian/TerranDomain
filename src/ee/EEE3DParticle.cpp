@@ -238,9 +238,13 @@ S32 EEE3DParticle::FUN_004eb498()
                             mVelocity.SetZ(normal.GetZ() * bounce + mVelocity.GetZ());
                         }
                     }
+#ifndef PORT                            // off the map it falls on, and there is no ground to jump off
                 } else {
                     isOnMap = false;
                 }
+#else
+                }
+#endif
             }
             if (isOnMap) {
                 mAge = mTime / mEffect->GetField_8c();

@@ -301,9 +301,12 @@ KEPT FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
             z = mesh.GetZ(tiles[i].GetX(), tiles[i].GetY() + 1);
             if (!(highest > z))
                 highest = z;
-        } else {
+        }
+#ifndef PORT                            // off the map there is nothing, which isn't a height of 0
+        else {
             highest = 0.0f;
         }
+#endif
     }
     // of the last one the other two corners, too
     i--;
@@ -314,9 +317,12 @@ KEPT FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
         z = mesh.GetZ(tiles[i].GetX() + 1, tiles[i].GetY() + 1);
         if (!(highest > z))
             highest = z;
-    } else {
+    }
+#ifndef PORT
+    else {
         highest = 0.0f;
     }
+#endif
     return highest;
 }
 

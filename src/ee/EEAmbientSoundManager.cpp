@@ -402,7 +402,11 @@ void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
 
     if ((mPhase == kPhaseDay || mPhase == kPhaseMorning) && mSounds[kAmbientWind].GetNextTime() <= now) {
         random = FUN_0051c7bd();
+#ifdef PORT
+        if (mSounds[kAmbientWind].GetChance() > random) {
+#else
         if (mSounds[kAmbientWind].GetChance() < random) {
+#endif
             mSounds[kAmbientWind].Play(FUN_0051c7bd() * mSounds[kAmbientWind].GetMaximum(),
                                 FUN_0051a9a3(-1.0f, 1.0f), FUN_0051a9a3(0.8f, 1.065f));
             mSounds[kAmbientWind].SetNextTime(mSounds[kAmbientWind].GetInterval() + now);
@@ -410,7 +414,11 @@ void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
     }
     if ((mPhase == kPhaseNight || mPhase == kPhaseEvening) && mSounds[kAmbientOwl].GetNextTime() <= now) {
         random = FUN_0051c7bd();
+#ifdef PORT
+        if (mSounds[kAmbientOwl].GetChance() > random) {
+#else
         if (mSounds[kAmbientOwl].GetChance() < random) {
+#endif
             if (trees >= 0.11f) {
                 volume = FUN_0051a9a3(1.0f, 1.3f) * mSounds[kAmbientOwl].GetMaximum();
                 pan = 0.0f;
@@ -424,7 +432,11 @@ void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
     }
     if ((mPhase == kPhaseNight || mPhase == kPhaseEvening) && mSounds[kAmbientWolf].GetNextTime() <= now) {
         random = FUN_0051c7bd();
+#ifdef PORT
+        if (mSounds[kAmbientWolf].GetChance() > random) {
+#else
         if (mSounds[kAmbientWolf].GetChance() < random) {
+#endif
             pan = FUN_0051a9a3(-1.0f, 1.0f);
             mSounds[kAmbientWolf].Play(mSounds[kAmbientWolf].GetMaximum(), pan,
                                 FUN_0051a9a3(0.795f, 1.125f));
@@ -434,7 +446,11 @@ void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
     if (mAnalyzer.mCitizens >= 4 && mSounds[kAmbientDog].GetNextTime() <= now) {
         if (now - mSounds[kAmbientDog].GetNextTime() <= mSounds[kAmbientDog].GetInterval() + kSearch) {
             random = FUN_0051c7bd();
+#ifdef PORT
+            if (mSounds[kAmbientDog].GetChance() > random) {
+#else
             if (mSounds[kAmbientDog].GetChance() < random) {
+#endif
                 pan = FUN_0051a9a3(-1.0f, 1.0f);
                 mSounds[kAmbientDog].Play(mSounds[kAmbientDog].GetMaximum(), pan,
                                     FUN_0051a9a3(0.6f, 1.2f));

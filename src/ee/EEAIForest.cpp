@@ -89,6 +89,13 @@ void EEAIForest::FUN_0042ca9d()
     for (kind = kinds.begin(); kind != kinds.end(); ++kind)
         if ((*kind).second > 0)
             mTreeKind = (*kind).first;
+#ifdef PORT
+    for (S32 i = 0, most = 0; i < 3; i++)
+        if ((S32)mTreeCounts[i] > most) {
+            most = mTreeCounts[i];
+            mTreeKind = i + 1;
+        }
+#endif
 }
 
 bool EEAIForest::FUN_004116bc(const U2DPoint<S32> &tile)

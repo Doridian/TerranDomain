@@ -185,7 +185,13 @@ void EEMusicManager::FUN_005272be()
     switch (mState) {
     case kMusicStopped:
         mPiece = EEMusicObject::FUN_004d42fa(epoch);
+#ifdef PORT
+        // a piece that can't be loaded isn't silence: another
+        for (U32 i = 0; mPiece->FUN_004d4435() != keseOK && i < 5; i++)
+            mPiece = EEMusicObject::FUN_004d42fa(epoch);
+#else
         mPiece->FUN_004d4435();
+#endif
         mScore = mPiece->GetScore();
         // and on
     case kMusicPaused: {
@@ -252,7 +258,19 @@ void EEMusicManager::FUN_005274a4()
         if (mPiece == old)
             mPiece = EEMusicObject::FUN_004d42fa(epoch);
         if (mPiece != old) {
+#ifdef PORT
+            EEMusicObject *first = mPiece;
+
+            if (mPiece->FUN_004d4435() != keseOK) {
+                mPiece = EEMusicObject::FUN_004d42fa(epoch);
+                if (mPiece == first || mPiece == old || mPiece->FUN_004d4435() != keseOK) {
+                    mPiece = old;               // which goes on
+                    return;
+                }
+            }
+#else
             mPiece->FUN_004d4435();
+#endif
             mScore = mPiece->GetScore();
             if (isHeard)
                 FUN_0052765e(mConductor);

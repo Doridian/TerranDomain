@@ -1092,22 +1092,28 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                     point = waypoint->mLocation;
                     if (mesh.GetIsValidTile(UMFloor(point.GetX()), UMFloor(point.GetY())))
                         point.SetZ(mesh.GetMeshZ(point.GetX(), point.GetY()));
+// The original only takes the remainder for one of three: nearly all marks are white
+#ifdef PORT
+#define OF_SIX % 6
+#else
+#define OF_SIX
+#endif
                     KEPT step = 0.2f;
 
                     switch ((complexUnit->mUnitID & 0xffffff) % 3) {
                     case 0:
                         object->mTint.SetRed((complexUnit->mUnitID & 0xffffff) % 6 * step);
-                        object->mTint.SetGreen(((complexUnit->mUnitID & 0xffffff) + 1) * step);
-                        object->mTint.SetBlue(((complexUnit->mUnitID & 0xffffff) + 2) * step);
+                        object->mTint.SetGreen(((complexUnit->mUnitID & 0xffffff) + 1) OF_SIX * step);
+                        object->mTint.SetBlue(((complexUnit->mUnitID & 0xffffff) + 2) OF_SIX * step);
                         break;
                     case 1:
-                        object->mTint.SetRed(((complexUnit->mUnitID & 0xffffff) + 1) * step);
+                        object->mTint.SetRed(((complexUnit->mUnitID & 0xffffff) + 1) OF_SIX * step);
                         object->mTint.SetGreen((complexUnit->mUnitID & 0xffffff) % 6 * step);
-                        object->mTint.SetBlue(((complexUnit->mUnitID & 0xffffff) + 2) * step);
+                        object->mTint.SetBlue(((complexUnit->mUnitID & 0xffffff) + 2) OF_SIX * step);
                         break;
                     case 2:
-                        object->mTint.SetRed(((complexUnit->mUnitID & 0xffffff) + 2) * step);
-                        object->mTint.SetGreen(((complexUnit->mUnitID & 0xffffff) + 1) * step);
+                        object->mTint.SetRed(((complexUnit->mUnitID & 0xffffff) + 2) OF_SIX * step);
+                        object->mTint.SetGreen(((complexUnit->mUnitID & 0xffffff) + 1) OF_SIX * step);
                         object->mTint.SetBlue((complexUnit->mUnitID & 0xffffff) % 6 * step);
                         break;
                     }
@@ -1195,6 +1201,9 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
         object->mHasTint = false;
         object->mIsGate = false;
         object->mGraphic = doppelganger->FUN_00406a92();
+#ifdef PORT
+        object->mPlayer = ((EEPlayer *)doppelganger->FUN_005f3b59())->mPlayerNumber;    // the original leaves another's
+#endif
         if (!doppelganger->FUN_00406a7d() && doppelganger->FUN_00406aaf() > 1) {
             // object->mPlayer is of what this entry was used for before
             if (object->mClass->mField_324 != NULL)

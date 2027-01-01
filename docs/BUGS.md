@@ -346,6 +346,16 @@ whose cause isn't known.
 
 ## What is seen and heard
 
+The port has these fixed (2026-12-31), or has nothing of the kind: it draws by its own renderer and not by `dx7` and `dx7tnl`, and has neither a CD's music nor
+DirectMusic's ports. A volcano's height, the end of the birds' circling and a forest's kind have no switch, as no recording shows
+them. Not fixed:
+
+- ee:00524554 and 00523cf6: rain and snow that come by themselves, and heavy storms, were never in the game as it was played. Whether they're
+  wanted is to be decided
+- ee:0054bc24: with the last step kept, an aircraft may come to rest beside its place at an airport or on a carrier. To be tried in play
+- lle:1003cd4d's fading by address, and the mark's shadow, which are hardly to be seen
+- rain and snow now have ten times as many drops at most
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | lle:10057f9d (`SEConductor::EventHandler`) | Under Wine the game crashes after a few pieces of music | Frees a DirectMusic message without looking whether it got one: `S_FALSE` counts as success, and the pointer isn't cleared before. Under Wine, which doesn't clear it either, the last message is freed twice and the game crashes a few pieces later ([RUNNING.md](RUNNING.md)). The hook has a `fix` | seen | clear the pointer, and look (the `fix` there is) | no |

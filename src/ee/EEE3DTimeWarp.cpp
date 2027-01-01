@@ -28,6 +28,9 @@
 
 EEE3DTimeWarp::EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind) : EEEffect3D(unit, effect, kind, false)
 {
+#ifdef PORT
+    mTime = 0.0f;               // the original leaves what was in the memory
+#endif
     GETransformation transformation;
     GE3DLine line;
     GE3DPoint location;

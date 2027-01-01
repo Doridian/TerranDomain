@@ -115,9 +115,18 @@ S32 EEE2DFireTrail::Slot4c()
     KEPT age = tick / duration + mAge;
     mAge = age;
     if (age <= 1.0f) {
+#ifdef PORT
+        // as far in a second as with the original's usual 44 ticks, however many there are
+        float part = tick * 0.044f;
+
+        location.SetX(wind.GetX() * part + location.GetX());
+        location.SetY(location.GetY() + wind.GetY() * part);
+        location.SetZ(location.GetZ() + tick * (float)(0.2f * 0.001f) + wind.GetZ() * part);
+#else
         location.SetX(wind.GetX() + location.GetX());
         location.SetY(location.GetY() + wind.GetY());
         location.SetZ(location.GetZ() + tick * (float)(0.2f * 0.001f) + wind.GetZ());
+#endif
         FUN_004d8e4f(location);
         SetRadius(((mEffect->GetField_7c() - mEffect->GetField_78()) * mAge + mEffect->GetField_78()) * 0.5f);
     } else {

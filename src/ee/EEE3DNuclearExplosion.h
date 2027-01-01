@@ -36,6 +36,9 @@ private:
     float mDrawnAge;                                // 84
     float mStep;                                    // 88 how far the texture has moved since it was last drawn
     float mDrawnStep;                               // 8c
+#ifdef PORT
+    float mMoved = 0.0f;                            // how far the texture has moved in all
+#endif
 
     // the name of its data, used by none
     static UString DAT_008d2488;

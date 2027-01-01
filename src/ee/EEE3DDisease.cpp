@@ -178,7 +178,11 @@ S32 EEE3DDisease::Slot4c()
     U32 newFrame = frame;
     bool isAtStart;
 
+#ifdef PORT
+    if (frame == mGraphic->mFirstFrames[13] && time == 0.0f)
+#else
     if (frame == mGraphic->mFirstFrames[0] && time == 0.0f)
+#endif
         isAtStart = true;
     else
         isAtStart = false;
@@ -195,7 +199,13 @@ S32 EEE3DDisease::Slot4c()
                 U32 frames = URound(time / frameTime);
 
                 time = (float)time - frames * frameTime;
+#ifdef PORT
+                U32 first = mGraphic->mFirstFrames[13];
+
+                newFrame = first + (frames + frame - first) % frameCount;
+#else
                 newFrame = (frames + frame) % frameCount;
+#endif
             }
             mTime = time;
             mFrame = newFrame;

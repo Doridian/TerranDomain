@@ -456,6 +456,10 @@ S32 SEConductor::LoadScore(const UWideString &name, S32 &id, bool isReload)
             }
             result = keseOK;
         }
+#ifdef PORT
+        else
+            result = kErrorNative;      // the original says that all is well
+#endif
     } else if (!isReload) {
         entry.mName = name;
         entry.mID = mNextID;
@@ -592,7 +596,11 @@ S32 SEConductor::SetIntensity(U32 intensity, bool isForced)
                 result = kErrorNative;
             }
         } else {
+#ifdef PORT
+            mIntensity = intensity;     // for when it's on again
+#else
             mIntensity = 0;
+#endif
             result = keseOK;
         }
     } else
@@ -684,7 +692,11 @@ S32 SEConductor::SetVolume(float volume)
     if (mState == kSEConductorOn) {
         LONG level;             // in hundredths of a decibel
         if (volume > 0.01f) {
+#ifdef PORT
+            volume = (KEPT)log(volume) * 868.58896f;    // 2000 log10: hundredths of a decibel
+#else
             volume = (KEPT)log(volume) * 1000.0f;
+#endif
             level = URound(volume);
         } else
             level = -20000;

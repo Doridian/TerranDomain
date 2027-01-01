@@ -66,8 +66,12 @@ EEE3DParticleEmitter::EEE3DParticleEmitter(EEUnit *unit, EEGraphicEffect *effect
     mSound = NULL;
     mWeapon = weapon;
     if (complexUnit != NULL) {
+#ifdef PORT
+        transformation = complexUnit->mModel.GetLocation();     // until the first tick, if it has a point of its own
+#else
         if (!mEffect->mField_dc)
             transformation = complexUnit->mModel.GetLocation();
+#endif
     } else {
         S32 x = unit->GetTileX();
         S32 y = unit->GetTileY();

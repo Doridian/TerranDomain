@@ -136,7 +136,11 @@ S32 EEE3DVolcano::FUN_004f494b()
     GETextureCoordinate topLeftCoordinate;
     FSFileSpec *theFile = NULL;
     GESurface *surface = NULL;
+#ifdef PORT
+    float highest = -FLT_MAX;
+#else
     float highest = FLT_MIN;
+#endif
     GETextureCoordinate topRightCoordinate;
     GETextureCoordinate bottomRightCoordinate;
     GE2DPoint middle;

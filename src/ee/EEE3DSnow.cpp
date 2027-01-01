@@ -300,8 +300,13 @@ S32 EEE3DSnow::FUN_004f082e()
         count = missing < 0 ? -missing : missing;
     }
     count = URound(count * mAmount);
+#ifdef PORT
+    count = EE_MIN(count, 650);         // the original has a tenth of that, too few for a large storm
+    if (mFlakes.size() > 14000)
+#else
     count = EE_MIN(count, 65);
     if (mFlakes.size() > 1400)
+#endif
         count = 0;
     for (U32 i = 0; i < count && result == keseOK; i++) {
         result = FUN_004efdce();

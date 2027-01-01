@@ -267,6 +267,10 @@ void GEModel::ComputeModelNormals()
         for (U32 i = 0; i < mFrameCount; i++) {
             GEVertexArray *vertices = mVertexArrays[i];
             U32 j;
+#ifdef PORT
+            for (j = 0; i > 0 && j < mVertexCount; j++)
+                normals[j] = GEVector(0.0f, 0.0f, 0.0f);        // the original goes on with the frame's before
+#endif
             for (j = 0; j < mPolygonCount; j++) {
                 vertices->GetPoint(point1, mPolygonArrays[0]->GetVertexIndex1(j));
                 vertices->GetPoint(point2, mPolygonArrays[0]->GetVertexIndex2(j));

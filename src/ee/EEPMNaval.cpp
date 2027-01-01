@@ -295,6 +295,10 @@ void EEPMNaval::FUN_005480a2(EEComplexUnit *unit, float pitch, float newPitch, f
     float time = gPhysicsThread->GetUnknown8c();
     float acceleration = unit->GetClass()->GetAngularAcceleration();
     float most = unit->GetClass()->GetSpeed();      // not its angular velocity
+#ifdef PORT
+    if (IsFixed(kFixSinkingShipsTipAsTheyTurn))
+        most = unit->GetClass()->GetMaxAngularVelocity();
+#endif
     KEPT current = unit->mAngularVelocity.GetPitch();
 
     newPitch -= pitch;

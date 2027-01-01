@@ -97,7 +97,13 @@ S32 EEE3DNuclearExplosion::Slot18()
     float size = mEffect->GetField_78();
     float opacity = 1.0f - GetDrawnAge() * GetDrawnAge();
     float flashSize = mEffect->GetField_7c();
+#ifdef PORT
+    mMoved += opacity * mDrawnStep;             // its own: the models are all such explosions'
+    mDrawnStep = 0.0f;                          // for the next picture of the same tick
+    float moved = mMoved;
+#else
     float moved = opacity * mDrawnStep;
+#endif
     KEPT age = 1.0f - mDrawnAge;
     float grown = (1.0f - age * age) * size * 0.5f;
     float left;
@@ -147,6 +153,19 @@ S32 EEE3DNuclearExplosion::Slot18()
     DAT_00919794->Draw(inner, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
     outer->PrepareTransforms();
     DAT_00919794->Draw(outer, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
+#ifdef PORT
+    // and back, for the next explosion
+    for (i = 0; i < inner->GetVertexArray(0)->GetSize(); i++) {
+        inner->GetVertexArray(0)->GetTextureCoordinate(coordinate, i);
+        coordinate.SetV(coordinate.GetV() - moved);
+        inner->GetVertexArray(0)->SetTextureCoordinate(coordinate, i);
+    }
+    for (i = 0; i < outer->GetVertexArray(0)->GetSize(); i++) {
+        outer->GetVertexArray(0)->GetTextureCoordinate(coordinate, i);
+        coordinate.SetV(coordinate.GetV() + moved);
+        outer->GetVertexArray(0)->SetTextureCoordinate(coordinate, i);
+    }
+#endif
 
     EERenderObject::FUN_0050496b();
     FUN_0050fb71(location, fog, left);
@@ -210,7 +229,11 @@ S32 EEE3DNuclearExplosion::Slot4c()
 
     mFlashAge += milliseconds / (U32)mEffect->GetField_8c();
     mAge += milliseconds / mEffect->GetField_ac();
+#ifdef PORT
+    mStep += milliseconds / mEffect->GetField_b0();
+#else
     mStep = milliseconds / mEffect->GetField_b0();
+#endif
     if (mFlashAge > 1.0f)
         mFlashAge = 1.0f;
     if (mAge > 1.0f)

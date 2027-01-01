@@ -210,9 +210,13 @@ void FUN_0062e73b(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32>
                     if (at != NULL) {
                         EEUnit *unit = (EEUnit *)at->mUnit;     // the original only looks at the first
 
-                        for (; at != NULL; at = at->mNext)
+                        for (; at != NULL; at = at->mNext) {
+#ifdef PORT
+                            unit = (EEUnit *)at->mUnit;
+#endif
                             if (unit != NULL && unit->mPlayer == player && unit->mHitPoints > 0 && unit->mClass->mIsInSet9)
                                 count++;
+                        }
                     }
                 }
             }
@@ -222,6 +226,10 @@ void FUN_0062e73b(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32>
             KEPT dx = (KEPT)(tiles[j].GetX() - wallX);
             float dy = (KEPT)(tiles[j].GetY() - wallY);
 
+#ifdef PORT
+            dx = (KEPT)(S32)(tiles[j].GetX() - wallX);
+            dy = (KEPT)(S32)(tiles[j].GetY() - wallY);
+#endif
             if (UMAbs(dx) <= 1.0f && UMAbs(dy) <= 1.0f)
                 count++;
         }
