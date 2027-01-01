@@ -1,0 +1,14 @@
+# A citizen builds over the map's edge
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	600
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe00200000000000464200008b4201
+order	24	1	Select Unit	0048fffe0106000001
+order	32	0	Build Unit	0056fffe0100005042000090420404000000

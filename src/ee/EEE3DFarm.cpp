@@ -1,5 +1,6 @@
 #include "EEE3DFarm.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
@@ -74,6 +75,36 @@ EEE3DFarm::~EEE3DFarm()
         mDrawnCorn->Dereference();
 }
 
+#ifdef PORT
+// The ground under a farm. Beyond the map's edge there is none: there it's as high as the farm's own tile, and level
+class FarmGround {
+public:
+    FarmGround(EEUnit *unit)
+        : mMesh(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh()), mUp(0.0f, 0.0f, 1.0f),
+          mHeight(unit->GetTile() != NULL ? unit->GetTile()->GetHeight() : 0.0f)
+    {
+    }
+
+    KEPT GetZ(U32 x, U32 y) const { return IsThere(x, y) ? mMesh.GetZ(x, y) : mHeight; }
+    const GEVector *GetVertexNormal(U32 x, U32 y) const { return IsThere(x, y) ? mMesh.GetVertexNormal(x, y) : &mUp; }
+    KEPT GetMeshZ(float x, float y) const
+    {
+        U32 left = UMFloor(x);
+        U32 bottom = UMFloor(y);
+
+        return IsThere(left, bottom) && IsThere(left + 1, bottom) && IsThere(left, bottom + 1) && IsThere(left + 1, bottom + 1)
+            ? mMesh.GetMeshZ(x, y) : mHeight;
+    }
+
+private:
+    bool IsThere(U32 x, U32 y) const { return !IsFixed(kFixBuildingsEndAtTheMapsEdge) || mMesh.GetIsValidPoint(x, y); }
+
+    GETerrainMesh &mMesh;
+    GEVector mUp;
+    float mHeight;
+};
+#endif
+
 S32 EEE3DFarm::FUN_004e4f45()
 {
     return FUN_004e4f4a();
@@ -82,7 +113,11 @@ S32 EEE3DFarm::FUN_004e4f45()
 S32 EEE3DFarm::FUN_004e4f4a()
 {
     GETransformation transformation;
+#ifdef PORT
+    FarmGround mesh(mUnit);
+#else
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
+#endif
     GE3DPoint point1;
     GE3DPoint point2;
     GE3DPoint point3;
@@ -268,7 +303,11 @@ S32 EEE3DFarm::FUN_004e5ce1()
     float highest = FLT_MIN;
     float offsetX = (mArea.GetRight() - mArea.GetLeft() + 1.0f) * -0.5f;
     float offsetY = (mArea.GetBottom() - mArea.GetTop() + 1.0f) * -0.5f;
+#ifdef PORT
+    FarmGround mesh(mUnit);
+#else
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
+#endif
     S32 left = UMFloor(mArea.GetLeft());
     S32 right = UMFloor(mArea.GetRight());
     S32 top = UMFloor(mArea.GetTop());

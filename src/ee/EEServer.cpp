@@ -3,6 +3,7 @@
 #include <mbstring.h>
 #include <windows.h>
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
@@ -34,6 +35,9 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
+#ifdef PORT
+#include "../../port/OrderChecks.h"
+#endif
 
 // a place's first colour in the lobby, as EEUIEGameSetupEvents.cpp's
 static const U32 DAT_008a55f0[kNumPlayerOptions] = { 0, 1, 4, 9, 2, 15, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15 };
@@ -684,6 +688,14 @@ bool EEServer::AcceptInput(NEMessage *message)
     EEPlayerOptions player;
     bool isAccepted = true;
 
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreChecked) && message->GetOriginatingSlot() != kNESlotServer
+        && message->GetType() != kNEMClientConnectionRequest
+        && !IsMessageAllowed(*message, message->GetOriginatingSlot())) {
+        message->Dereference();
+        return false;
+    }
+#endif
     switch (message->GetType()) {
     case kNEMClientConnectionRequest: {
         NEMClientConnectionRequest *request = (NEMClientConnectionRequest *)message;

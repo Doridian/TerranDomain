@@ -2,6 +2,7 @@
 // Units and the tiles they are on (UnitFunctions.h): which those are, who is sent
 // off them, and how far others are to go.
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GETerrainMesh.h"
 #include "../lle/GETransformation.h"
@@ -161,6 +162,11 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
     }
 
     for (i = 0; i < tiles.size(); ++i) {
+#ifdef PORT
+        if (IsFixed(kFixBuildingsEndAtTheMapsEdge)
+            && EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY()) == NULL)
+            continue;
+#endif
 
         for (RTSTUnitList *at = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY())->mFirstUnit;
              at != NULL; at = at->mNext) {

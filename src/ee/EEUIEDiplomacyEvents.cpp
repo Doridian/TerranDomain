@@ -1,5 +1,6 @@
 // The events of the form for diplomacy and tribute (EEUIEDS*). The original has them in "UI Events\", but the file's
 // name isn't known.
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/GETextureCoordinate.h"
 #include "../lle/ISEntity.h"
@@ -20,6 +21,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "MinMax.h"
+#ifdef PORT
+#include "../../port/OrderChecks.h"
+#endif
 
 // The form's controls: a row for the own player, then one for each of the others (our names)
 const U32 kOwnRow = 11;                         // the picture, the name, the civilization
@@ -340,6 +344,10 @@ static void FUN_005c5672(UIForm *form, S32 resource, S32 amount)
         S32 before = label->GetTextAsInt(0);
 
         label->SetText(before + amount);
+#ifdef PORT
+        if (IsFixed(kFixOrdersAreChecked))      // EEMPayTribute takes it
+            return;
+#endif
         DAT_0091984c->ProcessLocalUserInput(
             new EEMAddRemoveResources(player->GetPlayerNumber(), resource, amount > 0 ? amount : -amount, amount > 0),
             kNESlotAll);
@@ -360,6 +368,13 @@ static void FUN_005c53a4(UIForm *form)
     S32 iron = 0;
     U32 control;
 
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreChecked)) {        // nothing is taken yet
+        for (S32 resource = kFood; player != NULL && resource <= kIron; resource++)
+            TEXT_LABEL(kOwnResources + resource - kFood)->SetText(player->mResources[resource]);
+        return;
+    }
+#endif
     if (player != NULL) {
         for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
             if (i == own)
@@ -424,6 +439,15 @@ S32 EEUIEDSTributeLClick::ProcessEvent(UIForm *form, UIEntity *entity)
 
     sprintf(after, "%d", amount);
     button->SetText(after, text->GetFont());
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreChecked)) {
+        // what will be taken: the original's rounding differs by one here and there
+        if (old != amount)
+            FUN_005c5672(form, FUN_005c5369(button->GetIndex()),
+                         TributeCost(old, OWN_PLAYER->GetUnknowna38()) - TributeCost(amount, OWN_PLAYER->GetUnknowna38()));
+        return 0;
+    }
+#endif
     if (old != amount)
         FUN_005c5672(form, FUN_005c5369(button->GetIndex()),
                      (S32)((OWN_PLAYER->GetUnknowna38() + 1.0001f) * (old - amount + 0.0001f)));
@@ -450,6 +474,15 @@ S32 EEUIEDSTributeRClick::ProcessEvent(UIForm *form, UIEntity *entity)
 
     sprintf(after, "%d", amount);
     button->SetText(after, text->GetFont());
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreChecked)) {
+        // what will be taken: the original's rounding differs by one here and there
+        if (old != amount)
+            FUN_005c5672(form, FUN_005c5369(button->GetIndex()),
+                         TributeCost(old, OWN_PLAYER->GetUnknowna38()) - TributeCost(amount, OWN_PLAYER->GetUnknowna38()));
+        return 0;
+    }
+#endif
     if (old != amount)
         FUN_005c5672(form, FUN_005c5369(button->GetIndex()),
                      (S32)((OWN_PLAYER->GetUnknowna38() + 1.0001f) * (old - amount + 0.0001f)));

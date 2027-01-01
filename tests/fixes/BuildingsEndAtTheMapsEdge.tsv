@@ -1,0 +1,12 @@
+# A building of four tiles by four, with a corner over the map's edge
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	200
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe003a0000000000cc410000834201

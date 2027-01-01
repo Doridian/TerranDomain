@@ -88,9 +88,9 @@ classes go out whose `GetCanSendWhilePaused` says so.
 
 *From*: **P** a player, as an order; **L** a player's machine, in the lobby or
 while loading; **H** the host; **D** a developers' key or the editor; **-**
-nothing found. It's who the original sends it from. **Nothing checks it**:
+nothing found. It's who the original sends it from. **The original doesn't check it**:
 every type is taken from everyone, so *unchecked* lists what matters if the
-sender isn't an honest copy of the game. That a unit, once looked up, may be
+sender isn't an honest copy of the game. What the port checks is [below](#what-a-port-has-to-check). That a unit, once looked up, may be
 missing or dead is checked unless the table says otherwise.
 
 | type | name | from | after the serial | what it does | unchecked |
@@ -124,7 +124,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x5c | `KillUnit` | P | bool is whole group | Deletes the first selected unit, or all |  |
 | 0x5d | `StartLoading` | H | u8 num human players, u32 seed | The settings are final: sets the seed and the number of people | The sender |
 | 0x5e | `StartLoadingResponse` | L | u8 slot, u8 player, u8 +0x12 | The host counts them; with the last, `LoadMainScreen` | That the slot is the sender's |
-| 0x5f | `GameSpeed` | H | f32 speed | The game's speed | The sender, the value |
+| 0x5f | `GameSpeed` | P | f32 speed | The game's speed: anybody's keys for it, unless the speed is locked | The sender, the value |
 | 0x60 | `GameOptions` | H | u32 option, u32 value, text | One of the lobby's settings | The sender, the value (the settings check it when they are copied) |
 | 0x61 | `DropoffResource` | P | u32 unit ID | The selected citizens bring what they have to a building |  |
 | 0x62 | `ToggleDayNight` | D |  | By its label the day; a message to the simulation's thread | The sender |
@@ -185,7 +185,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x9a | `LoadOrSaveGameResponse` | L | u32 message ID | The answer that `LoadOrSaveGame` waits for |  |
 | 0x9b | `AddRemoveResources` | P | u32 amount, s32 player, s32 resource, bool is adding | Gives a player a resource, or takes it if he has that much | Anything: any amount for any player, from anyone |
 | 0x9c | `SendFlare` | P | 2 s32 point | A flare for the player's allies |  |
-| 0x9d | `EndCinematic` | D | s32 +0x10 | Skips the rest of a scenario's film |  |
+| 0x9d | `EndCinematic` | P | s32 +0x10 | Skips the rest of a scenario's film: Escape. No other machine can read it (above) |  |
 | 0x9e | `SetUnitBehavior` | P | s32 behavior | The selected units' behavior, a row of `dbunitbehavior` | The row |
 | 0x9f | `AttackGround` | P | f32 x, f32 y | The selected units fire at a point |  |
 | 0xa0 | `ScrambleAircraft` | P | s32 x, s32 y, u32 unit ID | An aircraft flies to a place at once | Whose it is |
@@ -206,7 +206,7 @@ bits: a byte with the number of units in its low 6 bits and in its high 2 how
 many bytes of the middle follow, 0 to 2, the higher first; those bytes; the
 units' low bytes. 0xff alone stands for no units. At most 63 units go in; the
 rest of a larger selection is left out (ee:004bd15a). The reader (ee:004bd2c4)
-stops only when it's exactly at the size.
+stops only when it's exactly at the size. The port's also stops beyond it.
 
 The lobby's settings, `GameOptions`' option: 0 kind of game, 1 map size,
 2 map type (the text), 3 starting resources, 4 and 5 first and last epoch,
@@ -617,6 +617,8 @@ others get it in the lobby; the tool then checks that it arrived as it is. Scena
 Two things are not as in a real game: every communications tick has eight ticks of 40 ms, and the game goes on without the clock.
 For the first the server's interval is 8 ms, or 1 s when it is more than six ticks ahead of its own simulation.
 
+Cheats are allowed in these games, which a lobby begins without: otherwise the units out of nothing among the orders at random would be refused.
+
 ## What a port has to check
 
 The original trusts every packet. The places are in [BUGS.md](BUGS.md).
@@ -633,10 +635,51 @@ Done, in `src/lle/NEPacket.cpp` and where it's called, for every packet and with
 
 `make packets` tries a hundred thousand made-up packets with the sanitizers, and CI three times as many without them.
 
-Still to come:
+Done for the game's messages, in `port/OrderChecks.cpp`, as the fix `OrdersAreChecked`:
 
-- take a message only from who may send it (*From* above), and drop **D**
-  outside of the editor;
-- in an order that names a player, take the sender's number instead, and check
-  every index and unit;
-- let `PayTribute` take the amounts from the sender itself.
+- a message is taken only from who may send it (*From* above), and **D** from no guest;
+- an order that names a player has to name its sender, and every index and unit in it is checked;
+- `PayTribute` takes the amounts from the sender itself.
+
+**The host looks at what a guest sends**, before it goes into a tick (`EEServer::AcceptInput`, `IsMessageAllowed`). What fails is dropped,
+and nobody hears of it.
+
+- Only types of **P** and **L** pass, and of the engine's `XferStatus` and `ClientRequestPause`, besides those that the engine answers itself
+  (joining, ticks, pauses, checksums). `EndDialog`, the port's own, passes as well. `AddPatrolPoint`, which nothing sends, passes, too.
+- `HackANewUnit`, `LoadUnitData`, `AddRemoveResources` and `MakeWorldVisible` pass only in a game with cheats. The original sends
+  `LoadUnitData` at the start of every game, for the developers' list of units; without cheats it's dropped, and nothing is missing.
+- In the lobby a guest changes only his own place: `PlayerInformation`'s type (person or observer), color, team, civilization and whether he's
+  ready, each within its list. While loading he answers only for his own slot.
+- What names the sender's player has to name him: `BuildWall`, `BuildGate`, `CivUpgradesRequested`, `AddRemoveResources`.
+
+**Every copy looks at an order just before it's executed** (ee:005470b0, `IsOrderAllowed`), by the state of the simulation alone, so that all of them
+leave out the same ones. This is also for what a changed host sends.
+
+| order | refused if |
+| --- | --- |
+| all | the slot has no player; he is out of the game or watches, but for what the original still lets him send (`mIsExecutedAlways`) |
+| `SavedGroup...` | the group isn't one of 20 |
+| `ChangeFormation`, `SetUnitBehavior`, `SelectPlayerChatType` | it isn't one of the 8 formations, the 4 behaviors with a button (0, 1, 2, 5), the 4 kinds |
+| `SelectCustomPlayerForChat`, `SetDiplomaticStance`, `PayTribute` | there's no such player; for the last two also if it's the sender, for the stance if teams are locked, for a tribute above 99999, the dialog's most |
+| `SelectUnits` and its two others, `RepairUnit`, `HealUnit`, `ImmediateCargoUnload`, `LoadTransport` | a unit that is there is a simple one, a tree for instance, which these use as something else |
+| `SelectPatrolGroup`, `Patrol` | the unit is no flag of a patrol |
+| `LockUnlock` | a selected unit is no gate with its parts |
+| `IncrementRallyTimer` | an airport that is selected has no such flight |
+| `ResearchTechnology`, `RemoveTechnology`, `ImproveUnit`, `RemoveImprovement`, `ScrambleAircraft`, `ImmediateCargoUnload`, `SetRallyGoal`, `CastCalamity`, the passenger of `LoadTransport` | the unit is somebody else's; the technology, improvement or calamity isn't there |
+| `BuildUnit` | the technology makes no building or has no button; one tile of the building or one corner of a tile isn't on the map, as the mouse asks for |
+| `BuildWall` | the technology makes no wall, an end isn't on the map |
+| `BuildGate` | the technology makes no gate; there aren't five parts of the sender's own wall |
+| `AttackGround`, `AddPatrolPoint`, `SendFlare`, `ScrambleAircraft` | the place isn't on the map |
+| `PathTo`, `SetRallyGoal`, `SetAirportCommand` | the place isn't a number, or is far outside: outside of the map they take the nearest tile |
+| `GameSpeed` | the speed is locked or outside of the keys' limits |
+| `ReplantFarms` | the granary is another person's. Every machine sends it for every new granary, the owner's too, so nothing is missing |
+| `CheatCode` | the code is only for a game alone, and it isn't one |
+| `HackANewUnit` | there's no such unit or player, or its place isn't on the map, for a building as above |
+
+Two are changed instead of refused: `SelectTheseUnits` leaves out units that aren't the sender's, and **`PayTribute` takes what it gives from the sender**, with the
+tax, when it's executed. The dialog only shows what will be left. If he has spent it by then, he gives what he still has.
+
+An honest copy sends none of these, but for what has changed while the order was on its way: a flag that has just lost its patrol, a target
+that has just gone into a transport, a wall with a part missing, where the original crashes; a unit that somebody else has just converted; a player who is just out. Computer players give their orders without messages and aren't checked.
+
+Not checked, as it's no danger to others: what a player's own units may attack or gather, and the numbers in `ReportStatistics`, which only the statistics show.

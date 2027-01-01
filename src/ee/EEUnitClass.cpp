@@ -3,6 +3,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUnitClass.h"
 
+#include "../common/Fixes.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSPath.h"
@@ -683,6 +684,10 @@ void EEUnitClass::FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z)
 
         for (i = x; i <= x + mField_194; i++) {
             for (j = y; j <= y + mField_194; j++) {
+#ifdef PORT
+                if (!terrain.GetIsValidPoint(i, j) && IsFixed(kFixBuildingsEndAtTheMapsEdge))
+                    continue;
+#endif
                 sum += terrain.GetZ(i, j);
                 count++;
             }
@@ -691,6 +696,10 @@ void EEUnitClass::FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z)
     } else if (Slot54() && mField_194 > 1 && mIndex != 42 && mIndex != 366) {
         for (i = x; i <= x + mField_194; i++) {
             for (j = y; j <= y + mField_194; j++) {
+#ifdef PORT
+                if (!terrain.GetIsValidPoint(i, j) && IsFixed(kFixBuildingsEndAtTheMapsEdge))
+                    continue;
+#endif
                 KEPT height = terrain.GetZ(i, j);
                 if (height < lowest && height >= 0.0f)
                     lowest = height;
@@ -700,6 +709,10 @@ void EEUnitClass::FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z)
             lowest = 0.0f;
         for (i = x; i <= x + mField_194; i++) {
             for (j = y; j <= y + mField_194; j++) {
+#ifdef PORT
+                if (!terrain.GetIsValidPoint(i, j) && IsFixed(kFixBuildingsEndAtTheMapsEdge))
+                    continue;
+#endif
                 if (terrain.GetZ(i, j) >= 0.0f)
                     terrain.SetZ(i, j, lowest);
             }

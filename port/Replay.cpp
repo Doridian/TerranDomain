@@ -317,6 +317,10 @@ DWORD WINAPI Recording::StartTogether(void *recording)
     server->StopPing();
     server->ResetXfer();
     server->mLoadingState = 1;
+    // a lobby begins without cheats, and then units out of nothing and the like, of the orders at random, would be refused
+    // (OrderChecks.cpp). All settings at once, which the host takes from the message, too: older ones may still be on their way
+    options.mCheatCodes = true;
+    server->ProcessGuaranteedLocalUserInput(new EEMFullGameOptions(options), kNESlotAll);
     server->ProcessGuaranteedLocalUserInput(new EEMStartLoading((unsigned char)self.mArguments.mPeople, self.mSeed), kNESlotAll);
     return 0;
 }

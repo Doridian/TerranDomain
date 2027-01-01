@@ -1,0 +1,12 @@
+# A building that there is not
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	200
+order	24	1	Select Unit	0048fffe0101000001
+order	32	0	Build Unit	0056fffe010000c84100008e429f86010000

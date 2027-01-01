@@ -60,12 +60,22 @@ def units(dump: str, unit_class: int) -> list[tuple[float, float]]:
     return found
 
 
+def resource_of(dump: str, player: int, resource: int) -> int:
+    """How much a player has of one: 0 is the food."""
+    line = next(l for l in dump.splitlines() if re.match(rf"\d+\tplayer\t{player}\t", l))
+    return int(re.findall(r"mResources=(\w+)", line)[resource], 16)
+
+
 # on which tick, and what is seen there without the fix and isn't with it
 SEEN: dict[str, tuple[int, Callable[[str], bool]]] = {
     # the citizen beside the farther granary, which has been found first
     "CitizensUseTheNearestGranary": (2010, lambda dump: any(23 < x < 25 and 43 < y < 45 for x, y in units(dump, 32))),
     # tanks (dbobjects' row 392) in and before the gap
     "LargeUnitsWaitInAJam": (3000, lambda dump: any(35 < y < 45 for _, y in units(dump, 392))),
+    # what the sender gives is still his, and the other's unit is gone
+    "OrdersAreChecked-pays": (50, lambda dump: resource_of(dump, 1, 0) == 500),
+    "OrdersAreChecked-others": (50, lambda dump: "\tmUnitID=2000001\t" in dump
+                                and bool(re.search(r"\tmUnitID=2000001\t.*\tmHitPoints=0\t", dump))),
     # 2^31 ms and more
     "ComputersAdvanceInTheirOwnTime": (200, lambda dump: bool(re.search(r"mNextEpochAdvanceTime=[89a-f]\w{7}\b", dump))),
 }
@@ -143,9 +153,9 @@ def check(path: Path) -> list[str]:
             if (end := play(path, f"none,+{name}", is_full=True)) != "the old game":
                 lines.append(f"{name}: with it, on a full disk: {end}")
         return lines
-    if name in SEEN:
+    if path.stem in SEEN:
         wanted = {"none": "seen", f"none,+{name}": "not seen", "all": "not seen"}
-        return [f"{name}: with {fixes}: {end}, not {want}" for fixes, want in wanted.items() if (end := play(path, fixes)) != want]
+        return [f"{path.stem}: with {fixes}: {end}, not {want}" for fixes, want in wanted.items() if (end := play(path, fixes)) != want]
     wanted = {"none": "crash", f"none,+{name}": "ticks", "all": "ticks"}
     if os.environ.get("TD_WEB_BUILD"):
         del wanted["none"]

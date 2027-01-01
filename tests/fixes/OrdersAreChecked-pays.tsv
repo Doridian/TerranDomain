@@ -1,0 +1,11 @@
+# A tribute that nothing was taken for before
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	60
+order	32	0	Pay Tribute	0044fffe002c0100000000000000000000000000000000000002

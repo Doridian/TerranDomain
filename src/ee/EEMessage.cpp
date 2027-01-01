@@ -82,6 +82,9 @@
 #include <algorithm>
 #include <map>
 #include <string.h>
+#ifdef PORT
+#include "../../port/OrderChecks.h"
+#endif
 
 const S32 kTechnology1074 = 1074;       // the heroes
 const S32 kTechnology1916 = 1916;       // a calamity that every one of the selection casts
@@ -4209,6 +4212,17 @@ bool EEMPayTribute::IsResponse(NEMessage *message)
     return false;
 }
 
+#ifdef PORT
+// Takes a tribute's cost from who gives it, as far as he has it: how much is given
+static U32 PayTribute(EEPlayer *player, S32 resource, U32 asked)
+{
+    S32 amount = PayableTribute(asked, player->mResources[resource], player->GetUnknowna38());
+
+    player->FUN_0055be18(resource, TributeCost(amount, player->GetUnknowna38()));
+    return amount;
+}
+#endif
+
 void EEMPayTribute::Execute()
 {
     char number[8];
@@ -4225,6 +4239,15 @@ void EEMPayTribute::Execute()
     EEPlayer *own;
     U32 amount;
 
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreChecked)) {
+        mResource2 = PayTribute(player, 2, mResource2);
+        mResource3 = PayTribute(player, 3, mResource3);
+        mResource4 = PayTribute(player, 4, mResource4);
+        mResource5 = PayTribute(player, 5, mResource5);
+        mResource6 = PayTribute(player, 6, mResource6);
+    }
+#endif
     amount = mResource2;
     if (amount > 0) {
         player->FUN_004c00d8(0, 2, amount);
@@ -5514,6 +5537,8 @@ void EEMSelectTheseUnits::Execute()
         EEUnit *unit = EEWorld::DAT_00918300.GetUnit(*id);
 #ifdef PORT
         if (unit == NULL && IsFixed(kFixUnitsGoneAreLeftOut))
+            continue;
+        if (unit != NULL && (unit->mPlayer != player || unit->mComplexUnit == NULL) && IsFixed(kFixOrdersAreChecked))
             continue;
 #endif
         selection->FUN_005f62fd(unit->mComplexUnit);

@@ -1,0 +1,12 @@
+# Somebody else's unit is selected, and deleted
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	60
+order	24	1	Select These Units	0096fffe010100000001000002
+order	32	0	Kill Unit	005cfffe0100

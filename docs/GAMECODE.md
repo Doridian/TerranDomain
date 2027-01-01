@@ -1595,6 +1595,7 @@ How the screens hang together:
   (`EEPlayer::mUnknowna38`). The resources leave the player at once, by `EEMAddRemoveResources` with each click, and
   come back with Cancel or Clear; OK sends `EEMPayTribute` for each row, `EEMSetDiplomaticStance` for each ally that
   changed (not with locked teams), and `EEMSelectCustomPlayerForChat` for the check boxes of the chat.
+  In the port the clicks only change what is shown, and `EEMPayTribute` takes the resources ([NETWORK.md](NETWORK.md#what-a-port-has-to-check)).
 - **Chat** (18). To all, allies, enemies, or the players that diplomacy's check boxes choose; Tab goes to the next, Shift+Tab back.
   A line that is a cheat code is executed (`EEMCheatCode`), and sent as chat, too. The log (29) keeps the last
   40 lines, is saved with the game, and stops the game while it's open.

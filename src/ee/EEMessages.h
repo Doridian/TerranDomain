@@ -1,7 +1,7 @@
 // The game's own messages: orders of players, what the server tells and what the
 // lobby sets. The order of the payload is in ExportMessage (docs/NETWORK.md has it
 // for all of them); it isn't always the fields'. Who may send one and whether what it says
-// can be is checked by nobody.
+// can be is checked by nobody in the original; the port has port/OrderChecks.cpp.
 #ifndef EE_EEMESSAGES_H
 #define EE_EEMESSAGES_H
 

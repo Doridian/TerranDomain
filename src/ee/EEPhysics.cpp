@@ -1,5 +1,6 @@
 #include "EEPhysics.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/ESCallerLog.h"
@@ -42,6 +43,7 @@
 #ifdef PORT
 #include "../common/Look.h"
 #include "../../port/Smooth.h"
+#include "../../port/OrderChecks.h"
 #include "../../port/Replay.h"
 #endif
 
@@ -692,6 +694,16 @@ void EEPhysics::FUN_005470b0()
                 message->GetMessageLabel();
                 if (message->GetForSpecificSlot() == kNESlotAll)
                     DAT_00919b68++;
+#ifdef PORT
+                if (IsFixed(kFixOrdersAreChecked)) {
+                    EEMessage *checked = dynamic_cast<EEMessage *>(message);
+
+                    if (checked != NULL && !IsOrderAllowed(*checked)) {
+                        message->Dereference();
+                        continue;
+                    }
+                }
+#endif
                 switch (message->GetType()) {
                 case kNEMRemovePlayer: {
                     NEMRemovePlayer *remove = (NEMRemovePlayer *)message;

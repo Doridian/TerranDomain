@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EEUGBuildRepair.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/SESoundManager.h"
@@ -644,6 +645,10 @@ bool EEUGBuildRepair::FUN_0060ced6()
         FUN_00635629(mTargetUnit, tiles);
         for (U32 i = 0; i < tiles.size(); i++) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY());
+#ifdef PORT
+            if (tile == NULL && IsFixed(kFixBuildingsEndAtTheMapsEdge))
+                continue;
+#endif
             FUN_00629759(mPlayer, mTargetType, tile, false, units);
             // without a use, as an assertion may leave them (EEUnit::FUN_006163f3)
             if (units.size() > 0 && !(units.size() == 1 && units[0] == mTargetUnit) &&

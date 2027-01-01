@@ -103,7 +103,7 @@ endif()
 
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
 # orders at random are the harness's
-add_library(game STATIC ${game} Inlines.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
+add_library(game STATIC ${game} Inlines.cpp OrderChecks.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
 target_link_libraries(game PUBLIC engine network)
 
 # the sockets see the system's headers, not include/'s
