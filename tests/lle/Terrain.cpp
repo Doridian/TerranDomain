@@ -20,6 +20,20 @@
 enum { kTextures = 24 };
 enum { kOriginalPoints = 101 };              // kVisiblePoints, which is larger in the port
 
+// the vertices as the original has them: the port's have a member more
+static void PutVertices(Test &t, const GETerrainMesh::GETMRenderVertex *vertices, U32 count)
+{
+#ifdef PORT
+    const U32 size = offsetof(GETerrainMesh::GETMRenderVertex, mClipFlags) + sizeof vertices->mClipFlags;
+    std::vector<char> packed(count * size);
+    for (U32 i = 0; i < count; i++)
+        memcpy(&packed[i * size], (const void *)&vertices[i], size);
+    t.PutFloats(&packed[0], count * size);
+#else
+    t.PutFloats(vertices, count * sizeof(GETerrainMesh::GETMRenderVertex));
+#endif
+}
+
 // --- a mesh of this side
 
 class MeshSide {
@@ -230,7 +244,7 @@ public:
             mTest.Put(&mMesh->mVisibleTileRows[i], sizeof(GETerrainMesh::TileRow));
         mTest.Put(mMesh->mEdgeRenderVertices.size());
         for (i = 0; i < mMesh->mEdgeRenderVertices.size(); i++)
-            mTest.PutFloats(mMesh->mEdgeRenderVertices[i], sizeof(GETerrainMesh::GETMRenderVertex));
+            PutVertices(mTest, mMesh->mEdgeRenderVertices[i], 1);
         mTest.Put(mMesh->mEdgeWorldPoints.size());
         for (i = 0; i < mMesh->mEdgeWorldPoints.size(); i++)
             mTest.PutFloats(&mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
@@ -278,9 +292,9 @@ DIFFTEST(TerrainConstruct, "??0GETerrainMesh@@QAE@XZ")
         // from the colours to the vertices, but the fractal and the rows
         t.PutFloats(&mesh->mWaterColor, BYTES_TO(mesh, mWaterColor, mRightPlane));
         t.PutOwn(mesh->mTerrainPolygons, sizeof mesh->mTerrainPolygons);
-        t.PutFloats(mesh->mTerrainVertices, kOriginalPoints * kOriginalPoints * sizeof(GETerrainMesh::GETMRenderVertex));
+        PutVertices(t, mesh->mTerrainVertices[0], kOriginalPoints * kOriginalPoints);
         t.PutOwn(mesh->mWaterPolygons, sizeof mesh->mWaterPolygons);
-        t.PutFloats(mesh->mWaterVertices, kOriginalPoints * kOriginalPoints * sizeof(GETerrainMesh::GETMRenderVertex));
+        PutVertices(t, mesh->mWaterVertices[0], kOriginalPoints * kOriginalPoints);
         t.Put(mesh->mFractal->mSquareDimension);
         t.Put(mesh->mPointRows == 0);
         t.Put(mesh->mTileRows == 0);
@@ -610,7 +624,8 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
             *(float *)field = (KEPT)number++;
         for (field = (U32 *)&side.mMesh->mInverseWaterDepth; field <= &side.mMesh->mFractalSeed; field++)
             *field = number++;
-        for (bool *shown = &side.mMesh->mTerrainPointVisibility[0][0]; shown < (bool *)(side.mMesh + 1); shown++)
+        bool *end = (bool *)&side.mMesh->mWaterPointVisibility + sizeof side.mMesh->mWaterPointVisibility;
+        for (bool *shown = &side.mMesh->mTerrainPointVisibility[0][0]; shown < end; shown++)
             *shown = t.OneIn(2);
         side.mMesh->mEdgeRenderVertices.push_back(side.mMesh->mTerrainVertices[t.Random(0, 9)]);
         t.Put(&(other.mMesh->*copy)(*side.mMesh) == other.mMesh);
