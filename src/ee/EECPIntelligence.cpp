@@ -155,7 +155,11 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
         while (unit != NULL) {
             EEUnit *next = (EEUnit *)unit->mNext;
 
+#ifdef PORT
+            if (unit->mHitPoints > 0 && computer->Knows(unit)) {
+#else
             if (unit->mHitPoints > 0) {
+#endif
                 FUN_0047d7ed(unit);
                 mHitPoints += (S32)unit->mUpgrade->mAttack;
 
@@ -279,6 +283,12 @@ void EECPIntelligencePlayerFile::FUN_0047d11c(std::vector<EEComplexUnit *> &unit
     units.clear();
     while (unit != NULL) {
         next = (EEUnit *)unit->mNext;
+#ifdef PORT
+        if (!mComputer->Knows(unit)) {
+            unit = next;
+            continue;
+        }
+#endif
         if (unit->mComplexUnit != NULL && unit->mHitPoints > 0 && unit->mClass->mCanEnter[1]) {
             U32 x = unit->mTileX;
             U32 y = unit->mTileY;
@@ -302,6 +312,12 @@ void EECPIntelligencePlayerFile::FUN_0047d1c0(U16 continent, std::vector<EECompl
     units.clear();
     while (unit != NULL) {
         next = (EEUnit *)unit->mNext;
+#ifdef PORT
+        if (!mComputer->Knows(unit)) {
+            unit = next;
+            continue;
+        }
+#endif
         if (unit->mComplexUnit != NULL && unit->mHitPoints > 0) {
             U32 x = unit->mTileX;
             U32 y = unit->mTileY;
@@ -332,6 +348,12 @@ void EECPIntelligencePlayerFile::FUN_0047d258(std::vector<EECPILocation> &places
     while (unit != NULL) {
         EEUnit *next = (EEUnit *)unit->mNext;
 
+#ifdef PORT
+        if (!mComputer->Knows(unit)) {
+            unit = next;
+            continue;
+        }
+#endif
         if (unit->mComplexUnit != NULL && unit->mTileX != kOffTheMap) {
             if (unit->mClass->Slot54())
 {

@@ -33,6 +33,22 @@ enum {
     kGameTypeCampaign = 4
 };
 
+#ifdef PORT
+// A bit of EEGameOptions::mDifficultyLevel, which saved games and messages have, too: computer players have the rules of
+// people (EEComputerPlayer::PlaysFair). Without it they are the original's, and a scenario's always are
+const U32 kComputersPlayFair = 4;
+
+// The same as a line of the list, and as it's kept in the settings: three levels with the rules of people, then the
+// original's. So a setting from before there was a choice is one of the first three
+const U32 kDifficultyCount = 6;
+inline U32 DifficultyToLine(U32 level)
+{
+    U32 line = (level & ~kComputersPlayFair) + ((level & kComputersPlayFair) != 0 ? 0 : 3);
+    return line < kDifficultyCount ? line : 1;
+}
+inline U32 LineToDifficulty(U32 line) { return line < 3 ? line | kComputersPlayFair : line < kDifficultyCount ? line - 3 : 1; }
+#endif
+
 // The settings of the lobby, one at a time (EEMGameOptions)
 enum EEGameOption {
     kGameOptionGameType = 0,

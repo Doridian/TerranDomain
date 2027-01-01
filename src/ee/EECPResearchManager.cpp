@@ -310,6 +310,10 @@ void EECPResearchManager::FUN_004860d6(U32 count)
             }
         }
         if (priced.size() == 0) {
+#ifdef PORT
+            if (mPlayer->PlaysFair())
+                return;
+#endif
             // nothing to be had: it's given what it lacks
             EETechTreeEpoch *epoch = mTechTree->GetEpoch(mTechTree->GetCurrentEpoch() + 1);
 

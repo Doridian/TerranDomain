@@ -487,7 +487,8 @@ all of them off the port stays the original, tick for tick.
   way in the `else`. `make match` never sees it. `IsFixed` reads one bit of a set that is filled before a game starts.
   One bug that is in several functions is one fix with one name.
 - **All on for a player**, and there is nothing in the options: these are mistakes, not matters of taste. What people may want
-  to choose, such as computer players that cheat, is a rule of the game and belongs to its settings.
+  to choose, such as computer players that cheat, is a rule of the game and belongs to its settings (it's in the difficulty,
+  [COMPUTERPLAYER.md](COMPUTERPLAYER.md#fair)).
 - **All off for a recording of the original.** `play` has none and `terrandomain` has all, but for `TD_FIX` in the environment, which takes `all`,
   `none`, or names with `+` and `-` before them. `none,+LargeUnitsWaitInAJam` tries one alone, which also tells which of them a difference comes from.
 - **The two kinds.** Those that don't change the simulation (a sound, a form, a saved game that isn't lost) are each

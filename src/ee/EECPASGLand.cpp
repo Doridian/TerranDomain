@@ -662,7 +662,7 @@ bool IsLandTarget::FUN_00445c85(EEComplexUnit *unit) const
     if (IsWorthIt(unit)) {
         isSo = true;
         // a computer player that is hard sees all
-        if (unit->IsHidden() || mPlayer->mComputerPlayer->mDifficulty != 2)
+        if (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer->mComputerPlayer))
             isSo = FUN_00631b64(unit, mPlayer, true);
         if (isSo && mGroup->mTransport != NULL && mGroup->mUnknown240 == 1) {
             EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mGroup->mTransport);
@@ -2302,6 +2302,10 @@ bool EECPASGLand::FUN_0045e25a(U32)
                 isSo = true;
             if (isSo) {
                 isSo = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(FUN_004447b7()->mPlayerNumber, mTask.mLocation.mTile) != 0;
+#ifdef PORT
+                if (mPlayer->PlaysFair())
+                    isSo = mPlayer->GetKnownStrength(FUN_004447b7()->mPlayerNumber, mTask.mLocation.mTile, 0) != 0;
+#endif
                 if (isSo) {
                     U16 continent = DAT_00917bc8.GetContinentAt(mTask.mLocation.mTile);
 

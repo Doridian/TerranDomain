@@ -540,7 +540,11 @@ bool EECPBuildManager::FUN_004660b9(S32 x, S32 y)
             std::vector<EEComplexUnit *>::iterator i = units.begin();
 
             for (; i != units.end();) {
+#ifdef PORT
+                if ((*i)->mPlayer == mPlayer || !mPlayer->Knows(*i))
+#else
                 if ((*i)->mPlayer == mPlayer)
+#endif
                     i = units.erase(i);
                 else
                     ++i;
@@ -725,6 +729,10 @@ bool EECPBuildManager::FUN_004668cf(U32 unitClass, U2DPoint<S32> &place)
     if (unitClass == kSettlement) {
         for (i = 0; i < mPlayer->FUN_0046bf56(); i++) {
             area = mPlayer->FUN_0043142d(i);
+#ifdef PORT
+            if (area != NULL && !area->mResources.empty() && !mPlayer->Knows(area->mResources[0]))
+                continue;
+#endif
             if (area != NULL && area->mDropOff == NULL)
                 areas.push_back(area);
         }

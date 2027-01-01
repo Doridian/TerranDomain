@@ -7,6 +7,10 @@
 #include "../hook/ee/replay.h"
 #include "../src/ee/Class_0052aa81.h"
 #include "../src/ee/EEAJoinOrHostAGame.h"
+#include "../src/ee/EECPCivilizationManager.h"
+#include "../src/ee/EECPResourceManager.h"
+#include "../src/ee/EECPUnitManager.h"
+#include "../src/ee/EEComputerPlayer.h"
 #include "../src/ee/EEEMStorm.h"
 #include "../src/ee/EEGameState.h"
 #include "../src/ee/EEMessages.h"
@@ -73,7 +77,7 @@ class Recording : public Replay {
 public:
     explicit Recording(const ReplayArguments &arguments)
         : mArguments(arguments), mHashes(NULL), mSeed(0), mComputers(1), mTriggersTick(0), mNext(0), mTicks(0), mBegun(0),
-          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mRandomTick(0)
+          mHasBegun(false), mGameType(kGameTypeRandomMap), mEnded(0), mFair(0), mReportEvery(0), mRandomTick(0)
     {
     }
 
@@ -88,6 +92,7 @@ private:
     void MakeStorms();
     void LoadTriggers();
     void HashTick();
+    void Report() const;
     void Finish(const char *why);
     bool IsTogether() const { return mArguments.mPeople != 0 || mArguments.mNumber != 0; }
     void Join();
@@ -112,6 +117,8 @@ private:
     bool mHasBegun;
     U32 mGameType;
     U32 mEnded;                                     // when this copy had all its ticks
+    U32 mFair;
+    U32 mReportEvery;
     U32 mRandomTick;                                // of the last orders at random
 };
 
@@ -176,6 +183,10 @@ bool Recording::Read(const Line &line)
         mSeed = NumberOf(line[1]);
     } else if (kind == "computers") {
         mComputers = NumberOf(line[1]);
+    } else if (kind == "fair") {                    // the players, by a bit each
+        mFair = NumberOf(line[1]);
+    } else if (kind == "report") {                  // every so many ticks
+        mReportEvery = NumberOf(line[1]);
     } else if (kind == "file") {
         mFile = line[1];
     } else if (kind == "campaign") {
@@ -393,6 +404,11 @@ void Recording::Start()
             options.mField_380 = UWideString(mCampaign.c_str());
         DAT_00917588.mOptions.mGameType = 2;
     }
+    options.mDifficultyLevel &= ~kComputersPlayFair;
+    if (mFair != 0) {
+        options.mDifficultyLevel |= kComputersPlayFair;
+        gFairPlayers = mFair;
+    }
     options.mGameType = mGameType;
     options.mField_408 = false;
     DAT_00917588.mOptions.mField_408 = false;
@@ -440,6 +456,33 @@ void Recording::HashTick()
             state.mOrder, state.mPlayers, state.mWorld, state.mUnitCount);
     if (mTicks % 64 == 0)
         fflush(mHashes);
+}
+
+// How the players stand, for tools/computers.py
+void Recording::Report() const
+{
+    for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
+        EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(i);
+        printf("report\t%u\t%u\t%d\t%d\t%d", mTicks, i, player->mComputerPlayer != NULL && player->mComputerPlayer->PlaysFair(),
+               player->mFirstUnit != NULL && !player->mUnknown467, player->FUN_00556e11(true, true));
+        for (U32 kind = 0; kind < kStatisticCount; kind++)
+            printf("\t%u", player->mStatistics.FUN_0055dcd3(kind));
+        for (U32 resource = 2; resource < 7; resource++)
+            printf("\t%d", player->GetResource(resource));
+        if (player->mComputerPlayer != NULL) {
+            EECPCivilizationManager *civilization = player->mComputerPlayer->mCivilization;
+            for (U32 resource = 0; resource < kResourceCount; resource++)
+                printf("\t%u\t%u\t%d", (U32)civilization->mResources->mGatherers[resource].size(),
+                       civilization->mResources->mWanted[resource], civilization->mResources->mNeeded[resource]);
+            std::map<U32, std::deque<EEComplexUnit *> *>::iterator at = civilization->mUnits->mUnits.begin();
+            printf("\tunits");
+            for (; at != civilization->mUnits->mUnits.end(); ++at)
+                if (!(*at).second->empty())
+                    printf(" %u:%u", (*at).first, (U32)(*at).second->size());
+        }
+        printf("\n");
+    }
+    fflush(stdout);
 }
 
 // As the hook DLL does when it draws: round the units that aren't idle, another every 50 ticks, so that two pictures
@@ -498,6 +541,8 @@ void Recording::Tick(EEPhysics &physics)
         if (physics.mUnknownb4 != before) {
             mTicks++;
             HashTick();
+            if (mReportEvery != 0 && mTicks % mReportEvery == 0)
+                Report();
             if (mArguments.mAfterTick != NULL) {
                 if (mTicks % 50 == 0)
                     LookAround();

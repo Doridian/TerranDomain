@@ -163,6 +163,10 @@ KEPT EEToHitTable::FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32
         if (first == NULL || second == NULL)
             return kNoShare;
         S32 difficulty = EEWorld::DAT_00918300.mOptions.mDifficultyLevel;
+#ifdef PORT
+        if ((difficulty & kComputersPlayFair) != 0)
+            difficulty = 1;                             // the same for everybody
+#endif
         bool isPerson = first->Slot74() && player != 0;
         bool isOtherPerson = second->Slot74() && otherPlayer != 0;
 

@@ -35,6 +35,9 @@
 #include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../../port/FairComputer.h"
+#endif
 
 #include <algorithm>
 #include <math.h>
@@ -238,7 +241,11 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
     mCombatManager->mDefenseCommander->mIsActive = false;
     mExploration->mIsActive = false;
     mCombatManager->mIsActive = false;
+#ifdef PORT
+    if (FUN_00431156() || PlaysFair()) {
+#else
     if (FUN_00431156()) {
+#endif
 
         S32 task = kTaskAdvance;
         tasks.push_back(task);
@@ -723,11 +730,94 @@ U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
     return area;
 }
 
+#ifdef PORT
+U32 gFairPlayers = ~0u;
+
+bool EEComputerPlayer::PlaysFair() const
+{
+    return (EEWorld::DAT_00918300.mOptions.mDifficultyLevel & kComputersPlayFair) != 0 && (gFairPlayers >> mPlayerNumber & 1) != 0;
+}
+
+bool EEComputerPlayer::IsExplored(EEUnit *unit) const
+{
+    RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(U2DPoint<S32>(unit->mTileX, unit->mTileY));
+
+    return tile != NULL && tile->FUN_0040f478(mPlayerNumber) > 0;
+}
+
+// Nature's things are known where the land is explored, as the picture of it shows them
+bool EEComputerPlayer::Knows(EEUnit *unit) const
+{
+    EEPlayer *owner = (EEPlayer *)unit->mPlayer;
+
+    if (!PlaysFair() || owner == NULL || owner->mPlayerNumber == mPlayerNumber)
+        return true;
+    if (owner->mPlayerNumber == 0)
+        return IsExplored(unit);
+    return mLastSeen.find(unit->mUnitID) != mLastSeen.end();
+}
+
+void EEComputerPlayer::LookAround(U32 time)
+{
+    enum { kLookEvery = 2000, kIsRemembered = 120000 };         // milliseconds
+
+    if (!PlaysFair() || time < mNextLook)
+        return;
+    // a saved game doesn't have what it saw: then it remembers the buildings where it has been. At a game's start that is nowhere
+    bool isFirst = mNextLook == 0;
+    mNextLook = time + kLookEvery;
+    std::map<U32, U32> seen;
+    for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
+        EEPlayer *other = EEWorld::DAT_00918300.GetPlayer(i);
+
+        if (other == NULL || other->mPlayerNumber == mPlayerNumber)
+            continue;
+        for (EEUnit *unit = (EEUnit *)other->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
+            std::map<U32, U32>::iterator at = mLastSeen.find(unit->mUnitID);
+
+            if (FUN_00631b64(unit, this, true))
+                seen[unit->mUnitID] = time;
+            else if (isFirst && unit->mClass->Slot54() && IsExplored(unit))
+                seen[unit->mUnitID] = time;
+            else if (at != mLastSeen.end() && (unit->mClass->Slot54() || time - at->second < kIsRemembered))
+                seen[unit->mUnitID] = at->second;
+        }
+    }
+    mLastSeen.swap(seen);
+}
+
+// In place of EEInfluenceTable's numbers, which count what nobody has seen, too
+S32 EEComputerPlayer::GetKnownStrength(S32 player, const U2DPoint<S32> &tile, S32 around) const
+{
+    U2DPoint<S32> region = EEWorld::DAT_00918300.GetInfluence()->FUN_0046138c(tile);
+    S32 count = 0;
+
+    for (std::map<U32, U32>::const_iterator at = mLastSeen.begin(); at != mLastSeen.end(); ++at) {
+        EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(at->first);
+
+        if (unit == NULL || unit->mPlayer == NULL || unit->mHitPoints <= 0)
+            continue;
+        EEPlayer *owner = (EEPlayer *)unit->mPlayer;
+        if (player >= 0 ? (S32)owner->mPlayerNumber != player : !mIsEnemy[owner->mPlayerNumber])
+            continue;
+        U2DPoint<S32> there = EEWorld::DAT_00918300.GetInfluence()->FUN_0046138c(unit->GetTilePoint());
+        S32 x = there.GetX() - region.GetX(), y = there.GetY() - region.GetY();
+        if (x >= -around && x <= around && y >= -around && y <= around)
+            count++;
+    }
+    return count;
+}
+
+#endif
 S32 EEComputerPlayer::FUN_004a0229(S32 cost)
 {
     S32 result = cost;
 
+#ifdef PORT
+    if (mPaysOnePercent && !PlaysFair())
+#else
     if (mPaysOnePercent)
+#endif
         result = URound(cost * FUN_0043106b());
     if (result < 0)
         result = 0;
@@ -852,6 +942,10 @@ KEPT EEComputerPlayer::FUN_0043118f()
 
 S32 EEComputerPlayer::FUN_00556ebc(S32 value)
 {
+#ifdef PORT
+    if (PlaysFair())                                // a level below Hard has less, and nobody more than people
+        return URound(EEPlayer::FUN_00556ebc(value) * min((float)FUN_00431163(), 1.0f));
+#endif
     if (mIgnoresHumansLevel)
         return EEPlayer::FUN_00556ebc(value);
     if (mUnknownccc == 0 && !mUnknownef9)
@@ -874,6 +968,10 @@ U32 EEComputerPlayer::FUN_004311f0()
 
 bool EEComputerPlayer::FUN_0043121e(U32 time)
 {
+#ifdef PORT
+    if (PlaysFair() && !FairMayAttack(*this))
+        return false;
+#endif
     return mAttacks && time >= mUnknowned8;
 }
 
@@ -957,6 +1055,10 @@ EECPResourceCenter *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
 
 bool EEComputerPlayer::FUN_00557115(EETechTreeNode *technology, S32 unitClass, S32 count)
 {
+#ifdef PORT
+    if (PlaysFair())
+        return EEPlayer::FUN_00557115(technology, unitClass, count) && FairMayBuy(*this, *technology);
+#endif
     if (mTechTree != NULL && technology->mData->mId >= 0 && technology->mData->mId < kEpochCount)
         return true;
     return EEPlayer::FUN_00557115(technology, unitClass, count);
@@ -1005,6 +1107,10 @@ void EEComputerPlayer::FUN_00557147(U32 player, S32 damage, EEUnit *unit)
 void EEComputerPlayer::FUN_00431697()
 {
     mDifficulty = EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel;
+#ifdef PORT
+    mDifficulty &= ~kComputersPlayFair;
+    mNextLook = 0;
+#endif
     mUnknownba0 = 0;
     mFavoriteLand = 20;
     mFavoriteNaval = 242;
@@ -2759,7 +2865,11 @@ void EEComputerPlayer::FUN_0043d330(S32 epoch)
     if (mTechTree != NULL) {
         EETechTreeEpoch *node = dynamic_cast<EETechTreeEpoch *>(mTechTree->FUN_004019a1(epoch));
 
+#ifdef PORT
+        if (node != NULL && !PlaysFair())
+#else
         if (node != NULL)
+#endif
             node->FUN_005bddbd(7);
     }
     FUN_00430492();
@@ -3338,7 +3448,11 @@ void EEComputerPlayer::FUN_0055be18(S32 resource, S32 amount)
 
 void EEComputerPlayer::FUN_0055be2c(EETechTreeNode *technology, S32 unitClass, float share)
 {
+#ifdef PORT
+    if (technology->mData->mId < 0 || technology->mData->mId >= kEpochCount || PlaysFair())
+#else
     if (technology->mData->mId < 0 || technology->mData->mId >= kEpochCount)
+#endif
         EEPlayer::FUN_0055be2c(technology, unitClass, share);
 }
 
@@ -3477,15 +3591,29 @@ void EEComputerPlayer::FUN_0043f91a(U32 time)
             FUN_0043d3ab();
         S32 &extra = mExtraResources;
 
+#ifdef PORT
+        if (!PlaysFair())
+#endif
         mResources[kGold] += extra;
+#ifdef PORT
+        if (!PlaysFair())
+#endif
         mResources[kIron] += extra;
         mUnknownef5 = true;
+#ifdef PORT
+        if (PlaysFair())
+            mIgnoresHumansLevel = true;             // its own limits, and epochs when it can pay for them
+#endif
         if (FUN_00431141()) {
             mCivilization->FUN_0046cd18();
             for (S32 i = 0; i < 3; i++)
                 mCombatManager->mDefenseCommander->FUN_00474a6f();
         }
     }
+#ifdef PORT
+    if (!mUnknown467 && mFirstUnit != NULL)
+        LookAround(time);
+#endif
     if (!mUnknown467 && mFirstUnit != NULL) {
         if (mUnknownf04) {
             FUN_0043fb96();

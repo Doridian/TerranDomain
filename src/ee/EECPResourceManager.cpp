@@ -35,6 +35,9 @@
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../../port/FairComputer.h"
+#endif
 
 #include <algorithm>
 #include <math.h>
@@ -1436,6 +1439,11 @@ void EECPResourceManager::FUN_0048d263(U32 time)
         mCleanTime = time + 15000;
         mHasStarted = true;
     }
+#ifdef PORT
+    if (player->mGathers && player->PlaysFair()) {
+        FairGather(*mCivilization, time);
+    } else
+#endif
     if (player->mGathers) {
         if (time >= mBalanceTime) {
             if (mBalanceTime > 0)

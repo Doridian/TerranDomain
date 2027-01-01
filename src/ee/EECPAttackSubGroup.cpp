@@ -1965,6 +1965,10 @@ bool EECPAttackSubGroup::FUN_0045e25a(U32 time)
                 isSo = true;
             if (isSo)
                 isSo = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(FUN_004447b7()->GetPlayerNumber(), mTask.mLocation.mTile) != 0;
+#ifdef PORT
+            if (isSo && mPlayer->PlaysFair())
+                isSo = mPlayer->GetKnownStrength(FUN_004447b7()->GetPlayerNumber(), mTask.mLocation.mTile, 0) != 0;
+#endif
             if (isSo)
                 isSo = FUN_0045c5f0() == DAT_00917bc8.GetContinentAt(mTask.mLocation.mTile);
         }
@@ -2357,7 +2361,7 @@ void EECPAttackSubGroup::FUN_0045ef78(U32 time)
                       || unit->mHitPoints <= 0 || unit->mTileX == kOffTheMap;
 
         // on Hard it doesn't matter whether the player sees it, only that it isn't hidden
-        if (!isLost && (unit->IsHidden() || mPlayer->mDifficulty != 2))
+        if (!isLost && (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer)))
             isLost = !FUN_00631b64(unit, mPlayer, true);
         if (isLost) {
             EECPASTargetUnit *target = mTargets[i];
@@ -2372,7 +2376,7 @@ void EECPAttackSubGroup::FUN_0045ef78(U32 time)
                       || unit->mHitPoints <= 0 || unit->mTileX == kOffTheMap;
 
         // on Hard it doesn't matter whether the player sees it, only that it isn't hidden
-        if (!isLost && (unit->IsHidden() || mPlayer->mDifficulty != 2))
+        if (!isLost && (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer)))
             isLost = !FUN_00631b64(unit, mPlayer, true);
         if (isLost) {
             EECPASTargetUnit *target = mLesserTargets[i];
@@ -2433,6 +2437,10 @@ bool EECPAttackSubGroup::FUN_0045f234(U32 time)
 
     SPEND(2, mUnits.size());
     goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(mTask.GetPlayerNumber(), mTask.mLocation.mTile) != 0;
+#ifdef PORT
+    if (mPlayer->PlaysFair())
+        goesOn = mPlayer->GetKnownStrength(mTask.GetPlayerNumber(), mTask.mLocation.mTile, 0) != 0;
+#endif
     if (!goesOn) {
         EECPIntelligencePlayerFile *file = FUN_0044e55f();
 
@@ -2448,6 +2456,10 @@ bool EECPAttackSubGroup::FUN_0045f234(U32 time)
             here.SetXY(here.GetX() + 2, here.GetY() + 2);
             area.SetBottomRight(here);
             goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004a0389(mTask.GetPlayerNumber(), area) != 0;
+#ifdef PORT
+            if (mPlayer->PlaysFair())
+                goesOn = mPlayer->GetKnownStrength(mTask.GetPlayerNumber(), mTask.mLocation.mTile, 2) != 0;
+#endif
         }
     }
     if (goesOn) {
@@ -2507,6 +2519,10 @@ bool EECPAttackSubGroup::FUN_0045f4f5(U32 time)
 
                 area.SetBottomRight(U2DPoint<S32>(to.GetX() + 2, to.GetY() + 2));
                 goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004a0651(mPlayer->GetPlayerNumber(), area, true) != 0;
+#ifdef PORT
+                if (mPlayer->PlaysFair())
+                    goesOn = mPlayer->GetKnownStrength(-1, mTask.mLocation.mTile, 2) != 0;
+#endif
                 if (goesOn)
                     mNextGuard = gPhysicsThread->FUN_005531c2(10000, 120000) + time;
             }

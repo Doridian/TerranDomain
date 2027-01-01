@@ -435,6 +435,15 @@ EEUnit *EECPWallManager::FUN_004983f5(EEPlayer *player)
 {
     EEUnit *result = NULL;
 
+#ifdef PORT
+    if (mPlayer->PlaysFair()) {                     // what it has seen of them
+        for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
+            if (unit->GetComplexUnit() != NULL && mPlayer->Knows(unit)
+                && (result == NULL || unit->mClass->mIndex == kCapitol))
+                result = unit->GetComplexUnit();
+        return result;
+    }
+#endif
     for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL && result == NULL; unit = (EEUnit *)unit->mNext)
         if (unit->mClass->mIndex == kCapitol)
             result = unit->GetComplexUnit();

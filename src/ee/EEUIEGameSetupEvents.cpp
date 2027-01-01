@@ -191,6 +191,15 @@ static U32 DAT_009411c8[kNumPlayerOptions];     // the types that each place's l
 static U32 DAT_00941208;                        // when the last game was started
 
 static const S32 DAT_008afd3c[] = { 0x763d, 0x7628, 0x763e };           // the difficulties' strings
+#ifdef PORT
+// With the rules of people, or as they were in the original (EEGameOptions.h)
+static void GetDifficultyName(U32 line, UWideString &text)
+{
+    gResource->GetString(DAT_008afd3c[line % 3], text);
+    if (line >= 3)
+        text += " (original)";
+}
+#endif
 static const S32 DAT_008afd5c[] = { 0x77c0, 0x7a16, 0x77c1, 0x7be1 };   // the speeds'
 static const S32 DAT_008afd6c[] = { 0x7a1a, 0x7a1c, 0x7a1b };           // the lines of the game's type
 
@@ -1856,8 +1865,13 @@ static void FUN_005cd0f3(const EEGameOptions &options, const EEPlayerOptions &ho
             form->GetControl(kVariantText)->SetDisplayMode(kDisplayShown);
         }
 
+#ifdef PORT
+        ((UIComboBox *)form->GetControl(kDifficulty))->SetCurrentSelection(DifficultyToLine(options.mDifficultyLevel));
+        GetDifficultyName(DifficultyToLine(options.mDifficultyLevel), text);
+#else
         ((UIComboBox *)form->GetControl(kDifficulty))->SetCurrentSelection(options.mDifficultyLevel);
         gResource->GetString(DAT_008afd3c[options.mDifficultyLevel], text);
+#endif
         ((UITextLabel *)form->GetControl(kDifficultyText))->SetText(text);
         if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
             form->GetControl(kDifficulty)->SetDisplayMode(kDisplayShown);
@@ -2210,8 +2224,13 @@ static void FUN_005ce77d(UIForm *form)
             ((UIComboBox *)form->GetControl(kVariant))->AppendLine(text);
         }
     }
+#ifdef PORT
+    for (i = 0; i < kDifficultyCount; i++) {
+        GetDifficultyName(i, text);
+#else
     for (i = 0; i < sizeof DAT_008afd3c / sizeof *DAT_008afd3c; i++) {
         gResource->GetString(DAT_008afd3c[i], text);
+#endif
         ((UIComboBox *)form->GetControl(kDifficulty))->AppendLine(text);
     }
     for (i = 0; i < sizeof DAT_008afd5c / sizeof *DAT_008afd5c; i++) {
@@ -2484,9 +2503,16 @@ S32 EEUIELEGameDifficulty::ProcessEvent(UIForm *, UIEntity *entity)
     U32 index;
 
     if (list->GetCurrentSelection(index) == keseOK) {
+#ifdef PORT
+        index = LineToDifficulty(index);
+#endif
         EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
         if (index != EEWorld::DAT_00918300.GetGameOptions().mDifficultyLevel) {
+#ifdef PORT
+            DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index & ~kComputersPlayFair;
+#else
             DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index;
+#endif
             DAT_00918ea8.mValues.mDifficultyLevel = index;
             NEMessage *message = new EEMGameOptions(kGameOptionDifficultyLevel, index, UWideString(""));
 

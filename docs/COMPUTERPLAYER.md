@@ -748,6 +748,7 @@ its own continent outside its first area). Areas for settlements come from that,
 | **the coast known** | 00465e4f | The sites for docks are all tiles where the largest sea meets its continent, explored or not | code |
 | **the human's level** | 0046d436, 0042f7a5 | reads humans' epoch and population. It's as much against itself as for it | code |
 | **old units vanish** | 00482b10, from 0043d330 | At an epoch from the 10th on, its obsolete units of some types are killed (virtual +0x60, 005ed43f), which frees population. They have to be out of a human's sight; with several humans, out of one's is enough | code |
+| **less damage by people** | 004d5f2c | By the difficulty, when one side is a person: on Hard people do less damage to a computer player and take more, on Easy it's the other way round | code |
 | **orders by hand** | 005f05bd, 005e8908, 0062ef8a | It sets its units' goals, trains and places buildings in the objects themselves: no selection, no message, no delay to the next communications turn, any number at a time, all over the map | code |
 
 **Not there**, and how that was checked:
@@ -882,6 +883,51 @@ and gives the replacement something to beat.
 
 **Scenarios.** Campaigns set variables, toggles and resources of the original's computer
 player, down to its prices, and rely on it. It has to stay, as it is, for them.
+
+## Fair
+
+The port's computer players have the rules of people, unless the setup's difficulty is one of the three marked
+"(original)". The choice is a bit of the difficulty (`kComputersPlayFair`, [EEGameOptions.h](../src/ee/EEGameOptions.h)), so saved games
+and the network have it without a new format. Scenarios, campaigns, old saved games and recordings don't have the bit, and the
+original's computer player with it. In the code it's `EEComputerPlayer::PlaysFair`.
+
+It's the original's computer player with its cheats taken out, and a new economy ([FairComputer.cpp](../port/FairComputer.cpp)),
+because the original's only works when everything costs 1 %.
+
+**What it doesn't have any more:** the prices, free and faster epochs, free upgrades and requirements, the extra gold and iron, a
+population limit of its own, and the damage by difficulty. It also doesn't hold back for a weak human.
+
+**What it knows.** `EEComputerPlayer::Knows`: its own units; nature's on tiles it has explored; others' if it sees them or has seen
+them, buildings for good and units for two minutes. Every 2 s it looks around (`LookAround`). Its files on other players, targets, building sites, the
+strength of an enemy at a place (`GetKnownStrength`, in place of the table of influence), walls and wonders go by that. What it has
+seen isn't in saved games: after loading it remembers the buildings on the tiles it has explored.
+
+**What it does.** Every 2 s:
+
+- *Citizens first*, up to a number by difficulty and epoch. As many gather food as it takes to keep the capitol training.
+- *Soldiers* from 8 citizens on: more with more citizens and epochs, and always two more than it knows its enemies to have. The price of the
+  next one, or of the first building that makes them, is put by before anything else is bought. Which one: attack times
+  hit points for the price, and less of what it already has.
+- *The next epoch* once it has what that requires: three quarters of the free gatherers work for it until it's paid.
+- *Settlements* where three or more have far to carry, food wherever it has explored, a scout at 10 citizens, two builders at a site.
+- *Attacks* when it has 8 soldiers, 4 more each epoch, and a fifth more than it knows its enemy to have; not by the clock alone.
+
+**What is left of the cheats:** it knows the coast (00465e4f) and where resources are when it lays out its areas (004307a7), though it
+only builds at and gathers from those it has explored; a remembered unit is known where it is now, not where it was seen;
+a subgroup can ask whether its enemy sees it (0045c48b); and its orders have no delay and no limit to their number.
+
+**How strong it is.** `tools/computers.py` plays it against the original's: 12 random maps (Plains, small, from the first
+epoch) for 40 minutes at each difficulty. People it had at the end, on average, and the original's:
+
+| | fair | original | |
+| --- | --- | --- | --- |
+| Easy | 37 | 17 | |
+| Medium | 42 | 24 | |
+| Hard | 19 | 32 | the original's pays nothing and attacks in the first minutes |
+
+No computer player was wiped out in these games, so the numbers say who was ahead, not who would have won. Nobody has played against it at
+length yet, and it has been measured much more in the early epochs than in the late ones. It's slow to advance: on Easy and Medium most reach the second epoch
+after 20 to 40 minutes.
 
 ## Open
 

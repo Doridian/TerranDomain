@@ -8,6 +8,7 @@
 #include "EEButtonObject.h"
 #include "EEEvent.h"
 #include "EEGameVariant.h"
+#include "EEComputerPlayer.h"
 #include "EEPlayer.h"
 #include "EETechTreeUpgrades.h"
 #include "EEWorld.h"
@@ -145,6 +146,10 @@ S32 EETechTreeEpoch::FUN_005be76b()
 {
     if (mTree->FUN_005bc148()->Slot74() == true)
         return mData->mTimeMs;
+#ifdef PORT
+    else if (mTree->FUN_005bc148()->mComputerPlayer != NULL && mTree->FUN_005bc148()->mComputerPlayer->PlaysFair())
+        return mData->mTimeMs;
+#endif
     else
         return mData->mTimeMs / 2;
 }

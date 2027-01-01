@@ -157,6 +157,12 @@ player wouldn't have) and is smarter instead. It is the default; the original's,
 cheats, stays as a choice in a game's settings (decided on 2026-12-28). What the original
 does, where it cheats and what ours needs is in docs/COMPUTERPLAYER.md.
 
+- [x] The rules of people: prices, sight, population, epochs ([COMPUTERPLAYER.md](COMPUTERPLAYER.md#fair))
+- [x] An economy that works with them
+- [x] The choice in the setup; scenarios and campaigns keep the original's
+- [ ] Stronger: epochs sooner, the late game, attacks with several kinds of units
+- [ ] Limits of a hand: orders through messages, so many a second
+
 ## Polish: pathfinding and how it plays
 
 Better pathfinding (why it goes wrong, and what would fit, is in

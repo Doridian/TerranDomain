@@ -328,7 +328,11 @@ S32 EEUIECSSESelectDifficultyLevel::ProcessEvent(UIForm *, UIEntity *)
 
     manager->mDifficultyLevel = level;
     DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = level;
+#ifdef PORT                                     // a campaign's computer players are the original's, a random map's stay what they were
+    DAT_00918ea8.mValues.mDifficultyLevel = level | (DAT_00918ea8.mValues.mDifficultyLevel & kComputersPlayFair);
+#else
     DAT_00918ea8.mValues.mDifficultyLevel = level;
+#endif
     EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
     EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel = level;
     EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();

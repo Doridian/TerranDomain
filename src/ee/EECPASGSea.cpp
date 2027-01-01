@@ -189,7 +189,7 @@ bool IsSeaTarget::FUN_00446124(EEComplexUnit *unit) const
                 || (unitClass->mAttack != 0 && unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalAttackUnit))) {
             isSo = true;
             // a computer player that is hard sees all
-            if (unit->IsHidden() || mPlayer->mComputerPlayer->mDifficulty != 2)
+            if (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer->mComputerPlayer))
                 isSo = FUN_00631b64(unit, mPlayer, true);
         } else
             isSo = false;
@@ -216,7 +216,7 @@ bool IsSeaTarget::FUN_004462ad(EEComplexUnit *unit) const
             if (!unitClass->mField_245
                 || (unitClass->mAttack != 0 && unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalAttackUnit)) {
                 isSo = true;
-                if (unit->IsHidden() || mPlayer->mComputerPlayer->mDifficulty != 2)
+                if (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer->mComputerPlayer))
                     isSo = FUN_00631b64(unit, mPlayer, true);
             } else
                 isSo = false;
@@ -509,6 +509,10 @@ bool EECPASGSea::FUN_0045f234(U32 time)
 {
     bool isSo = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(mTask.GetPlayerNumber(), mTask.mLocation.mTile) != 0;
 
+#ifdef PORT
+    if (mPlayer->PlaysFair())
+        isSo = mPlayer->GetKnownStrength(mTask.GetPlayerNumber(), mTask.mLocation.mTile, 0) != 0;
+#endif
     return isSo;
 }
 
@@ -533,6 +537,10 @@ bool EECPASGSea::FUN_0045f4f5(U32 time)
 
                 area.SetBottomRight(U2DPoint<S32>(to.GetX() + 2, to.GetY() + 2));
                 goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004a0651(mPlayer->GetPlayerNumber(), area, false) != 0;
+#ifdef PORT
+                if (mPlayer->PlaysFair())
+                    goesOn = mPlayer->GetKnownStrength(-1, mTask.mLocation.mTile, 2) != 0;
+#endif
                 if (goesOn)
                     mNextGuard = gPhysicsThread->FUN_005531c2(5000, 35000) + time;
             }

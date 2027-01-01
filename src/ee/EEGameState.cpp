@@ -299,6 +299,10 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
         if (options.mGameType == kGameTypeEditor)
             mUnknown4f0 = 3;
         mOptions = options;
+#ifdef PORT
+        if (options.mGameType == kGameTypeEditor)   // a scenario's computer players are the original's
+            mOptions.mDifficultyLevel &= ~kComputersPlayFair;
+#endif
         if (options.mStartingEpoch == 14) {
             random.SetSeed(gUserInterfaceThread->mSeed);
             mOptions.mStartingEpoch = random.Generate(0, options.mEndingEpoch);

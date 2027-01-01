@@ -200,7 +200,7 @@ DIFFTEST(VolcanoModel, "EEE3DVolcano::FUN_004f494b")
         t.Put(model->GetReferenceCount());
         t.Put(vertices->GetSize());
         for (U32 i = 0; i < vertices->GetSize(); i++)
-            t.Put(&((Vertices *)vertices)->At(i), sizeof(Vertex));
+            t.Put(&((Vertices *)vertices)->At(i), sizeof(ArrayVertex));
         t.Put(polygons->GetSize());
         for (i = 0; i < polygons->GetSize(); i++) {
             t.Put(polygons->GetVertexIndex1(i));

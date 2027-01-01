@@ -649,7 +649,7 @@ static Made<GEFont> sFonts[3];
 static EEUIFMainGame *const kMainGame = (EEUIFMainGame *)0x1000;        // only passed on
 static EEUIFScenarioEditor *const kEditor = (EEUIFScenarioEditor *)0x2000;
 
-static void __fastcall MeasureText(GEText *text)
+static void __fastcall SetTextExtent(GEText *text)
 {
     // depends on what was shown and with which font, as the size does
     text->mTextExtent = GERectangle(1.0f, 2.0f, 10.0f + 5 * (S32)(text->mFont->mReferenceCount % 3), 60.0f);
@@ -703,7 +703,7 @@ DIFFTEST(Names, "EEROUnits::FUN_0050bd9d")
     t.Find("EERenderObject::DAT_00912890", player);
     t.Find("EEROUserInterface::DAT_00912ff0", hasPanel);
     new (player) UWideString("Somebody");
-    Replace(LowLevel("?ComputeTextExtent@GEText@@AAEXXZ"), MeasureText);
+    Replace(LowLevel("?ComputeTextExtent@GEText@@AAEXXZ"), SetTextExtent);
     Replace(LowLevel("?DrawClippedText@UIForm@@QAEJABVGERectangle@@PAVGEText@@PAVUIControl@@@Z"), NoteText);
     Replace(t, "EEROUnits::FUN_0050dd81", PlaceName);
     new (sViewport) GEViewport;

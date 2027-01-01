@@ -28,6 +28,9 @@
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../../port/FairComputer.h"
+#endif
 
 #include <algorithm>
 
@@ -168,6 +171,10 @@ S32 EECPUnitManager::FUN_0048eddb()
     S32 most = mPlayer->FUN_00556ebc(0);
     KEPT share = mPlayer->mCitizenShare;
 
+#ifdef PORT
+    if (mPlayer->PlaysFair())
+        return FairCitizens(*mPlayer);
+#endif
     return URound(share * most);
 }
 

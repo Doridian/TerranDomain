@@ -96,7 +96,7 @@ bool IsHelicopterTarget::FUN_004463a6(EEComplexUnit *unit) const
             || (unitClass->mAttack != 0 && unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalAttackUnit)) {
             isSo = true;
             // a computer player that is hard sees all
-            if (unit->IsHidden() || mPlayer->mComputerPlayer->mDifficulty != 2)
+            if (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer->mComputerPlayer))
                 isSo = FUN_00631b64(unit, mPlayer, true);
         } else
             isSo = false;

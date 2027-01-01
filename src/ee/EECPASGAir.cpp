@@ -255,7 +255,7 @@ bool IsAirTarget::FUN_00446026(EEComplexUnit *unit) const
             || (unitClass->mAttack != 0 && unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalAttackUnit)) {
             isSo = true;
             // a computer player that is hard sees all
-            if (unit->IsHidden() || mPlayer->mComputerPlayer->mDifficulty != 2)
+            if (unit->IsHidden() || IS_BOUND_TO_SIGHT(mPlayer->mComputerPlayer))
                 isSo = FUN_00631b64(unit, mPlayer, true);
         } else
             isSo = false;
@@ -621,7 +621,14 @@ void EECPASGAir::FUN_00443899(const std::vector<EECPILocation> &places, std::vec
     targets.clear();
     targets.reserve(places.size());
     for (S32 i = places.size() - 1; i >= 0; i--)
+#ifdef PORT
+        if (mPlayer->PlaysFair() ? mPlayer->GetKnownStrength(FUN_004447b7()->mPlayerNumber, places[i].mTile, 0) != 0
+                                       && FUN_00443050(places[i])
+                                 : influence->FUN_004446ef(FUN_004447b7()->mPlayerNumber, places[i].mTile) != 0
+                                       && FUN_00443050(places[i]))
+#else
         if (influence->FUN_004446ef(FUN_004447b7()->mPlayerNumber, places[i].mTile) != 0 && FUN_00443050(places[i]))
+#endif
             targets.push_back(places[i]);
 }
 
@@ -695,6 +702,10 @@ bool EECPASGAir::FUN_0045f234(U32 time)
 {
     bool isSo = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(mTask.GetPlayerNumber(), mTask.mLocation.mTile) != 0;
 
+#ifdef PORT
+    if (mPlayer->PlaysFair())
+        isSo = mPlayer->GetKnownStrength(mTask.GetPlayerNumber(), mTask.mLocation.mTile, 0) != 0;
+#endif
     return isSo;
 }
 
@@ -719,6 +730,10 @@ bool EECPASGAir::FUN_0045f4f5(U32 time)
 
                 area.SetBottomRight(U2DPoint<S32>(to.GetX() + 2, to.GetY() + 2));
                 goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004a0651(mPlayer->GetPlayerNumber(), area, false) != 0;
+#ifdef PORT
+                if (mPlayer->PlaysFair())
+                    goesOn = mPlayer->GetKnownStrength(-1, mTask.mLocation.mTile, 2) != 0;
+#endif
                 if (goesOn)
                     mNextGuard = gPhysicsThread->FUN_005531c2(15000, 180000) + time;
             }

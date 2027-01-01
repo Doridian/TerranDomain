@@ -62,11 +62,28 @@ enum EEComputerPlayerTask {
         break;                                                                                                         \
     }
 
+#ifdef PORT
+#define IS_BOUND_TO_SIGHT(player) ((player)->mDifficulty != 2 || (player)->PlaysFair())
+extern U32 gFairPlayers;                            // a bit for each: the tests have some of each kind in a game
+#else
+#define IS_BOUND_TO_SIGHT(player) ((player)->mDifficulty != 2)
+#endif
+
 class EEComputerPlayer : public EEPlayer {
 public:
     EEComputerPlayer();
     EEComputerPlayer(const UWideString &name, U32 number);
     virtual ~EEComputerPlayer();
+#ifdef PORT
+    // whether it pays, waits and sees as a person does (docs/COMPUTERPLAYER.md, "Fair")
+    bool PlaysFair() const;
+    // what it knows of another's unit: a building that it has seen, anything else that it has seen lately
+    bool IsExplored(EEUnit *unit) const;            // whether it has been where it stands
+    bool Knows(EEUnit *unit) const;
+    // how much it knows of a player's (-1: of all its enemies') in the region of the influence table with a tile, and around it
+    S32 GetKnownStrength(S32 player, const U2DPoint<S32> &tile, S32 around) const;
+    void LookAround(U32 time);
+#endif
     virtual S32 FUN_0055fc01(U32 major, U32 minor, FSFile &file);
     virtual void FUN_005592bf();
     virtual S32 FUN_0055fd9b(U32 major, U32 minor);
@@ -477,6 +494,11 @@ public:
     bool mUnknownf03;                               // f03
     bool mUnknownf04;                               // f04 it was loaded: its resource areas are to be completed
     bool mHasAttacked;                              // f05
+#ifdef PORT
+
+    std::map<U32, U32> mLastSeen;                   // the others' units, by their numbers, and when that was
+    U32 mNextLook;
+#endif
 
     static const UString DAT_008cf598;            // the names of what it saves
     static const UString DAT_008cf580;

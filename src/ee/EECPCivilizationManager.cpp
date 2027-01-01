@@ -25,6 +25,9 @@
 #include "EEPhysics.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
+#ifdef PORT
+#include "../../port/FairComputer.h"
+#endif
 
 #include <algorithm>
 #include <deque>
@@ -1126,6 +1129,14 @@ void EECPCivilizationManager::Update(U32 time)
     mBuild->FUN_00468540(time);
     mResearch->Update(time);
     mWalls->FUN_00499e20(time);
+#ifdef PORT
+    if (mPlayer->PlaysFair()) {
+        if (!mIsAdvancing && FairMayAdvance(*this)) {
+            mNextEpochAdvanceTime = time;
+            AttemptEpochAdvance(time);
+        }
+    } else
+#endif
     if (!mIsAdvancing
         && (mBuild->FUN_00467ff5() || mResearch->FUN_00485ef7() || mUnits->FUN_0048fa7d() || FUN_0046d485()))
         AttemptEpochAdvance(time);

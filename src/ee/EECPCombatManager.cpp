@@ -273,6 +273,10 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                                  unit = (EEUnit *)unit->mNext) {
                                 EEComplexUnit *one = unit->mComplexUnit;
 
+#ifdef PORT
+                                if (!mPlayer->Knows(unit))
+                                    continue;
+#endif
                                 if (one != NULL) {
                                     EETechTreeNode *node = mPlayer->GetTechTree()->FUN_004019a1(unit->mClass->GetTech());
 
@@ -974,6 +978,10 @@ EEComplexUnit *EECPCombatManager::FUN_00470ff5(EEPlayer *player)
     EEComplexUnit *nearest = NULL;
 
     for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
+#ifdef PORT
+        if (!mPlayer->Knows(unit))
+            continue;
+#endif
         if (unit->mComplexUnit != NULL && player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech()) != NULL
             && player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech())->mData->mKind != kTechWonder) {
             S32 value;
@@ -1430,6 +1438,10 @@ void EECPCombatManager::FUN_00472120(U32 time)
                                 EETechTreeNode *node =
                                     mPlayer->GetTechTree()->FUN_004019a1(unit->GetComplexUnit()->mClass->GetTech());
 
+#ifdef PORT
+                                if (!mPlayer->Knows(unit))
+                                    continue;
+#endif
                                 if (node != NULL && node->mData->mKind == kTechWonder)
                                     wonders.push_back(unit->GetComplexUnit());
                             }
