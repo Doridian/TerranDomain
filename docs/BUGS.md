@@ -57,6 +57,11 @@ cause, and 11 and 17 aren't what a player would notice.
 A game that parts, a player who is thrown out, a lobby that goes wrong. An order that crashes every
 machine at once is under the next heading.
 
+The port has all of these fixed, but for lle:10052903 and ee:00546c63 (`MessagesPassTheThrottle`, `SavingChangesNothing`) and those among
+the twenty without a switch, as no recording can show them, with these exceptions. The cause of ee:0040164c isn't known. The `tcp:` ones
+have nothing to fix there: the plug-in isn't in the port. The point of ee:005e8394 is 0 in every new unit of the port, so the machines agree.
+Who joins a running game is told so by the client, which now knows the error that the original's host sends.
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | ee:005a1ed2, 005a1c33 (`EEScenarioManager`, the end of a cinematic) | A network game of a scenario with a cinematic goes out of step at its end | **A scenario with a cinematic parts a network game.** The end of a cinematic waits until the picture has faded (`EERenderObject::DAT_008a7f74` is 1), which the graphics thread does by the machine's own clock. Until then the game's speed is another and units can't be hurt, so both end on a different tick on each machine. And it waits until all lines are spoken (`mDialog`, `mUnknown237`), which only the machine of who hears them has, and which last by its interface's clock | seen in `tools/netgame.py` with the original on both ends; the lines in the port, where with only the fade fixed the copies still part | count the fade's time in ticks for the simulation, and let the picture follow; count the lines for each player everywhere, and have each machine tell all when it has heard one | yes |

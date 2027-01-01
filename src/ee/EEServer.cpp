@@ -1077,7 +1077,11 @@ void EEServer::OnLaggers(std::vector<unsigned char> &slots, bool isSerious)
                 EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(*at);
 
                 if (player != NULL)
+#ifdef PORT
+                    laggers |= (unsigned short)(1 << (player->GetPlayerNumber() - 1));
+#else
                     laggers |= (unsigned char)((unsigned char)1 << ((unsigned char)player->GetPlayerNumber() - 1));
+#endif
             }
             if (laggers != mLaggerBits || isSerious) {
                 mLaggerBits = laggers;
@@ -1194,6 +1198,9 @@ void EEServer::FUN_004c4be4(unsigned char, const EEPlayerOptions &player)
     options.mIsReady = player.mIsReady;
     options.mPlayer = player.mPlayer;
     options.mField_36 = player.mField_36;
+#ifdef PORT
+    options.mField_4 = player.mField_4;
+#endif
     ProcessLocalUserInput(new EEMFullPlayerInformation(options), kNESlotAll);
     gUserInterfaceThread->FUN_00661fe9(options.mPlayer, 7);
 }

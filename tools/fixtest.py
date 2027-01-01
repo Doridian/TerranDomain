@@ -14,6 +14,8 @@
         a file. Without the fix the older one is lost, with it it stays. Only natively, as Wine and Node have files of their
         own to write; on every platform the new game has to take the old one's place when nothing is wrong.
 
+        What a test of a function shows (FUNCTIONS) has to differ from the original there.
+
         What only a network game meets (TOGETHER) is tried with one of several copies (tools/nativenet.py), of a campaign's
         scenario made one for several people as the editor would. Only natively.
 
@@ -84,7 +86,10 @@ CHANGED = {         # the recording in config/ee/replay, and its ticks
     "TownsThreatsAreWeighed": ("arsenal-land", 1500),
     "DefendersAreAsManyAsNeeded": ("deathmatch", 10500),
     "ComputersChooseWhomToAttack": ("deathmatch", 15100),
+    "SavingChangesNothing": ("SavingChangesNothing", 600),      # one of tests/fixes
 }
+# The test of a function (tests/lle, tools/nativetest.py) that has to do as the original without the fix, and not with it
+FUNCTIONS = {"MessagesPassTheThrottle": "NESynchronousClient::ProcessUserInputMessage"}
 SAVES = "FailedSaveKeepsTheOldOne"      # the recording, and the game it saves
 OLD = b"an older game"
 FULL = 50_000                           # bytes: more than the hashes and the log, less than a saved game
@@ -164,11 +169,19 @@ def check(path: Path) -> list[str]:
 
 def check_changed(name: str) -> list[str]:
     recording, ticks = CHANGED[name]
-    path = replay.ROOT / "config" / "ee" / "replay" / f"{recording}.tsv"
+    path = TESTS / f"{recording}.tsv"
+    if not path.exists():
+        path = replay.RECORDINGS / f"{recording}.tsv"
     ends = [play(path, fixes, ticks=ticks, what=name) for fixes in ("none", f"none,+{name}")]
     if any(len(end) != 40 for end in ends):
         return [f"{name}: {recording} ends with {ends[0]}, and with the fix {ends[1]}"]
     return [f"{name}: {recording} is the same with it"] if ends[0] == ends[1] else []
+
+
+def check_function(name: str) -> list[str]:
+    agrees = [subprocess.run([sys.executable, "-I", replay.ROOT / "tools" / "nativetest.py", FUNCTIONS[name]],
+                             env={**os.environ, "TD_FIX": fixes}, capture_output=True).returncode == 0 for fixes in ("none", f"none,+{name}")]
+    return [] if agrees == [True, False] else [f"{name}: {FUNCTIONS[name]} does as the original's without it: {agrees[0]}, with it: {agrees[1]}"]
 
 
 def for_several(scenario: str, has_cinematic: bool, path: Path) -> None:
@@ -208,19 +221,20 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
-    paths = [p for p in sorted(TESTS.glob("*.tsv")) if not args.names or p.stem.split("-")[0] in args.names]
+    paths = [p for p in sorted(TESTS.glob("*.tsv")) if p.stem not in CHANGED and (not args.names or p.stem.split("-")[0] in args.names)]
     tested = {p.stem.split("-")[0] for p in paths}
     changed = [n for n in CHANGED if not args.names or n in args.names]
     together = [n for n in TOGETHER if not args.names or n in args.names]
-    tested |= {*changed, *together}
+    functions = [n for n in FUNCTIONS if not args.names or n in args.names]
+    tested |= {*changed, *together, *functions}
     if os.environ.get("TD_WINDOWS") or os.environ.get("TD_WEB_BUILD"):
-        together = []
+        together, functions = [], []
     wrong = [f"{n}: no recording in tests/fixes" for n in args.names or FIXES if n not in tested]
     wrong += [f"{n}: not in Fixes.def" for n in sorted(tested - set(FIXES))]
     if not wrong:
         with ThreadPoolExecutor(args.jobs) as pool:
             wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed),
-                                       *pool.map(check_together, together)] for line in lines]
+                                       *pool.map(check_together, together), *pool.map(check_function, functions)] for line in lines]
     if not args.names and not os.environ.get("TD_WINDOWS") and not os.environ.get("TD_WEB_BUILD"):
         rec = replay.load(nativenet.RECORDINGS / "skirmish.tsv")
         end = nativenet.play(rec, ["native"] * 2, 100, "", 0, fixes="all all,-CinematicsEndByTicks")[1]

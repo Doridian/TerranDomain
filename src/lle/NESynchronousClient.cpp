@@ -1,5 +1,6 @@
 #include "NESynchronousClient.h"
 
+#include "../common/Fixes.h"
 #include "ErrorSystem.h"
 #include "NEPacket.h"
 #include "FSFileSpec.h"
@@ -135,6 +136,9 @@ S32 NESynchronousClient::Connect(const UString &address, const UString &service,
 // says that it isn't open even when it worked
 S32 NESynchronousClient::ConnectForXfer()
 {
+#ifdef PORT
+    mIsXferNew = true;
+#endif
     if (mConnection != NULL)
         mProtocol->ConnectForXfer((const NEConnection *&)mConnection, kProtocolStream, mXferIncomingAvailableEvent, mXferConnection);
     return kErrorNotOpen;
@@ -280,6 +284,10 @@ S32 NESynchronousClient::ProcessUserInputMessage(NEMessage *message, unsigned ch
     if (now - mThrottleStart > kThrottlePeriod) {
         mThrottledInputs = 0;
         mThrottleStart = now;
+#ifdef PORT
+    } else if (IsFixed(kFixMessagesPassTheThrottle) && !message->GetCountsTowardsPlayerInputThrottle()) {
+        // one that doesn't count isn't held back either
+#endif
     } else if (mThrottledInputs < kThrottleMaximum && message->GetCountsTowardsPlayerInputThrottle()) {
         mThrottledInputs++;
     } else {
@@ -508,6 +516,12 @@ U32 NESynchronousClient::Receive(void *inClientObject)
             timeToWait = kSilenceStep;
             silence = 0;
             client->mXferIncomingAvailableEvent->Clear();
+#ifdef PORT
+            if (client->mIsXferNew.exchange(false) && xferReceived != 0) {
+                delete[] xferBuffer;            // the rest of this piece went with the last connection
+                xferReceived = 0;
+            }
+#endif
             if (xferReceived == 0)
                 xferBuffer = new unsigned char[NEMXferMessage::StaticExportSize()];
             U32 missing = NEMXferMessage::StaticExportSize() - xferReceived;
@@ -622,9 +636,28 @@ void NESynchronousClient::RecordPlaybackCallback(NEMessage *message, void *inThi
         client->mLastSendToAllAndWaitMessageID = id;
         client->ProcessMessage(message);
     } else {
+#ifdef PORT
+        client->AnswerAgain(message);           // it came again because the first answer was lost
+#endif
         message->Dereference();
     }
 }
+
+#ifdef PORT
+void NESynchronousClient::AnswerAgain(NEMessage *message)
+{
+    NEMessage *response = NULL;
+
+    if (message->GetType() == kNEMPauseGame)
+        response = new NEMPauseGameResponse(((NEMPauseGame *)message)->GetUniqueID());
+    else if (message->GetType() == kNEMUnPauseGame)
+        response = new NEMUnPauseGameResponse(((NEMUnPauseGame *)message)->GetUniqueID());
+    if (response != NULL) {
+        response->SetOriginatingSlot(GetMySendToSlot());
+        SendAMessage(response);
+    }
+}
+#endif
 
 S32 NESynchronousClient::SearchForGame(bool start)
 {

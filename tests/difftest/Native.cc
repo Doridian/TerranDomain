@@ -17,6 +17,7 @@
 #include "Difftest.h"
 #include "Record.h"
 #include "../ee/Replace.h"
+#include "../../src/common/Fixes.h"
 
 #include <mmsystem.h>
 #include <signal.h>
@@ -413,6 +414,9 @@ int main(int argc, char **argv)
 #endif
     signal(SIGALRM, ReportCrash);
     alarm(kTimeLimit);
+    const char *fixes = getenv("TD_FIX"), *unknown;             // else none, as the original
+    if (fixes != 0 && !SetFixes(fixes, &unknown))
+        Fail("TD_FIX: no such fix", unknown);
     SetSystem();
 
     Test t;

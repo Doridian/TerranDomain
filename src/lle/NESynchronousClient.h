@@ -7,6 +7,10 @@
 #ifndef LLE_NESYNCHRONOUSCLIENT_H
 #define LLE_NESYNCHRONOUSCLIENT_H
 
+#ifdef PORT
+#include <atomic>
+#endif
+
 #include "NEMessage.h"
 #include "NEProtocol.h"
 #include "NESynchronousCommunications.h"
@@ -62,6 +66,9 @@ public:
     virtual void BeforeSending(NEMessage *message) = 0;
     virtual void OnServerLost() = 0;
     virtual U32 OnStartGame(U32 offsetStartTime) = 0;       // returns the time here
+#ifdef PORT
+    virtual void AnswerAgain(NEMessage *message);           // a message to all that was carried out before
+#endif
     virtual void OnStopGame() = 0;
     virtual void OnSilence(U32 millisecondsLeft) = 0;
 
@@ -140,6 +147,9 @@ private:
     NEProtocol *mProtocol;
     NEConnection *mConnection;
     NEConnection *mXferConnection;
+#ifdef PORT
+    std::atomic<bool> mIsXferNew { false };     // the connection for files was made since the last piece
+#endif
     NEMessage *mStartConnectMessage;
     TSThread *mMainThread;
     TSEvent *mIncomingMessageAvailableEvent;

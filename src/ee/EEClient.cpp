@@ -117,6 +117,18 @@ void EEClient::OnConnect(U32 status)
     }
 }
 
+#ifdef PORT
+void EEClient::AnswerAgain(NEMessage *message)
+{
+    NESynchronousClient::AnswerAgain(message);
+    if (message->GetType() == kEEMLoadOrSaveGame && ((EEMLoadOrSaveGame *)message)->mField_14 == mSaved) {
+        EEMLoadOrSaveGameResponse *response = new EEMLoadOrSaveGameResponse(mSaved);
+
+        ProcessLocalUserInput(response, kNESlotServer);      // as EEPhysics
+    }
+}
+#endif
+
 // The game that is to be played: a saved one, a scenario or a campaign. NULL if it's here already
 FSFileSpec *EEClient::OpenIncomingFile(const UWideString &name, U32 fileID)
 {
@@ -167,8 +179,13 @@ FSFileSpec *EEClient::OpenIncomingFile(const UWideString &name, U32 fileID)
                         delete file;
                         file = NULL;
                     }
-                } else
+                } else {
                     file->GetFile();            // and gives back a file that isn't open
+#ifdef PORT
+                    delete file;
+                    file = NULL;
+#endif
+                }
             }
         } else {
             file->GetFile();
@@ -188,7 +205,9 @@ FSFileSpec *EEClient::OpenIncomingFile(const UWideString &name, U32 fileID)
             }
         }
     } else {
+#ifndef PORT                                    // there is none
         file->GetFile();
+#endif
         file = NULL;
     }
     return file;
@@ -349,6 +368,14 @@ void EEClient::HandleMessage(NEMessage *message)
                 gResource->GetString(0x2712, format);
                 gUIManager->FUN_0065c6a9(format, 1, 0, NULL, true);
                 Disconnect();
+#ifdef PORT
+            } else if (response->GetError() == kJoinHasStarted) {
+                LEAVE_LOBBY_GAME();
+                gUserInterfaceThread->FUN_00661db4(NULL);
+                gResource->GetString(kJoinHasStarted, format);
+                gUIManager->FUN_0065c6a9(format, 1, 0, NULL, true);
+                Disconnect();
+#endif
             } else if (response->GetError() == kJoinOtherVersion) {
                 LEAVE_LOBBY_GAME();
                 gUserInterfaceThread->FUN_00661db4(NULL);

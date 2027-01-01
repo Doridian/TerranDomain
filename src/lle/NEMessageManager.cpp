@@ -354,6 +354,11 @@ bool NEMessageManager::ProcessXfers()
                             file->mState = 0;
                         }
                     } else {
+#ifdef PORT                                     // the original tells nobody
+                        percentDone = 100;
+                        id = kXferReadFailed;
+                        mServer->OnXferStatus(file->mSlot, percentDone, file->mXferID, id);
+#endif
                         at->second->pop_front();
                         delete file;
                     }

@@ -707,7 +707,9 @@ S32 EEUIELEChangePlayerType::ProcessEvent(UIForm *, UIEntity *entity)
             if (isOther == true) {
                 if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) {
                     isRemoved = true;
+#ifndef PORT
                     index--;                // docs/BUGS.md
+#endif
                 }
                 player.mType = FUN_005c9268(index, DAT_009411c8[player.mPlayer]);
             }
@@ -1210,6 +1212,9 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
             }
         }
     }
+#ifdef PORT
+    if (error == keseOK)
+#endif
     error = humans.size() == 0 ? keseOK : kErrorFailed;         // docs/BUGS.md
     if (error == keseOK) {
         for (i = 0; i < kNumPlayerOptions; i++) {

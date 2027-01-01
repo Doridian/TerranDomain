@@ -209,7 +209,12 @@ def main() -> None:
     names = [RECORDINGS / f"{r}.tsv" if not r.suffix else r for r in args.recordings if r.stem not in files]
     recordings = [from_file(f) for f in files.values()]
     if names or not files:
-        recordings += [r for r in replay.recordings(names) if r.start == "random" and computers(r) + len(copies) <= MOST_PLAYERS]
+        found = replay.recordings(names)
+        fit = [r for r in found if r.start == "random" and computers(r) + len(copies) <= MOST_PLAYERS]
+        if names and len(fit) < len(found):         # one asked for by name isn't left out in silence
+            raise replay.ReplayError(f"no random map, or more than {MOST_PLAYERS} players with {len(copies)} copies: "
+                                     + " ".join(r.path.stem for r in found if r not in fit))
+        recordings += fit
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
         games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss,

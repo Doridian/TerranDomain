@@ -302,12 +302,22 @@ unsigned char NESynchronousServer::GetSlowestClientCPU()
 {
     std::map<unsigned char, NEPlayerTiming *>::iterator at;
     unsigned char slot = knessPlayerSlotNotAvailable;
+#ifdef PORT
+    U32 most = 0;
+#endif
     for (at = mMessageManager->mTimings.begin(); at != mMessageManager->mTimings.end(); ++at) {
         U32 sum = 0;
         for (U32 i = 0; i < NEPlayerTiming::kPhysicsTickTimes; i++)
             sum += at->second->mPhysicsTickTimes[i];
+#ifdef PORT
+        if (sum > most) {
+            most = sum;
+            slot = at->first;
+        }
+#else
         if (sum > 0)
             slot = at->first;
+#endif
     }
     return slot;
 }

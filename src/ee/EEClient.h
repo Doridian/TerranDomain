@@ -46,6 +46,9 @@ public:
     virtual U32 OnStartGame(U32 offsetStartTime);                               // 004b100a
     virtual void OnStopGame() {}                                                // 005248d4
     virtual void OnSilence(U32 millisecondsLeft);                               // 004b1168
+#ifdef PORT
+    virtual void AnswerAgain(NEMessage *message);
+#endif
 
     unsigned char GetSelectionSerial(unsigned char player) const { return mSelectionSerials[player]; }
     void SetSelectionSerial(unsigned char player, unsigned char serial) { mSelectionSerials[player] = serial; }
@@ -68,6 +71,9 @@ public:
     bool mHasLoaded;                        // f9 this machine has loaded the game and waits for the others (our name)
     bool mUnknownfa;                        // fa the host has left the game before it started
     bool mUnknownfb;                        // fb this player was thrown out
+#ifdef PORT
+    std::atomic<U32> mSaved { 0xffffffff };     // the id of the last order to save that was carried out
+#endif
 };
 
 ASSERT_SIZE(EEClient, 0xfc);

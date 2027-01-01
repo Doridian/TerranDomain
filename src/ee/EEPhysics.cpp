@@ -905,6 +905,9 @@ void EEPhysics::FUN_005478bb()
                 ((EEServer *)DAT_0091984c)->LogResponse(response);
                 response->Dereference();
             } else {
+#ifdef PORT
+                ((EEClient *)DAT_0091984c)->mSaved = id;
+#endif
                 DAT_0091984c->ProcessLocalUserInput(response, kNESlotServer);
             }
         } else {

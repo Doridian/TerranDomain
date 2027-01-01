@@ -144,7 +144,7 @@ trusts from the network without a check is checked.
 - [x] The local network: hosting, a list of games, joining by address ([NETWORK.md](NETWORK.md), "The port's transport")
 - [x] A test of several copies, compared after every tick (`make nettest`)
 - [x] What the original trusts from the network is checked ([NETWORK.md](NETWORK.md#what-a-port-has-to-check))
-- [ ] The network's bugs of [BUGS.md](BUGS.md)
+- [x] The network's bugs of [BUGS.md](BUGS.md), but for one crash that came once and whose cause isn't known
 - [x] The server that brings players together, with the way through it where the direct one is closed (`server/`)
 - [x] The menus have its games and their codes; links for the browser
 - [x] The browser, through the server

@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEComputerPlayer.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -3040,9 +3041,16 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
         result = mExploration->FUN_0047b257(major, minor, file);
     WRITE(mUnknownba0);
     WRITE(mFavoriteLand);
+#ifdef PORT
+    bool isSet = mUnknownef6;
+#endif
     mUnknownef6 = false;
     WRITE(mUnknownedc);
     WRITE(mUnknownef6);
+#ifdef PORT
+    if (IsFixed(kFixSavingChangesNothing))
+        mUnknownef6 = isSet;
+#endif
     WRITE(mUnknownef8);
     WRITE(mUnknownef7);
     WRITE(mUnknownef5);
