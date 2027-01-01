@@ -1,5 +1,7 @@
 #include "EEUIFSEMap.h"
 
+#include "EEGameOptions.h"
+
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FileSystem.h"
@@ -360,9 +362,15 @@ EEUIFSEMap::EEUIFSEMap(U32 &index, UIForm *form, GEFont *font)
     form->AddControl(mRandomMapSizeLabel, 1);
     index++;
 
+#ifdef PORT
+    lines.resize(kMapSizeCount);
+    for (i = 0; i < kMapSizeCount; i++)
+        lines[i] = GetMapSizeName(i);
+#else
     lines.resize(6);
     for (i = 0; i < 6; i++)
         gResource->GetString(0x7404 + i, lines[i]);
+#endif
     location.SetX(mUnknown34->GetRectangle().GetLeft());
     location.SetY(mUnknown34->GetRectangle().GetTop());
     right = mUnknown24->GetRectangle().GetRight();

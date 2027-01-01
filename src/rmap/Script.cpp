@@ -1,3 +1,4 @@
+#include "../common/Fixes.h"
 #include "Script.h"
 
 #include <stdio.h>
@@ -267,16 +268,18 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
             maxX = toX;
         // the original's mistake: y's go to x's, too
 #ifdef PORT
-        if (fromY < minY)
-            minY = fromY;
-        if (toY > maxY)
-            maxY = toY;
-#else
+        if (IsFixed(kFixMapScriptsAreRead)) {
+            if (fromY < minY)
+                minY = fromY;
+            if (toY > maxY)
+                maxY = toY;
+            continue;
+        }
+#endif
         if (fromY < minX)
             minX = fromY;
         else if (toY > maxX)
             maxX = toY;
-#endif
     }
     map.start.SetTop(maxY);
     map.start.SetLeft(minX);
@@ -424,10 +427,11 @@ void FUN_1000d40c(RandomMap &map)
     FUN_1000dbb8("true", "1");
     FUN_1000dbb8("false", "0");
 #ifdef PORT
-    FUN_1000dbb8("Infinity", "-1");         // the same in 32 bits; "%d" takes the original's for 0
-#else
-    FUN_1000dbb8("Infinity", "0xFFFFFFFF");
+    if (IsFixed(kFixMapScriptsAreRead))
+        FUN_1000dbb8("Infinity", "-1");     // the same in 32 bits; "%d" takes the original's for 0
+    else
 #endif
+    FUN_1000dbb8("Infinity", "0xFFFFFFFF");
     sprintf(number, "%d", map.startEpoch);
     FUN_1000dbb8("$StartEpoch", number);
     sprintf(number, "%d", map.playerCount);
@@ -748,7 +752,8 @@ void FUN_1000dfb6(RandomMap &map, const UString &line)
     case kKeywordPlaceWorldUnitInRing:
         PlaceUnit(map, floats, true, true);
 #ifdef PORT
-        break;
+        if (IsFixed(kFixMapScriptsAreRead))
+            break;
 #endif
         // the original's mistake: goes on, and first is 0
     case kKeywordShallowsElevation:
@@ -1105,7 +1110,8 @@ S32 FUN_1000fb67(RandomMap &map, const UString &text)
             break;
         }
 #ifdef PORT
-    } else if (function != kFunctionDefined && function != kFunctionNotDefined) {
+    } else if (IsFixed(kFixMapScriptsAreRead) ? function != kFunctionDefined && function != kFunctionNotDefined
+                                              : function < kFunctionDefined && function > kFunctionNotDefined) {
 #else
     } else if (function < kFunctionDefined && function > kFunctionNotDefined) {
 #endif

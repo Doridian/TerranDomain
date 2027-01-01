@@ -18,7 +18,20 @@ class TSCriticalSection;
 
 // how large the pictures are, in pixels both ways (our names)
 const S32 kMiniMapTerrainSize = 128;
+#ifdef PORT
+const S32 kMiniMapWorldSize = 128;              // room for the units' picture
+
+// How much of it a map uses, by its shorter side: 64 up to the original's greatest, and beyond as fine as on that
+inline float GetMiniMapWorldSize(float shorter)
+{
+    float size = shorter > 220.0f ? (float)(S32)(shorter * (64.0f / 220.0f)) : 64.0f;
+
+    size = shorter < size ? shorter : size;
+    return size < kMiniMapWorldSize ? size : (float)kMiniMapWorldSize;
+}
+#else
 const S32 kMiniMapWorldSize = 64;
+#endif
 
 // A pixel of the world's picture where there is a fight (our name)
 struct RTSMiniMapBattle {

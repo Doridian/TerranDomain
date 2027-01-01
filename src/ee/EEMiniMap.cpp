@@ -139,7 +139,11 @@ void EEMiniMap::FUN_00514160()
 
 void EEMiniMap::FUN_0051416f()
 {
+#ifdef PORT
+    GERectangle all(0.0f, 0.0f, (float)kMiniMapWorldSize, (float)kMiniMapWorldSize);
+#else
     GERectangle all(0.0f, 0.0f, 64.0f, 64.0f);
+#endif
     mWorldSurface->Unlock();
     mWorldSurface->CopyTo(mWorldTexture->GetSurface(), all, all, false);
     mWorldSurface->Lock();
@@ -264,7 +268,11 @@ void EEMiniMap::FUN_00514536(EEMap *map)
         longer = (KEPT)width;
         shorter = (KEPT)height;
     }
+#ifdef PORT
+    size = GetMiniMapWorldSize(shorter);
+#else
     size = shorter < 64.0f ? shorter : 64.0f;
+#endif
 
     GETransformation &toTerrain = mTileToTerrain;
     toTerrain = identity;

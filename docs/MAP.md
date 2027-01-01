@@ -181,7 +181,7 @@ picture is drawn at its size there, the units' at twice its size.
   pixels with no point of the mesh in them, which then take the nearest point's
   colour: blocks. Interpolate there.
   The units' picture is 64 pixels for any map, so on a map of 200 tiles a pixel is
-  over 4 tiles, and small groups hide each other.
+  over 4 tiles, and small groups hide each other. The port has up to 128 for its greater maps.
 - **New terrain.** Nothing here knows water, land or coast: a new kind of
   ground needs only its colour in `dbterrain`. That goes for space, too. But the
   light is added to everything, so black comes out as (0.103, 0.133, 0.188), a dark

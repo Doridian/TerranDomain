@@ -110,7 +110,12 @@ S32 EEUIMiniMap::CopyData()
     DAT_009432e0->SetLocation(mOrigin);
     DAT_009432e4->SetLocation(mOrigin);
     DAT_009432e0->SetXYScale(xScale, yScale);
+#ifdef PORT
+    // as large as the ground's
+    DAT_009432e4->SetXYScale(xScale * kMiniMapTerrainSize / kMiniMapWorldSize, yScale * kMiniMapTerrainSize / kMiniMapWorldSize);
+#else
     DAT_009432e4->SetXYScale(xScale * 2.0f, yScale * 2.0f);
+#endif
     mUnknowndc[1] = true;
     mUnknowndc[3] = true;
     mUnknowndc[0] = true;
@@ -368,10 +373,14 @@ void EEUIMiniMap::FUN_0065ec44(EEMiniMap *miniMap)
         GETransformation toTerrain(false);
         KEPT size = map->mPlayableHeight > map->mPlayableWidth ? (KEPT)map->mPlayableWidth : (KEPT)map->mPlayableHeight;
 
+#ifdef PORT
+        size = GetMiniMapWorldSize(size) / kMiniMapWorldSize;
+#else
         if (size < kMiniMapWorldSize)
             size /= kMiniMapWorldSize;
         else
             size = 1.0f;
+#endif
         rightTop.SetU(size);
         leftBottom.SetV(size);
         rightBottom.SetU(size);

@@ -722,8 +722,13 @@ void EERandomMap::FUN_0066dc35(U32 seed)
         mMap.mapSize = 4;
     else if (size <= 220)
         mMap.mapSize = 5;
+#ifdef PORT
+    else                            // the scripts only know these
+        mMap.mapSize = 5;
+#else
     else
         ESVerify(EE_FILE, 0x65e, "false");
+#endif
 
     // the names, without their spaces
     for (i = 0; i < kUnitClassCount; i++) {
@@ -793,6 +798,10 @@ void EERandomMap::FUN_0066e07e()
         mMap.size = 512;
     else if (size < 1024)
         mMap.size = 1024;
+#ifdef PORT
+    else
+        mMap.size = 2048;
+#endif
     mMap.occupied.resize(mMap.size + 1);
     mMap.land.resize(mMap.size + 1);
     mMap.heights.resize(mMap.size + 1);

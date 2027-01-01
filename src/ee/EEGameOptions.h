@@ -117,6 +117,11 @@ public:
 
 ASSERT_SIZE(EEPlayerOptions, 0x38);
 
+#ifdef PORT
+enum { kRandomMapSizes = 9 };             // the original's six, and three greater ones
+UWideString GetMapSizeName(U32 mapSize);
+#endif
+
 class EEGameOptions {
 public:
     EEGameOptions();

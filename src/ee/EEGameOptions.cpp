@@ -4,6 +4,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/TSLocks.h"
 #include "../lle/TSScheduler.h"
+#include "../lle/UResourceFile.h"
 #include "Class_0052aa81.h"
 #include "EEGameVariant.h"
 #include "EEStartingResources.h"
@@ -180,7 +181,11 @@ EEGameOptions &EEGameOptions::operator=(const EEGameOptions &other)
     } else {
         mMapType = other.mMapType;
     }
+#ifdef PORT
+    if (other.mMapSize < kRandomMapSizes)
+#else
     if (other.mMapSize < 6)
+#endif
         mMapSize = other.mMapSize;
     else
         mMapSize = 1;
@@ -222,6 +227,20 @@ EEGameOptions &EEGameOptions::operator=(const EEGameOptions &other)
     return *this;
 }
 
+#ifdef PORT
+UWideString GetMapSizeName(U32 mapSize)
+{
+    static const char *const kGreater[kRandomMapSizes - 6] = { "Enormous", "Colossal", "Planetary" };
+    UWideString name;
+
+    if (mapSize < 6)
+        gResource->GetString(0x7404 + mapSize, name);
+    else if (mapSize < kRandomMapSizes)
+        name = UWideString(kGreater[mapSize - 6]);
+    return name;
+}
+#endif
+
 void EEGameOptions::FUN_00524e1f(S32 &width, S32 &height) const
 {
     switch (mMapSize) {
@@ -249,6 +268,17 @@ void EEGameOptions::FUN_00524e1f(S32 &width, S32 &height) const
         width = 220;
         height = 220;
         break;
+#ifdef PORT
+    case 6:
+        width = height = 320;
+        break;
+    case 7:
+        width = height = 440;
+        break;
+    case 8:
+        width = height = 640;
+        break;
+#endif
     default:
         width = 0;
         height = 0;

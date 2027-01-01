@@ -22,6 +22,8 @@
         The rules that a game's settings can have (EEGameOptions.h, RULES) are tried, too: each does something, and without any
         the game is the one it was.
 
+        So are the sizes of maps that the original doesn't have, and what the generator reads in a script (SCRIPTS).
+
         With $TD_WINDOWS and $TD_WEB_BUILD it's the other platforms' `play` (docs/PORT.md). WebAssembly can read address 0,
         so what the original's bugs do there is chance, and only the plays with the fix are made.
 """
@@ -46,6 +48,7 @@ import nativenet  # noqa: E402
 import nativeplay  # noqa: E402
 import port  # noqa: E402
 import replay  # noqa: E402
+import rmap_test  # noqa: E402
 import scn  # noqa: E402
 import ssa  # noqa: E402
 import sst  # noqa: E402
@@ -147,6 +150,7 @@ CHANGED = {         # the recording in config/ee/replay, and its ticks
 # The test of a function (tests/lle, tools/nativetest.py) that has to do as the original without the fix, and not with it
 FUNCTIONS = {"MessagesPassTheThrottle": "NESynchronousClient::ProcessUserInputMessage",
              "TabsAreOneCharacter": "UIGetStringCutOffIndex", "TilesAreDividedAlike": "GETerrainMesh::DoesLineIntersectTile"}
+SCRIPTS = ["MapScriptsAreRead"]
 SAVES = "FailedSaveKeepsTheOldOne"      # the recording, and the game it saves
 OLD = b"an older game"
 FULL = 50_000                           # bytes: more than the hashes and the log, less than a saved game
@@ -309,6 +313,32 @@ def check_rules() -> list[str]:
     return lines
 
 
+def check_scripts(name: str) -> list[str]:
+    """The tests' script with every keyword (tools/rmap_test.py) is read otherwise with the fix. The program is the other
+    maps test's, which compares it with the original, without fixes."""
+    rmap_test.prepare()
+    read = []
+    for fixes in ("none", f"none,+{name}"):
+        done = subprocess.run([*port.command("maps")[0], rmap_test.OUT, "1", "1"], env={**os.environ, "TD_FIX": fixes},
+                              capture_output=True, text=True, check=True)
+        read.append(next(line for line in done.stdout.splitlines() if line.startswith("1 keywords read")))
+    return [f"{name}: the script is read the same"] if read[0] == read[1] else []
+
+
+def play_size(size: int) -> str:
+    OUT.mkdir(parents=True, exist_ok=True)
+    source = OUT / f"size {size}.tsv"
+    source.write_text(f"start\trandom\noption\tMap Size\t{size}\noption\tMap Type\tSmall Islands\nseed\t1\ncomputers\t3\nticks\t300\n")
+    return play(source, "all", ticks=300)
+
+
+def check_sizes() -> list[str]:
+    """The sizes of maps that the original doesn't have are played, and each is another."""
+    with ThreadPoolExecutor(2) as pool:
+        ends = list(pool.map(play_size, (5, 6, 7, 8)))
+    return [] if len(set(ends)) == 4 and all(len(end) == 40 for end in ends) else [f"maps greater than the original's: {ends}"]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*")
@@ -319,22 +349,24 @@ def main() -> None:
     changed = [n for n in CHANGED if not args.names or n in args.names]
     together = [n for n in TOGETHER if not args.names or n in args.names]
     functions = [n for n in FUNCTIONS if not args.names or n in args.names]
-    tested |= {*changed, *together, *functions}
+    scripts = [n for n in SCRIPTS if not args.names or n in args.names]
+    tested |= {*changed, *together, *functions, *scripts}
     if os.environ.get("TD_WINDOWS") or os.environ.get("TD_WEB_BUILD"):
-        together, functions = [], []
+        together, functions, scripts = [], [], []
     wrong = [f"{n}: no recording in tests/fixes" for n in args.names or FIXES if n not in tested]
     wrong += [f"{n}: not in Fixes.def" for n in sorted(tested - set(FIXES))]
     if not wrong:
         with ThreadPoolExecutor(args.jobs) as pool:
             wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed),
-                                       *pool.map(check_together, together), *pool.map(check_function, functions)] for line in lines]
+                                       *pool.map(check_together, together), *pool.map(check_function, functions),
+                                       *pool.map(check_scripts, scripts)] for line in lines]
     if not args.names and not os.environ.get("TD_WINDOWS") and not os.environ.get("TD_WEB_BUILD"):
         rec = replay.load(nativenet.RECORDINGS / "skirmish.tsv")
         end = nativenet.play(rec, ["native"] * 2, 100, "", 0, fixes="all all,-CinematicsEndByTicks")[1]
         if end != "refused":
             wrong.append(f"two copies with other fixes in a network game: {end}, not refused")
     if not args.names:
-        wrong += check_rules()
+        wrong += check_rules() + check_sizes()
     print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings and {len(together)} network games")
     sys.exit(1 if wrong else 0)
 

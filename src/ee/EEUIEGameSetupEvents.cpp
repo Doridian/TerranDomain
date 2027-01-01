@@ -1783,7 +1783,11 @@ static void FUN_005cd0f3(const EEGameOptions &options, const EEPlayerOptions &ho
 
         ((UIComboBox *)form->GetControl(kMapSize))->SetCurrentSelection(options.mMapSize);
         ((UIComboBox *)form->GetControl(kMapSize))->GetCurrentSelection(index);
+#ifdef PORT
+        text = GetMapSizeName(index);
+#else
         gResource->GetString(kStringMapSizes + index, text);
+#endif
         ((UITextLabel *)form->GetControl(kMapSizeText))->SetText(text);
         if (options.mGameType == kGameTypeRandomMap) {
             form->GetControl(kMapSizeLabel)->SetDisplayMode(kDisplayShown);
@@ -2231,10 +2235,15 @@ static void FUN_005ce77d(UIForm *form)
             ((UIComboBox *)form->GetControl(kTeam + i))->AppendLine(text);
         }
     }
+#ifdef PORT
+    for (i = 0; i < kRandomMapSizes; i++)
+        ((UIComboBox *)form->GetControl(kMapSize))->AppendLine(GetMapSizeName(i));
+#else
     for (i = kStringMapSizes; i <= kStringMapSizes + kNumMapSizes - 1; i++) {
         gResource->GetString(i, text);
         ((UIComboBox *)form->GetControl(kMapSize))->AppendLine(text);
     }
+#endif
 
     U32 count = FUN_0066d5bc();
 

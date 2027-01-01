@@ -214,9 +214,23 @@ them have at most 30 characters.
 The expansion is a later version of the same source: `#if`s where it
 differs.
 
-Space needs changing for certain: it's water with another texture. In the
-data its terrain (`dbterrain`) has the same kind as the ground under water
-and Mars's water, and by the players' account a map can't have both space
-and water. The engine has one height of water for the whole map and one
-yes or no for each tile (docs/ENGINE.md, "Water, and space"). The port should
-make it a kind of its own, beside water.
+Measured by comparing the two games' programs (static only, nothing was run): about 1,000 to
+1,500 functions of `ee` need real work, about 20 of `lle`, 14 of `rmap` and 3 of the
+renderer. 49 classes are new. In an order where each step is something to see:
+
+- [ ] Its data loads: the second folder, the tables' longer records, the fifteenth epoch, scenarios of versions 248 to 250
+- [ ] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
+- [ ] Who may go where, as a bit for each kind of ground (aoc:00634ad8), and the ways
+- [ ] Spaceships, carriers, aircraft that land
+- [ ] The civilizations' powers
+- [ ] Calamities and their looks
+- [ ] Unit scripts, triggers, interface, campaigns
+- [ ] The computer player, the largest piece: until then it doesn't know what to do with space
+- [ ] The small differences, function by function
+
+Space has a kind of its own, in the data and in the engine: 12 in `dbterrain`'s `field_78`
+(the ground under water has 0, Mars's water 2), which sets bit 7 of the tile's byte
+(aoc:005214bf). So a tile can be space beside one that is water. But a map counts as a space
+map as soon as it has one such tile, and about 26 functions ask for one or the other. For
+maps with both, those have to ask for the tile, and the look of water has to become a kind's
+instead of the map's (docs/ENGINE.md, "Water, and space").

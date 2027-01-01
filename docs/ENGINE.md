@@ -514,7 +514,8 @@ the arrays above are only between `lle` and the renderer.
   texture set, one set of colours, one speed and one depth. The renderer has one
   amplitude, one speed and one wave height for all of it.
 - **A tile only says water or not** (and its shores): one byte, of which bits 0 to 4
-  are used, saved with the map ([FORMATS.md](FORMATS.md)). Bits 5 to 7 are free, but
+  are used, saved with the map ([FORMATS.md](FORMATS.md)). Bits 5 to 7 are free (The Art of
+  Conquest has space in bit 7), but
   the original's `GetIsWaterTile` takes any value but 0 for water.
 - The images are the texture set's textures, in a pattern of 33 by 33 random
   places (seed 1). `UpdateWaterAnimation` moves every tile on by one image each

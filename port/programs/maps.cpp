@@ -3,7 +3,9 @@
 //
 //   maps DIRECTORY SEEDS FIRST       DIRECTORY has scripts/, names.txt and keywords.rmv (tools/rmap_test.py)
 #include "../platform/Platform.h"
+#include <stdlib.h>
 
+#include "../../src/common/Fixes.h"
 #include "../../src/lle/ErrorSystem.h"
 #include "../../src/lle/FileSystem.h"
 
@@ -33,6 +35,11 @@ int main(int count, char **arguments)
     };
     if (count != 4) {
         fprintf(stderr, "maps DIRECTORY SEEDS FIRST\n");
+        return 2;
+    }
+    const char *fixes = getenv("TD_FIX"), *unknown;         // else none: as the original
+    if (!SetFixes(fixes != NULL ? fixes : "none", &unknown)) {
+        fprintf(stderr, "maps: TD_FIX: no fix %s\n", unknown);
         return 2;
     }
     PlatformMount('C', arguments[1], false);
