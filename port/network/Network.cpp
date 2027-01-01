@@ -8,6 +8,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <algorithm>
 #include <deque>
 #include <functional>
 #include <map>
@@ -46,15 +47,31 @@ static const std::chrono::milliseconds kSearchEvery(1000), kForgetAfter(3500), k
 static const std::chrono::milliseconds kLinger(300); // for the last messages, before a socket goes
 
 // Every datagram: "TD", kVersion, a kind. All numbers are little-endian
-enum { kVersion = 2 };
+enum { kVersion = 3 };
 enum Kind {
     kSearch,                    // u32 a number, the service
     kFound,                     // u32 the same, u8 the service's length, the service, the name
     kMessage,                   // u64 the client, u32 what it has, u32 what of those after it (Stream), u32 its number, the engine's message
     kPiece,                     // u64 the client, u32 its number, what is in it
     kHasPieces,                 // u64 the client, u32 how many it has: it wants the one with that number
-    kHasMessages                // u64 the client, u32 and u32 as in a message
+    kHasMessages,               // u64 the client, u32 and u32 as in a message
+    kKnock,                     // u64 the client: is this way open? Who hears it knocks back
+    kKnockBack,
+    // with the meeting server (server/protocol.go has what is in them)
+    kOpen = 64, kOpened, kClose, kList, kGames, kAsk, kMeet, kThrough, kProve
 };
+
+// Where a datagram goes or comes from: an address, or a client's number at the meeting server, which hands it on
+struct Way {
+    NetworkAddress mAddress;
+    uint64_t mThrough;                              // 0: directly
+};
+
+static bool sHasServer;                             // the meeting server, and where it is
+static NetworkAddress sServer;
+static bool sIsNeverDirect;                         // for tests
+static const U32 kCodeLength = 10;                  // a game's at the server
+static const std::chrono::milliseconds kOpenEvery(8000), kAskEvery(8000), kKnockEvery(300), kKnockFor(5000), kDirectFor(3000);
 
 static void Put(Bytes &bytes, uint64_t value, U32 size)
 {
@@ -74,6 +91,35 @@ static Bytes Begin(Kind kind)
 {
     Bytes bytes = { 'T', 'D', kVersion, (unsigned char)kind };
     return bytes;
+}
+
+static void PutText(Bytes &bytes, const std::string &text)
+{
+    bytes.push_back((unsigned char)min(text.size(), (size_t)0xff));
+    bytes.insert(bytes.end(), text.begin(), text.begin() + min(text.size(), (size_t)0xff));
+}
+
+// One text of `bytes`, from `at` on, which then is behind it
+static bool GetText(const unsigned char *bytes, U32 size, U32 &at, std::string &text)
+{
+    if (at >= size || bytes[at] > size - at - 1)
+        return false;
+    text.assign((const char *)bytes + at + 1, bytes[at]);
+    at += 1 + bytes[at];
+    return true;
+}
+
+// "1.2.3.4:5" and nothing else: from the server comes no name to ask for
+static bool GetNumbers(const std::string &text, NetworkAddress &address)
+{
+    unsigned int a, b, c, d, port;
+    char more;
+    if (sscanf(text.c_str(), "%3u.%3u.%3u.%3u:%5u%c", &a, &b, &c, &d, &port, &more) != 5 || a > 255 || b > 255 || c > 255 || d > 255
+        || port == 0 || port > 0xffff)
+        return false;
+    address.mHost = a << 24 | b << 16 | c << 8 | d;
+    address.mPort = (U16)port;
+    return true;
 }
 
 static Bytes Begin(Kind kind, uint64_t client)
@@ -106,8 +152,28 @@ public:
     }
 
 protected:
-    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const NetworkAddress &from) = 0;
+    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const Way &from) = 0;
+    virtual void HearServer(Kind, const unsigned char *, U32) {}
+    virtual void AskAgain() {}                      // the server, as it had no proof
     virtual void Pass() {}                          // time
+
+    bool Send(const Way &to, const Bytes &bytes)
+    {
+        if (to.mThrough == 0)
+            return Send(to.mAddress, bytes);
+        Bytes whole = Begin(kThrough, to.mThrough);
+        whole.insert(whole.end(), bytes.begin(), bytes.end());
+        return Send(sServer, whole);
+    }
+
+    // What the server wants proved begins with the proof; the server tells it when it's another one
+    void SendServer(Kind kind, const Bytes &rest)
+    {
+        Bytes bytes = Begin(kind);
+        Put(bytes, mProof, 8);
+        bytes.insert(bytes.end(), rest.begin(), rest.end());
+        Send(sServer, bytes);
+    }
 
     bool Send(const NetworkAddress &to, const Bytes &bytes)
     {
@@ -126,15 +192,43 @@ private:
         while (!mIsStopping) {
             NetworkAddress from;
             size_t size = mSocket->Receive(data, sizeof(data), from, 5);
-            if (size >= 4 && data[0] == 'T' && data[1] == 'D' && data[2] == kVersion)
-                Hear((Kind)data[3], data + 4, (U32)size - 4, from);
+            if (IsOne(data, size))
+                Sort(data, (U32)size, from);
             Pass();
+        }
+    }
+
+    static bool IsOne(const unsigned char *data, size_t size)
+    {
+        return size >= 4 && data[0] == 'T' && data[1] == 'D' && data[2] == kVersion;
+    }
+
+    void Sort(const unsigned char *data, U32 size, const NetworkAddress &from)
+    {
+        Kind kind = (Kind)data[3];
+        Way way = { from, 0 };
+        if (kind < kOpen) {
+            if (!sIsNeverDirect)
+                Hear(kind, data + 4, size - 4, way);
+        } else if (!sHasServer || !(from == sServer))
+            return;
+        else if (kind == kProve && size >= 12) {
+            uint64_t proof = Get(data + 4, 8);
+            if (mProof.exchange(proof) != proof)
+                AskAgain();
+        }
+        else if (kind != kThrough)
+            HearServer(kind, data + 4, size - 4);
+        else if (size >= 16 && IsOne(data + 12, size - 12) && data[15] < kOpen) {
+            way.mThrough = Get(data + 4, 8);
+            Hear((Kind)data[15], data + 16, size - 16, way);
         }
     }
 
     std::unique_ptr<DatagramSocket> mSocket;
     std::thread mThread;
     std::atomic<bool> mIsStopping;
+    std::atomic<uint64_t> mProof{0};
 };
 
 // The game's messages that have come. Taking one sets the event again while there are more, as the engine takes only one
@@ -310,7 +404,13 @@ private:
 
 class Client : public Listener {
 public:
-    Client(const NetworkAddress &server, TSEvent *input) : mServer(server), mInput(input), mID(NetworkGetRandom()), mPieces(NULL), mPieceCount(0) {}
+    // With a code it's the game that has it at the meeting server, and the address isn't used
+    Client(const NetworkAddress &server, const std::string &code, TSEvent *input)
+        : mInput(input), mID(NetworkGetRandom() | 1), mPieces(NULL), mPieceCount(0), mCode(code), mHasDirect(false)
+    {
+        mWay.mAddress = server;
+        mWay.mThrough = code.empty() ? 0 : mID;
+    }
     ~Client()
     {
         Clock::time_point until = Clock::now() + kLinger;
@@ -353,12 +453,16 @@ public:
     }
 
 private:
-    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const NetworkAddress &)
+    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const Way &from)
     {
         // The number is as good as an address, which can change on the way
         if (size < 8 || Get(data, 8) != mID)
             return;
         std::lock_guard<std::mutex> lock(mAccess);
+        if (!mCode.empty() && from.mThrough == 0) {
+            mWay = from;                            // it's open
+            mHeardDirect = Clock::now();
+        }
         if (kind == kMessage || kind == kHasMessages) {
             if (!mWaiting.IsFull())
                 mStream.Hear(kind, data + 8, size - 8,
@@ -375,9 +479,50 @@ private:
     }
 
     // Until the server has heard that files can come; after that only now and then, in case it was lost
+    virtual void HearServer(Kind kind, const unsigned char *data, U32 size)
+    {
+        std::string text;
+        U32 at = 9;
+        if (kind != kMeet || size < at || Get(data, 8) != mID)
+            return;
+        std::lock_guard<std::mutex> lock(mAccess);
+        bool hadDirect = mHasDirect;
+        mHasDirect = data[8] != 0 && GetText(data, size, at, text) && GetNumbers(text, mDirect) && !sIsNeverDirect;
+        if (mHasDirect && !hadDirect)
+            mKnockUntil = Clock::now() + kKnockFor;
+    }
+
+    virtual void AskAgain() { mAsked = Clock::time_point(); }       // in the thread that looks at it, as the others
+
+    // Everything goes through the server until the host is heard directly, and again when it no longer is
+    void KeepWay()
+    {
+        Clock::time_point now = Clock::now();
+        if (mCode.empty())
+            return;
+        // without a proof, or an answer, it asks again soon
+        if (now - mAsked > (mHasDirect ? kAskEvery : kKnockEvery * 3)) {
+            mAsked = now;
+            Bytes bytes;
+            Put(bytes, mID, 8);
+            PutText(bytes, mCode);
+            SendServer(kAsk, bytes);
+        }
+        bool isDirect = mWay.mThrough == 0;
+        if (isDirect && now - mHeardDirect > kDirectFor) {
+            mWay.mThrough = mID;
+            mKnockUntil = now + kKnockFor;
+        }
+        if (mHasDirect && now - mKnocked > (isDirect ? kDirectFor / 4 : kKnockEvery) && (isDirect || now < mKnockUntil)) {
+            mKnocked = now;
+            Listener::Send(mDirect, Begin(kKnock, mID));
+        }
+    }
+
     virtual void Pass()
     {
         std::lock_guard<std::mutex> lock(mAccess);
+        KeepWay();
         mStream.Pass([this](Kind kind, const Bytes &bytes) { SendRest(kind, bytes); });
         if (mPieces != NULL && Clock::now() - mTold > (mPieceCount == 0 ? kAgain : 10 * kAgain))
             TellPieces();
@@ -393,19 +538,19 @@ private:
     {
         Bytes bytes = Begin(kind, mID);
         bytes.insert(bytes.end(), rest.begin(), rest.end());
-        Send(mServer, bytes);
+        Send(mWay, bytes);
     }
 
     void TellPieces()
     {
         Bytes bytes = Begin(kHasPieces, mID);
         Put(bytes, mPieceCount, 4);
-        Send(mServer, bytes);
+        Send(mWay, bytes);
         mTold = Clock::now();
     }
 
     std::mutex mAccess;
-    NetworkAddress mServer;
+    Way mWay;                           // to the host
     TSEvent *mInput;
     uint64_t mID;
     Stream mStream;
@@ -414,6 +559,10 @@ private:
     U32 mPieceCount;
     std::deque<unsigned char> mFiles;
     Clock::time_point mTold;
+    std::string mCode;                  // "": the host's address is known
+    bool mHasDirect;                    // the host's address, by the server
+    NetworkAddress mDirect;
+    Clock::time_point mAsked, mKnocked, mKnockUntil, mHeardDirect;
 };
 
 // --- a server
@@ -421,7 +570,7 @@ private:
 class Server : public Listener {
 public:
     Server(const UString &service, const UWideString &name, bool isFound, TSEvent *input)
-        : mService(service), mName(name), mIsFound(isFound), mInput(input), mAllowsNew(true)
+        : mService(service), mName(name), mIsFound(isFound), mInput(input), mAllowsNew(true), mRoom(NetworkGetRandom() | 1)
     {
     }
 
@@ -431,9 +580,18 @@ public:
         while (Clock::now() < until && !HasAllArrived())
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         Stop();
+        if (IsMet())
+            Listener::Send(sServer, Begin(kClose, mRoom));
     }
 
     void AllowNew(bool allow) { mAllowsNew = allow; }
+
+    // By which others find this game at the meeting server; "" if it isn't there
+    std::string GetCode()
+    {
+        std::lock_guard<std::mutex> lock(mAccess);
+        return mCode;
+    }
 
     bool SendMessage(U32 slot, const unsigned char *data, U32 size)
     {
@@ -456,7 +614,7 @@ public:
         std::lock_guard<std::mutex> lock(mAccess);
         if (slot >= mClients.size())
             return false;
-        address = NetworkGetText(mClients[slot].mAddress);
+        address = NetworkGetText(mClients[slot].mWay.mAddress);
         return true;
     }
 
@@ -499,7 +657,7 @@ public:
 private:
     struct Each {
         uint64_t mID;
-        NetworkAddress mAddress;
+        Way mWay;                       // by which it was heard last
         bool mIsGone;
         bool mTakesFiles;
         U32 mFirstPiece;                // the number of the first that it may not have yet
@@ -521,7 +679,7 @@ private:
     {
         Bytes bytes = Begin(kind, client.mID);
         bytes.insert(bytes.end(), rest.begin(), rest.end());
-        Send(client.mAddress, bytes);
+        Send(client.mWay, bytes);
     }
 
     void SendPiece(Each &client, U32 index)
@@ -529,19 +687,78 @@ private:
         Bytes bytes = Begin(kPiece, client.mID);
         Put(bytes, client.mFirstPiece + index, 4);
         bytes.insert(bytes.end(), client.mPieces[index].begin(), client.mPieces[index].end());
-        Send(client.mAddress, bytes);
+        Send(client.mWay, bytes);
         client.mSent = Clock::now();
     }
 
-    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const NetworkAddress &from)
+    bool IsMet() const { return sHasServer; }
+
+    virtual void HearServer(Kind kind, const unsigned char *data, U32 size)
+    {
+        std::string text;
+        U32 at = kind == kMeet ? 9 : 8;
+        if (size < at || (kind == kOpened && Get(data, 8) != mRoom) || !GetText(data, size, at, text))
+            return;
+        std::lock_guard<std::mutex> lock(mAccess);
+        if (kind == kOpened) {
+            if (mCode != text)
+                fprintf(stderr, "network: the game's code is %s\n", text.c_str());
+            mCode = text;
+        } else if (kind == kMeet && data[8] != 0) {
+            Knocked knocked = { Get(data, 8), { 0, 0 }, Clock::now() + kKnockFor };
+            if (sIsNeverDirect || !GetNumbers(text, knocked.mAddress) || mKnocking.size() >= 2 * kNESlotServer)
+                return;
+            for (Knocked &each : mKnocking) {
+                if (each.mID == knocked.mID) {
+                    each.mAddress = knocked.mAddress;
+                    return;
+                }
+            }
+            mKnocking.push_back(knocked);
+        }
+    }
+
+    virtual void AskAgain() { mOpened = Clock::time_point(); }
+
+    // Says that the game is there, and opens the way for who asked for it
+    void KeepMeeting()
+    {
+        Clock::time_point now = Clock::now();
+        if (now - mOpened > (mCode.empty() ? kSearchEvery : kOpenEvery)) {
+            mOpened = now;
+            Bytes bytes;
+            Put(bytes, mRoom, 8);
+            bytes.push_back(mIsFound && mAllowsNew);         // else only who knows the code finds it
+            PutText(bytes, std::string((const char *)mName).substr(0, 64));
+            PutText(bytes, std::string((const char *)mService).substr(0, 48));
+            SendServer(kOpen, bytes);
+        }
+        if (now - mKnocked < kKnockEvery)
+            return;
+        mKnocked = now;
+        for (size_t i = mKnocking.size(); i-- > 0;) {
+            if (now < mKnocking[i].mUntil)
+                Listener::Send(mKnocking[i].mAddress, Begin(kKnock, mKnocking[i].mID));
+            else
+                mKnocking.erase(mKnocking.begin() + i);
+        }
+    }
+
+    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const Way &from)
     {
         if (kind == kSearch) {
-            Answer(data, size, from);
+            if (from.mThrough == 0)
+                Answer(data, size, from.mAddress);
             return;
         }
         if (size < 8)
             return;
         uint64_t id = Get(data, 8);
+        if (kind == kKnock || kind == kKnockBack) {         // the client decides which way it takes
+            if (kind == kKnock)
+                Send(from, Begin(kKnockBack, id));
+            return;
+        }
         data += 8;
         size -= 8;
         std::lock_guard<std::mutex> lock(mAccess);
@@ -559,7 +776,7 @@ private:
             mClients.push_back(made);
         }
         Each &client = mClients[slot];
-        client.mAddress = from;
+        client.mWay = from;
         if (kind == kMessage || kind == kHasMessages) {
             if (!mWaiting.IsFull())
                 client.mStream.Hear(kind, data, size,
@@ -587,6 +804,8 @@ private:
     {
         std::lock_guard<std::mutex> lock(mAccess);
         Clock::time_point now = Clock::now();
+        if (IsMet())
+            KeepMeeting();
         for (Each &client : mClients) {
             if (!client.mIsGone)
                 client.mStream.Pass([&](Kind kind, const Bytes &bytes) { SendRest(client, kind, bytes); });
@@ -619,6 +838,17 @@ private:
     std::atomic<bool> mAllowsNew;
     Waiting mWaiting;
     std::vector<Each> mClients;         // by their slots, those that are gone, too
+
+    struct Knocked {
+        uint64_t mID;
+        NetworkAddress mAddress;
+        Clock::time_point mUntil;
+    };
+
+    uint64_t mRoom;                     // at the meeting server, which nobody else is told
+    std::string mCode;
+    std::vector<Knocked> mKnocking;
+    Clock::time_point mOpened, mKnocked;
 };
 
 // --- games on the local network
@@ -642,10 +872,45 @@ public:
     const UString &GetService() const { return mService; }
 
 private:
-    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const NetworkAddress &from)
+    // The meeting server's games, whose address is their code
+    virtual void HearServer(Kind kind, const unsigned char *data, U32 size)
     {
+        if (kind != kGames || size < 8 || ::Get(data, 4) != mNumber)
+            return;
+        U32 from = (U32)::Get(data + 4, 2), count = (U32)::Get(data + 6, 2), at = 8;
+        std::string code, name, service;
+        while (GetText(data, size, at, code) && GetText(data, size, at, name) && GetText(data, size, at, service)) {
+            from++;
+            Game game = { code, name, Clock::now() };
+            if (service == (const char *)mService)
+                Add(game);
+        }
+        mFrom = from < count && from > mFrom ? from : 0;
+    }
+
+    virtual void AskAgain() { mAsked = Clock::time_point(); }
+
+    void Add(const Game &game)
+    {
+        std::lock_guard<std::mutex> lock(mAccess);
+        for (Game &each : mGames) {
+            if (each.mAddress == game.mAddress) {
+                each = game;
+                return;
+            }
+        }
+        // one that's found here, too, answers at once: nobody needs the way by the server
+        for (Game &each : mGames)
+            if (each.mName == game.mName && each.mAddress.size() != kCodeLength)
+                return;
+        mGames.push_back(game);
+    }
+
+    virtual void Hear(Kind kind, const unsigned char *data, U32 size, const Way &way)
+    {
+        const NetworkAddress &from = way.mAddress;
         U32 length = mService.GetLength();
-        if (kind != kFound || size < 5 + length || ::Get(data, 4) != mNumber || data[4] != length
+        if (kind != kFound || way.mThrough != 0 || size < 5 + length || ::Get(data, 4) != mNumber || data[4] != length
             || memcmp(data + 5, (const char *)mService, length) != 0)
             return;
         Game game = { NetworkGetText(from), std::string((const char *)data + 5 + length, size - 5 - length), Clock::now() };
@@ -680,8 +945,14 @@ private:
         const char *service = mService;
         bytes.insert(bytes.end(), service, service + mService.GetLength());
         NetworkAddress here = { 0x7f000001, sPort }, all = { kEveryHost, sPort };
-        Send(here, bytes);
-        Send(all, bytes);
+        Listener::Send(here, bytes);
+        Listener::Send(all, bytes);
+        if (sHasServer) {
+            Bytes wanted;
+            Put(wanted, mNumber, 4);
+            Put(wanted, mFrom, 2);
+            SendServer(kList, wanted);
+        }
     }
 
     std::mutex mAccess;
@@ -689,6 +960,7 @@ private:
     U32 mNumber;
     std::vector<Game> mGames;
     Clock::time_point mAsked;
+    U32 mFrom = 0;                      // which of the meeting server's games are asked for next
 };
 
 // --- the plug-in
@@ -752,9 +1024,14 @@ static S32 Connect(const UString &address, const UString &, const UWideString &,
     NetworkAddress server;
     if (protocol != kProtocolDatagrams)
         return kErrorNotSupported;
-    if (!NetworkFindAddress((const char *)address, sPort, server))
+    std::string code = (const char *)address;
+    bool isCode = sHasServer && code.size() == kCodeLength
+        && std::all_of(code.begin(), code.end(), [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); });
+    if (isCode)
+        server = sServer;
+    else if (!NetworkFindAddress(code, sPort, server))
         return kErrorNotFound;
-    std::shared_ptr<Client> client = std::make_shared<Client>(server, input);
+    std::shared_ptr<Client> client = std::make_shared<Client>(server, isCode ? code : "", input);
     if (!client->Start(0))
         return kErrorFailed;
     Link *link = new Link;
@@ -951,6 +1228,10 @@ void NetworkRegister()
         sPort = (U16)atoi(port);
     if (const char *loss = getenv("TD_LOSS"))
         sLoss = min((U32)atoi(loss), 50u);
+    if (const char *server = getenv("TD_SERVER"))           // none is known yet
+        sHasServer = NetworkFindAddress(server, 33335, sServer);
+    if (const char *isDirect = getenv("TD_DIRECT"))
+        sIsNeverDirect = strcmp(isDirect, "0") == 0;
     NESynchronousServer::SetMaxTickSize(NEPacket::kLargest);
     PlatformAddPlugin("TCP Protocol.dll", Find);
 }

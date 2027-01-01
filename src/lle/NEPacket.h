@@ -11,7 +11,7 @@ class NEMessage;
 // can't go past it, and ask for the rest whether it's there.
 class NEPacket {
 public:
-    enum { kLargest = 1200 };               // the bytes of a packet, which one datagram takes everywhere
+    enum { kLargest = 1100 };               // the bytes of a packet, which one datagram takes everywhere, a browser's, too
 
     // NULL if it goes past its end, is of a type that there isn't, or has inputs in its inputs
     static NEMessage *ConvertToMessage(const unsigned char *packet, U32 size);

@@ -223,11 +223,18 @@ fixtest: port
 	$(PY) tools/fixtest.py $(NAME) $(if $(JOBS),--jobs $(JOBS))
 
 # a network game of several native copies on this machine, compared tick for tick, with orders at random (docs/NETWORK.md,
-# "A game of several copies"; REC=recordings, COPIES="native windows", LOSS=10, SEND=1, JOBS=n)
+# "A game of several copies"; REC=recordings, COPIES="native windows", LOSS=10, SEND=1, SERVER=direct or through, JOBS=n)
 .PHONY: nettest
 nettest: port
-	$(PY) tools/nativenet.py --random 7:20 --ticks 4000 $(if $(COPIES),--copies "$(COPIES)") $(if $(LOSS),--loss $(LOSS)) \
+	$(PY) tools/nativenet.py --random 7:20 --ticks 4000 $(if $(SERVER),--server $(SERVER)) $(if $(COPIES),--copies "$(COPIES)") $(if $(LOSS),--loss $(LOSS)) \
 	  $(if $(SEND),--send) $(if $(JOBS),--jobs $(JOBS)) $(REC)
+
+# the server that brings players together over the internet, in build/server/, and its tests (docs/NETWORK.md, "Over the internet")
+.PHONY: server server-check
+server:
+	cd server && go build -trimpath -o ../build/server/terrandomain-server .
+server-check:
+	cd server && go vet ./... && go test -race ./...
 
 # made-up packets for the messages' import functions, with the sanitizers (docs/NETWORK.md, "What a port has to check"; SEED=n)
 .PHONY: packets

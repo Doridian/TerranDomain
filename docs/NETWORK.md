@@ -559,7 +559,7 @@ and the firewall helper aren't part of them.
 unchanged. It doesn't talk to the original. The menu's "Multiplayer" opens the older forms, as WON's lobby isn't there:
 games on the local network, joining by address, hosting. "Play on Internet" does nothing yet.
 
-Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Each begins with `TD`, a version (2) and a kind:
+Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Each begins with `TD`, a version (3) and a kind:
 
 | kind | what | then |
 | --- | --- | --- |
@@ -569,6 +569,8 @@ Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Ea
 | 3 | piece of a file | u64 the client, u32 its number, the bytes |
 | 4 | has pieces | u64 the client, u32 how many; it wants the one with that number |
 | 5 | has messages | u64 the client, u32 how many messages it has, up to the first that is missing, u32 a bit for each of the 32 after that one |
+| 6, 7 | a knock, and one back | u64 the client: is this way open? |
+| 64 to 72 | with the meeting server | `server/protocol.go` |
 
 - **Messages** come once and in order. One that the other end hasn't told of after about one and a half round trips, or that later
   ones have overtaken, is sent again. The engine would do with lost messages, too, but it waits for at least two of its intervals before it
@@ -580,6 +582,26 @@ Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Ea
 - **A game of one player has no port**, so it also starts while another copy of the game runs. Who hosts while the port is taken is
   told so.
 - Nothing is encrypted.
+
+## Over the internet
+
+`server/` is a program in Go that brings players together (`make server`, `make server-check`). It knows nothing of the game: it has the
+list of open games, tells a guest and a host each other's address, and hands datagrams on between them where they can't reach each other.
+There are no accounts. None runs yet: `TD_SERVER=ADDRESS[:PORT]` in the environment names one (its port is UDP 33335), else there is none.
+
+- **A host** tells it every 8 s that its game is there, and gets a code of ten letters and digits. Whoever has the code joins by it, in the
+  place of an address. Games hosted by the menu are in the list of "Join Network Game", too, until they begin.
+- **A guest** asks for a code. Both ends then hear the other's address, as the server sees it, and knock there, which opens the way through
+  most routers. Everything goes through the server until the guest hears the host directly, and again when that stops for 3 s. Messages are
+  numbered, so none is lost or doubled by the change.
+- **A proof**: a number that the server only gives to who gets datagrams at an address. Without it nothing is opened, listed or asked for,
+  so nobody can have the server write to others.
+- **Limits**: 8 games and 32 guests for each address, 2000 games, 128 KB a second through the server for a guest each way. Who is silent for
+  30 s is forgotten. What goes through is handed on unread and kept nowhere.
+- **Not yet**: browsers (by WebTransport), a code or link in the menus, IPv6, encryption. The players of a game see each other's
+  addresses, as on a local network.
+
+`make nettest SERVER=direct` plays by a server on this machine and ends it once the game runs; `SERVER=through` closes the direct way.
 
 ## A game of several copies
 
@@ -607,7 +629,7 @@ Done, in `src/lle/NEPacket.cpp` and where it's called, for every packet and with
   physics tick, a piece of a file). The original stops at an unknown type with a failed check, so one byte from anybody ended the game;
 - the messages in an answer are from the slot that the answer is from, and an answer that comes twice has its messages taken once;
 - a piece of a file is at most 1024 bytes, and a file's name is a plain one: no folder, no drive, not hidden;
-- a client's answer has only as many orders as fit into a packet, which is 1200 bytes now, both ways.
+- a client's answer has only as many orders as fit into a packet, which is 1100 bytes now, both ways.
 
 `make packets` tries a hundred thousand made-up packets with the sanitizers, and CI three times as many without them.
 

@@ -10,12 +10,15 @@
                     REC can also be a scenario or saved game (.scn, .ees), which all have or with --send only the host
                     --dump FIRST-LAST: the state of each copy on these ticks, in build/nativenet/REC/1.dump and so on
                     --fixes: $TD_FIX for each copy, if it isn't the same for all: they can't play together then
+                    --server: the guests find the host by the meeting server (server/), and then play directly, where it's
+                    ended as soon as the game runs, or through it
                     --loss: of 100 datagrams so many are lost, and as many come twice
 """
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -47,15 +50,18 @@ def start_of(copy: str) -> tuple[list[str], dict[str, str]]:
 
 
 def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, loss: int, file: Path | None = None, send: bool = False,
-         dump: str = "", fixes: str = "") -> tuple[int, str, float]:
+         dump: str = "", fixes: str = "", server: str = "") -> tuple[int, str, float]:
     """The ticks that were the same in all, what ended it, and the seconds it took."""
     out = OUT / rec.path.stem
     lines: list[netgame.Lines] = []
     running: list[subprocess.Popen[bytes]] = []
     began = time.time()
     (out / "go").unlink(missing_ok=True)
-    number = free_port()
+    number, address, met = free_port(), "127.0.0.1", ""
     try:
+        if server:
+            met = f"127.0.0.1:{free_port()}"
+            running.append(start_server(met))
         for i, copy in enumerate(copies):
             own, path, hashes = out / str(i + 1), out / f"{i + 1}.rec", out / f"{i + 1}.hash"
             out.mkdir(parents=True, exist_ok=True)
@@ -71,15 +77,19 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             start, env = start_of(copy)
             # a player's own, or they would all do the same
             more = ["--random", str(int(at_random.split(":")[0]) + i), at_random.split(":")[1]] if at_random else []
-            who = ["--join", str(i), "127.0.0.1"] if i else ["--host", str(len(copies))]
+            who = ["--join", str(i), address] if i else ["--host", str(len(copies))]
             who += ["--send", str(out / "go")] if send else []
             env = {**env, "TD_PORT": str(number), "TD_FIX": fixes.split()[i % len(fixes.split())] if fixes else os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
+            if server:
+                env = {**env, "TD_SERVER": met, "TD_DIRECT": "0" if server == "through" else "1"}
             with open(out / f"{i + 1}.log", "w") as log:
                 running.append(subprocess.Popen(["nice", "-n", "10", *start, *who, *more, str(ROOT / "orig" / "ee"), str(own), str(path),
                                                  str(hashes), str(ticks), *([*dump.split("-"), str(out / f"{i + 1}.dump")] if dump else [])], stdout=log, stderr=log, env=env))
             lines.append(netgame.Lines(hashes))
             if not i:           # who asks before there is a host waits 10 s to ask again
-                wait_for_host(number, running[0], hashes, out / "1.log")
+                wait_for_host(number, running[-1], hashes, out / "1.log")
+                if server:
+                    address = code_of(out / "1.log")
         if file and send:
             wait_for_files(file, [place_of(out / str(i + 1), file) for i in range(len(copies))], running)
             (out / "go").touch()
@@ -89,6 +99,8 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             if any([l.read() for l in lines]):
                 seen = time.time()
             shortest = min(len(l.hashes) for l in lines)
+            if server == "direct" and shortest > 100:       # they don't need it any more
+                running[0].kill()
             while same < shortest and all(l.hashes[same] == lines[0].hashes[same] for l in lines):
                 same += 1
             if same < shortest:
@@ -99,7 +111,7 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             if all(l.end for l in lines):
                 alike = len({(l.end, len(l.hashes)) for l in lines}) == 1
                 return same, lines[0].end if alike else "ends differ", time.time() - began
-            for i, (process, l) in enumerate(zip(running, lines)):
+            for i, (process, l) in enumerate(zip(running[-len(lines):], lines)):
                 if process.poll() is not None and not l.end:
                     return same, f"copy {i + 1} ended with {process.returncode}", time.time() - began
             if time.time() - seen > (STALL if shortest else START):
@@ -108,6 +120,22 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
         for process in running:
             process.kill()
             process.wait()
+
+
+def start_server(address: str) -> subprocess.Popen[bytes]:
+    """The meeting server (server/), by which the guests find the host."""
+    program = ROOT / "build" / "server" / "terrandomain-server"
+    subprocess.run(["go", "build", "-o", str(program), "."], cwd=ROOT / "server", check=True)
+    return subprocess.Popen([str(program), "-listen", address], stderr=subprocess.DEVNULL)
+
+
+def code_of(log: Path) -> str:
+    until = time.time() + START
+    while time.time() < until:
+        if said := re.search(r"the game's code is (\w+)", log.read_text(errors="replace")):
+            return said[1]
+        time.sleep(0.05)
+    raise replay.ReplayError("the host has no code from the server")
 
 
 def free_port() -> int:
@@ -158,6 +186,7 @@ def main() -> None:
     parser.add_argument("--random", default="")
     parser.add_argument("--dump", default="")
     parser.add_argument("--fixes", default="")
+    parser.add_argument("--server", default="", choices=["", "direct", "through"])
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--loss", type=int, default=0)
     parser.add_argument("--jobs", type=int, default=2)
@@ -175,7 +204,7 @@ def main() -> None:
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
         games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss,
-                              files.get(rec.path.stem), args.send, args.dump, args.fixes)) for rec in recordings]
+                              files.get(rec.path.stem), args.send, args.dump, args.fixes, args.server)) for rec in recordings]
         for rec, game in games:
             same, end, seconds = game.result()
             print(f"{rec.path.stem}: {same} ticks the same, {end} ({seconds:.0f} s)", flush=True)
