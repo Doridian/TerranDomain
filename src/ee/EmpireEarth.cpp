@@ -787,11 +787,20 @@ void FUN_00535fcc()
     gGraphicsThread->FUN_004ffd92();
     gGraphicsThread->FUN_004ffe0b();
     gDataPreLoadingThread->FUN_004cef0f();
+#ifdef PORT
+    // in the scenario editor the simulation's thread looks for messages in it even when it's stopped, with this lock
+    EEWorld::DAT_00918300.mLock->WriteLock();
+    NESynchronousCommunications *communications = DAT_0091984c;
+    DAT_0091984c = NULL;
+    EEWorld::DAT_00918300.mLock->WriteUnlock();
+    delete communications;
+#else
     NESynchronousCommunications *communications = DAT_0091984c;
     if (communications != NULL) {
         DAT_0091984c = NULL;
         delete communications;
     }
+#endif
     EEWorld::DAT_00918300.mLock->WriteLock();
     EEWorld::DAT_00918300.FUN_0053b7ab();
     DAT_00917588.FUN_00525793();

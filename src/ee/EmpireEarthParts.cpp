@@ -1024,8 +1024,16 @@ static void FUN_00539185(bool)
     gPhysicsThread->mThread->Post(kPhysicsStop, NULL, NULL, true);
     while (gPhysicsThread->mIsRunning)
         Sleep(1);
+#ifdef PORT                                     // as in FUN_00535fcc
+    EEWorld::DAT_00918300.mLock->WriteLock();
+    NESynchronousCommunications *communications = DAT_0091984c;
+    DAT_0091984c = NULL;
+    EEWorld::DAT_00918300.mLock->WriteUnlock();
+    delete communications;
+#else
     delete DAT_0091984c;
     DAT_0091984c = NULL;
+#endif
     EEWonNet *wonNet = DAT_00919850;
     DAT_00919850 = NULL;
     delete wonNet;

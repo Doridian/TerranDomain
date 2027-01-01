@@ -492,6 +492,12 @@ void EEPhysics::FUN_00546c3b()
 {
     if (DAT_0091986c == true) {
         FUN_00546b0a();
+#ifdef PORT                                     // the game may be ending: the connection goes first
+        if (DAT_0091984c == NULL) {
+            FUN_00547736();
+            return;
+        }
+#endif
         FUN_005470b0();
         FUN_00545c8f();
         FUN_00547736();
