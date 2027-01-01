@@ -222,7 +222,7 @@ renderer. 49 classes are new. In an order where each step is something to see:
 - [x] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
 - [x] Who may go where, and the ways: space is a continent and a path area of its own. By the unit's class so far; the
   expansion asks a mask of bits that techs can change (aoc:00634ad8), which comes with the powers
-- [ ] Our own maps with water and space together, and planets as large as a Large or Gigantic map
+- [x] Our own maps with water and space together, and planets as large as a Large or Gigantic map ([RANDOMMAP.md](RANDOMMAP.md#planets-with-seas))
 - [ ] Spaceships, carriers, aircraft that land
 - [ ] The civilizations' powers
 - [ ] Calamities and their looks

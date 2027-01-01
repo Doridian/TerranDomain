@@ -625,6 +625,12 @@ void EEMap::FUN_00512fb0(U32 left, U32 right, U32 bottom, U32 top)
     for (x = left; x < right; x++) {
         for (y = bottom; y < top; y++) {
             RTSTile *tile = FUN_004039ac(x, y);
+#ifdef PORT
+            // Space never becomes a cliff. The Art of Conquest only doesn't count what is outside of the map for it
+            // (aoc:0051d5e8), and has one where the ground beside it is steep.
+            if (tile != NULL && tile->mTerrainType == kTerrainSpace)
+                continue;
+#endif
             if (tile != NULL) {
                 KEPT highest = mTerrainMesh.GetZ(x, y);
                 float lowest = highest;
@@ -674,6 +680,10 @@ void EEMap::FUN_00512fb0(U32 left, U32 right, U32 bottom, U32 top)
     for (x = left; x < right; x++) {
         for (y = bottom; y < top; y++) {
             RTSTile *tile = FUN_004039ac(x, y);
+#ifdef PORT
+            if (tile != NULL && tile->mTerrainType == kTerrainSpace)
+                continue;
+#endif
             if (tile != NULL && tile->mTerrainType != kTerrainCliff) {
                 // how many of the four around its corner look like cliffs, or are outside
                 U32 count = 0;

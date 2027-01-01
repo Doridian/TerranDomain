@@ -531,7 +531,7 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Two folders.** The expansion brings only what it adds or changes and takes the rest from Empire Earth's folder. It is found beside that one, as
   in the Gold Edition, or unpacked from GOG's installer. Its settings and saved games are its own. For `play` the expansion is GAME and
   `TD_BASE` is Empire Earth. Not in browsers yet.
-- **What works**: random maps of all types, the five in space too, with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
+- **What works**: random maps of all types, the five in space and two of ours with seas on the planets too ([RANDOMMAP.md](RANDOMMAP.md#planets-with-seas)), with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
 - **What is only kept**: fields of its saved games that nothing uses yet are called `mConquest` and the original's offset. They are read and written, so that
   nothing of a file is lost.
 - **Space**: nothing that walks or sails enters it, and no way leads through it. Until there are spaceships, only aircraft get from one planet to another.

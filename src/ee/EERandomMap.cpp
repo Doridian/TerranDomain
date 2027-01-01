@@ -22,6 +22,10 @@
 #include "EmpireEarth.h"
 #include "RandomMapFiles.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../../port/Planets.h"
+#include "../common/Edition.h"
+#endif
 
 #include <algorithm>
 #include <stdio.h>
@@ -84,7 +88,11 @@ void EERandomMap::FUN_0066b369()
     for (U32 x = 0; x < size; x++) {
         for (U32 y = 0; y < size; y++) {
             if (mGameMap->GetTile(x, y) != NULL && RandomMapIsOnMap(mMap.valid, x, y)
-                && RandomMapIsWater(mMap.land, x, y)) {
+                && RandomMapIsWater(mMap.land, x, y)
+#ifdef PORT
+                && !mMap.IsSpace(x, y)
+#endif
+                ) {
                 point.SetXY((KEPT)x, (KEPT)y);
                 mMap.water.push_back(point);
             }
@@ -102,6 +110,10 @@ void EERandomMap::ShapePlanets()
     U32 x;
     U32 y;
 
+    if (!mMap.planets.empty()) {
+        PlanetsAddRims(mMap);
+        return;
+    }
     if (mMap.IsOnePlanet()) {
         float radius = mMap.GetPlanetRadius();
         for (x = 0; x < size; x++)
@@ -138,6 +150,8 @@ S32 EERandomMap::FUN_0066b434()
     mMap.climates = 0;
     if ((mMap.mapCharacteristics & kPlanetsMap) != 0 && !mMap.terrainRegions.empty()) {
         mMap.climates = (URound(mMap.terrainRegions.back().high * 100.0f) + 1) / 100;
+        if (mMap.numPlanets != 0)
+            mMap.climates = 3;          // grass, snow and sand have water, forests and animals
         mMap.firstClimate = mMap.randomIntegers.Generate(0, mMap.climates);
     }
 #endif
@@ -528,7 +542,7 @@ void EERandomMap::FUN_0066cca2()
                     mMap.heights[x][y] = mean;
 #ifdef PORT
                 if (mMap.isSpaceMap) {
-                    if (height * range + lowest < 0.0f && RandomMapIsWater(mMap.land, x, y))
+                    if (height * range + lowest < 0.0f && mMap.IsSpace(x, y))
                         mMap.heights[x][y] = seaLevel;
                     continue;
                 }
@@ -740,6 +754,15 @@ S32 EERandomMap::Initialize(const FSFileSpec &directory)
         }
         result = scripts.GetNextFile(file);
     }
+#ifdef PORT
+    if (IsConquest())
+        for (U32 i = 0; i < kPlanetsScriptCount; i++) {
+            generator.mFile = kPlanetsScripts[i].mName;
+            generator.mName = kPlanetsScripts[i].mName;
+            generator.mPlugin = "Default";
+            sRandomMapGenerators.push_back(generator);
+        }
+#endif
     if (!(EERandomMap::sRandomMapGenerators.size() > 0))
         ESVerify(EE_FILE, 0x60b, "EERandomMap::sRandomMapGenerators.size() > 0");
     std::sort(sRandomMapGenerators.begin(), sRandomMapGenerators.end(), EERandomMapGeneratorSorter());
@@ -1004,7 +1027,7 @@ float EERandomMap::GetRegion(U32 x, U32 y, float value)
     else if ((mMap.mapCharacteristics & kMarsMap) != 0)
         climate = 1;
     else if (mMap.climates != 0)
-        climate = mMap.GetClimate(owner);
+        climate = mMap.GetClimate(x, y);
     else
         return value;
     S32 number = URound(value * 100.0f);
@@ -1225,12 +1248,12 @@ void EERandomMap::FUN_0066f59d()
                 if (z > -0.25f && z < 0.0f)
                     z = 0.0f;
 #ifdef PORT
-                if (mMap.isSpaceMap && z < 0.0f)
+                if (mMap.isSpaceMap && mMap.planets.empty() && z < 0.0f)
                     z = 0.0f;
 #endif
                 z = z * slope;
 #ifdef PORT
-                if (mMap.isSpaceMap && RandomMapIsWater(mMap.land, x, y)) {
+                if (mMap.IsSpace(x, y)) {
                     mGameMap->GetTerrainMesh().SetZ(x, y, 0.0f);
                     if (space != -1 && mGameMap->FUN_004039ac(x, y) != NULL)
                         mGameMap->FUN_00512d13(x, y, space);

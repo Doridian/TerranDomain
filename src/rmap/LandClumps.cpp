@@ -46,6 +46,10 @@ bool EELandClumps::IsAvailable(S32 x, S32 y)
 #ifdef PORT
     if (isAvailable && mMap->areas[mArea].isMoon)
         return GE2DPoint(x, y).DistanceTo(mMap->flatClumps[mArea][mCurrent].center) <= mMap->moonSize * 0.8f;
+    if (isAvailable && !mMap->planets.empty()) {
+        const RandomMapPlanet &planet = mMap->planets[mMap->areas[mArea].planet];
+        return GE2DPoint(x, y).DistanceTo(planet.center) <= planet.radius - mMap->random.Generate(0.0f, 1.0f) * mWaterBorder;
+    }
     if (isAvailable && mWaterBorder > 0 && mMap->IsOnePlanet())
         return GE2DPoint(x, y).DistanceTo(mMap->moonRing.center) <= mMap->GetPlanetRadius();
 #endif

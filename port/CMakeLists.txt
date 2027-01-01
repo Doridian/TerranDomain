@@ -69,7 +69,7 @@ add_library(platform STATIC ${platform} "${root}/tools/dcl.c")
 target_link_libraries(platform PUBLIC dialect Threads::Threads PRIVATE Freetype::Freetype)
 
 file(GLOB engine CONFIGURE_DEPENDS "${root}/src/lle/*.cpp")
-list(APPEND engine "${root}/src/aoc/GETerrainMeshSpace.cpp")
+list(APPEND engine "${root}/src/aoc/GETerrainMeshSpace.cpp" Planets.cpp)
 add_library(engine STATIC ${engine})
 target_link_libraries(engine PUBLIC platform JPEG::JPEG)
 

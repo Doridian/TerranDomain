@@ -39,6 +39,7 @@ enum RandomMapKeywordId {
     kKeywordNumMoons = 212,
     kKeywordMoonSize = 213,
     kKeywordMoonResources = 214,
+    kKeywordNumPlanets = 215,               // ours
 #endif
     kKeywordPlayerInnerRadius = 300,
     kKeywordPlayerOuterRadius = 301,

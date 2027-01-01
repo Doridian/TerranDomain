@@ -81,7 +81,7 @@ bool FUN_100140e6(const RandomMap &map, S32 type, U32 x, U32 y)
 #ifdef PORT
         // nothing grows on a moon, nor on a planet that has no kind of forest
         if (type == kResourceTree
-            && ((map.land[x][y] & kMoonOwner) != 0 || map.GetClimate(map.land[x][y]) >= map.availableForests.size()))
+            && ((map.land[x][y] & kMoonOwner) != 0 || map.GetClimate(x, y) >= map.availableForests.size()))
             return false;
 #endif
         if (type == kResourceTree)
@@ -103,6 +103,10 @@ bool FUN_100140e6(const RandomMap &map, S32 type, U32 x, U32 y)
 bool FUN_100151f9(const RandomMap &map, U32 x, U32 y)
 {
     U32 size = map.size;
+#ifdef PORT
+    if (map.IsSpace(x, y))
+        return false;
+#endif
 
     if (!map.occupied[x][y] && map.heights[x][y] < map.landElevationThreshold - map.elevationUnit * 2.0f && x + 1 < size
         && map.valid[x + 1][y] && y + 1 < size && map.valid[x][y + 1] && map.valid[x + 1][y + 1]
@@ -417,8 +421,8 @@ void FUN_10014e36(RandomMap &map, PlacedPoints &placed, S32 type, const GE2DPoin
     resource.position = point;
 #ifdef PORT
     if (type == kResourceTree && map.climates != 0)
-        resource.kind = map.availableForests[map.GetClimate(
-            map.land[FloorUnsigned(point.GetX())][FloorUnsigned(point.GetY())])];
+        resource.kind = map.availableForests[map.GetClimate(FloorUnsigned(point.GetX()),
+                                                               FloorUnsigned(point.GetY()))];
     else
 #endif
     if (type == kResourceTree)

@@ -32,7 +32,8 @@ OUT = nativeplay.OUT / "conquest"
 RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
           ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14), ("Small", "Earth", 3, 13, 14),
           ("Medium", "Mars", 3, 13, 14), ("Large", "Large Planets", 4, 14, 14), ("Medium", "Small Planets", 3, 10, 14),
-          ("Small", "Tournament Planets", 2, 14, 14)]
+          ("Small", "Tournament Planets", 2, 14, 14), ("Large", "Ocean Planets", 4, 6, 14), ("Tiny", "Ocean Planets", 7, 4, 14),
+          ("Medium", "Twin Planets", 3, 10, 14)]
 
 
 class Game(NamedTuple):

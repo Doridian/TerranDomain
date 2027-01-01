@@ -65,7 +65,7 @@ void EETreeClumps::AddTile(S32 x, S32 y, bool take)
     tree.kind = mForest;
 #ifdef PORT
     if (mMap->climates != 0)
-        tree.kind = mMap->availableForests[mMap->GetClimate((*mLand)[x][y])];
+        tree.kind = mMap->availableForests[mMap->GetClimate(x, y)];
 #endif
     mResources->push_back(tree);
     EEClumps::AddTile(x, y, take);

@@ -19,7 +19,7 @@ KEPT HMUFractal::GenerateFractalValue(URandom &random, float roughness, float sc
     bool isCoast = FUN_100136a3(mMap->land, x, y);
 
 #ifdef PORT
-    if (mMap->isSpaceMap && !isLand)
+    if (mMap->IsSpace(x, y))
         height = coast;                 // space has no depth
     else
 #endif

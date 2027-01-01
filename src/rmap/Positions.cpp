@@ -5,6 +5,9 @@
 #include "Rounding.h"
 #include "Tiles.h"
 #include "../lle/GETransformation.h"
+#ifdef PORT
+#include "../../port/Planets.h"
+#endif
 
 // in the original an iterator is made of a pointer, which not every library has
 #ifdef PORT
@@ -89,6 +92,10 @@ S32 FUN_10002173(RandomMap &map, float)
     }
 #endif
     FUN_10003ae0(map);
+#ifdef PORT
+    if (map.isSpaceMap && map.numPlanets != 0)
+        PlanetsLay(map);
+#endif
     return 0;
 }
 

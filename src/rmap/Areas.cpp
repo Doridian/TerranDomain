@@ -13,6 +13,8 @@
 #include "../lle/TMTimer.h"
 
 #ifdef PORT
+#include "../../port/Planets.h"
+
 const float kMoonChaos = 0.8f;      // (our name)
 #endif
 
@@ -64,6 +66,10 @@ S32 FUN_1000115e(RandomMap &map)
             count = map.outerNeutralFlatClumps;
             tiles = outerTiles;
         }
+#ifdef PORT
+        if (!map.planets.empty())
+            tiles = RoundUnsigned(PlanetsGetLand(map, i) * (map.areas[i].isNeutral ? map.innerNeutralPercentFlat : map.playerPercentFlat));
+#endif
         U32 tilesPerClump = tiles / count;
         S32 radius = URound((KEPT)sqrt((double)tilesPerClump));
         for (U32 j = 0; j < count; j++)
@@ -134,6 +140,10 @@ S32 FUN_1000149a(RandomMap &map, LandClumpsFactory create, bool withPlayers, boo
             count = map.outerNeutralLandClumps;
             tiles = outerTiles;
         }
+#ifdef PORT
+        if (!map.planets.empty())
+            tiles = RoundUnsigned(PlanetsGetLand(map, i));
+#endif
         S32 radius = URound((KEPT)sqrt((double)(tiles / count)));
         for (U32 j = 0; j < count; j++)
             radii[i].push_back(radius);
@@ -232,6 +242,11 @@ S32 FUN_10001b86(RandomMap &map)
             tilesPerClump = innerTiles / (forests * count);
         else
             tilesPerClump = outerTiles / (forests * count);
+#ifdef PORT
+        if (!map.planets.empty())
+            tilesPerClump = RoundUnsigned(PlanetsGetLand(map, i) * (map.areas[i].isNeutral ? map.innerNeutralTreePercentage : map.playerTreePercentage)
+                                          / (forests * count));
+#endif
         if (tilesPerClump == 0)
             tilesPerClump = 1;
         U32 tiles = tilesPerClump * count;

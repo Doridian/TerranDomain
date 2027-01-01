@@ -73,6 +73,21 @@ The Art of Conquest's generator is the same with a little more, and the port has
   first is drawn for each map. Trees go by the climate, too.
 - `ee` makes the lands round and gives space its height and its ground (`EERandomMap.cpp`).
 
+### Planets with seas
+
+`Ocean Planets` (two to five planets, by the map's size) and `Twin Planets` are ours, and only in The Art of Conquest, whose space,
+forests and grounds they use. Their scripts are in the program (`port/Planets.cpp`), read when there is no file of
+that name. `NumPlanets` is their keyword, of ours as well.
+
+- A planet is a disc. They are placed as large as they fit into the map's square, then made a little smaller and turned at
+  random. A team is on one planet, and the teams are shared out evenly; each planet has neutral land besides. For many
+  players on a small map there are fewer planets, which are larger.
+- `PercentLand` is meant of the planets, not of the map. What isn't land on a planet is sea, and along its edge is a strip of land 4 tiles
+  wide, so that no sea is beside space.
+- A planet's climate is grass, snow or sand.
+- On a Planetary map (640) each of the two Twin Planets has 1.6 to 2 times the tiles of a whole Gigantic map, and each of five Ocean
+  Planets 0.8 to 1 times as many.
+
 Nothing compares these maps with the original's: its module has other structures, and the tests call
 Empire Earth's. Maps of the base game's types are the same as before after every step.
 

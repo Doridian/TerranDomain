@@ -1,5 +1,9 @@
 #include "../common/Fixes.h"
 #include "Script.h"
+#ifdef PORT
+#include "../../port/Planets.h"
+#include <string>
+#endif
 
 #include <stdio.h>
 
@@ -407,6 +411,7 @@ void FUN_1000c6d0()
     FUN_1000d398("NumMoons", kKeywordNumMoons, kIntegers);
     FUN_1000d398("MoonSize", kKeywordMoonSize, kIntegers);
     FUN_1000d398("MoonResources", kKeywordMoonResources, kIntegers);
+    FUN_1000d398("NumPlanets", kKeywordNumPlanets, kIntegers);
 #endif
 }
 
@@ -562,6 +567,16 @@ void FUN_1000de77(RandomMap &map, const UString &name)
         } while (!isAtEnd);
         fclose(stream);
     }
+#ifdef PORT
+    else if (const char *text = PlanetsFindScript(name)) {
+        while (*text != 0) {
+            const char *end = strchr(text, '\n') + 1;
+            line = std::string(text, end).c_str();
+            FUN_1000dfb6(map, line);
+            text = end;
+        }
+    }
+#endif
 }
 
 static void PlaceUnit(RandomMap &map, const std::vector<float> &floats, bool isWorlds, bool isInRing)
@@ -893,6 +908,9 @@ void FUN_1000dfb6(RandomMap &map, const UString &line)
         break;
     case kKeywordMoonResources:
         map.moonResources = first > 0 ? first : 0;
+        break;
+    case kKeywordNumPlanets:
+        map.numPlanets = first > 0 ? first : 0;
         break;
 #endif
     case kKeywordAvailableForests:
@@ -1329,5 +1347,7 @@ void FUN_1000ff4d(RandomMap &map)
     map.numMoons = 0;
     map.moonSize = 5;
     map.moonResources = 5;
+    map.numPlanets = 0;
+    map.planets.clear();
 #endif
 }

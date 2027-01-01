@@ -77,6 +77,7 @@ struct RandomMapLandArea {      // a player's or a neutral's
     bool isPlaced;
 #ifdef PORT
     bool isMoon = false;        // a neutral one that is round and small, The Art of Conquest's
+    U32 planet = 0;             // of ours (port/Planets.h)
 #endif
 };
 
@@ -196,6 +197,13 @@ struct RandomMapRing {
     float inner;
     float outer;
 };
+
+#ifdef PORT
+struct RandomMapPlanet {        // a disc with land and seas
+    GE2DPoint center;
+    float radius;
+};
+#endif
 
 struct RandomMap {
     URandom random;
@@ -324,7 +332,38 @@ struct RandomMap {
     U32 climates = 0;                                   // of a planets' map: a hundred of the terrain regions' numbers each
     U32 firstClimate = 0;                               // drawn for each map
 
-    U32 GetClimate(S32 owner) const { return climates != 0 ? (firstClimate + owner) % climates : 0; }
+    // Ours: planets with seas (port/Planets.h)
+    U32 numPlanets = 0;
+    std::vector<RandomMapPlanet> planets;
+
+    U32 GetClimate(U32 x, U32 y) const
+    {
+        return climates != 0 ? (firstClimate + (planets.empty() ? land[x][y] : (S32)GetPlanet(x, y))) % climates : 0;
+    }
+    // the one that it is on, or that is the nearest
+    U32 GetPlanet(U32 x, U32 y) const
+    {
+        U32 nearest = 0;
+        float least = 0.0f;
+        for (U32 i = 0; i < planets.size(); i++) {
+            float distance = GE2DPoint((float)x, (float)y).DistanceTo(planets[i].center) - planets[i].radius;
+            if (i == 0 || distance < least) {
+                least = distance;
+                nearest = i;
+            }
+        }
+        return nearest;
+    }
+    // once the lands are made: where no land is, unless there are seas
+    bool IsSpace(U32 x, U32 y) const
+    {
+        if (!isSpaceMap || land[x][y] != 0)
+            return false;
+        if (planets.empty())
+            return true;
+        const RandomMapPlanet &planet = planets[GetPlanet(x, y)];
+        return GE2DPoint((float)x, (float)y).DistanceTo(planet.center) > planet.radius;
+    }
     float GetPlanetRadius() const { return (mapRadius - waterBorder) * 0.75f; }     // Earth's or Mars's
     bool IsOnePlanet() const { return isSpaceMap && (mapCharacteristics & (kEarthMap | kMarsMap)) != 0; }
 #endif
