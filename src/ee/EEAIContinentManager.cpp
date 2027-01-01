@@ -1377,6 +1377,10 @@ void EEAIContinentManager::FUN_00424a53(EEMap *map)
                 mRectangleAreas[j] = NULL;
             // those that are off the map weren't counted
             for (S32 k = areas.size() - 1; k >= 0; k--) {
+#ifdef PORT
+                if (areas[k] != NULL && areas[k]->FUN_005aa1aa())
+                    continue;
+#endif
                 if (areas[k] != NULL && areas[k]->mRectangle.GetHeight() > 0.0f
                     && areas[k]->mRectangle.GetWidth() > 0.0f) {
                     EEAIRectangleArea *area = new EEAIRectangleArea();

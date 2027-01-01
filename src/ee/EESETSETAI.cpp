@@ -515,6 +515,10 @@ void EESETSETSetAIAttribute::FUN_0057e83f(EESMEffect *effect, Class_00571b93 *co
     U32 line = controls->mActions[1]->GetSelection();
     DbCPBehaviorRow row = DAT_008cfa80[mAttributes[line]];
 
+#ifdef PORT
+    if (row.cDivisor == 0)                  // as where it's shown
+        row.cDivisor = 1;
+#endif
     effect->mUnknowne8 = mAttributes.begin()[line];
     SPEND(2, SCENARIO->mObjects.size());
     effect->mUnknown114 = controls->mLabels[6]->GetTextAsInt(0);

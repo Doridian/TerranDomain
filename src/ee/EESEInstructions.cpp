@@ -25,6 +25,20 @@
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
+// Where the texts are. The original has the one for the end of the scenario hidden behind the history
+#ifdef PORT
+#define TEXT_HEIGHT 86.0f
+#define HINTS_Y 168.0f
+#define HISTORY_Y 274.0f
+#define AFTER_MATH_Y 380.0f
+#else
+#define TEXT_HEIGHT 120.0f
+#define HINTS_Y 202.0f
+#define HISTORY_Y 342.0f
+#define AFTER_MATH_Y 386.0f
+#endif
+#define BELOW_LABEL(y) ((y) + 18.0f)
+
 EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
 {
     FSFileSpec theScenDirectory;
@@ -112,7 +126,7 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     index++;
 
     gResource->GetString(0x5046, text);
-    location.SetY(386.0f);
+    location.SetY(AFTER_MATH_Y);
     mAfterMathLabel = new UITextLabel(text, font, kInstructionsAfterMathLabel, GERectangle(location, 760.0f, font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mAfterMathLabel->SetAlignment(1);
@@ -123,9 +137,11 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     form->AddControl(mAfterMathLabel, 7);
     index++;
 
+#ifndef PORT
     mAfterMathLabel->SetDisplayMode(kDisplayHidden);
+#endif
     gResource->GetString(0x5047, text);
-    location.SetY(202.0f);
+    location.SetY(HINTS_Y);
     mHintsLabel = new UITextLabel(text, font, kInstructionsHintsLabel, GERectangle(location, 760.0f, font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mHintsLabel->SetAlignment(1);
@@ -137,8 +153,8 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     index++;
 
     gResource->GetString(0x504b, text);
-    location.SetY(342.0f);
-    mHistoryLabel = new UITextLabel(text, font, kInstructionsHintsLabel, GERectangle(location, 760.0f, font->GetHeight()), form,
+    location.SetY(HISTORY_Y);
+    mHistoryLabel = new UITextLabel(text, font, kInstructionsHistoryLabel, GERectangle(location, 760.0f, font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mHistoryLabel->SetAlignment(1);
     mHistoryLabel->SetBgOpacity(0.4f);
@@ -149,8 +165,8 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     index++;
 
 
-    location.SetY(80.0f);
-    mText = new UIEditBox(kInstructionsText, font, 0, false, GERectangle(location, 760.0f, 120.0f), form, index, 2, true, false);
+    location.SetY(BELOW_LABEL(62.0f));
+    mText = new UIEditBox(kInstructionsText, font, 0, false, GERectangle(location, 760.0f, TEXT_HEIGHT), form, index, 2, true, false);
     mText->SetBgOpacity(0.4f);
     mText->SetTriggerEvent(kTriggerEnter, findText);
     label = mText->GetGEText();
@@ -159,8 +175,8 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     form->AddControl(mText, 7);
     index++;
 
-    location.SetY(404.0f);
-    mAfterMath = new UIEditBox(kInstructionsAfterMath, font, 0, false, GERectangle(location, 760.0f, 120.0f), form, index, 2, true, false);
+    location.SetY(BELOW_LABEL(AFTER_MATH_Y));
+    mAfterMath = new UIEditBox(kInstructionsAfterMath, font, 0, false, GERectangle(location, 760.0f, TEXT_HEIGHT), form, index, 2, true, false);
     mAfterMath->SetBgOpacity(0.4f);
     mAfterMath->SetTriggerEvent(kTriggerEnter, findText);
     label = mAfterMath->GetGEText();
@@ -168,10 +184,12 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     label->SetIsTransparent(true);
     form->AddControl(mAfterMath, 7);
     index++;
+#ifndef PORT
     mAfterMath->SetDisplayMode(kDisplayHidden);
+#endif
 
-    location.SetY(220.0f);
-    mHints = new UIEditBox(kInstructionsHints, font, 0, false, GERectangle(location, 760.0f, 120.0f), form, index, 2, true, false);
+    location.SetY(BELOW_LABEL(HINTS_Y));
+    mHints = new UIEditBox(kInstructionsHints, font, 0, false, GERectangle(location, 760.0f, TEXT_HEIGHT), form, index, 2, true, false);
     mHints->SetBgOpacity(0.4f);
     mHints->SetTriggerEvent(kTriggerEnter, findText);
     label = mHints->GetGEText();
@@ -180,8 +198,8 @@ EESEInstructions::EESEInstructions(U32 &index, UIForm *form, GEFont *font)
     form->AddControl(mHints, 7);
     index++;
 
-    location.SetY(360.0f);
-    mHistory = new UIEditBox(kInstructionsHints, font, 0, false, GERectangle(location, 760.0f, 120.0f), form, index, 2, true, false);
+    location.SetY(BELOW_LABEL(HISTORY_Y));
+    mHistory = new UIEditBox(kInstructionsHistory, font, 0, false, GERectangle(location, 760.0f, TEXT_HEIGHT), form, index, 2, true, false);
     mHistory->SetBgOpacity(0.4f);
     mHistory->SetTriggerEvent(kTriggerEnter, findText);
     label = mHistory->GetGEText();

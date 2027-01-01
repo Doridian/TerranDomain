@@ -7,6 +7,9 @@
 
 #include <windows.h>
 #include <stdio.h>
+#ifdef PORT
+#include <setjmp.h>
+#endif
 
 #pragma pack(push, 1)
 // how a TGA file begins
@@ -160,6 +163,83 @@ S32 GESurface::GetJPG2FileAttributes(FSFileSpec &file, U32 &width, U32 &height, 
     return result;
 }
 
+#ifdef PORT
+// The original writes a picture to the surface by the picture's size, so a larger one goes past its
+// end, and libjpeg ends the program at a damaged one. Here it's cut at the surface's size, and a
+// damaged one fails.
+struct JPGErrors {
+    jpeg_error_mgr mErrors;                 // the first, which libjpeg has a pointer to
+    jmp_buf mFailed;
+};
+
+static void FailJPG(j_common_ptr info)
+{
+    longjmp(((JPGErrors *)info->err)->mFailed, 1);
+}
+
+static void DropJPGMessage(j_common_ptr)
+{
+}
+
+// A picture into a locked surface; or only into its alpha, where the picture is grey
+static bool ReadJPG(GESurface &surface, FILE *stream, bool isAlpha)
+{
+    jpeg_decompress_struct info;
+    JPGErrors errors;
+    U32 format = surface.GetPixelFormat();
+    U32 pixelSize = surface.GetPixelDepth() / 8;
+
+    info.err = jpeg_std_error(&errors.mErrors);
+    errors.mErrors.error_exit = FailJPG;
+    errors.mErrors.output_message = DropJPGMessage;
+    if (setjmp(errors.mFailed)) {
+        jpeg_destroy_decompress(&info);
+        return false;
+    }
+    jpeg_create_decompress(&info);
+    jpeg_stdio_src(&info, stream);
+    jpeg_read_header(&info, TRUE);
+    info.out_color_space = JCS_RGB;
+    jpeg_start_decompress(&info);
+
+    JSAMPARRAY row = (*info.mem->alloc_sarray)((j_common_ptr)&info, JPOOL_IMAGE, info.output_width * 3, 1);
+
+    while (info.output_scanline < info.output_height) {
+        U32 y = info.output_scanline;
+
+        if (jpeg_read_scanlines(&info, row, 1) < 1)
+            break;
+        if (y >= surface.GetHeight())
+            continue;
+
+        unsigned char *pixel = (unsigned char *)surface.GetMemoryAddress() + y * surface.GetBytesPerRow();
+
+        for (U32 x = 0; x < info.output_width && x < surface.GetWidth(); x++, pixel += pixelSize) {
+            unsigned char red = row[0][x * 3];
+            unsigned char green = row[0][x * 3 + 1];
+            unsigned char blue = row[0][x * 3 + 2];
+            unsigned char alpha = 255;
+
+            if (isAlpha) {
+                U32 old = pixelSize == 4 ? *(U32 *)pixel : *(U16 *)pixel;
+
+                alpha = red;
+                red = GEUnpackRed(format, old);
+                green = GEUnpackGreen(format, old);
+                blue = GEUnpackBlue(format, old);
+            }
+            if (pixelSize == 4)
+                *(U32 *)pixel = (((((alpha << 8) | red) << 8) | green) << 8) | blue;
+            else
+                *(U16 *)pixel = (U16)GEPackColor(format, red, green, blue, alpha);
+        }
+    }
+    jpeg_finish_decompress(&info);
+    jpeg_destroy_decompress(&info);
+    return true;
+}
+#endif
+
 S32 GESurface::LoadJPG(FSFileSpec &file)
 {
     U32 *pixel32 = NULL;
@@ -168,6 +248,9 @@ S32 GESurface::LoadJPG(FSFileSpec &file)
     S32 position = 0;
     bool wasOpen = file.GetIsOpen();
     S32 result;
+#ifdef PORT
+    bool isRead = true;
+#endif
 
     if (wasOpen) {
         if (file.GetPosition(position) == keseOK)
@@ -179,6 +262,13 @@ S32 GESurface::LoadJPG(FSFileSpec &file)
         fpos_t place;
 
         if (stream != NULL) {
+#ifdef PORT
+            fseek(stream, position, SEEK_SET);
+            if (Lock() == keseOK) {
+                isRead = ReadJPG(*this, stream, false);
+                Unlock();
+            }
+#else
             jpeg_decompress_struct info;
             jpeg_error_mgr errors;
 
@@ -225,6 +315,7 @@ S32 GESurface::LoadJPG(FSFileSpec &file)
                 jpeg_destroy_decompress(&info);
                 Unlock();
             }
+#endif
         }
         if (wasOpen) {
             fgetpos(stream, &place);
@@ -239,6 +330,10 @@ S32 GESurface::LoadJPG(FSFileSpec &file)
         } else
             result = file.Close();
     }
+#ifdef PORT
+    if (result == keseOK && !isRead)
+        result = kErrorFailed;
+#endif
     return result;
 }
 
@@ -255,6 +350,9 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
     unsigned char green;
     unsigned char blue;
     unsigned char alpha;
+#ifdef PORT
+    bool isRead = true;
+#endif
 
     if (wasOpen) {
         if (file.GetPosition(position) == keseOK)
@@ -265,12 +363,24 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
         FILE *stream = file;
 
         if (stream != NULL) {
+#ifndef PORT
             jpeg_decompress_struct info;
             jpeg_error_mgr errors;
+#endif
 
             fseek(stream, position, SEEK_SET);
             S32 alphaPosition = _getw(stream);
             end = _getw(stream);
+#ifdef PORT
+            if (Lock() == keseOK) {
+                isRead = ReadJPG(*this, stream, false);
+                if (isRead) {
+                    fseek(stream, alphaPosition, SEEK_SET);
+                    isRead = ReadJPG(*this, stream, true);
+                }
+                Unlock();
+            }
+#else
             info.err = jpeg_std_error(&errors);
             jpeg_create_decompress(&info);
             if (Lock() == keseOK) {
@@ -354,6 +464,7 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
                 jpeg_destroy_decompress(&info);
                 Unlock();
             }
+#endif
         }
         if (wasOpen) {
             result = file.Close();
@@ -365,6 +476,10 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
         } else
             result = file.Close();
     }
+#ifdef PORT
+    if (result == keseOK && !isRead)
+        result = kErrorFailed;
+#endif
     return result;
 }
 
@@ -688,6 +803,11 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
     pixelSize = header.mPixelDepth / 8;
     isLeftToRight = (header.mDescriptor & kTGARightToLeft) == 0;
     isTopToBottom = (header.mDescriptor & kTGATopToBottom) != 0;
+#ifdef PORT
+    // the original takes any other for 3
+    if (result == keseOK && read == sizeof(header) && pixelSize != 3 && pixelSize != 4)
+        result = kErrorFailed;
+#endif
     if (result == keseOK && read == sizeof(header)) {
         result = file.SetPosition(header.mIDLength, kFSFromCurrent, true);
         if (result == keseOK) {
@@ -708,6 +828,22 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                             from += (header.mHeight - 1) * rowSize;
                         if (!isLeftToRight)
                             from += rowSize - pixelSize;
+#ifdef PORT
+                        // cut at the surface's size: the original writes a larger one past its end
+                        for (y = 0; y < header.mHeight && y < GetHeight(); y++) {
+                            const unsigned char *pixel = from + (isTopToBottom ? (S32)y : -(S32)y) * (S32)rowSize;
+                            unsigned char *to = (unsigned char *)GetMemoryAddress() + y * stride;
+
+                            for (U32 x = 0; x < header.mWidth && x < GetWidth(); x++) {
+                                alpha = pixelSize == 4 && !ignoresAlpha ? pixel[3] : 255;
+                                if (GetPixelDepth() == 32)
+                                    ((U32 *)to)[x] = (((((alpha << 8) | pixel[2]) << 8) | pixel[1]) << 8) | pixel[0];
+                                else
+                                    ((U16 *)to)[x] = (U16)GEPackColor(format, pixel[2], pixel[1], pixel[0], alpha);
+                                pixel += isLeftToRight ? (S32)pixelSize : -(S32)pixelSize;
+                            }
+                        }
+#else
                         if (GetPixelDepth() == 32) {
                             stride = (stride - GetWidth() * 4) / 4;
                             U32 *pixel = (U32 *)GetMemoryAddress();
@@ -799,6 +935,7 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                                 }
                             }
                         }
+#endif
                         result = Unlock();
                     }
                 }

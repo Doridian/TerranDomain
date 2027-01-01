@@ -341,7 +341,12 @@ bool EESMObject::FUN_005b5cae(bool evenIfDead)
                 }
             }
             if (isMeant && mUnknown74 != 0) {
+#ifdef PORT
+                // the original asks those that it's to be selected by
+                EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mUnknown58, &players, false);
+#else
                 EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mUnknown60, &players, false);
+#endif
                 for (U32 k = 0; k < players.size(); k++) {
                     if (mUnknown74 == 1)
                         isMeant = isMeant && FUN_00631b64(unit, EEWorld::DAT_00918300.GetPlayer(players[k]), false);
@@ -489,6 +494,19 @@ bool EESMObject::FUN_005b65a5(U32 unitClass, GE2DPoint &place, bool triesOutside
                 area->FUN_005aa1e1(areaTiles);
             }
         } else if (mInArea == 2 && area != NULL) {
+#ifdef PORT
+            // the original's comparisons never keep a tile out
+            for (U32 across = 0; across < width; across++) {
+                for (U32 along = 0; along < height; along++) {
+                    for (S32 more = 0; more < 2; more++) {
+                        U2DPoint<S32> tile(across + along + more, across + height - along);
+
+                        if (area->FUN_005aa1aa() || !area->FUN_005a9ea0(tile))
+                            areaTiles.push_back(tile);
+                    }
+                }
+            }
+#else
             if (!area->FUN_005aa1aa() && area->mUnknown5c != 0)
                 area->FUN_005aa1e1(areaTiles);
             for (U32 across = 0; across < width; across++) {
@@ -521,6 +539,7 @@ bool EESMObject::FUN_005b65a5(U32 unitClass, GE2DPoint &place, bool triesOutside
                     }
                 }
             }
+#endif
         }
         if (mIsNear != 0 && near_ != NULL
             && ((near_->mUnknown7c != 0 && near_->mUnits.size() != 0) || near_->FUN_005b5cae(false))) {
@@ -714,6 +733,9 @@ S32 EESMObject::FUN_005b6fa0(U32 property, bool isInPercent, EEUnit *unit, S32, 
                 if (isInPercent && upgrade != NULL)
                     SET_PERCENT(result, upgrade->GetPower());
             }
+#ifdef PORT
+            break;
+#endif
             // falls through (docs/BUGS.md)
         case 15:
             if (complexUnit != NULL) {
@@ -746,8 +768,14 @@ S32 EESMObject::FUN_005b6fa0(U32 property, bool isInPercent, EEUnit *unit, S32, 
                     result = 100;
             }
             break;
-        case 21:
         case 22:
+#ifdef PORT
+            result = upgrade->mArmor[2] - upgrade->GetUnitClass()->mArmor[2];
+            if (isInPercent)
+                result = unitClass->mArmor[2] > 0 ? (S32)(result * 100.0f / unitClass->mArmor[2]) : 100;
+            break;
+#endif
+        case 21:
             result = upgrade->mArmor[1] - upgrade->GetUnitClass()->mArmor[1];
             if (isInPercent) {
                 if (unitClass->mArmor[1] > 0)
@@ -924,8 +952,14 @@ S32 EESMObject::FUN_005b6fa0(U32 property, bool isInPercent, EEUnit *unit, S32, 
                     result = 100;
             }
             break;
-        case 43:
         case 44:
+#ifdef PORT
+            result = upgrade->GetArmor(2);
+            if (isInPercent)
+                result = unitClass->mArmor[2] > 0 ? (S32)(result * 100.0f / unitClass->mArmor[2]) : 100;
+            break;
+#endif
+        case 43:
             result = upgrade->GetArmor(1);
             if (isInPercent) {
                 if (unitClass->mArmor[1] > 0)
@@ -1430,7 +1464,11 @@ void FUN_005b80ff(U32 property, bool isInPercent, EEPlayer *player, EEUnitClassU
                 break;
             }
             CHANGE_NUMBER(upgrade->mUnitClass->mArmor[kind]);
+#ifdef PORT
+            value = upgrade->mArmor[kind] + value;
+#else
             value = upgrade->mArmor[kind] - upgrade->mUnitClass->mArmor[kind] + value;
+#endif
             if (value < 0.0f)
                 value = 0.0f;
             upgrade->mArmor[kind] = value;
@@ -1637,6 +1675,10 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
                 unit->SetResourceAmount(value);
                 unit->SetResource(gPhysicsThread->FUN_005531c2(kFood, kIron));
             }
+#ifdef PORT
+            resource = unit->mResource;
+            break;
+#endif
             // there's no break: it's stone, always (docs/BUGS.md)
         case 2:
             resource = kStone;

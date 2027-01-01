@@ -560,6 +560,22 @@ void EESETriggerScreen::FUN_0056d046()
     }
 }
 
+#ifdef PORT
+void EESETriggerScreen::ShowAnew(bool isOpen)
+{
+    for (U32 i = 0; i < kTriggersTabCount; i++)
+        mTabs[i]->mSelection = 0;
+    FUN_0056d046();
+    if (mList->GetLineCount() > 0)
+        mList->ChangeSelectionIndex(0, false, true);
+    if (isOpen)
+        FUN_0056cca4();
+    else
+        FUN_0056cdea();
+    gUIManager->RedrawAll();
+}
+#endif
+
 void EESETriggerScreen::FUN_0056d0d7()
 {
     mName->GetForm()->GetEntityGroup(kTriggersGroup)->Enable();

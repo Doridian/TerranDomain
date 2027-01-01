@@ -578,6 +578,20 @@ void EESETSObject::FUN_0056d8e7()
     }
 }
 
+#ifdef PORT
+// A range the wrong way round: the original makes the end the same as the start
+static void PutInOrder(UIEditBox *from, UIEditBox *to)
+{
+    S32 first = from->GetTextAsInt(0);
+    S32 last = to->GetTextAsInt(0);
+
+    if (last < first) {
+        from->SetText(last);
+        to->SetText(first);
+    }
+}
+#endif
+
 void EESETSObject::FUN_0056d919()
 {
     std::vector<U32> units;
@@ -590,6 +604,9 @@ void EESETSObject::FUN_0056d919()
     object->FUN_005b8f23(name);
     object->mUnknown80 = mSelect->GetIsChecked();
     object->FUN_005b90a3(mUnits);
+#ifdef PORT
+    PutInOrder(mFrom, mTo);
+#endif
     if (mTo->GetTextAsInt(0) < mFrom->GetTextAsInt(0))
         mTo->SetText(mFrom->GetTextAsInt(0));
     else if (mFrom->GetTextAsInt(0) > mTo->GetTextAsInt(0))
@@ -621,6 +638,9 @@ void EESETSObject::FUN_0056d919()
     else
         object->mIsNear = kCheckOff;
     object->mProperty = mProperty->GetSelection();
+#ifdef PORT
+    PutInOrder(mRangeFrom, mRangeTo);
+#endif
     if (mRangeTo->GetTextAsInt(0) < mRangeFrom->GetTextAsInt(0))
         mRangeTo->SetText(mRangeFrom->GetTextAsInt(0));
     else if (mRangeFrom->GetTextAsInt(0) > mRangeTo->GetTextAsInt(0))
@@ -739,8 +759,13 @@ void EESETSObject::FUN_0056da64()
     mDistance->SetCurrentSelection(object->mDistance);
     CHOOSE(mNearObject, object->GetNearObject())
         mNearObject->SetCurrentSelection(0);
+#ifdef PORT
+    CHOOSE(mAmong, object->GetAmongObject())
+        mAmong->SetCurrentSelection(0);
+#else
     CHOOSE(mAmong, object->GetAmongObject())
         mNearObject->SetCurrentSelection(0);    // the wrong list (docs/BUGS.md)
+#endif
     mProperty->SetCurrentSelection(object->mProperty);
     mRangeFrom->SetText(object->mRangeFrom);
     mRangeTo->SetText(object->mRangeTo);

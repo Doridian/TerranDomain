@@ -102,6 +102,10 @@ S32 EECivilizationManager::FUN_0066952c(unsigned short bonus)
     U32 category = 0;
 
     FUN_00669a6a(bonus, &category, NULL);
+#ifdef PORT
+    if (category >= kBonusCategoryCount)
+        return 0;
+#endif
     return mCategories[category].costIncrease;
 }
 
@@ -233,6 +237,10 @@ bool EECivilizationManager::FUN_006699f0(U32 category, U32 kind, float *amount, 
     DbCivilizationRow *row = NULL;
     bool isThere = FUN_00669a32(category, &row);
 
+#ifdef PORT
+    if (kind >= (U32)kBonusKindCount)
+        isThere = false;
+#endif
     if (isThere) {
         U32 at = (kind - 1) * 2;
 
@@ -286,6 +294,10 @@ bool EECivilizationManager::FUN_00669ade(unsigned short bonus, U32 player)
 
     FUN_00669a6a(bonus, &category, &kind);
 
+#ifdef PORT
+    if (category >= kBonusCategoryCount)
+        return false;
+#endif
     U32 set = mCategories[category].unitSet;
 
     if (FUN_006699d1(bonus, &amount, NULL)) {

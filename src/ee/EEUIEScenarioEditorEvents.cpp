@@ -16,6 +16,8 @@
 #include "EEUIFScenarioEditor.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
+#include "EESETriggerScreen.h"
+#include "EEUIManager.h"
 #include "EmpireEarth.h"
 
 #include <stdio.h>
@@ -156,7 +158,11 @@ S32 EEUIESaveScenarioTriggersOnly::ProcessEvent(UIForm *, UIEntity *)
                         if (effect->mObjects[k] == i)
                             isUnused = false;
                     if (isUnused
+#ifdef PORT
+                        && (effect->mObject124 == i || effect->mObject130 == i
+#else
                         && (effect->mObject124 == i || effect->mObject130 == i || effect->mObjectiveList == i
+#endif
                             || effect->mObject == i || effect->mObject168 == i || effect->mObject17c == i))
                         isUnused = false;
                 }
@@ -234,5 +240,11 @@ S32 EEUIELoadScenarioTriggersOnly::ProcessEvent(UIForm *, UIEntity *)
     if (file.Open(kfsaRead) == 0)
         EEWorld::DAT_00918300.mScenarioManager->Load(EEPSaveGameHeader::DAT_0082c90c, EEPSaveGameHeader::DAT_0082c910, &file);
     file.Close();
+#ifdef PORT
+    // else what the page still shows is written over the first of them
+    EEUIFScenarioEditor *editor = gUIManager->GetScenarioEditor();
+
+    editor->GetTriggerScreen()->ShowAnew(editor->GetGroup() == editor->GetTriggerScreen());
+#endif
     return 0;
 }

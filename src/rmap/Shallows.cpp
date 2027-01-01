@@ -23,6 +23,10 @@ S32 FUN_10002c87(RandomMap &map)
                 S32 tile = map.randomIntegers.Generate(0, map.areas.begin()[i].tiles.size() - 1);
                 left.push_back(map.areas[i].tiles[tile]);
             }
+#ifdef PORT
+        if (left.empty())                   // no land: the original crashes
+            return 0;
+#endif
         // starts with one of the two that are the farthest from each other
         U32 leftCount = left.size();
         for (i = 0; i < leftCount - 1; i++) {

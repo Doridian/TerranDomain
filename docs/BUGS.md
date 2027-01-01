@@ -467,6 +467,10 @@ What a program that speaks the protocol wrongly, or a file that was made by hand
 game itself sends and writes none of these. They are what decides whether a stranger in a network game, or a scenario from
 the net, can be trusted.
 
+The port has these fixed (2026-12-31): the packets and orders as [NETWORK.md](NETWORK.md), "What a port has to check", says, with the
+rest in the same places as the original's mistakes. `tcp`'s datagrams and the lobby's password are gone with the plug-in and the lobby, whose
+places the port's own network takes.
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | lle:1004cfee (`ConvertMemoryToMessage`) and all of `NEMessage`'s imports | Nothing from an honest player. A made-up packet crashes the game or worse | Never get the packet's length, so a short or wrong packet is read past its end, through counts and text lengths that aren't checked either (lle:1004e01c, 10081146). For the port to check | code | pass the length along and check it | no |
@@ -494,6 +498,16 @@ the net, can be trusted.
 ## Scenarios and their editor
 
 What only somebody who makes or plays such a scenario meets.
+
+The port has these fixed (2026-12-31), but for:
+
+- ee:005ac03f: nothing ever reads the list of orders to attack, so there is nothing to call off
+- ee:0056278e: undoing needs writing for every action of the editor
+- ee:00619b9d: who writes scripts isn't told of mistakes yet
+
+The fixes change what the game's own campaigns do in a few places: a class whose armour a trigger changes keeps its own, groups that a
+trigger asks for are as large as it says, two scenarios' computer players look after their towns every two minutes instead of all the time,
+and the conditions of the learning campaign that ask for a unit's power get it.
 
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |

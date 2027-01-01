@@ -168,7 +168,11 @@ S32 EEUIECEMoveScenarioUp::ProcessEvent(UIForm *form, UIEntity *)
     S32 result = 1;
 
     if (FUN_005c043a(form, scenario) && DAT_00941028.FUN_00674319(scenario, -1) && FUN_005c019f(form, -1)) {
+#ifdef PORT
+        FUN_005c0f59(form);                     // only what has changed: the rest may have been typed
+#else
         FUN_005c0593(form);
+#endif
         result = 0;
     }
     return result;
@@ -180,7 +184,11 @@ S32 EEUIECEMoveScenarioDown::ProcessEvent(UIForm *form, UIEntity *)
     S32 result = 1;
 
     if (FUN_005c043a(form, scenario) && DAT_00941028.FUN_00674319(scenario, 1) && FUN_005c019f(form, 1)) {
+#ifdef PORT
+        FUN_005c0f59(form);
+#else
         FUN_005c0593(form);
+#endif
         result = 0;
     }
     return result;
@@ -247,6 +255,22 @@ static bool FUN_005bfc5f(UIForm *form)
     return false;
 }
 
+#ifdef PORT
+// Saves it at once, and says whether it's saved. The original only asks for it, and goes on before it's done.
+static bool SaveNow(UIForm *form)
+{
+    UWideString error;
+
+    if (!FUN_005c04a0(form))
+        return false;
+    if (!DAT_00941028.FUN_006750c4(error)) {
+        gUIManager->FUN_0065c6a9(error, 1, 0, NULL, true);
+        return false;
+    }
+    return true;
+}
+#endif
+
 static void FUN_005bfdbd(UPTR form)
 {
     FUN_005bfdc8((UIForm *)form);
@@ -254,6 +278,18 @@ static void FUN_005bfdbd(UPTR form)
 
 static void FUN_005bfdc8(UIForm *form)
 {
+#ifdef PORT
+    UWideString file;
+    UWideString error;
+
+    if (!FUN_005c02a1(form, file) || !SaveNow(form))
+        return;
+    if (DAT_00941028.FUN_00675108(file, error))
+        FUN_005c0d3e(form, "");
+    else
+        gUIManager->FUN_0065c6a9(error, 1, 0, NULL, true);
+    FUN_005c0593(form);
+#else
     UIListBox<UWideString> *campaigns = (UIListBox<UWideString> *)form->GetControl(kCampaignList);
     U32 count = campaigns->GetLineCount();
     U32 selected;
@@ -263,6 +299,7 @@ static void FUN_005bfdc8(UIForm *form)
             campaigns->ChangeSelectionIndex(selected + 1, false, false);
         FUN_005bfe35(form);
     }
+#endif
 }
 
 static void FUN_005bfe2a(UPTR form)
@@ -338,8 +375,15 @@ static void FUN_005c0037(UPTR form)
 
 static void FUN_005c0042(UIForm *form)
 {
+#ifdef PORT
+    if (SaveNow(form)) {
+        FUN_005c0211(form);
+        FUN_005c0593(form);
+    }
+#else
     if (FUN_005bfad2(form) == 0)
         FUN_005c0211(form);
+#endif
 }
 
 S32 EEUIECEMainScreen::ProcessEvent(UIForm *form, UIEntity *)

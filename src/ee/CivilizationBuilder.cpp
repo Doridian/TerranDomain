@@ -337,13 +337,26 @@ S32 FUN_006685be(const UString &name, const UString &directory, UWideString &nam
                 char text[kLongestName];
 
                 memset(text, 0, sizeof(text));
+#ifdef PORT
+                // the original reads a longer one over the stack
+                if (length >= sizeof(text))
+                    result = kErrorFailed;
+                else
+#endif
                 if (file->Read(text, length, read) == keseOK)
                     nameInFile = text;
             }
+#ifdef PORT
+            if (result == keseOK)
+#endif
             result = file->Read(count);
             if (result == keseOK) {
                 for (U32 i = 0; i < count && result == keseOK; i++) {
                     result = file->Read(bonus);
+#ifdef PORT
+                    if (result == keseOK && (bonus > 0xffff || !DAT_00913bd8.FUN_006699d1(bonus, NULL, NULL)))
+                        continue;                   // there is none like it
+#endif
                     if (result == keseOK)
                         bonuses.push_back(bonus);
                 }
@@ -374,6 +387,16 @@ void FUN_00668783(unsigned char player, const UWideString &name, const std::vect
         isUnchanged = DAT_00913bd8.FUN_0066987e(name, name, upgrades, &nameString);
     else
         isUnchanged = true;
+#ifdef PORT
+    // the checksum is only a sum, which others have, too: what this game's own file says counts
+    if (nameString != 0) {
+        UWideString nameInFile;
+        std::vector<unsigned short> bonuses;
+
+        if (FUN_006685be(UString(name), FUN_00667d5a(true), nameInFile, bonuses) == keseOK)
+            isUnchanged = isUnchanged && bonuses == upgrades;
+    }
+#endif
     if (isAllowed && isUnchanged && buyer->mUnknown468.FUN_00521a57(upgrades)) {
         EEMCivUpgradesPurchased *message = new EEMCivUpgradesPurchased(player, upgrades, name, nameString);
 

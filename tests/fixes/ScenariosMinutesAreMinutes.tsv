@@ -1,0 +1,6 @@
+# A scenario that sets how often a computer player looks after its towns, in minutes
+start	campaign
+campaign	EETheFuture
+file	scenarios\een1ve1s_a bad case of déjà vu.scn
+seed	1
+ticks	20

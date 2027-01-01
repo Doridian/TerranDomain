@@ -266,10 +266,17 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
         else if (toX > maxX)
             maxX = toX;
         // the original's mistake: y's go to x's, too
+#ifdef PORT
+        if (fromY < minY)
+            minY = fromY;
+        if (toY > maxY)
+            maxY = toY;
+#else
         if (fromY < minX)
             minX = fromY;
         else if (toY > maxX)
             maxX = toY;
+#endif
     }
     map.start.SetTop(maxY);
     map.start.SetLeft(minX);
@@ -416,7 +423,11 @@ void FUN_1000d40c(RandomMap &map)
     FUN_1000dbb8("WaterlessMap", "2");
     FUN_1000dbb8("true", "1");
     FUN_1000dbb8("false", "0");
+#ifdef PORT
+    FUN_1000dbb8("Infinity", "-1");         // the same in 32 bits; "%d" takes the original's for 0
+#else
     FUN_1000dbb8("Infinity", "0xFFFFFFFF");
+#endif
     sprintf(number, "%d", map.startEpoch);
     FUN_1000dbb8("$StartEpoch", number);
     sprintf(number, "%d", map.playerCount);
@@ -736,6 +747,9 @@ void FUN_1000dfb6(RandomMap &map, const UString &line)
         break;
     case kKeywordPlaceWorldUnitInRing:
         PlaceUnit(map, floats, true, true);
+#ifdef PORT
+        break;
+#endif
         // the original's mistake: goes on, and first is 0
     case kKeywordShallowsElevation:
         map.shallowsElevation = (KEPT)first;
@@ -1090,7 +1104,11 @@ S32 FUN_1000fb67(RandomMap &map, const UString &text)
             }
             break;
         }
+#ifdef PORT
+    } else if (function != kFunctionDefined && function != kFunctionNotDefined) {
+#else
     } else if (function < kFunctionDefined && function > kFunctionNotDefined) {
+#endif
         // the original's mistake: never true
         result = 0;
         PrintError("an unknown function", words[0]);

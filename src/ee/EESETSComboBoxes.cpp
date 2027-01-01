@@ -40,7 +40,11 @@ void EESETSEScenarioComboBox::ChangeSelection()
         gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabTriggers]->FUN_0056f1b0();
         break;
     case kTriggersTabConditions:
+#ifdef PORT
+        gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabConditions]->FUN_0056f1b0();
+#else
         gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabEffects]->FUN_0056f1b0();
+#endif
         break;
     case kTriggersTabEffects:
         gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabEffects]->FUN_0056f1b0();
@@ -82,7 +86,11 @@ S32 EESETSEScenarioComboBox::MouseRButtonUp()
             for (i = 0; i < count; i++) {
                 if (SCENARIO->FUN_0056d186(i)->mKind == kConditionObject) {
                     if (i > 0 && selection >= i) {
+#ifdef PORT
+                        screen->PressTab(kTriggersTabObjects);
+#else
                         screen->PressTab(kTriggersTabConditions);
+#endif
                         screen->mTabs[kTriggersTabObjects]->SetSelection(selection - i);
                         screen->FUN_0056cb0e(kTriggersTabFirst + kTriggersTabObjects);
                         return 0;
@@ -91,7 +99,11 @@ S32 EESETSEScenarioComboBox::MouseRButtonUp()
                 }
             }
             if (selection > 0) {
+#ifdef PORT
+                screen->PressTab(kTriggersTabConditions);
+#else
                 screen->PressTab(kTriggersTabObjects);
+#endif
                 screen->mTabs[kTriggersTabConditions]->SetSelection(selection - 1);
                 screen->FUN_0056cb0e(kTriggersTabFirst + kTriggersTabConditions);
             }

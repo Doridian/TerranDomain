@@ -659,6 +659,14 @@ U32 EEUnitAction::FUN_006199eb(const char *name)
 
 const UString &EEUnitAction::FUN_00619a3a(U32 state)
 {
+#ifdef PORT
+    // the first script may be asked for before the states have their names
+    std::map<U32, UString>::iterator found = DAT_00941858.find(state);
+    static const UString kNone;
+
+    if (found == DAT_00941858.end())
+        return kNone;
+#endif
     return DAT_00941858.find(state)->second;
 }
 

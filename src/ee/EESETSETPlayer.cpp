@@ -469,7 +469,11 @@ void EESETSETPlayerResource::FUN_0057e942(Class_00571b93 *controls)
     }
     for (j = 0x79e1; j <= 0x79fe; j++) {
         // the original looks at the wrong one of its counters here (docs/BUGS.md)
+#ifdef PORT
+        if (j - 0x79e0 != 0x16 && j - 0x79e0 != 0x17)
+#else
         if (i - 0x79e0 != 0x16 && i - 0x79e0 != 0x17)
+#endif
             gResource->GetString(j, text);
         else
             gResource->GetString(0x79fe, text);
@@ -518,7 +522,11 @@ void EESETSETPlayerTechnology::FUN_0057e8a6(EESMEffect *effect, Class_00571b93 *
 
     SHOW_PLAYERS;
     // the original keeps the first control's event here (docs/BUGS.md)
+#ifdef PORT
+    event = controls->mLists[1]->GetTriggerEvent(kTriggerSelectionChanged);
+#else
     controls->mLists[1]->GetTriggerEvent(kTriggerSelectionChanged);
+#endif
     if (event != NULL) {
         event->Reference();
         controls->mLists[1]->SetTriggerEvent(kTriggerSelectionChanged, NULL);

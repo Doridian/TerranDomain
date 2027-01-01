@@ -26,8 +26,15 @@ enum {
     kInstructionsText = 0x453,
     kInstructionsAfterMathLabel = 0x454,
     kInstructionsAfterMath = 0x455,
-    kInstructionsHintsLabel = 0x456,            // and the history's
-    kInstructionsHints = 0x457,                 // and the history
+    kInstructionsHintsLabel = 0x456,
+    kInstructionsHints = 0x457,
+#ifdef PORT
+    kInstructionsHistoryLabel = 0x45c,
+    kInstructionsHistory = 0x45d,
+#else
+    kInstructionsHistoryLabel = 0x456,          // the hints'
+    kInstructionsHistory = 0x457,
+#endif
     kInstructionsImport = 0x458,
     kInstructionsExport = 0x459,
     kInstructionsFileLabel = 0x45a,

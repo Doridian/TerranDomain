@@ -111,7 +111,12 @@ void EESEACreateBlankMap::FUN_005957f7()
                                           ->GetData(selection) + ".txt"));
         if (elevationFile.Open(kfsaRead) == keseOK) {
             if (sizeFile.Open(kfsaRead) == keseOK) {
+#ifdef PORT
+                memset(line, 0, sizeof(line));
+                sizeFile.Read(line, sizeof(line) - 1, read);
+#else
                 sizeFile.Read(line, sizeof(line), read);
+#endif
                 sscanf(line, "%d%d", &columns, &rows);
                 if (rows * columns > 0) {
                     U32 size = rows * columns * 2;
@@ -221,4 +226,7 @@ void EESEACreateBlankMap::FUN_005957f7()
         }
         theMap->FUN_00512fb0(0, theMap->GetSize(), 0, theMap->GetSize());
     }
+#ifdef PORT
+    delete[] elevations;
+#endif
 }

@@ -65,6 +65,7 @@
 #include "EmpireEarth.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -231,6 +232,12 @@ void EESMEffect::FUN_005ab55d()
         EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
         if (player == NULL)
             continue;
+#ifdef PORT
+        // not what the last one had
+        town = NULL;
+        continent = NULL;
+        isAnyNumber = false;
+#endif
         if (player->mTowns.size() > 0)
             town = player->mTowns[0];
         if (town == NULL) {
@@ -268,6 +275,9 @@ void EESMEffect::FUN_005ab55d()
             if (!isAnyNumber) {
                 strategy.mSize += count;
                 strategy.mLeft = strategy.mSize + count;
+#ifdef PORT
+                strategy.mLeft = strategy.mSize;
+#endif
             }
         } else {
             isAnyNumber = true;
@@ -321,6 +331,14 @@ void EESMEffect::FUN_005ab8be()
         EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
         if (player == NULL)
             continue;
+#ifdef PORT
+        area = target = count = 0;
+        enemy = NULL;
+        isAnyNumber = isContinent = false;
+        units.clear();
+        place = EECPILocation();
+        task = EECPAGTask();
+#endif
         EECPCombatManager *manager = player->GetCombatManager();
         task.mUnknown2c = 2;
         if (mUnknown189) {
@@ -413,6 +431,9 @@ void EESMEffect::FUN_005ab8be()
                 if (!isAnyNumber) {
                     strategy.mSize += number;
                     strategy.mLeft = strategy.mSize + number;
+#ifdef PORT
+                    strategy.mLeft = strategy.mSize;
+#endif
                 }
             } else {
                 isAnyNumber = true;
@@ -470,6 +491,9 @@ void EESMEffect::FUN_005ac03f()
         EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
         if (player == NULL)
             continue;
+#ifdef PORT
+        area = 0;
+#endif
         EECPCombatManager *manager = player->GetCombatManager();
         EESMArea *where = EEWorld::DAT_00918300.mScenarioManager->FUN_0056dfb7(mArea120);
         if (where != NULL && !where->FUN_005aa1aa() && !where->FUN_005aa1bf()) {
@@ -589,6 +613,11 @@ void EESMEffect::FUN_005ac31b(const EESMEffect *other)
     mUnknown189 = other->mUnknown189;
     mUnknown18c = other->mUnknown18c;
     mID = other->mID;
+#ifdef PORT
+    mUnknown3c = other->mUnknown3c;
+    mUnknown18a = other->mUnknown18a;
+    mUnknown18b = other->mUnknown18b;
+#endif
 }
 
 void EESMEffect::FUN_005ac64e()
@@ -730,7 +759,11 @@ void EESMEffect::FUN_005ac7f5(S32 playerNumber, U32 what, U32 how, S32 amount)
             if (how == 0)
                 player->mStatistics.FUN_0055dc0d(what - 30, change);
             else
+#ifdef PORT
+                player->mStatistics.FUN_0055dbcf(what - 30, change);
+#else
                 player->mStatistics.FUN_0055dbcf(what - 29, change);
+#endif
             break;
         }
     }
@@ -861,6 +894,11 @@ void EESMEffect::FUN_005acd49()
                         unit->GetComplexUnit()->SetAmmunition(unit->GetClass()->GetAmmunition());
                         // to the middle of the map, or so it seems: y should be the middle less y
                         way.SetX(map->GetSize() * 0.5f - place.GetX());
+#ifdef PORT
+                        if (IsFixed(kFixScenariosAircraftFaceTheMiddle))
+                            way.SetY(map->GetSize() * 0.5f - place.GetY());
+                        else
+#endif
                         way.SetY(place.GetX() - place.GetY());
                         way.SetZ(0.0f);
                         way.Normalize();
@@ -1089,6 +1127,11 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
                 break;
             case 5: {
                 EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(players[i]);
+#ifdef PORT
+                // the original crashes at a technology that the player's civilization doesn't have
+                if (player != NULL && player->mTechTree->FUN_004019a1(mTech) == NULL)
+                    break;
+#endif
                 if (player != NULL) {
                     if (mUnknown191) {
                         if (mTech < kEpochCount) {
@@ -1168,7 +1211,15 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
                         if (where->mUnits.size() == 0)
                             break;
                         EEUnit *unit = EEWorld::DAT_00918300.GetUnit(where->mUnits[0]);
+#ifdef PORT
+                        for (U32 next = 1; unit == NULL && next < where->mUnits.size(); next++)
+                            unit = EEWorld::DAT_00918300.GetUnit(where->mUnits[next]);
+                        if (unit == NULL)
+                            break;
+                        if (unit->mComplexUnit == NULL || unit->mComplexUnit->mUnknown1d8 == NULL) {
+#else
                         if (unit->mComplexUnit != NULL && unit->mComplexUnit->mUnknown1d8 == NULL) {
+#endif
                             mapTile = unit->mTile;
                             tile.X() = unit->mTileX;
                             tile.Y() = unit->mTileY;
@@ -1638,6 +1689,11 @@ void EESMEffect::FUN_005b0581()
                 break;
             case 12:
                 player->mUnknownc64 = mUnknown114 * 0.01f;
+#ifdef PORT
+                if (IsFixed(kFixScenariosSetBothNumbers))
+                    SetPercent(player->mUnknownc60, mUnknown118);
+                else
+#endif
                 SetPercent(player->mUnknownc64, mUnknown118);
                 break;
             case 13:
@@ -1828,7 +1884,11 @@ void EESMEffect::FUN_005b0581()
                 player->mPrioritiesMore = mUnknown114;
                 break;
             case 67:
+#ifdef PORT
+                player->mUnitCostMedium = mUnknown110;      // where it's used it's taken for a percentage
+#else
                 SetPercent(player->mUnitCostMedium, mUnknown110);
+#endif
                 break;
             case 68:
                 SetNumber(player->mUnknownc5c, mUnknown110);
@@ -1895,6 +1955,13 @@ void EESMEffect::FUN_005b0581()
                 player->mDefenseUpdateEasy = mUnknown114;
                 player->mDefenseUpdateMedium = mUnknown118;
                 player->mDefenseUpdateHard = (S32)mUnknown110;
+#ifdef PORT
+                if (IsFixed(kFixScenariosMinutesAreMinutes)) {         // milliseconds are kept
+                    player->mDefenseUpdateEasy = mUnknown114 * 60000;
+                    player->mDefenseUpdateMedium = mUnknown118 * 60000;
+                    player->mDefenseUpdateHard = (S32)(mUnknown110 * 60000.0f);
+                }
+#endif
                 break;
             case 89:
                 player->mDefenseReplenishDelayMin = LESS_OF(mUnknown114, mUnknown118);
@@ -1972,16 +2039,37 @@ void EESMEffect::FUN_005b0581()
                 player->mTownGuardUpdateEasy = mUnknown114;
                 player->mTownGuardUpdateMedium = mUnknown118;
                 player->mTownGuardUpdateHard = (S32)mUnknown110;
+#ifdef PORT
+                if (IsFixed(kFixScenariosMinutesAreMinutes)) {         // milliseconds are kept
+                    player->mTownGuardUpdateEasy = mUnknown114 * 60000;
+                    player->mTownGuardUpdateMedium = mUnknown118 * 60000;
+                    player->mTownGuardUpdateHard = (S32)(mUnknown110 * 60000.0f);
+                }
+#endif
                 break;
             case 115:
                 player->mTownGuardUpdateDeathmatchEasy = mUnknown114;
                 player->mTownGuardUpdateDeathmatchMedium = mUnknown118;
                 player->mTownGuardUpdateDeathmatchHard = (S32)mUnknown110;
+#ifdef PORT
+                if (IsFixed(kFixScenariosMinutesAreMinutes)) {         // milliseconds are kept
+                    player->mTownGuardUpdateDeathmatchEasy = mUnknown114 * 60000;
+                    player->mTownGuardUpdateDeathmatchMedium = mUnknown118 * 60000;
+                    player->mTownGuardUpdateDeathmatchHard = (S32)(mUnknown110 * 60000.0f);
+                }
+#endif
                 break;
             case 116:
                 player->mDefenseUpdateDeathmatchEasy = mUnknown114;
                 player->mDefenseUpdateDeathmatchMedium = mUnknown118;
                 player->mDefenseUpdateDeathmatchHard = (S32)mUnknown110;
+#ifdef PORT
+                if (IsFixed(kFixScenariosMinutesAreMinutes)) {         // milliseconds are kept
+                    player->mDefenseUpdateDeathmatchEasy = mUnknown114 * 60000;
+                    player->mDefenseUpdateDeathmatchMedium = mUnknown118 * 60000;
+                    player->mDefenseUpdateDeathmatchHard = (S32)(mUnknown110 * 60000.0f);
+                }
+#endif
                 break;
             case 118:
                 player->mShipMinutes = mUnknown114;

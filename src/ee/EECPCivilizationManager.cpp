@@ -317,6 +317,10 @@ void EECPCivilizationManager::FUN_0046cd18()
 
             if (technology != NULL && !technology->FUN_005be74a() && tree->GetCurrentEpoch() >= technology->mEpoch) {
                 S32 perUnits = mPerUnits[kind];
+#ifdef PORT
+                if (perUnits == 0)              // a scenario's: none for any number
+                    continue;
+#endif
                 S32 most = mMost[kind];
                 S32 wanted = units / perUnits;
 

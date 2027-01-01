@@ -49,6 +49,9 @@ public:
     void FUN_0056cd87();                        // changes places with the one before
     void FUN_0056ce37();                        // a new one
     void FUN_0056cfd5();                        // its name was written
+#ifdef PORT
+    void ShowAnew(bool isOpen);                 // the scenario has others now
+#endif
 
     // for the tabs (our names)
     EESETSBaseObject *GetTab(U32 tab) const { return mTabs[tab]; }

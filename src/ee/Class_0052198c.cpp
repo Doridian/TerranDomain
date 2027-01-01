@@ -51,11 +51,24 @@ bool Class_0052198c::FUN_00521a57(const std::vector<unsigned short> &bonuses)
     std::vector<unsigned short> bought;
     unsigned short bonus = 0;
     bool canBuy = true;
+#ifdef PORT
+    U32 total = 0;
+#endif
 
     bought = mBonuses;
     for (std::vector<unsigned short>::const_iterator i = bonuses.begin(); i != bonuses.end(); ++i) {
         bonus = *i;
+#ifdef PORT
+        // all of them together
+        U32 cost = 0;
+
+        canBuy = FUN_005219f8(bonus, &cost, &bought);
+        total += cost;
+        if (total > mPoints && EEWorld::DAT_00918300.mUnknown51c.mAllowCustomCivs)
+            canBuy = false;
+#else
         canBuy = FUN_005219f8(bonus, NULL, &bought);
+#endif
         if (!canBuy)
             break;
         bought.push_back(bonus);
