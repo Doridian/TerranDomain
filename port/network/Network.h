@@ -4,4 +4,7 @@
 
 void NetworkRegister();
 
+// Whether the last game couldn't be hosted because another program, or copy of the game, has the port; and which that is
+bool NetworkIsPortTaken(unsigned &port);
+
 #endif

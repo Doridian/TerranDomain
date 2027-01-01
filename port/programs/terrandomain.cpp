@@ -9,6 +9,7 @@
 #endif
 #include <filesystem>
 #include <fstream>
+#include <random>
 #include <string>
 
 #include "../picture/Window.h"
@@ -39,6 +40,22 @@ static void WriteFirstSettings(const std::string &path)
     file << key << "\n";
     for (const auto &number : kNumbers)
         file << key << "\t" << number[0] << "\tnumber\t" << number[1] << "\n";
+}
+
+// The game calls everybody Unknown, and in a network game no two may have the same name
+static void WriteFirstNames()
+{
+    HKEY key;
+    std::string name = "Player " + std::to_string(1000 + std::random_device()() % 9000);
+    if (RegCreateKeyEx(HKEY_CURRENT_USER, "Software\\SSSI\\Empire Earth", 0, NULL, 0, KEY_ALL_ACCESS, NULL, &key, NULL) != ERROR_SUCCESS)
+        return;
+    for (const char *value : { "Player Name", "Host Game Name" }) {
+        char now[256] = "";
+        DWORD size = sizeof(now) - 1;
+        if (RegQueryValueEx(key, value, NULL, NULL, (BYTE *)now, &size) != ERROR_SUCCESS || strcmp(now, "Unknown") == 0)
+            RegSetValueEx(key, value, 0, REG_SZ, (const BYTE *)name.c_str(), name.size());
+    }
+    RegCloseKey(key);
 }
 
 static std::string Variable(const char *name, const std::string &otherwise)
@@ -106,6 +123,7 @@ int main(int count, char **arguments)
     }
     WriteFirstSettings(own + "/settings.txt");
     PlatformOpenRegistry(own + "/settings.txt");
+    WriteFirstNames();
     if (!WindowOpen(options) || (script != NULL && !WindowPlayScript(script)))
         return 1;
     RenderRegister();

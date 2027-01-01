@@ -19,6 +19,11 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/network/Network.h"
+
+#include <stdio.h>
+#endif
 
 const U32 kFormLobby = 26;
 const unsigned char kHostsSlot = 0xff;
@@ -112,6 +117,14 @@ void EEAJoinOrHostAGame::FUN_0040164c()
                 ((EEServer *)DAT_0091984c)->StartThreads();
                 if (!((EEServer *)DAT_0091984c)->GetGameWasPublished()) {
                     gResource->GetString(10010, text);
+#ifdef PORT
+                    unsigned port;
+                    if (NetworkIsPortTaken(port)) {             // the original says that the name is taken
+                        char own[128];
+                        snprintf(own, sizeof(own), "The network port %u (UDP) is in use. Is the game running twice?", port);
+                        text = UWideString(own);
+                    }
+#endif
                     gUIManager->FUN_0065c6a9(text, 1, 0, FUN_004031ab, true);
                     delete DAT_0091984c;
                     DAT_0091984c = NULL;

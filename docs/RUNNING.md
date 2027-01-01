@@ -95,6 +95,18 @@ For Windows: `make port WINDOWS=1` ([PORT.md](PORT.md), "For Windows"). `build/p
 DLLs. Put them into a folder of their own and start it with `--game`, or in the game's folder without. Its own folder is
 `%LOCALAPPDATA%\TerranDomain\game`.
 
+### With others on a network
+
+"Multiplayer" in the main menu, on computers of one network, or of a VPN:
+
+- **Hosting**: "Host Network Game", a name for the game, "Host". The setup waits for the others; the game starts once all are ready.
+- **Joining**: "Join Network Game" lists the games of the network. "Join By IP Address" takes the host's address, for when the list stays
+  empty (a VPN without broadcasts); the host finds it by "Show my IP address".
+
+The host's computer has to let UDP port 33334 in; the others need nothing. Everybody needs the same version of TerranDomain and another
+player name; the first one is `Player` and a number. It doesn't play with the original game, and not yet over the internet or in a
+browser ([ROADMAP.md](ROADMAP.md)).
+
 ### In a browser
 
 `make port WEB=1` ([PORT.md](PORT.md), "For browsers"), then any web server on this machine for `build/port/web/site/`:

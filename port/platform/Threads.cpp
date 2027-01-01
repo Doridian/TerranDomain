@@ -301,7 +301,12 @@ BOOL SetEvent(HANDLE handle) { return ChangeEvent(handle, true); }
 BOOL ResetEvent(HANDLE handle) { return ChangeEvent(handle, false); }
 
 // The game's one mutex only says to a second copy that there is a first; nobody waits for it.
-HANDLE CreateMutex(void *, BOOL, LPCSTR) { return new PlatformHandle; }
+// The game looks at the error to see whether it's running already
+HANDLE CreateMutex(void *, BOOL, LPCSTR)
+{
+    PlatformSetLastError(ERROR_SUCCESS);
+    return new PlatformHandle;
+}
 
 DWORD PlatformWait(DWORD count, const HANDLE *handles, DWORD milliseconds)
 {

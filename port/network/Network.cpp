@@ -33,6 +33,7 @@ typedef std::vector<unsigned char> Bytes;
 typedef std::chrono::steady_clock Clock;
 
 static U16 sPort = 33334;                           // the original's; tests have others
+static bool sIsPortTaken = false;
 static U32 sLoss;                                   // of 100 datagrams so many are lost, for tests, and as many come twice
 static const U32 kLargest = 1400;                   // of a datagram
 static const U32 kMostWaiting = 1024;               // messages that nobody has taken: more are dropped
@@ -859,10 +860,13 @@ static S32 Publish(const UString &service, const UWideString &name, U32 protocol
 {
     if (protocol != kProtocolDatagrams)
         return kErrorNotSupported;
+    sIsPortTaken = false;
     if (!isHidden && IsNameTaken(service, name))
         return kErrorNative;
     Server *made = new Server(service, name, !isHidden && answersSearches, input);
-    if (!made->Start(sPort)) {
+    // A game of one player has no port, so that it also starts while another copy has it (docs/BUGS.md, lle:10053460)
+    sIsPortTaken = !isHidden && !made->Start(sPort);
+    if (sIsPortTaken) {
         delete made;
         return kErrorNative;
     }
@@ -933,6 +937,12 @@ static FARPROC Find(const char *name)
         if (strcmp(function.mName, name) == 0)
             return function.mFunction;
     return NULL;
+}
+
+bool NetworkIsPortTaken(unsigned &port)
+{
+    port = sPort;
+    return sIsPortTaken;
 }
 
 void NetworkRegister()

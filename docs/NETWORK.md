@@ -577,6 +577,8 @@ Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Ea
   stays the same. Both ends take only messages with that number.
 - **Files** go the same way, 32 pieces on their way at once, sent again after 200 ms without an answer.
 - **A search** goes to everybody on the network and to this computer each second; a game not heard of for 3.5 s is dropped.
+- **A game of one player has no port**, so it also starts while another copy of the game runs. Who hosts while the port is taken is
+  told so.
 - Nothing is encrypted.
 
 ## A game of several copies
