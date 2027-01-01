@@ -22,6 +22,9 @@ public:
     static void DeleteAll();
     static GEFont *FindOrCreateFont(const UString &name, U32 style, U32 quality, U32 size);
     static GEFont *GetFont(U32 index);
+#ifdef PORT
+    static GEFont *GetScaledFont(U32 index);                    // as large as the picture wants it (LookGetTextSize)
+#endif
 
 private:
     UString mName;                              // the names of the fields are ours

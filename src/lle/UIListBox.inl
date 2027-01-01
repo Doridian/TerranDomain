@@ -6,10 +6,17 @@
 #include "GERasterizer.h"
 #include "TMTimer.h"
 #include "UIForm.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
+#ifdef PORT
+#define kListScrollBarWidth ((int)LookGetTextSize(20))
+#else
 enum {
     kListScrollBarWidth = 20                        // our name
 };
+#endif
 
 template <class T>
 UIListBox<T>::UIListBox(U32 id, UNCHANGED std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
@@ -297,6 +304,26 @@ void UIListBox<T>::SetLocation(const GE2DPoint &location)
     SetBgRectangle(mTextRectangle);
     CheckScrollBar();
 }
+
+#ifdef PORT
+template <class T>
+void UIListBox<T>::FollowSize(U32 lineHeight)
+{
+    // another scroll bar is made, as its arrows have the old size
+    delete mScrollBar;
+    mScrollBar = 0;
+    mCopiedHasScrollBar = false;
+    mDeletesScrollBar = false;
+    mScrollBarCaptured = false;
+    mListDrawCount = 0;
+    mLineHeight = lineHeight;
+    SetLocation(mRectangle.GetTopLeft());
+    if (mNumberLinesDisplayed == 0)
+        mNumberLinesDisplayed = 1;
+    mCopiedLines.resize(mNumberLinesDisplayed);
+    SetDirty(true);
+}
+#endif
 
 template <class T>
 void UIListBox<T>::SetScrollBarBgOpacity(float opacity)

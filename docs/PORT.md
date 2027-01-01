@@ -341,6 +341,10 @@ in a running game, too (`EEUserInterface::FollowWindow`). The size isn't a setti
 - **The view** is as high as at 4:3 and shows more to the sides. The original's 30 degrees are the width's. Units, trees and ground
   in view have more room for it, up to 32:9.
 - **Narrower than 4:3** the picture stays 4:3, with bars.
+- **Letters grow with the picture.** The original's fonts have sizes in pixels, chosen for 1024x768. `LookGetTextSize` gives the
+  size for the picture's height, for the fonts of the controls' table (`UIFontTable::GetScaledFont`) and the executable's own
+  (`FollowTextSize`), and for what was 20 pixels beside them: drop-downs, scroll bars, check boxes, radio buttons. They don't get
+  smaller than four fifths of the original's. Open forms follow when the window's size changes.
 - **The scenario editor** stays at 800x600, scaled, as parts of it are at fixed pixels.
 
 **More pictures than ticks** (`smooth`). The original draws as often as it can, but units and the camera move only with the

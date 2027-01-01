@@ -4,6 +4,9 @@
 #include "GEBitmap.h"
 #include "UIForm.h"
 #include "UIManager.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // the box and its picture, in pixels
 enum {
@@ -114,6 +117,23 @@ void UICheckBox::SetDisabled(bool isDisabled)
         SetDirty(true);
     }
 }
+
+#ifdef PORT
+void UICheckBox::ChangeFont(GEFont *font)
+{
+    if (!mScalesBitmap && LookGetTextSize(kBoxSize) != kBoxSize) {
+        mScalesBitmap = true;
+        SetBitmapDrawOffset(GE2DPoint(0.0f, 0.0f));
+    }
+    if (mTextLabel != 0) {
+        float left = mRectangle.GetLeft() + GetBorderThickness() + (mScalesBitmap ? mRectangle.GetHeight() : kBoxSize);
+        mTextLabel->SetRectangle(GERectangle(left, mRectangle.GetTop() + GetBorderThickness(),
+                                             mRectangle.GetRight() - GetBorderThickness(),
+                                             mRectangle.GetTop() + (mRectangle.GetHeight() - GetBorderThickness() * 2)));
+        mTextLabel->ChangeFont(font);
+    }
+}
+#endif
 
 void UICheckBox::SetLocation(const GE2DPoint &location)
 {

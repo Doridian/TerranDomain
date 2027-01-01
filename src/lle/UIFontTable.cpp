@@ -10,6 +10,9 @@
 #include "UWideString.h"
 
 #include <windows.h>
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 std::vector<UIFontTable *> UIFontTable::sFontTable;
 std::vector<GEFont *> UIFontTable::sFont;
@@ -107,6 +110,14 @@ GEFont *UIFontTable::GetFont(U32 index)
     UIFontTable *font = sFontTable[index];
     return FindOrCreateFont(font->mName, font->mStyle, font->mQuality, font->mSize);
 }
+
+#ifdef PORT
+GEFont *UIFontTable::GetScaledFont(U32 index)
+{
+    UIFontTable *font = sFontTable[index];
+    return FindOrCreateFont(font->mName, font->mStyle, font->mQuality, LookGetTextSize(font->mSize));
+}
+#endif
 
 GEFont *UIFontTable::FindOrCreateFont(const UString &name, U32 style, U32 quality, U32 size)
 {

@@ -1,10 +1,17 @@
 #include "UIScrollButton.h"
 
 #include "UISlider.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
+#ifdef PORT
+#define kScrollButtonSize ((int)LookGetTextSize(20))
+#else
 enum {
     kScrollButtonSize = 20
 };
+#endif
 
 UIScrollButton::UIScrollButton(U32 id, GEBitmap *normal, GEBitmap *pressed, const GE2DPoint &location, UIForm *form,
                                UISlider *slider, U32 isDecrement, U32 index)

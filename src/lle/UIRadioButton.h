@@ -19,6 +19,9 @@ public:
             mOtherPressedBitmap->Dereference();
     }
 
+#ifdef PORT
+    virtual void ChangeFont(GEFont *font);          // and the box's size, for the new rectangle
+#endif
     virtual S32 CopyData();
     virtual S32 DrawPolygons();
     virtual S32 DrawText();

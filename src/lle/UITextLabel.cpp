@@ -8,13 +8,20 @@
 #include "GEFont.h"
 #include "UIForm.h"
 #include "UMath.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // to spare beside the text when the control is as large as it
 const float kFitMargin = 6.0f;
 
+#ifdef PORT
+#define kScrollBarWidth ((int)LookGetTextSize(20))
+#else
 enum {
     kScrollBarWidth = 20
 };
+#endif
 
 UITextLabel::UITextLabel(const UWideString &text, GEFont *font, U32 id, const GERectangle &rectangle, UIForm *form,
                          U32 style, U32 index, U32 borderThickness)

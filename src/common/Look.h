@@ -51,6 +51,10 @@ U32 LookGetExcess(U32 width, U32 height);
 // The width that a picture of this size would have at 4:3, by which everything is scaled that isn't to be stretched
 inline U32 LookGetPlainWidth(U32 width, U32 height) { return width - LookGetExcess(width, height); }
 
+// The size for a font of a fixed size, which the original laid out for a picture 768 pixels high. Letters never get smaller
+// than four fifths of it, as nobody could read them
+U32 LookGetTextSize(U32 original);
+
 // The field of view for `original`, which is right at 4:3: as much from top to bottom, and more to the sides
 float LookGetFieldOfView(float original);
 

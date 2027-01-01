@@ -12,6 +12,9 @@ public:
                U32 borderThickness, bool scalesBitmap);
     virtual ~UICheckBox() { delete mTextLabel; }
 
+#ifdef PORT
+    virtual void ChangeFont(GEFont *font);          // and the box's size, for the new rectangle
+#endif
     virtual S32 CopyData();
     virtual S32 DrawPolygons();
     virtual S32 DrawText();

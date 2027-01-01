@@ -554,6 +554,7 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
         gLook.mWidth = isEditor ? 0 : width;
         gLook.mHeight = isEditor ? 0 : height;
         gLook.mHasZBuffer = hasZBuffer;
+        FollowTextSize();
     }
 #endif
     if (gMousePointerThread != NULL) {

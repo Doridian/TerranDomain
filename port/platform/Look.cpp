@@ -26,6 +26,14 @@ U32 LookGetExcess(U32 width, U32 height)
     return gLook.mFillsWindow && width > plain ? width - plain : 0;
 }
 
+U32 LookGetTextSize(U32 original)
+{
+    if (!gLook.mFillsWindow || gLook.mHeight == 0)
+        return original;
+    U32 height = gLook.mHeight < 614 ? 614 : gLook.mHeight;
+    return (original * height + 384) / 768;
+}
+
 float LookGetFieldOfView(float original)
 {
     if (!gLook.mFillsWindow || LookGetExcess(gLook.mWidth, gLook.mHeight) == 0)

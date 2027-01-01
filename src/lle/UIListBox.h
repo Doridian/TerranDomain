@@ -55,6 +55,9 @@ protected:
 
 public:
     virtual S32 UpdateKeyboard();
+#ifdef PORT
+    void FollowSize(U32 lineHeight);                // the rectangle and the letters have changed
+#endif
     virtual void AppendLine(const T &line);
     virtual void AppendStringArray(std::vector<T> &lines);
     virtual void ChangeSelectionIndex(U32 index, bool shouldTrigger, bool shouldScroll);

@@ -4,6 +4,9 @@
 #include "GEBitmap.h"
 #include "UIForm.h"
 #include "UIManager.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // the box and its picture, in pixels
 enum {
@@ -202,6 +205,23 @@ void UIRadioButton::SetDownUncheckedBitmap(GEBitmap *bitmap)
             mPressedBitmap->Reference();
     }
 }
+
+#ifdef PORT
+void UIRadioButton::ChangeFont(GEFont *font)
+{
+    if (!mScalesBitmap && LookGetTextSize(kBoxSize) != kBoxSize) {
+        mScalesBitmap = true;
+        SetBitmapDrawOffset(GE2DPoint(0.0f, 0.0f));
+    }
+    if (mTextLabel != 0) {
+        float left = mRectangle.GetLeft() + GetBorderThickness() + (mScalesBitmap ? mRectangle.GetHeight() : kBoxSize);
+        mTextLabel->SetRectangle(GERectangle(left, mRectangle.GetTop() + GetBorderThickness(),
+                                             mRectangle.GetRight() - GetBorderThickness(),
+                                             mRectangle.GetHeight() + mRectangle.GetTop() - GetBorderThickness()));
+        mTextLabel->ChangeFont(font);
+    }
+}
+#endif
 
 void UIRadioButton::SetLocation(const GE2DPoint &location)
 {

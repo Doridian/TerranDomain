@@ -28,6 +28,14 @@
 #include "UMath.h"
 #include "UResourceFile.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../common/Look.h"
+
+// The box of a check box or radio button grows with the text beside it, too
+#define SCALES_BOX (mScalesFont || LookGetTextSize(20) != 20)
+#else
+#define SCALES_BOX mScalesFont
+#endif
 
 std::vector<UIControlsTable *> UIControlsTable::sUIControlsArray;
 
@@ -277,7 +285,7 @@ UIControl *UIControlsTable::CreateCheckBox(UIManager *manager, const GERectangle
         manager->GetStringTable()->GetString(mStringTableBegin, text);
     else
         text = "";
-    checkBox = new UICheckBox(mID, text, mFont, rectangle, form, mFormIndex, mBorderThickness, mScalesFont);
+    checkBox = new UICheckBox(mID, text, mFont, rectangle, form, mFormIndex, mBorderThickness, SCALES_BOX);
     SetupGEText(checkBox->GetTextLabel()->GetGEText());
     if (mStartChecked)
         checkBox->SetChecked(true);
@@ -304,7 +312,11 @@ UIControl *UIControlsTable::CreateComboBox(UIManager *manager, const GERectangle
     if (mScalesFont)
         textBox.SetBottom(mFont->GetHeight() + GetBorderThickness() * 2.0f + rectangle.GetTop());
     else
+#ifdef PORT
+        textBox.SetBottom(rectangle.GetTop() + LookGetTextSize(20));
+#else
         textBox.SetBottom(rectangle.GetTop() + 20.0f);
+#endif
     height = rectangle.GetHeight();
     textBoxHeight = textBox.GetHeight();
     if (height > textBoxHeight)
@@ -618,11 +630,11 @@ UIControl *UIControlsTable::CreateRadioButton(UIManager *manager, const GERectan
     switch (mControlType) {
     case kDbRadioButton:
         button = new UIRadioButton(mID, text, mFont, rectangle, form, mFormIndex, mBorderThickness, false,
-                                   mStartChecked, mScalesFont);
+                                   mStartChecked, SCALES_BOX);
         break;
     case kDbRadioButton2:
         button = new UIRadioButton(mID, text, mFont, rectangle, form, mFormIndex, mBorderThickness, true,
-                                   mStartChecked, mScalesFont);
+                                   mStartChecked, SCALES_BOX);
         break;
     default:
         button = 0;
@@ -792,6 +804,19 @@ void UIControlsTable::RelayoutControl(UIControl *control, UIManager *manager)
 #else
         mLayout.CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords());
 #endif
+#ifdef PORT
+        if (mControlType == kDbComboBox || mControlType == kDbComboBoxEditable) {
+            SetupFont(manager, rectangle, false);
+            GERectangle textBox(rectangle);
+            textBox.SetBottom(rectangle.GetTop() + (mScalesFont ? mFont->GetHeight() + GetBorderThickness() * 2
+                                                                : LookGetTextSize(20)));
+            float list = rectangle.GetHeight() - textBox.GetHeight();
+            ((UIComboBox *)control)->FollowSize(textBox, list > 0.0f ? UMFloor(list) : 1, mFont);
+            mFont->Dereference();
+            mFont = 0;
+            return;
+        }
+#endif
         control->SetRectangle(rectangle);
         SetupFont(manager, rectangle, false);
         control->ChangeFont(mFont);
@@ -839,7 +864,11 @@ void UIControlsTable::SetupFont(UIManager *manager, const GERectangle &rectangle
             }
             mFont = UIFontTable::CreateClosestFont(mFontTableIndex, height);
         } else {
+#ifdef PORT
+            mFont = UIFontTable::GetScaledFont(mFontTableIndex);
+#else
             mFont = UIFontTable::GetFont(mFontTableIndex);
+#endif
         }
     } else {
         mFont = 0;

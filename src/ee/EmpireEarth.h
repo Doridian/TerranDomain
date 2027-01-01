@@ -126,6 +126,9 @@ extern GEFont *gFontArial24;
 extern GEFont *gFontArial36;
 extern GEFont *gFontArial48;
 extern GEFont *gFontArial72;
+#ifdef PORT
+void FollowTextSize();
+#endif
 extern GEFont *gFontArial8;
 extern GEFont *gFontArial9;
 extern GEFont *gFontCourier10;

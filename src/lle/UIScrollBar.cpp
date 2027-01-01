@@ -3,10 +3,17 @@
 #include "ErrorSystem.h"
 #include "UIForm.h"
 #include "UIManager.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
+#ifdef PORT
+#define kScrollBarWidth ((int)LookGetTextSize(20))
+#else
 enum {
     kScrollBarWidth = 20
 };
+#endif
 
 // docs/BUGS.md: the conditions of the rectangle's size have the location in
 // them, so that a horizontal one is as high as it's long
@@ -52,10 +59,24 @@ UIScrollBar::UIScrollBar(U32 id, const GE2DPoint &location, float length, U32 st
     sliderRectangle.SetBottom((style == kSliderVertical ? length - 2 * kScrollBarWidth : kScrollBarWidth)
                               + sliderLocation.GetY());
     mSlider = new UISlider(GetId(), sliderRectangle, style, form, GetIndex(), borderThickness);
+#ifdef PORT
+    // the arrows are as large as the bar is wide
+    GERectangle button(location, (float)kScrollBarWidth, (float)kScrollBarWidth);
+    decrementNormal = mForm->GetManager()->CreateBitmapForScaledControl(decrementNormal, button);
+    decrementPressed = mForm->GetManager()->CreateBitmapForScaledControl(decrementPressed, button);
+    incrementNormal = mForm->GetManager()->CreateBitmapForScaledControl(incrementNormal, button);
+    incrementPressed = mForm->GetManager()->CreateBitmapForScaledControl(incrementPressed, button);
+#endif
     mDecrementButton = new UIScrollButton(GetId(), decrementNormal, decrementPressed, location, form, mSlider, 1,
                                           GetIndex());
     mIncrementButton = new UIScrollButton(GetId(), incrementNormal, incrementPressed, incrementLocation, form,
                                           mSlider, 0, GetIndex());
+#ifdef PORT
+    decrementNormal->Dereference();
+    decrementPressed->Dereference();
+    incrementNormal->Dereference();
+    incrementPressed->Dereference();
+#endif
 }
 
 UIScrollBar::~UIScrollBar()

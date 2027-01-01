@@ -157,6 +157,33 @@ void UIComboBox::ChangeWidth(U32 width)
     UIControl::SetRectangle(rectangle);
 }
 
+#ifdef PORT
+void UIComboBox::FollowSize(const GERectangle &rectangle, U32 maxListHeight, GEFont *font)
+{
+    UIManager *manager = GetForm()->GetManager();
+    GERectangle place(rectangle.GetRight() - rectangle.GetHeight(), rectangle.GetTop(), rectangle.GetRight(),
+                      rectangle.GetBottom());
+    GEBitmap *normal = manager->CreateBitmapForScaledControl(manager->GetSBBitmapDownNormal(), place);
+    GEBitmap *pressed = manager->CreateBitmapForScaledControl(manager->GetSBBitmapDownPressed(), place);
+
+    if (mIsListBoxOpen)
+        CloseListBox();
+    mMaxListHeight = maxListHeight;
+    mButton->SetRectangle(place);
+    mButton->SetNormalBitmap(normal);
+    mButton->SetPressedBitmap(pressed);
+    normal->Dereference();
+    pressed->Dereference();
+    mTextBox->SetRectangle(GERectangle(rectangle.GetTopLeft(), rectangle.GetWidth() - mButton->GetWidth() + 1.0f,
+                                       rectangle.GetHeight()));
+    mTextBox->ChangeFont(font);
+    mListBox->SetRectangle(GERectangle(rectangle.GetLeft(), mTextBox->GetRectangle().GetBottom(), rectangle.GetRight(),
+                                       mTextBox->GetRectangle().GetBottom() + maxListHeight));
+    mListBox->ChangeFont(font);
+    SetRectangle(GERectangle(mTextBox->GetRectangle().GetTopLeft(), mButton->GetRectangle().GetBottomRight()));
+}
+#endif
+
 void UIComboBox::CloseListBox()
 {
     GERectangle rectangle;

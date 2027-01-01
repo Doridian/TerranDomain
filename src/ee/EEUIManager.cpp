@@ -49,6 +49,9 @@
 #include "../lle/UWideString.h"
 
 #include <windows.h>
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 const U32 kBackgroundGeneric = 101;             // the type of a background that is the game's own (our name)
 const U32 kWorldEditorCivilization = 48;        // the row with every player's in the scenario editor (these three: our names)
@@ -731,8 +734,19 @@ static UIEvent *FUN_0065b7da(UIForm *, U32 id)
 
 void EEUIManager::FUN_0065b9f5()
 {
-    if (mUnknown130 == NULL)
+    if (mUnknown130 == NULL) {
+#ifdef PORT
+        // it's for 800x600, whatever size the picture has now: with the original's letters
+        U32 height = gLook.mHeight;
+        gLook.mHeight = 0;
+        FollowTextSize();
+#endif
         mUnknown130 = new EEUIFScenarioEditor(this);
+#ifdef PORT
+        gLook.mHeight = height;
+        FollowTextSize();
+#endif
+    }
 }
 
 // a scenario's introduction

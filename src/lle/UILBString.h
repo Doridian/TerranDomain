@@ -21,6 +21,14 @@ public:
         delete mCopiedText;
     }
 
+#ifdef PORT
+    virtual void ChangeFont(GEFont *font)
+    {
+        mText->SetFont(font);
+        mCopiedText->SetFont(font);
+        FollowSize(font->GetHeight() + 1);
+    }
+#endif
     virtual S32 CopyData()
     {
         *mCopiedText = *mText;

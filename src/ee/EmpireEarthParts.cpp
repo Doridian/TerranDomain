@@ -109,6 +109,9 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "RTSMousePointer.h"
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 #ifndef PORT
 // The original's file has the pools of these from its start on (EmpireEarth.cpp)
@@ -587,9 +590,41 @@ static void FUN_00537467()
     VERIFY(1608, gFontTahoma48);
     gFontTahoma72 = UIFontTable::FindOrCreateFont(name, 0, 2, 72);
     VERIFY(1611, gFontTahoma72);
+#ifdef PORT
+    FollowTextSize();
+#endif
     theResult = URegisterShutdown(FUN_00538d76);
     VERIFY(1615, theResult == keseOK);
 }
+
+#ifdef PORT
+// The fonts above in the size that the picture wants. Who has the last ones keeps them
+void FollowTextSize()
+{
+    static const struct {
+        GEFont **mFont;
+        U32 mSize;
+    } kFonts[] = {
+        { &gFontArial8, 8 }, { &gFontArial9, 9 }, { &gFontArial10, 10 }, { &gFontArial12, 12 }, { &gFontArial14, 14 },
+        { &gFontArial16, 16 }, { &gFontArial18, 18 }, { &gFontArial20, 20 }, { &gFontArial24, 24 },
+        { &gFontArial36, 36 }, { &gFontArial48, 48 }, { &gFontArial72, 72 }, { &DAT_009197dc, 8 },
+        { &DAT_009197e0, 9 }, { &DAT_009197e4, 10 }, { &DAT_009197e8, 12 }, { &DAT_009197ec, 14 },
+        { &DAT_009197f0, 16 }, { &gFontTimesNewRoman9, 9 }, { &gFontTimesNewRoman10, 10 },
+        { &gFontTimesNewRoman12, 12 }, { &gFontTimesNewRoman14, 14 }, { &gFontCourier8, 8 }, { &gFontCourier10, 10 },
+        { &gFontCourier12, 12 }, { &gFontCourier14, 14 }, { &gFontTahoma8, 8 }, { &gFontTahoma9, 9 },
+        { &gFontTahoma10, 10 }, { &gFontTahoma12, 12 }, { &gFontTahoma14, 14 }, { &gFontTahoma16, 16 },
+        { &gFontTahoma18, 18 }, { &gFontTahoma20, 20 }, { &gFontTahoma24, 24 }, { &gFontTahoma36, 36 },
+        { &gFontTahoma48, 48 }, { &gFontTahoma72, 72 },
+    };
+
+    for (const auto &each : kFonts) {
+        GEFont *font = *each.mFont;
+        if (font != NULL)
+            *each.mFont = UIFontTable::FindOrCreateFont(font->GetFontName(), font->GetFontStyle(), font->GetFontQuality(),
+                                                        LookGetTextSize(each.mSize));
+    }
+}
+#endif
 
 // the pools
 static void FUN_00537f95()

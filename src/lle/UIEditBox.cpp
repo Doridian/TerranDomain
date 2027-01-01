@@ -14,9 +14,16 @@
 #include <imm.h>
 #include <mbctype.h>
 #include <windows.h>
+#ifdef PORT
+#include "../common/Look.h"
+#endif
 
 // of a scroll bar, in pixels (our name)
+#ifdef PORT
+#define kScrollBarWidth ((int)LookGetTextSize(20))
+#else
 static const float kScrollBarWidth = 20.0f;
+#endif
 
 UIEditBox::UIEditBox(U32 id, GEFont *font, U32 maxCharacters, bool isNumeric, const GERectangle &rectangle,
                      UIForm *form, U32 index, U32 borderThickness, bool isMultiLine, bool isPasswordBox)

@@ -70,6 +70,9 @@ public:
     void AppendLine(UNCHANGED UWideString &line);
     void AppendStringArray(std::vector<UWideString> &lines);
     void ChangeWidth(U32 width);
+#ifdef PORT
+    void FollowSize(const GERectangle &rectangle, U32 maxListHeight, GEFont *font); // as the constructor's
+#endif
     void DeleteAllEntries();
     void DeleteLine(U32 index);
     S32 GetCurrentSelection(U32 &index) const       // 9 if there is none
