@@ -586,6 +586,10 @@ they play a recording's map as quickly as they can, each person giving orders at
 a recording, and the tool says after which tick which part of it was first another one. `COPIES="native windows native"` plays Linux against
 Windows (under Wine), `LOSS=10` loses a tenth of all datagrams and sends another tenth twice.
 
+A scenario or a saved game plays, too (`REC=path/to/x.scn`). Every copy has the file already, or with `SEND=1` only the host, and the
+others get it in the lobby; the tool then checks that it arrived as it is. Scenarios for several people can be made from the campaigns'
+(`for_several` in `tools/fixtest.py`). A saved game has to be one of as many copies.
+
 Two things are not as in a real game: every communications tick has eight ticks of 40 ms, and the game goes on without the clock.
 For the first the server's interval is 8 ms, or 1 s when it is more than six ticks ahead of its own simulation.
 

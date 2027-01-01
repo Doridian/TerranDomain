@@ -503,7 +503,7 @@ private:
         bool mTakesFiles;
         U32 mFirstPiece;                // the number of the first that it may not have yet
         std::deque<Bytes> mPieces;      // from that one on
-        Clock::time_point mSent;
+        Clock::time_point mSent, mAgain;
         Stream mStream;
     };
 
@@ -554,7 +554,7 @@ private:
             if (kind != kMessage || size < kBeforeMessage + 4 || !mAllowsNew || slot >= kNESlotServer || Get(data + 8, 4) != 0
                 || (data[kBeforeMessage + 1] != kNEMClientConnectionRequest && data[kBeforeMessage + 1] != kNEMClientReconnectionRequest))
                 return;
-            Each made = { id, from, false, false, 0, std::deque<Bytes>(), Clock::time_point(), Stream() };
+            Each made = { id, from, false, false, 0, std::deque<Bytes>(), Clock::time_point(), Clock::time_point(), Stream() };
             mClients.push_back(made);
         }
         Each &client = mClients[slot];
@@ -569,6 +569,12 @@ private:
             U32 had = (U32)Get(data, 4) - client.mFirstPiece;
             if (had > client.mPieces.size())        // an old one
                 return;
+            if (had == 0 && !client.mPieces.empty() && Clock::now() - client.mAgain > kAgain / 4) {
+                client.mAgain = Clock::now();       // others have come, but not this one: they are thrown away
+                for (U32 i = 0; i < kWindow && i < client.mPieces.size(); i++)
+                    SendPiece(client, i);
+                return;
+            }
             client.mPieces.erase(client.mPieces.begin(), client.mPieces.begin() + had);
             client.mFirstPiece += had;
             for (U32 i = kWindow - had; i < kWindow && i < client.mPieces.size(); i++)

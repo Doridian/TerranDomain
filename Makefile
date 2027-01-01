@@ -223,11 +223,11 @@ fixtest: port
 	$(PY) tools/fixtest.py $(NAME) $(if $(JOBS),--jobs $(JOBS))
 
 # a network game of several native copies on this machine, compared tick for tick, with orders at random (docs/NETWORK.md,
-# "A game of several copies"; REC=recordings, COPIES="native windows", LOSS=10, JOBS=n)
+# "A game of several copies"; REC=recordings, COPIES="native windows", LOSS=10, SEND=1, JOBS=n)
 .PHONY: nettest
 nettest: port
 	$(PY) tools/nativenet.py --random 7:20 --ticks 4000 $(if $(COPIES),--copies "$(COPIES)") $(if $(LOSS),--loss $(LOSS)) \
-	  $(if $(JOBS),--jobs $(JOBS)) $(REC)
+	  $(if $(SEND),--send) $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
 # made-up packets for the messages' import functions, with the sanitizers (docs/NETWORK.md, "What a port has to check"; SEED=n)
 .PHONY: packets

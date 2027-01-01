@@ -712,6 +712,11 @@ void EEPhysics::FUN_005470b0()
                 case kEEMSelectTheseUnits:
                     dynamic_cast<EEMessage *>(message)->FUN_004b18c5();
                     break;
+#ifdef PORT
+                case kEEMEndDialog:                 // whatever the player has selected by now
+                    message->Execute();
+                    break;
+#endif
                 default: {
                     EEMessage *order = dynamic_cast<EEMessage *>(message);
                     if (order != NULL)

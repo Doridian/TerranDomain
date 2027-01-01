@@ -477,6 +477,8 @@ fix it has to differ, for the first time where the bug shows, or go on where the
 the bug have to stay the same. Recordings with `all` have no original to compare with. Their hashes are ours, made anew with each fix, and
 tell only whether two machines, compilers or versions agree.
 
+What only a network game meets is tried with one of several copies, natively (`TOGETHER` in `tools/fixtest.py`).
+
 The switches can go some day, when nobody compares with the original any more. Until then each costs one test of a bit.
 
 ## Decided

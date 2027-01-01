@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """A network game of several copies of the native build on this machine, compared tick for tick (docs/NETWORK.md).
 
-  nativenet.py [REC...] [--copies WORDS] [--ticks N] [--random SEED:EVERY] [--loss PERCENT] [--jobs N]
+  nativenet.py [REC...] [--send] [--copies WORDS] [--ticks N] [--random SEED:EVERY] [--loss PERCENT] [--jobs N]
                     a recording's map, settings and computer players (default: all with a random map; its orders are left
                     out), played by a person for each copy, over the port's own transport. Every copy hashes its state
                     after every tick. Says whether they stayed the same, or after which tick which part differed
-                    --copies: two to eight words, native or windows; default: native native
+                    --copies: two to eight words, native, sanitize (the native one with the sanitizers) or windows; default: native native
                     --random: every copy gives orders at random for its own player, every so many ticks
+                    REC can also be a scenario or saved game (.scn, .ees), which all have or with --send only the host
+                    --dump FIRST-LAST: the state of each copy on these ticks, in build/nativenet/REC/1.dump and so on
                     --loss: of 100 datagrams so many are lost, and as many come twice
 """
 from __future__ import annotations
 
 import argparse
 import os
+import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -27,7 +31,6 @@ import replay  # noqa: E402
 
 ROOT, RECORDINGS = replay.ROOT, replay.RECORDINGS
 OUT = ROOT / "build" / "nativenet"
-FIRST_PORT = 33400          # one for each game at the same time; not the game's own
 START, STALL = 40, 60      # seconds until the first tick, and without a new one
 MOST_PLAYERS = 8
 
@@ -37,17 +40,20 @@ def start_of(copy: str) -> tuple[list[str], dict[str, str]]:
     if copy == "windows":
         os.environ["TD_WINDOWS"] = "1"
     try:
-        return port.command("play")
+        return port.command("play", copy == "sanitize")
     finally:
         os.environ.pop("TD_WINDOWS", None)
 
 
-def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, loss: int, number: int) -> tuple[int, str, float]:
+def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, loss: int, file: Path | None = None, send: bool = False,
+         dump: str = "", fixes: str = "") -> tuple[int, str, float]:
     """The ticks that were the same in all, what ended it, and the seconds it took."""
     out = OUT / rec.path.stem
     lines: list[netgame.Lines] = []
     running: list[subprocess.Popen[bytes]] = []
     began = time.time()
+    (out / "go").unlink(missing_ok=True)
+    number = free_port()
     try:
         for i, copy in enumerate(copies):
             own, path, hashes = out / str(i + 1), out / f"{i + 1}.rec", out / f"{i + 1}.hash"
@@ -55,19 +61,27 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             hashes.unlink(missing_ok=True)
             # as many ticks a second as there may be, or a communications tick of 8 ms would have none
             nativeplay.write_recording(rec, own, path, {"Max PTs per Second": "125", "Min PTs per Second": "125"})
+            if file and (not i or not send):
+                place = place_of(own, file)
+                place.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(file, place)
             path.write_text("".join(l + "\n" for l in path.read_text(encoding="cp1252").splitlines()
                                     if l.split("\t")[0] not in ("order", "random", "triggers")), encoding="cp1252")
             start, env = start_of(copy)
             # a player's own, or they would all do the same
             more = ["--random", str(int(at_random.split(":")[0]) + i), at_random.split(":")[1]] if at_random else []
             who = ["--join", str(i), "127.0.0.1"] if i else ["--host", str(len(copies))]
-            env = {**env, "TD_PORT": str(FIRST_PORT + number), "TD_FIX": os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
+            who += ["--send", str(out / "go")] if send else []
+            env = {**env, "TD_PORT": str(number), "TD_FIX": fixes or os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
             with open(out / f"{i + 1}.log", "w") as log:
                 running.append(subprocess.Popen(["nice", "-n", "10", *start, *who, *more, str(ROOT / "orig" / "ee"), str(own), str(path),
-                                                 str(hashes), str(ticks)], stdout=log, stderr=log, env=env))
+                                                 str(hashes), str(ticks), *([*dump.split("-"), str(out / f"{i + 1}.dump")] if dump else [])], stdout=log, stderr=log, env=env))
             lines.append(netgame.Lines(hashes))
             if not i:           # who asks before there is a host waits 10 s to ask again
-                wait_for_host(FIRST_PORT + number, running[0])
+                wait_for_host(number, running[0], hashes, out / "1.log")
+        if file and send:
+            wait_for_files(file, [place_of(out / str(i + 1), file) for i in range(len(copies))], running)
+            (out / "go").touch()
         same, seen = 0, time.time()
         while True:
             time.sleep(0.1)
@@ -93,13 +107,44 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             process.wait()
 
 
-def wait_for_host(number: int, host: subprocess.Popen[bytes]) -> None:
+def free_port() -> int:
+    """One that no other game has, whoever started it: who finds another host there joins the wrong game."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.bind(("", 0))
+        return int(s.getsockname()[1])
+
+
+def place_of(own: Path, file: Path) -> Path:
+    return own / (nativeplay.SAVED if file.suffix.lower() == ".ees" else "data/Scenarios") / file.name
+
+
+def from_file(file: Path) -> replay.Recording:
+    """A recording that goes on from a scenario or saved game."""
+    kind = "saved" if file.suffix.lower() == ".ees" else "scenario"
+    OUT.mkdir(parents=True, exist_ok=True)
+    at = OUT / f"{file.stem}.tsv"
+    at.write_text(f"start\t{kind}\nfile\t{file.name}\ncomputers\t0\nseed\t1\nticks\t10000\n")
+    return replay.load(at)
+
+
+def wait_for_files(file: Path, places: list[Path], running: list[subprocess.Popen[bytes]]) -> None:
+    """Until all have it, as it is."""
+    data, began = file.read_bytes(), time.time()
+    while time.time() - began < START and all(p.poll() is None for p in running):
+        if all(p.exists() and p.read_bytes() == data for p in places):
+            print(f"{file.name}, {len(data)} bytes, arrived as it is in {time.time() - began:.1f} s", flush=True)
+            return
+        time.sleep(0.05)
+    raise replay.ReplayError(f"{file.name} didn't arrive: " + ", ".join(str(p.stat().st_size) if p.exists() else "none" for p in places))
+
+
+def wait_for_host(number: int, host: subprocess.Popen[bytes], *says: Path) -> None:
     until = time.time() + START
     while time.time() < until and host.poll() is None:
         if any(f":{number:04X} " in Path(f"/proc/net/{name}").read_text() for name in ("udp", "udp6")):
             return
         time.sleep(0.05)
-    raise replay.ReplayError("the host doesn't listen")
+    raise replay.ReplayError("the host doesn't listen: " + " ".join(p.read_text(errors="replace").strip()[-300:] for p in says if p.exists()))
 
 
 def main() -> None:
@@ -108,17 +153,25 @@ def main() -> None:
     parser.add_argument("--copies", default="native native")
     parser.add_argument("--ticks", type=int, default=0)
     parser.add_argument("--random", default="")
+    parser.add_argument("--dump", default="")
+    parser.add_argument("--send", action="store_true")
     parser.add_argument("--loss", type=int, default=0)
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
     copies = args.copies.replace(",", " ").split()
-    if not 2 <= len(copies) <= MOST_PLAYERS or set(copies) - {"native", "windows"}:
-        raise replay.ReplayError("--copies: two to eight words, native or windows")
-    recordings = [r for r in replay.recordings([RECORDINGS / f"{r}.tsv" if not r.suffix else r for r in args.recordings]) if r.start == "random"
-                  and computers(r) + len(copies) <= MOST_PLAYERS]
+    if not 2 <= len(copies) <= MOST_PLAYERS or set(copies) - {"native", "windows", "sanitize"}:
+        raise replay.ReplayError("--copies: two to eight words, native, sanitize or windows")
+    files = {r.stem: r for r in args.recordings if r.suffix.lower() in (".scn", ".ees")}
+    if args.send and not files:
+        raise replay.ReplayError("--send: a scenario or saved game")
+    names = [RECORDINGS / f"{r}.tsv" if not r.suffix else r for r in args.recordings if r.stem not in files]
+    recordings = [from_file(f) for f in files.values()]
+    if names or not files:
+        recordings += [r for r in replay.recordings(names) if r.start == "random" and computers(r) + len(copies) <= MOST_PLAYERS]
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
-        games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss, i)) for i, rec in enumerate(recordings)]
+        games = [(rec, pool.submit(play, rec, copies, args.ticks or rec.ticks, args.random, args.loss,
+                              files.get(rec.path.stem), args.send, args.dump)) for rec in recordings]
         for rec, game in games:
             same, end, seconds = game.result()
             print(f"{rec.path.stem}: {same} ticks the same, {end} ({seconds:.0f} s)", flush=True)

@@ -17,6 +17,9 @@
 #include "../src/ee/EEWorld.h"
 #include "../src/ee/EmpireEarth.h"
 #include "../src/lle/FSMemoryFile.h"
+#include "../src/ee/EEPSaveGameHeader.h"
+#include "../src/ee/SavedGames.h"
+#include "../src/lle/FSFileSpec.h"
 #include "../src/lle/NEMessages.h"
 #include "../src/lle/TMTimer.h"
 #include "../src/lle/TSLocks.h"
@@ -197,7 +200,7 @@ void Recording::Finish(const char *why)
     fclose(mHashes);
     if (sDump != NULL)
         fclose(sDump);
-    if (IsTogether())
+    if (IsTogether() && mTicks != 0)
         mEnded = max(TMGetTime(), 1u);              // the others may not be there yet, and need this one's answers
     else
         HostExit(0);
@@ -209,6 +212,56 @@ static UWideString NameOf(U32 number)
     char name[8];
     snprintf(name, sizeof(name), "P%u", number + 1);
     return UWideString(name);
+}
+
+// A scenario's or saved game's settings, with a place for each person (as hook/ee/lobby.cpp)
+static bool SetPlaces(U32 kind, const char *name, U32 people)
+{
+    EEGameOptions &options = DAT_00918ea8.mValues;  // these are what the game copies when it hosts
+    EEPSaveGameHeader header;
+    FSFileSpec *file = NULL;
+    std::vector<UWideString> problems;
+    if (FUN_005408fc(UString(name), UString(kind == kGameTypeSavedGame ? "Saved Games\\" : "Scenarios\\"), file) != keseOK)
+        return false;
+    header.mMajor = EEPSaveGameHeader::DAT_0082c90c;
+    header.mMinor = EEPSaveGameHeader::DAT_0082c910;
+    bool isRead = header.FUN_0053f60a(file) == keseOK;
+    delete file;
+    if (!isRead)
+        return false;
+    if (kind == kGameTypeSavedGame)
+        options = header.mOptions;
+    options.mGameType = kind;
+    options.SetMapType(name);
+    for (U32 i = 0; i < kNumPlayerOptions; i++) {
+        EEPlayerOptions &place = options.mPlayers[i];
+        if (kind != kGameTypeSavedGame) {
+            place.mType = i < people ? kPlayerTypeHuman : kPlayerTypeClosed;
+            place.mName = i < people ? NameOf(i) : UWideString("");
+            place.mPlayer = i;
+        }
+        // a saved game's places are for those who were in it, by name
+        if ((place.mType == kPlayerTypeHuman) != (i < people) || (i < people && place.mName != NameOf(i)))
+            return false;
+        place.mField_4 = place.mType;
+        place.mField_34 = i == 0;
+        place.mIsReady = false;
+    }
+    return FUN_00541004(header.mOptions, options, true, problems, header.mPlayerCount - 1);     // the lobby's own question
+}
+
+// The server then finds a place for who joins, and sends the file, too
+static void OpenPlaces(U32 people)
+{
+    EEGameOptions &options = EEWorld::DAT_00918300.GetGameOptions();
+    options.mLock->WriteLock();
+    options.mField_408 = false;
+    for (U32 i = 1; i < people; i++) {
+        options.mPlayers[i].mType = kPlayerTypeOpen;
+        if (options.mGameType != kGameTypeSavedGame)
+            options.mPlayers[i].mName = UWideString("");
+    }
+    options.mLock->WriteUnlock();
 }
 
 // As the game's own lobby did it once all was agreed on: the host has the list of players already, and who connects gets
@@ -225,6 +278,11 @@ void Recording::Join()
     action->FUN_0040164c();
     if (DAT_0091984c == NULL || (isHost && !((EEServer *)DAT_0091984c)->GetGameWasPublished()))
         Finish("no server");
+    if (mArguments.mGo != NULL) {
+        gHasLobbyStarted = false;                   // the older forms' way, in which the server finds the places
+        if (isHost)
+            OpenPlaces(mArguments.mPeople);
+    }
     gUIManager->mUnknown13c = false;
     gUIManager->Push(gUIManager->GetFormByID(kFormMainScreen));
     if (isHost)
@@ -236,7 +294,10 @@ DWORD WINAPI Recording::StartTogether(void *recording)
 {
     const Recording &self = *(const Recording *)recording;
     EEGameOptions &options = EEWorld::DAT_00918300.GetGameOptions();
-    for (U32 i = 0; i < self.mArguments.mPeople; i++)
+    for (FILE *go = NULL; self.mArguments.mGo != NULL && go == NULL; Sleep(20))
+        if ((go = (fopen)(self.mArguments.mGo, "rb")) != NULL)
+            fclose(go);
+    for (U32 i = 0; i < self.mArguments.mPeople && self.mArguments.mGo == NULL; i++)
         while (!options.mPlayers[i].mIsReady)
             Sleep(20);
     Sleep(200);                                     // the last one's settings are still on their way
@@ -284,6 +345,12 @@ void Recording::GiveOrders()
 void Recording::Start()
 {
     U32 people = max(mArguments.mPeople, 1u);
+    if (IsTogether() && mGameType != kGameTypeRandomMap) {
+        if (mArguments.mPeople != 0 && !SetPlaces(mGameType, mFile.c_str(), people))
+            Finish("the file is missing or isn't for so many people");
+        Join();
+        return;
+    }
     if (IsTogether())                               // these are what the game copies then
         DAT_00918ea8.mValues.mGameType = kGameTypeRandomMap;
     EEGameOptions &options = IsTogether() ? DAT_00918ea8.mValues : EEWorld::DAT_00918300.mUnknown51c;

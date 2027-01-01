@@ -112,7 +112,10 @@ enum EEMessageType {
     kEEMCivTimerExpired,
     kEEMLagStatus,
     kEEMFullGameOptions,
-    kEEMPlayerInformation
+    kEEMPlayerInformation,
+#ifdef PORT
+    kEEMEndDialog,              // the port's own
+#endif
 };
 
 class EEMessage : public NEMessage {

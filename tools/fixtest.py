@@ -14,6 +14,9 @@
         a file. Without the fix the older one is lost, with it it stays. Only natively, as Wine and Node have files of their
         own to write; on every platform the new game has to take the old one's place when nothing is wrong.
 
+        What only a network game meets (TOGETHER) is tried with one of several copies (tools/nativenet.py), of a campaign's
+        scenario made one for several people as the editor would. Only natively.
+
         With $TD_WINDOWS and $TD_WEB_BUILD it's the other platforms' `play` (docs/PORT.md). WebAssembly can read address 0,
         so what the original's bugs do there is chance, and only the plays with the fix are made.
 """
@@ -34,15 +37,17 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nativenet  # noqa: E402
 import nativeplay  # noqa: E402
 import port  # noqa: E402
 import replay  # noqa: E402
+import scn  # noqa: E402
+import ssa  # noqa: E402
+import sst  # noqa: E402
 
 TESTS = replay.ROOT / "tests" / "fixes"
 OUT = nativeplay.OUT / "fixes"
 FIXES = re.findall(r"^FIX\((\w+),", (replay.ROOT / "src" / "common" / "Fixes.def").read_text(), re.M)
-
-
 
 
 def units(dump: str, unit_class: int) -> list[tuple[float, float]]:
@@ -73,6 +78,15 @@ CHANGED = {         # the recording in config/ee/replay, and its ticks
 SAVES = "FailedSaveKeepsTheOldOne"      # the recording, and the game it saves
 OLD = b"an older game"
 FULL = 50_000                           # bytes: more than the hashes and the log, less than a saved game
+
+
+# The scenario, whether it keeps its cinematic, people and ticks. The copies stay the same only with the fix. Or, as freed
+# memory makes them differ only by chance, units of a player who is gone are seen on the first tick
+TOGETHER = {
+    "CinematicsEndByTicks": ("trojan war", True, 2, 3500),
+    "PlayersLeaveWithTheirUnits": ("trojan war", False, 4, 300),
+}
+OF_NOBODY = "PlayersLeaveWithTheirUnits"
 
 
 def full_disk() -> None:
@@ -147,6 +161,38 @@ def check_changed(name: str) -> list[str]:
     return [f"{name}: {recording} is the same with it"] if ends[0] == ends[1] else []
 
 
+def for_several(scenario: str, has_cinematic: bool, path: Path) -> None:
+    dcl = ssa.Dcl()
+    data = next(data for what, data in sst.members(".scn") if what.startswith("ee/") and scenario in what.lower())
+    s = scn.parse(data, scenario, dcl)
+    for part in ("header", "world"):
+        for i, slot in enumerate(s[part]["slots"]):
+            slot["field_36"], slot["field_0"] = int(i > 3), int(i == 0)        # four places for people, the first the host's
+    for effect in s["manager"]["effects"]:
+        if effect["kind"] == 5 and effect["world_action"] in (4, 5) and not has_cinematic:     # its start and its end
+            effect["world_action"] = 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(scn.pack(s, dcl))
+
+
+def check_together(name: str) -> list[str]:
+    scenario, has_cinematic, people, ticks = TOGETHER[name]
+    path = OUT / f"{name}.scn"
+    for_several(scenario, has_cinematic, path)
+    lines = []
+    for fixes, wanted in (("none", False), (f"none,+{name}", True), ("all", True)):
+        same, end, _ = nativenet.play(nativenet.from_file(path), ["native"] * people, ticks, "", 0, path, fixes=fixes,
+                                       dump="1-1" if name == OF_NOBODY else "")
+        is_right = (same, end) == (ticks, "ticks")
+        if name == OF_NOBODY:
+            dump = (nativenet.OUT / name / "1.dump").read_text()
+            is_right = is_right and "\tplayer=ff\t" not in dump
+            end += f", {dump.count(chr(9) + 'player=ff' + chr(9))} units of nobody"
+        if is_right != wanted:
+            lines.append(f"{name}: with {fixes}: {same} ticks the same in {people} copies, {end}")
+    return lines
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*")
@@ -155,13 +201,17 @@ def main() -> None:
     paths = [p for p in sorted(TESTS.glob("*.tsv")) if not args.names or p.stem.split("-")[0] in args.names]
     tested = {p.stem.split("-")[0] for p in paths}
     changed = [n for n in CHANGED if not args.names or n in args.names]
-    tested |= set(changed)
+    together = [n for n in TOGETHER if not args.names or n in args.names]
+    tested |= {*changed, *together}
+    if os.environ.get("TD_WINDOWS") or os.environ.get("TD_WEB_BUILD"):
+        together = []
     wrong = [f"{n}: no recording in tests/fixes" for n in args.names or FIXES if n not in tested]
     wrong += [f"{n}: not in Fixes.def" for n in sorted(tested - set(FIXES))]
     if not wrong:
         with ThreadPoolExecutor(args.jobs) as pool:
-            wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed)] for line in lines]
-    print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings")
+            wrong = [line for lines in [*pool.map(check, paths), *pool.map(check_changed, changed),
+                                       *pool.map(check_together, together)] for line in lines]
+    print("\n".join(wrong) or f"fixtest: {len(tested)} fixes do what they are for, in {len(paths) + len(changed)} recordings and {len(together)} network games")
     sys.exit(1 if wrong else 0)
 
 

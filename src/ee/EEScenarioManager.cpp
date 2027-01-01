@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EEScenarioManager.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/NESynchronousCommunications.h"
 #include "../lle/SESoundManager.h"
@@ -13,6 +14,9 @@
 #include "DeleteAll.h"
 #include "EECameraControl.h"
 #include "EEGraphics.h"
+#ifdef PORT
+#include "EEMessages.h"
+#endif
 #include "EEMouse.h"
 #include "EEPhysics.h"
 #include "EEPlayer.h"
@@ -249,6 +253,10 @@ void EEScenarioManager::FUN_0059f9a8()
     mShowsIDs = false;
     mUnknown237 = false;
     mUnknown238 = false;
+#ifdef PORT
+    ForgetLines(false);
+    ForgetLines(true);
+#endif
     mUnknown234 = true;
 }
 
@@ -269,6 +277,50 @@ EEScenarioManager::~EEScenarioManager()
     mPending.clear();
     DeleteAll(mStartEffects);
 }
+
+#ifdef PORT
+// In a network game each has only the lines for its own player
+static bool IsShared()
+{
+    return IsFixed(kFixCinematicsEndByTicks) && DAT_0091984c != NULL && DAT_0091984c->GetIsMultiplayerSession();
+}
+
+void EEScenarioManager::AddLine(U32 player, bool isCinematic)
+{
+    if (player < kMostPlayers)
+        mLines[player][isCinematic]++;
+}
+
+void EEScenarioManager::HasHeard(EEPlayer *player)
+{
+    if (player == NULL || player->mPlayerNumber >= kMostPlayers)
+        return;
+    U32 *lines = mLines[player->mPlayerNumber];
+    U32 first = EEWorld::DAT_00918300.mUnknownba0;              // a cinematic has only its own lines spoken
+    if (lines[first] > 0)
+        lines[first]--;
+    else if (lines[1 - first] > 0)
+        lines[1 - first]--;
+}
+
+void EEScenarioManager::ForgetLines(bool isCinematic)
+{
+    for (U32 i = 0; i < kMostPlayers; i++)
+        mLines[i][isCinematic] = 0;
+}
+
+bool EEScenarioManager::HasLines() const
+{
+    if (!IsShared())
+        return mUnknown237 || mDialog.size() > 0;
+    for (U32 i = 0; i < EEWorld::DAT_00918300.mPlayerCount && i < kMostPlayers; i++) {
+        EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(i);
+        if (player != NULL && player->Slot74() && !player->mUnknown467 && mLines[i][0] + mLines[i][1] > 0)
+            return true;
+    }
+    return false;
+}
+#endif
 
 void EEScenarioManager::FUN_0059fdf2(const EESMDialogMessage &message)
 {
@@ -783,6 +835,10 @@ void EEScenarioManager::FUN_005a18d0()
     mCinematicStart = 0.0f;
     gGraphicsThread->FUN_004ffdf2(3000);
     mUnknown238 = true;
+#ifdef PORT
+    mFadeStart = mElapsed;
+    ForgetLines(true);
+#endif
     EEWorld::DAT_00918300.mCamera.FUN_0051cc0a();
     EEWorld::DAT_00918300.mCamera.FUN_0051ee45();
     EEWorld::DAT_00918300.mCamera.FUN_0051ee2e();
@@ -816,6 +872,9 @@ void EEScenarioManager::FUN_005a1cda()
         return;
     gSoundManager->SetLatency(300);
     mCinematicStart = mElapsed;
+#ifdef PORT
+    ForgetLines(false);
+#endif
     EEWorld::DAT_00918300.mUnknownb70 = EEWorld::DAT_00918300.GetGameSpeed();
     EEWorld::DAT_00918300.mUnknownba0 = true;
     gUserInterfaceThread->FUN_00661db4(gUIManager->mUnknown12c);
@@ -902,7 +961,12 @@ void EEScenarioManager::FUN_005a1ed2()
             mChat.Clear();
         }
     }
+#ifdef PORT
+    // The picture is ready by this machine's own clock, and the game goes on with other rules from here
+    if (mUnknown238 && (IsFixed(kFixCinematicsEndByTicks) ? mElapsed - mFadeStart >= 3000.0f : EERenderObject::DAT_008a7f74 == 1.0f)) {
+#else
     if (mUnknown238 && EERenderObject::DAT_008a7f74 == 1.0f) {
+#endif
         mUnknown238 = false;
         FUN_005a1c33();
     }
@@ -1904,6 +1968,10 @@ void EEScenarioManager::FUN_005a45ca()
     U32 at = 0;
     S32 i = -1;
 
+#ifdef PORT
+    if (mUnknown237 && IsShared())
+        DAT_0091984c->ProcessGuaranteedLocalUserInput(new EEMEndDialog, kNESlotAll);
+#endif
     mUnknown237 = false;
     if (DAT_0091984c == NULL || DAT_0091984c->GetIsGamePaused())
         return;

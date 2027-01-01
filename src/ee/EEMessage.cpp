@@ -504,6 +504,11 @@ NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
     case kEEMPlayerInformation:
         message = new EEMPlayerInformation(inMemory);
         break;
+#ifdef PORT
+    case kEEMEndDialog:
+        message = new EEMEndDialog(inMemory);
+        break;
+#endif
     case kEEMPlayerSlotInfo:
         message = new EEMPlayerSlotInfo(inMemory);
         break;
@@ -2516,6 +2521,13 @@ void EEMGameRestarting::Execute()
             static_cast<EEServer *>(DAT_0091984c)->mField_34b = false;
     }
 }
+
+#ifdef PORT
+void EEMEndDialog::Execute()
+{
+    EEWorld::DAT_00918300.mScenarioManager->HasHeard(EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot()));
+}
+#endif
 
 void EEMGameRestarting::ExportMessage(unsigned char **payload, U32 &size)
 {

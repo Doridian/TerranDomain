@@ -712,6 +712,20 @@ public:
 
 ASSERT_SIZE(EEMGameRestarting, 0x10);
 
+#ifdef PORT
+// Our own: the sender has heard a line of a scenario. Lines are only on the machine of who hears them, and last by its clock,
+// but the scenario waits for them everywhere (docs/BUGS.md, ee:005a1ed2)
+class EEMEndDialog : public EEMGameRestarting {
+public:
+    EEMEndDialog() { mType = kEEMEndDialog; }
+    EEMEndDialog(unsigned char *payload) { ImportMessage(payload); }
+
+    virtual bool GetCanSendWhilePaused() const { return false; }
+    virtual void Execute();
+    virtual char *GetMessageLabel() const { return (char *)"End Dialog"; }
+};
+#endif
+
 class EEMGameSpeed : public EEMessage {
 public:
     EEMGameSpeed(float speed) : EEMessage(kEEMGameSpeed), mSpeed(speed) {}

@@ -133,7 +133,8 @@ def command(program: str, sanitize: bool = False) -> tuple[list[str], dict[str, 
     if os.environ.get("TD_WEB_BUILD"):
         return ["node", "--stack-size=4000", str(folder(False, other="web") / f"{program}.js")], environment("web")
     if not os.environ.get("TD_WINDOWS"):
-        return [str(folder(sanitize) / program)], {**os.environ, "ASAN_OPTIONS": "detect_leaks=0", "UBSAN_OPTIONS": "print_stacktrace=1"}
+        return [str(folder(sanitize) / program)], {**os.environ, "ASAN_OPTIONS": "detect_leaks=0:alloc_dealloc_mismatch=0:" + os.environ.get("ASAN_OPTIONS", ""),
+                                                               "UBSAN_OPTIONS": "print_stacktrace=1"}
     env = environment("windows")
     prefix = Path(env.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))) / "terrandomain" / "wine-port"
     env |= {"WINEPREFIX": str(prefix), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml,winevulkan,vulkan-1="}

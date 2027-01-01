@@ -29,6 +29,8 @@ struct ReplayArguments {
     void (*mAfterTick)(U32 tick);                   // or NULL; with it, all is drawn
     // a game of several copies, over the network
     U32 mPeople;                                    // hosted here, for so many; else 0
+    const char *mGo;                                // or NULL; the scenario or saved game goes to the others first, and
+                                                    // the game starts once there is a file of this name
     U32 mNumber;                                    // or the player that this copy is, from 1, in the game at mAddress
     const char *mAddress;
     U32 mRandomSeed;                                // with orders at random for this copy's player,

@@ -1,5 +1,6 @@
 #include "EEWorld.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ESChecksum.h"
 #include "../lle/FSFileSpec.h"
@@ -452,6 +453,16 @@ void EEWorld::FUN_0052da13(U32 number, U32 major, U32 minor, RTSMap *map)
     }
     old->FUN_0055f947();
     old->FUN_0055fa26();
+#ifdef PORT
+    if (IsFixed(kFixPlayersLeaveWithTheirUnits)) {          // path points aren't in the player's list, only in the world's
+        RTSUnit *following;
+        for (RTSUnit *left = RTSWorld::mUnits.mFirst; left != NULL; left = following) {
+            following = left->mLink->mNext;
+            if (left->mPlayer == old)
+                left->FUN_00628b8e();
+        }
+    }
+#endif
     for (i = 0; i < mUnknown4.size(); i++)
         ((EEComplexUnit *)mUnknown4[i].first)->FUN_004fcad3();
     mUnknown4.clear();

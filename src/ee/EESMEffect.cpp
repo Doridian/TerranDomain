@@ -1255,6 +1255,9 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
         case 2: {
             manager->FUN_005a23f6(mUnknownd4, &players, true);
             for (i = 0; i < players.size(); i++) {
+#ifdef PORT
+                manager->AddLine(players[i], isCinematic);
+#endif
                 if (players[i] == EEWorld::DAT_00918300.mOwnPlayer) {
                     message.mText = title;
                     message.mText += mText;
@@ -1440,7 +1443,11 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
             EEWorld::DAT_00918300.SetGameSpeed(mUnknown134 * (float)(1.0f / 10.0f) + 0.1f);
             break;
         case 5:
+#ifdef PORT
+            if (!manager->HasLines())
+#else
             if (!manager->mUnknown237 && manager->FUN_005b47a8() == 0)
+#endif
                 manager->FUN_005a18d0();
             else
                 manager->FUN_005a437b(this, false);

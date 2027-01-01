@@ -2,8 +2,9 @@
 //   play GAME OWN RECORDING HASHES TICKS [FIRST LAST DUMP]
 //   play GAME OWN RECORDING HASHES TICKS PICTURES EVERY
 // The second draws, too, in a window that isn't shown, and writes a picture to the directory PICTURES every so many ticks.
-//   play --host PEOPLE [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
-//   play --join NUMBER ADDRESS [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
+//   play --host PEOPLE [--send GO] [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
+//   play --join NUMBER ADDRESS [--send GO] [--random SEED EVERY] GAME OWN RECORDING HASHES TICKS
+// With --send only the host has the scenario or saved game, and starts once there is a file GO.
 // These two play the recording's map together, a copy each, over the network (tools/nativenet.py).
 // GAME is the game's directory, which is only read, and OWN another, on top of it, with settings.txt (the registry's
 // values) and what the game writes.
@@ -48,7 +49,9 @@ int main(int count, char **arguments)
     ReplayArguments replay = {};
     for (; count > 2 && strncmp(arguments[1], "--", 2) == 0; count -= 2, arguments += 2) {
         std::string what = arguments[1];
-        if (what == "--host")
+        if (what == "--send")
+            replay.mGo = arguments[2];
+        else if (what == "--host")
             replay.mPeople = (U32)atoi(arguments[2]);
         else if (what == "--join" && count > 3) {
             replay.mNumber = (U32)atoi(arguments[2]);

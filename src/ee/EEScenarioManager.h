@@ -23,6 +23,7 @@ class EESMCondition;
 class EESMEffect;
 class EESMObject;
 class EESMTrigger;
+class EEPlayer;
 class FSFile;
 class FSFileSpec;
 
@@ -149,6 +150,14 @@ public:
     void FUN_005a4f23();                                        // moves the camera of the test mode
     void FUN_005a437b(EESMEffect *effect, bool isDone);         // the one of the effect that waits is done, or isn't
     U32 FUN_005b47a8() const { return mDialog.size(); }
+#ifdef PORT
+    // The same on every machine of a network game (kFixCinematicsEndByTicks)
+    enum { kMostPlayers = 17 };                                 // as RTSWorld's
+    void AddLine(U32 player, bool isCinematic);
+    void HasHeard(EEPlayer *player);
+    void ForgetLines(bool isCinematic);
+    bool HasLines() const;
+#endif
     void FUN_005a18d0();                                        // skips the rest of the cinematic
     void FUN_005a1ed2();                                        // a tick
     void FUN_005a45ca();                                        // the next line of the dialogue, or none
@@ -233,6 +242,10 @@ public:
     bool mShowsIDs;                                             // 236
     bool mUnknown237;                                           // 237 somebody is speaking
     bool mUnknown238;                                           // 238
+#ifdef PORT
+    float mFadeStart;                                           // as mElapsed
+    U32 mLines[kMostPlayers][2];                   // by player, that they have yet to hear; of a cinematic, too: [1]
+#endif
 };
 
 ASSERT_SIZE(EEScenarioManager, 0x23c);
