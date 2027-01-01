@@ -136,8 +136,14 @@ static bool GetValueAt(const UGraphSeries &series, S32 x, S32 &value)
                 break;
             }
         }
+#ifdef PORT
+        if (x >= next.GetX() || series.GetDataPointCount() == 1)
+            value = next.GetY();        // after the last
+        isFound = true;
+#else
         value = next.GetY();
         isFound = true;
+#endif
     }
     return isFound;
 }

@@ -773,6 +773,9 @@ void FUN_00538867()
     GERectangle screen(0.0f, 0.0f, 640.0f, 480.0f);
     FSFileSpec *file;
     U32 message;
+#ifdef PORT
+    bool isClosed = false;
+#endif
     void *first;
     void *second;
     ISEntity *button;
@@ -792,6 +795,9 @@ void FUN_00538867()
             if (movie != NULL) {
                 S32 result;
                 do {
+#ifdef PORT
+                    message = 0;
+#endif
                     gUserInterfaceThread->mThread->Receive(message, first, second);
                     result = movie->RenderFrame();
                     if (result == keseOK)
@@ -809,6 +815,12 @@ void FUN_00538867()
                     gISMouse->GetEntity(3, button);
                     if (button->JustPressed())
                         result = 7;
+#ifdef PORT
+                    if (message == WM_QUIT) {       // the original goes on with the films
+                        result = 7;
+                        isClosed = true;
+                    }
+#endif
                     Sleep(1);
                 } while (result != 7);
                 DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00918ea8.mValues.mScreenID);
@@ -818,6 +830,12 @@ void FUN_00538867()
             }
             delete file;
         }
+#ifdef PORT
+        if (isClosed) {
+            PostQuitMessage(0);                     // for the interface, which ends the game
+            break;
+        }
+#endif
     }
     DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->ShowScene(DAT_00918ea8.mValues.mScreenID);

@@ -407,6 +407,14 @@ them. Not fixed:
 
 ## The interface
 
+The port has these fixed (2026-12-31), but for:
+
+- lle:10076281, 10077cd6 and 1007109f: the game's forms were laid out with them as they are, so a fix may move what is in its place now
+- ee:005219f8: in the menus there is no running game to ask. The two only differ after somebody has changed the next game's settings
+- ee:00641dfe: which colours were meant isn't known; ee:005c76a2: the port smooths edges by a setting of its own
+- lle:1004becc's double press, 1007a04e, 100765c9, 10069c63 and ee:00655e96, which the game doesn't meet, as far as known
+- the mode for unloading after the chat, and the modifier with both shift keys, whose causes need to be looked at in play
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | ee:00667ef7 (saves a civilization) | Saving a civilization over another: the forms may stay or close by chance | Asks whether to overwrite, or says that the name is the game's, in a box that only opens and returns, and gives it the address of a local variable or a parameter for later. ee:00668089, the answer, reads it when the function is long gone: whatever is on the stack then says whether the forms are closed. Played ([INTERFACE.md](INTERFACE.md), `civilization`), a yes ended with the message that the file can't be created, and nothing was saved | played | keep the answer's place alive | no |

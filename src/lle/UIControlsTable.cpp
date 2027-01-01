@@ -271,7 +271,11 @@ UIControl *UIControlsTable::CreateButton(UIManager *manager, const GERectangle &
     if (mButtonDownSound.GetLength() > 0)
         button->SetButtonDownSound(mButtonDownSound);
     if (mButtonUpSound.GetLength() > 0)
+#ifdef PORT
+        button->SetButtonUpSound(mButtonUpSound);
+#else
         button->SetButtonUpSound(mButtonDownSound);
+#endif
     return button;
 }
 
@@ -292,7 +296,11 @@ UIControl *UIControlsTable::CreateCheckBox(UIManager *manager, const GERectangle
     if (mButtonDownSound.GetLength() > 0)
         checkBox->SetButtonDownSound(mButtonDownSound);
     if (mButtonUpSound.GetLength() > 0)
+#ifdef PORT
+        checkBox->SetButtonUpSound(mButtonUpSound);
+#else
         checkBox->SetButtonUpSound(mButtonDownSound);
+#endif
     return checkBox;
 }
 
@@ -645,7 +653,11 @@ UIControl *UIControlsTable::CreateRadioButton(UIManager *manager, const GERectan
     if (mButtonDownSound.GetLength() > 0)
         button->SetButtonDownSound(mButtonDownSound);
     if (mButtonUpSound.GetLength() > 0)
+#ifdef PORT
+        button->SetButtonUpSound(mButtonUpSound);
+#else
         button->SetButtonUpSound(mButtonDownSound);
+#endif
     if (mNormalFileName.GetLength() > 0) {
         bitmap = CreateNormalBitmap(manager, rectangle);
         button->SetUpUncheckedBitmap(bitmap);

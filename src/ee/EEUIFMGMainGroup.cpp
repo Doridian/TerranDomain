@@ -138,6 +138,9 @@ EEUnit *EEUIFMGMainGroup::FUN_006518bb()
         unit = selection->FUN_0055d81b(i);
         if (unit->mHitPoints != 0)
             break;
+#ifdef PORT
+        unit = NULL;            // all are dead: the first, below
+#endif
     }
     if (unit == NULL) {
         if (count != 0)

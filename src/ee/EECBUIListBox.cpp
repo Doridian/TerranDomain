@@ -497,7 +497,11 @@ void EECBUIListBox::FUN_0066696d(const std::vector<unsigned short> &bought)
     std::vector<unsigned short> bonuses;
 
     bonuses = DAT_00913bd8.FUN_00669a90();
+#ifdef PORT
+    bonuses.erase(std::remove_if(bonuses.begin(), bonuses.end(), IsAmong_00666c54(bought)), bonuses.end());
+#else
     std::remove_if(bonuses.begin(), bonuses.end(), IsAmong_00666c54(bought));
+#endif
     FUN_00665c85(bonuses, true);
 }
 

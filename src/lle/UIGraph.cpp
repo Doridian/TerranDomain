@@ -182,7 +182,11 @@ S32 UIGraph::DrawGridText()
     for (i = 0; (KEPT)i <= Ceil(mGridDivisionsX / mCopiedZoomScale); i++) {
         shown = mShownMinX + value > mShownMaxX ? mShownMaxX : mShownMinX + value;
         value += valueStep;
+#ifdef PORT
+        FormatXValues(shown, text);
+#else
         FormatYValues(shown, text);
+#endif
         mGridText->SetText(text);
         rectangle = GERectangle(GE2DPoint(i * step + mCopiedGraphRectangle.GetLeft(), mCopiedGraphRectangle.GetBottom()),
                                 mGridText->GetTextExtent().GetWidth(), mGridText->GetTextExtent().GetHeight());

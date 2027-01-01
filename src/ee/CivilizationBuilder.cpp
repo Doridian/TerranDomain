@@ -161,7 +161,13 @@ S32 FUN_00667ef7(const UString &name, bool isAnswered)
         if (DAT_009434d0.Open(kfsaRead) == keseOK && !isAnswered) {
             result = gResource->GetString(kStringOverwrite, text);
             if (result == keseOK) {
+#ifdef PORT
+                static bool isDone;             // read when this function is long gone
+
+                isDone = false;
+#else
                 bool isDone = false;
+#endif
 
                 gUIManager->FUN_0065c6e5(text, 1, (UPTR)&isDone, FUN_00668089, NULL);
             }

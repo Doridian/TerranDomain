@@ -126,7 +126,11 @@ void ISKeyboard::Refresh()
         } else if (count > 0) {
             mShouldUpdate = true;
             // a full buffer never ends this
+#ifdef PORT
+            for (U32 i = 0; i < count; i++) {
+#else
             for (unsigned char i = 0; i < count; i++) {
+#endif
                 U32 modifier = ComputeModifierState(events[i].dwOfs);
                 if (events[i].dwData & 0x80) {
                     if ((mCurrentStatusData[events[i].dwOfs] & 1) == 0) {

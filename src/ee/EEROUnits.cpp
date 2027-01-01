@@ -522,6 +522,11 @@ void EEROUnits::FUN_0050af9b(RenderSimpleObject &object)
     point.SetY(object.mGraphic->mStatusBarPoint.GetY() * object.mScale);
     point.SetZ(object.mGraphic->mStatusBarPoint.GetZ() * object.mScale);
     // its position isn't added: the bar of all of them is at the same place
+#ifdef PORT
+    point.SetX(point.GetX() + object.mPosition.GetX());
+    point.SetY(point.GetY() + object.mPosition.GetY());
+    point.SetZ(point.GetZ() + object.mPosition.GetZ());
+#endif
     FUN_0050dd81(point, corner);
     corner.SetX(corner.GetX() - (DAT_008a81ac >> 1));
     corner.SetY(corner.GetY() - DAT_008a81b4);

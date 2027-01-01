@@ -78,7 +78,11 @@ S32 UIFileComboBox::DeleteSelectedFile()
         for (U32 i = 0; i < mValidExtensions.size(); i++) {
             FSFileSpec *file;
 
+#ifdef PORT
+            name = mListBox->GetData(index) + mValidExtensions[i];
+#else
             name += mValidExtensions[i];
+#endif
             file = 0;
             result = mFilePath->FindFile(name, file);
             if (result == keseOK) {

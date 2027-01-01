@@ -667,6 +667,10 @@ UIControl *UIForm::GetControlById(U32 id)
     for (i = mControlCount - 1; i >= 0; i--)
         if (mControls[i] != 0 && mControls[i]->GetId() == id)
             break;
+#ifdef PORT
+    if (i < 0)
+        return NULL;
+#endif
     return mControls[i];
 }
 
@@ -860,7 +864,11 @@ void UIForm::RemoveHotKey(U32 index, U32 group)
 {
     UIHotKey *hotKey = mGroupHotKeys[group][index];
     mGroupHotKeys[group].erase(mGroupHotKeys[group].begin() + index);
+#ifdef PORT
+    for (S32 i = mHotKeys.size() - 1; i >= 0; i--)
+#else
     for (U32 i = mHotKeys.size() - 1; i >= 0; i--)
+#endif
         if (hotKey == mHotKeys[i])
             mHotKeys.erase(mHotKeys.begin() + i);
 }
@@ -1353,7 +1361,11 @@ void UIForm::Tab()
             }
             if (control->GetType() == kControlRadioButton) {
                 while (++i) {
+#ifdef PORT
+                    UIControl *next = i < (S32)mControlCount ? mControls[i] : NULL;
+#else
                     UIControl *next = mControls[i];
+#endif
                     if (i == mControlCount) {
                         i = 0;
                         break;

@@ -135,7 +135,8 @@ CHANGED = {         # the recording in config/ee/replay, and its ticks
     "SavingChangesNothing": ("SavingChangesNothing", 600),      # one of tests/fixes
 }
 # The test of a function (tests/lle, tools/nativetest.py) that has to do as the original without the fix, and not with it
-FUNCTIONS = {"MessagesPassTheThrottle": "NESynchronousClient::ProcessUserInputMessage"}
+FUNCTIONS = {"MessagesPassTheThrottle": "NESynchronousClient::ProcessUserInputMessage",
+             "TabsAreOneCharacter": "UIGetStringCutOffIndex", "TilesAreDividedAlike": "GETerrainMesh::DoesLineIntersectTile"}
 SAVES = "FailedSaveKeepsTheOldOne"      # the recording, and the game it saves
 OLD = b"an older game"
 FULL = 50_000                           # bytes: more than the hashes and the log, less than a saved game

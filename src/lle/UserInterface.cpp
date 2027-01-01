@@ -4,6 +4,7 @@
 #include "GEText.h"
 #include "UIBackgroundTable.h"
 #include "UShutdown.h"
+#include "../common/Fixes.h"
 
 #include <tchar.h>
 
@@ -80,6 +81,9 @@ U32 UIGetStringCutOffIndex(const UWideString &string, GEFont *font, U32 width, b
             break;
         if (spaces == 0)
             at = _tcsinc(at);
+#ifdef PORT
+        if (spaces == 0 || !IsFixed(kFixTabsAreOneCharacter))
+#endif
         index++;                                // for each space of a tab, too: docs/BUGS.md
     }
     if (at == (const char *)string && !isAtNewLine)

@@ -533,6 +533,10 @@ UIForm *UIManager::GetFormByID(U32 id) const
         if (mForms[i]->GetFormID() == id)
             break;
     }
+#ifdef PORT
+    if (i == mForms.size())
+        return NULL;
+#endif
     return mForms[i];                           // docs/BUGS.md: one past the last if there's none
 }
 

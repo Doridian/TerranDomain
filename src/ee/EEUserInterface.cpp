@@ -1195,6 +1195,9 @@ void EEUserInterface::FUN_00660c45(U32 message, void *first, void *second)
     case kInterfaceLagging:
         FUN_0066218b((unsigned short)first, (U32)second > 0);
         // the original has no break here (docs/BUGS.md)
+#ifdef PORT
+        break;
+#endif
 
     case kInterfacePlayerProgress:
         gUIManager->LockUIForCopyData();
@@ -1203,6 +1206,9 @@ void EEUserInterface::FUN_00660c45(U32 message, void *first, void *second)
                 ->SetCurrentRangeValue((S32)second);
         gUIManager->UnlockUIForCopyData();
         // nor here
+#ifdef PORT
+        break;
+#endif
 
     case kInterfaceSync:
         mMessageQueueDone->Set();

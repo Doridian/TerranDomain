@@ -189,6 +189,36 @@ bool EEUnitPicker::FUN_0050e813(const GEPhysicalModel &model, const std::vector<
     return isInside;
 }
 
+#ifdef PORT
+// Leaves the part of a flat shape that is on or above the plane
+static void CutByPlane(std::vector<GE3DPoint> &shape, const GE3DPlane &plane)
+{
+    std::vector<GE3DPoint> rest;
+    const GE3DPoint &origin = plane.GetPoint();
+    const GEVector &normal = plane.GetNormal();
+
+    for (size_t i = 0; i < shape.size(); i++) {
+        const GE3DPoint &from = shape[i];
+        const GE3DPoint &to = shape[(i + 1) % shape.size()];
+        float fromHeight = (from.GetX() - origin.GetX()) * normal.GetX() + (from.GetY() - origin.GetY()) * normal.GetY()
+                           + (from.GetZ() - origin.GetZ()) * normal.GetZ();
+        float toHeight = (to.GetX() - origin.GetX()) * normal.GetX() + (to.GetY() - origin.GetY()) * normal.GetY()
+                         + (to.GetZ() - origin.GetZ()) * normal.GetZ();
+
+        if (fromHeight >= 0.0f)
+            rest.push_back(from);
+        if ((fromHeight >= 0.0f) != (toHeight >= 0.0f)) {
+            float part = fromHeight / (fromHeight - toHeight);
+
+            rest.push_back(GE3DPoint(from.GetX() + (to.GetX() - from.GetX()) * part,
+                                     from.GetY() + (to.GetY() - from.GetY()) * part,
+                                     from.GetZ() + (to.GetZ() - from.GetZ()) * part));
+        }
+    }
+    shape.swap(rest);
+}
+#endif
+
 bool EEUnitPicker::FUN_0050e9e9(GEModel *model, const GETransformation &location, U32 frame, U32 lod,
                                 const std::vector<GE3DPlane> &planes)
 {
@@ -236,6 +266,23 @@ bool EEUnitPicker::FUN_0050e9e9(GEModel *model, const GETransformation &location
                         isInside = planes[plane].IsPointOnOrAbovePlane(place);
                 }
             }
+#ifdef PORT
+            // the rectangle may be in the middle of it
+            if (!isInside) {
+                const GEPolygonArray *polygons = model->GetPolygonArray(lod);
+                U32 corners[3] = { polygons->GetVertexIndex1(polygon), polygons->GetVertexIndex2(polygon),
+                                   polygons->GetVertexIndex3(polygon) };
+                std::vector<GE3DPoint> shape(3);
+
+                for (U32 corner = 0; corner < 3; corner++) {
+                    model->GetVertexArray(frame)->GetPoint(point, corners[corner] + firstVertex);
+                    transformation.Apply(point, shape[corner]);
+                }
+                for (plane = kFirstSidePlane; plane <= kLastSidePlane && !shape.empty(); plane++)
+                    CutByPlane(shape, planes[plane]);
+                isInside = !shape.empty();
+            }
+#endif
         }
     }
     if (!isInside) {

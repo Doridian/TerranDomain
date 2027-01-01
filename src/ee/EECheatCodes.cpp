@@ -114,6 +114,9 @@ void EECheatCodes::FUN_0051facd()
     gUserInterfaceThread->FUN_00661f79(title + line, 0);
 
     // the first is still the one before, and so is the last of the next line
+#ifdef PORT
+    first = "";
+#endif
     gResource->GetString(kStringAllResources, second);
     gResource->GetString(kStringEpoch, third);
     gResource->GetString(kStringBuildFast, fourth);
@@ -125,6 +128,9 @@ void EECheatCodes::FUN_0051facd()
     gResource->GetString(kStringNoFood, second);
     gResource->GetString(kStringNoStone, third);
     gResource->GetString(kStringNoIron, fourth);
+#ifdef PORT
+    fifth = "";
+#endif
     line = first + "     " + second + "     " + third + "     " + fourth + "     " + fifth;
     gUserInterfaceThread->FUN_00661f79(title + line, 0);
 
@@ -426,7 +432,11 @@ void EECheatCodes::FUN_00520d2e(U32 player)
             EEComplexUnit *complexUnit = unit->mComplexUnit;
 
             if (unit->mHitPoints > 0 && complexUnit != NULL && complexUnit->mUpgrade->mFlightTime > 0) {
+#ifdef PORT
+                if (complexUnit->mFlightTime == 0)
+#else
                 if (complexUnit->mFlightTime == 0 && complexUnit->GetUnknown335())
+#endif
                     complexUnit->SetUnknown335(true);
                 complexUnit->SetFlightTime(complexUnit->mUpgrade->mFlightTime);
             }

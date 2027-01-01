@@ -144,8 +144,13 @@ const char *UIEditBox::AddChar(const char *text)
                 if (!mIsNumeric || _istdigit(_tcsnextc(text))) {
                     character.CopyString(text, 1);
                     mPendingText += character;
+#ifdef PORT
+                    at++;               // what is refused doesn't count
+#endif
                 }
+#ifndef PORT
                 at++;
+#endif
                 text = _tcsinc(text);
             }
             _tcsclen(mPendingText);
@@ -1011,10 +1016,18 @@ void UIEditBox::Paste()
 {
     if (IsClipboardFormatAvailable(CF_TEXT) && OpenClipboard(0)) {
         HANDLE memory = GetClipboardData(CF_TEXT);
+#ifdef PORT
+        UWideString text;               // the original's buffer is never deleted, and may have nothing put in it
+#else
         char *text = new char[GlobalSize(memory)];
+#endif
         const char *data = (const char *)GlobalLock(memory);
         if (data != 0)
+#ifdef PORT
+            text = data;
+#else
             _tcscpy(text, data);
+#endif
         GlobalUnlock(memory);
         CloseClipboard();
         AddChar(text);
@@ -1393,7 +1406,11 @@ bool UIEditBox::ProcessShiftInput(bool acts)
                 if (mIsTextSelected)
                     DeleteSelectedText();
                 else
+#ifdef PORT
+                    DeleteChar();
+#else
                     BackSpaceChar();
+#endif
             }
         }
         if (RightKeyPressed()) {

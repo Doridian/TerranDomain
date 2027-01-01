@@ -106,11 +106,16 @@ public:
         Iterator at = mLines.begin() + index;
         U32 inserted;
         at = std::lower_bound(at, mLines.end(), line, less);
+#ifdef PORT
+        inserted = at - mLines.begin();         // the original asks after the insertion, which may move them
+#endif
         if (at != mLines.end())
             mLines.insert(at, line);
         else
             mLines.push_back(line);
+#ifndef PORT
         inserted = at - mLines.begin();
+#endif
         SetDirty(true);
         if (mSelectedIndex >= inserted && GetNumLines() > 1)
             mSelectedIndex++;

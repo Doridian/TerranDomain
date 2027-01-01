@@ -328,6 +328,9 @@ S32 EEUIESCLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
 
 S32 EEUIESCLECancel::ProcessEvent(UIForm *, UIEntity *)
 {
+#ifdef PORT
+    EEUISCIFormManager::FUN_005d6904()->mIsLoadedDirectly = false;      // the list from a game's menu sets it
+#endif
     if (DAT_00941394 != NULL)
         gUserInterfaceThread->FUN_00661e5d(DAT_00941394);
     else
@@ -416,6 +419,12 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
             } else
                 gUIManager->FUN_0065c6a9(error, 1, 0, NULL, true);
         }
+#ifdef PORT
+        else {
+            gResource->GetString(0x1bf0, error);
+            gUIManager->FUN_0065c6a9(error, 1, 0, NULL, true);
+        }
+#endif
     }
     return 0;
 }

@@ -91,7 +91,11 @@ void UIButton::ButtonUp()
     }
     mBorderType = kBorderRaised;
     if (mButtonUpSound != -1)               // docs/BUGS.md: but the other one is played
+#ifdef PORT
+        GetSoundManager()->Play(mButtonUpSound, 1.0f, 0.0f, 1.0f, false, 0);
+#else
         GetSoundManager()->Play(mButtonDownSound, 1.0f, 0.0f, 1.0f, false, 0);
+#endif
 }
 
 void UIButton::ChangeFont(GEFont *font)

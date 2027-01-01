@@ -197,8 +197,13 @@ S32 FUN_00658a41(const GE2DPoint &mouse, EEUIFMainGame *form)
                     if (!(selected->mComplexUnit->FUN_0060a86b(location)
                           < GetMinRange(selected->mClass) * GetMinRange(selected->mClass))) {
                         DAT_0091984c->ProcessLocalUserInput(new EEMAttackGround(location.GetX(), location.GetY()), kNESlotAll);
+#ifdef PORT
+                        FUN_00663138(location, unit);
+#endif
                     }
+#ifndef PORT
                     FUN_00663138(location, unit);       // too close, too: it looks as if there were an order
+#endif
                 }
                 form->FUN_0064fc01(kModeUsual);
                 gMouse->mPointer = kPointerUsual;
@@ -598,8 +603,14 @@ bool FUN_00659a3b(EEUIFMainGame *)
     ISEntity *key;
 
     // The second key is only looked for if the keyboard has no Escape: it never does anything (docs/BUGS.md)
+#ifdef PORT
+    if (((gISKeyboard->GetEntity(kEscapeKey, key) == keseOK && key->GetValue() != 0 && key->JustPressed())
+         || (gISKeyboard->GetEntity(kF1Key, key) == keseOK && key->GetValue() != 0 && key->JustPressed()))
+        && !DAT_0091984c->GetIsGamePaused()) {
+#else
     if ((gISKeyboard->GetEntity(kEscapeKey, key) == keseOK || gISKeyboard->GetEntity(kF1Key, key) == keseOK)
         && key->GetValue() != 0 && key->JustPressed() && !DAT_0091984c->GetIsGamePaused()) {
+#endif
         UIEvent *event = new EEUIEndCinematicModeEvent;
         gUserInterfaceThread->FUN_00661cf8(event, NULL);
         event->Dereference();

@@ -10,6 +10,7 @@
 #include "U2DFractal.h"
 #include "URandom.h"
 #include "UString.h"
+#include "../common/Fixes.h"
 
 #include <float.h>
 #include <limits.h>
@@ -1237,7 +1238,15 @@ bool GETerrainMesh::DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, fl
         corner.SetY(bottom);
         corner.SetZ(rows[0].mPoints[x - rows[0].mStart].mZ);
         GE3DPoint middle(left, bottom + 1.0f, rows[1].mPoints[x - rows[1].mStart].mZ);
+#ifdef PORT
+        // from the lower left to the upper right, as GetMeshZ: the original does it the other way
         GE3DPoint last(left + 1.0f, bottom, rows[0].mPoints[x - rows[0].mStart + 1].mZ);
+        bool isFixed = IsFixed(kFixTilesAreDividedAlike);
+        if (isFixed)
+            last = GE3DPoint(left + 1.0f, bottom + 1.0f, rows[1].mPoints[x - rows[1].mStart + 1].mZ);
+#else
+        GE3DPoint last(left + 1.0f, bottom, rows[0].mPoints[x - rows[0].mStart + 1].mZ);
+#endif
         for (U32 i = 0; i < 2; i++) {
             first.SetX(corner.GetX() - middle.GetX());
             first.SetY(corner.GetY() - middle.GetY());
@@ -1286,6 +1295,15 @@ bool GETerrainMesh::DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, fl
                         break;
                 }
             }
+#ifdef PORT
+            if (isFixed) {
+                middle = last;
+                last.SetX(left + 1.0f);
+                last.SetY(bottom);
+                last.SetZ(rows[0].mPoints[x - rows[0].mStart + 1].mZ);
+                continue;
+            }
+#endif
             corner.SetX(left);
             corner.SetY(bottom + 1.0f);
             corner.SetZ(rows[1].mPoints[x - rows[1].mStart].mZ);

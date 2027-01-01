@@ -404,6 +404,9 @@ void UIListBox<T>::ButtonDown()
         S32 index = UMFloor((y - mTextRectangle.GetTop()) / mLineHeight + start);
         if (index < GetNumLines())
             ChangeSelectionIndex(index, true, false);
+#ifdef PORT
+        if (index < (S32)GetNumLines())         // not a click below the last line
+#endif
         FireTriggerEvent(kTriggerLineDown);
         mIsLineHeld = true;
     }
@@ -473,6 +476,9 @@ S32 UIListBox<T>::MouseLButtonDoublePressed()
         S32 index = UMFloor((y - mTextRectangle.GetTop()) / mLineHeight + start);
         if (index < GetNumLines())
             ChangeSelectionIndex(index, true, false);
+#ifdef PORT
+        if (index < (S32)GetNumLines())         // not a click below the last line
+#endif
         FireTriggerEvent(kTriggerDoublePressed);
     } else {
         mIsLeftMouseButtonDown = true;

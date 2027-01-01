@@ -842,11 +842,19 @@ S32 GESurface::SaveAsTGA(FSFileSpec &file)
     header.mIDLength = 0;
     header.mDescriptor = 0;
     // the wrong way round (docs/BUGS.md)
+#ifdef PORT
+    header.mWidth = (unsigned short)width;
+#else
     header.mWidth = (unsigned short)height;
+#endif
     header.mX = 0;
     header.mY = 0;
     header.mPixelDepth = 24;
+#ifdef PORT
+    header.mHeight = (unsigned short)height;
+#else
     header.mHeight = (unsigned short)width;
+#endif
     header.mImageType = kTGATrueColor;
     rowSize = width * 3 + (width & 3);
     row = new unsigned char[rowSize];
