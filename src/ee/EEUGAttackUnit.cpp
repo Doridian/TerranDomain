@@ -81,6 +81,10 @@ void EEUGAttackUnit::FUN_006283f8(EEComplexUnit *unit, GE3DPoint &location)
 
 void EEUGAttackUnit::FUN_0060af6f(EEComplexUnit *unit)
 {
+#ifdef PORT
+    if (mTargetUnit == NULL)
+        return;
+#endif
     if (mTargetUnit->mClass->mClassType == kClassGate)
         FUN_0060b544(FUN_006311a8(mAttackingUnit, mTargetUnit->mComplexUnit));
 }
@@ -317,9 +321,43 @@ void EEUGAttackUnit::FUN_0060b544(EEUnit *inTarget)
     }
 }
 
+#ifdef PORT
+// What can't be said of a target that is gone
+static bool NeedsTarget(U32 trigger)
+{
+    switch (trigger) {
+    case kTriggerUnitInWeaponRange:
+    case kTriggerEnemyUnitNoLongerVisible:
+    case kTriggerEnemyUnitInsideFiringArch:
+    case kTriggerEnemyUnitLeftLOS:
+    case kTriggerEnemyUnitMoving:
+    case kTriggerFacingEnemyUnit:
+    case kTriggerUnitOnTileBorderingTarget:
+    case kTriggerEnemyUnitMoved:
+    case kTriggerCeaseFire:
+    case kTriggerEnemyIsBuilding:
+    case kTriggerBlockedByWall:
+    case kTriggerTargetIsSpecialEnemy:
+    case kTriggerEnemyUnitHasNotMovedOneTile:
+    case kTriggerEnemyUnitReachable:
+        return true;
+    default:
+        return false;
+    }
+}
+#endif
+
 bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
 {
     bool result = false;
+#ifdef PORT
+    if (mTargetUnit == NULL) {
+        if (trigger == kTriggerEnemyUnitDestroyed || trigger == kTriggerUnitNotOnMap)
+            return true;
+        if (NeedsTarget(trigger))
+            return false;
+    }
+#endif
     S32 x = 0;
     S32 y;
     EEUnit *between;

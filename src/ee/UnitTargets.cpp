@@ -489,6 +489,15 @@ void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEU
     GE3DPoint point(0.0f, 0.0f, 0.0f);
     GE3DPoint at(0.0f, 0.0f, 0.0f);
 
+#ifdef PORT                                     // nothing to aim at: where it is
+    if (other == NULL
+        && (goal == NULL || (goal->mKind == kGoalAttackUnit && ((EEUGAttackUnit *)goal)->mTargetUnit == NULL))) {
+        unit->FUN_00616b0c(at);
+        target = NULL;
+        location = at;
+        return;
+    }
+#endif
     if (other == NULL && (goal == NULL || goal->mKind != kGoalAttackUnit)) {
         goal->FUN_0060aaf0(at);
     } else {

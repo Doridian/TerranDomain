@@ -205,6 +205,9 @@ S32 EEE2DImpact::Slot4c()
         isAtStart = false;
     time += gPhysicsThread->GetTickTime();
     if (mEffect->mField_dd) {
+#ifdef PORT                                     // one that was made for a place has none
+        if (mUnit != NULL)
+#endif
         if (mUnit->mHitPoints <= 0) {
             result = kEffectIsOver;
             goto done;

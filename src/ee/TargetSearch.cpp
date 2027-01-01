@@ -133,6 +133,10 @@ bool Class_0062ea64::FUN_006399ca(EEComplexUnit *other)
         isAlwaysTaken = true;
     } else {
         EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(other->GetCurrentGoal());
+#ifdef PORT
+        if (attack != NULL && attack->GetTargetUnit() == NULL)
+            attack = NULL;
+#endif
         if (attack != NULL && attack->GetTargetUnit()->mComplexUnit == mUnit)
             points = DAT_008cfa28[mRow]->mField_6c;
         if (distance <= mReachSquared)

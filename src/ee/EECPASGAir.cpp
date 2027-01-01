@@ -288,6 +288,12 @@ bool EECPASGAir::FUN_0045c8ba(const EECPILocation &place)
                 const float &speed = upgrade->mSpeed;
                 float reach = (KEPT)(time / 1000) * speed * kSafeFlight * ((KEPT)(time / 1000) * speed * kSafeFlight);
 
+#ifdef PORT
+                if (home == NULL)
+                    home = unit->mUnknown1d4;
+                if (home == NULL)
+                    continue;
+#endif
                 if (home->FUN_004446ae(there.mTile.GetX(), there.mTile.GetY()) <= reach) {
                     isSo = true;
                     break;

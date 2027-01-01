@@ -406,6 +406,10 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
             if (attack != NULL) {
                 if (attack->FUN_004c209f(plane) && attack->mTargetUnit != NULL && attack->mTargetUnit->mHitPoints > 0)
                     copy = attack->FUN_0060a9cf();
+#ifdef PORT                                     // it's gone: the plane goes up and comes back
+                else if (attack->mTargetUnit == NULL)
+                    copy = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+#endif
                 else
                     copy = new EEUGLocation(GE2DPoint((KEPT)attack->mTargetUnit->GetTileX(), (KEPT)attack->mTargetUnit->GetTileY()),
                                             false, true, false, 0.0f, false, 0);
@@ -450,6 +454,10 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
                 if (attack != NULL) {
                     if (attack->FUN_004c209f(plane) && attack->mTargetUnit != NULL && attack->mTargetUnit->mHitPoints > 0)
                         goal = attack->FUN_0060a9cf();
+#ifdef PORT
+                    else if (attack->mTargetUnit == NULL)
+                        goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+#endif
                     else
                         goal = new EEUGLocation(GE2DPoint((KEPT)attack->mTargetUnit->GetTileX(), (KEPT)attack->mTargetUnit->GetTileY()),
                                                 false, true, false, 0.0f, false, 0);

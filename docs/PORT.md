@@ -496,7 +496,8 @@ all of them off the port stays the original, tick for tick.
   and that a host compares, as the original does, and who has another can't join and is told both. `kSimulationVersion` in it goes up with any
   other change of the simulation. BUGS.md's last column says which kind a fix is.
 - **A crash's fix counts as one that changes the simulation**, though no recording can show it: the original has no ticks after
-  the crash. But a machine without it would be out of the game where the others go on.
+  the crash. But a machine without it would be out of the game where the others go on. One that only looks whether a pointer is there, and that
+  no recording was found for, has no switch; `kSimulationVersion` goes up with it.
 - **The two fixes that the hook needs** (ee:00540bed, lle:10057f9d) have no switch: without them it doesn't run under Wine.
 - **A saved game** has no list of fixes: it goes on with those of who loads it, so a player's with all of them, a recording's with none.
 - **What isn't a fix** has no switch: limits that are lifted (the size of the window, more units), and what the platform asks for.

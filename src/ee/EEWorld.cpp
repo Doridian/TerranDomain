@@ -1202,6 +1202,10 @@ void EEWorld::FUN_0052f853()
                     }
                 }
 
+#ifdef PORT                                     // nobody but computer players
+                if (best == NULL)
+                    continue;
+#endif
                 S32 most = best->mStatistics.FUN_0055dcc5(statistic);
                 S32 mostUsed = most - best->mResources[resource] + start;
                 U32 isEnemy;

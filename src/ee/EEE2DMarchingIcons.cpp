@@ -312,6 +312,9 @@ S32 EEE2DMarchingIcons::Slot4c()
         isSelected = selection->FUN_004dd705(unitClass);
     else
         isSelected = false;
+#ifdef PORT
+    if (selection != NULL)
+#endif
     if ((unitClass == 35 || unitClass == 41) && (selection->FUN_004dd705(35) || selection->FUN_004dd705(41)))
         isSelected = true;
     if (!FUN_004dcfa5()) {

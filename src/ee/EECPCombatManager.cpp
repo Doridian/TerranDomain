@@ -111,6 +111,10 @@ void EECPCombatManager::FUN_0046f289(U32 id, U32 areaId)
             if (unit->mPlayer == mPlayer)
                 task.mUnknown28 = 1;
         }
+#ifdef PORT
+        if (unit == NULL)
+            return;
+#endif
         task.FUN_00442246(unit->mComplexUnit);
         task.mUnknown2c = 2;
         if (task.mUnknown28 == 0)
@@ -286,6 +290,9 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                                 }
                             }
                     }
+#ifdef PORT                                     // it has fallen since
+                    if (wonder != NULL) {
+#endif
                     task.FUN_00442246(wonder);
                     location.mTile.SetXY(wonder->mTileX, wonder->mTileY);
                     task.mLocation = location;
@@ -293,6 +300,9 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                     task.mUnknown2c = 3;
                     task.mUnknown30 = true;
                     mAttackCommander->FUN_00450f36(task, kStrategyAttack);
+#ifdef PORT
+                    }
+#endif
                 }
                 mUnknown60 = false;
             } else {

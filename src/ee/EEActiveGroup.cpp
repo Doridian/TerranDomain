@@ -343,6 +343,10 @@ void EEActiveGroup::FUN_005db641()
             std::sort(unitOrder.begin(), unitOrder.end(), EEAGNearer());
 
             count = slotOrder.size();
+#ifdef PORT
+            if (count > unitOrder.size())
+                count = unitOrder.size();
+#endif
             for (i = 0; i < count; i++)
                 slots[slotOrder[i].first].mUnit = FUN_0055d81b(unitOrder[i].first);
         } else {

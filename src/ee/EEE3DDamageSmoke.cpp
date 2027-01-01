@@ -56,6 +56,9 @@ S32 EEE3DDamageSmoke::Slot4c()
         float milliseconds = every;
 
         if (mSinceLast >= milliseconds) {
+#ifdef PORT
+            if (points != NULL)
+#endif
             points->FUN_004daa16(transformation, scale);
             if (points != NULL) {
                 for (U32 i = 0; i < points->GetCount(); i++) {

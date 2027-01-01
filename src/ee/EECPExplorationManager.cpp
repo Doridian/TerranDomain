@@ -319,6 +319,14 @@ void EECPExplorationManager::FUN_0047b395(U32 time)
                     if (request->mPart == 1.0f) {
                         EEComplexUnit *unit = request->FUN_00444760();
 
+#ifdef PORT
+                        if (unit == NULL) {     // it's gone again: another is asked for the next time
+                            mPlayer->mCombatManager->GetPersonnel()->FUN_00482908(request->mNumber);
+                            request->Dereference();
+                            mRequests.erase(mRequests.begin() + i);
+                            continue;
+                        }
+#endif
                         // an old one goes back to the others
                         if (unit != NULL)
                             for (U32 j = 0; j < mScouts.size(); j++) {

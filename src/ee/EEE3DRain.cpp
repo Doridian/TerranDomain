@@ -86,7 +86,12 @@ S32 EEE3DRain::FUN_004ed963()
     GE3DPoint location(x, tile.GetY() + offset, mHeight);
 
     RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
-    KEPT ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
+#ifdef PORT
+    KEPT ground = mapTile == NULL || mapTile->GetIsFlat() ?
+#else
+    KEPT ground = mapTile->GetIsFlat() ?
+#endif
+        0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
     bool isOnWater = mapTile != NULL && mapTile->GetIsFlat();
 
     mDrops.push_back(Drop(location, ground, offset * kUMTwoPi, isOnWater));

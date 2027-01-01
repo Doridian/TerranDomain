@@ -138,6 +138,10 @@ S32 EEButtonObject::FUN_004cfe6b()
 
 void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen)
 {
+#ifdef PORT                                     // it isn't loaded yet
+    if (mTexture == NULL)
+        return;
+#endif
     GETextureCoordinate leftTop;
     GETextureCoordinate rightTop;
     GETextureCoordinate leftBottom;
@@ -174,6 +178,10 @@ void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle
 
 void EEButtonObject::FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen)
 {
+#ifdef PORT                                     // it isn't loaded yet
+    if (mTexture == NULL)
+        return;
+#endif
     GETextureCoordinate leftTop;
     GETextureCoordinate rightTop;
     GETextureCoordinate leftBottom;

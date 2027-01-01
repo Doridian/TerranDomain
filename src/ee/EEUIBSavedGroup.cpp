@@ -178,6 +178,9 @@ void EEUIBSavedGroup::FUN_0063fa2b(EEComplexUnit *unit)
             mTexture = button->GetTexture();
             SetDirty(true);
         }
+#ifdef PORT
+        if (mTexture != NULL)
+#endif
         mTexture->Reference();
     } else
         mHasGroup = false;

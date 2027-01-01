@@ -2576,6 +2576,10 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
                         if (mClass->mField_194 <= 1) {
                             EEPlayer *&seer = player->mUnknown824[i];
                             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
+#ifdef PORT
+                            if (tile == NULL)
+                                continue;
+#endif
                             tile->FUN_00519e26(seer);
                             if (isOwn) {
                                 DAT_009428a8->FUN_005141e9(x, y);
@@ -2586,6 +2590,10 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
                                 for (k = y; k < y + mClass->mField_194; k++) {
                                     EEPlayer *&seer = player->mUnknown824[i];
                                     RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(j, k);
+#ifdef PORT
+                                    if (tile == NULL)
+                                        continue;
+#endif
                                     tile->FUN_00519e26(seer);
                                     if (isOwn) {
                                         DAT_009428a8->FUN_005141e9(j, k);
@@ -2604,6 +2612,9 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
                     || (EEWorld::DAT_00918300.GetOwnPlayer()->FUN_00513b62(player)
                         && EEWorld::DAT_00918300.GetOwnPlayer()->mUnknownb3f && player->mUnknownb3f);
                 if (mClass->mField_194 <= 1) {
+#ifdef PORT
+                    if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) != NULL)
+#endif
                     player->FUN_00555ef7(EEWorld::DAT_00918300.GetMap()->GetTile(x, y));
                     if (isOwn) {
                         DAT_009428a8->FUN_005141e9(x, y);
@@ -2612,6 +2623,10 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
                 } else {
                     for (j = x; j < x + mClass->mField_194; j++) {
                         for (k = y; k < y + mClass->mField_194; k++) {
+#ifdef PORT
+                            if (EEWorld::DAT_00918300.GetMap()->GetTile(j, k) == NULL)
+                                continue;
+#endif
                             player->FUN_00555ef7(EEWorld::DAT_00918300.GetMap()->GetTile(j, k));
                             if (isOwn) {
                                 DAT_009428a8->FUN_005141e9(j, k);
@@ -2628,6 +2643,10 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
                         isOwn = other == EEWorld::DAT_00918300.GetOwnPlayer();
                         for (j = x; j < x + mClass->mField_194; j++) {
                             for (k = y; k < y + mClass->mField_194; k++) {
+#ifdef PORT
+                                if (EEWorld::DAT_00918300.GetMap()->GetTile(j, k) == NULL)
+                                    continue;
+#endif
                                 other->FUN_00555ef7(EEWorld::DAT_00918300.GetMap()->GetTile(j, k));
                                 if (isOwn) {
                                     DAT_009428a8->FUN_005141e9(j, k);
@@ -3075,6 +3094,9 @@ void EEComplexUnit::FUN_005f05bd(EEUnitGoal *goal, bool isBefore, U32 queue)
         if (mGoalQueues[queue].mGoals.size() > 0) {
             if (isBefore) {
                 EEUnitGoal *first = mGoalQueues[queue].FUN_005f3434();
+#ifdef PORT                                     // one that was made in this tick has none yet
+                if (mAction != NULL)
+#endif
                 first->mUnknown8 = mAction->mState;
                 first->FUN_004c2085(0);
             } else {

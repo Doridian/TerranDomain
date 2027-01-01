@@ -223,6 +223,11 @@ bool EEUCTransport::FUN_006092f3(EEComplexUnit *container, EEComplexUnit *unit, 
 
     nowhere = GE3DPoint(-10000.0f, -10000.0f, 0.0f);
     if (area == unitsArea) {
+#ifdef PORT
+        if (container == NULL && (mClassType == kClassLandTransport || mClassType == kClassFortress))
+            EEWorld::DAT_00918300.GetMap()->FUN_0051200b(containerAt->GetX(), containerAt->GetY(), from);
+        else
+#endif
         if (mClassType == kClassLandTransport || mClassType == kClassFortress)
             EEWorld::DAT_00918300.GetMap()->FUN_0051200b(container->GetTileX(), container->GetTileY(), from);
         else

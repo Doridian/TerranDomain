@@ -3054,6 +3054,10 @@ void EEUnitClass::FUN_00623d3e(EEPlayer *player)
             EETechTreeNode *technology = techTree->FUN_004019a1(mBuildTechs[i]);
             if (technology != NULL && player->Slot74() == true)
                 technology->mButton->FUN_004d031c();
+#ifdef PORT
+            if (technology == NULL)
+                continue;
+#endif
             if (technology->mData->mKind == 5)
                 EECalamityManager::Instance()->FUN_004a91da(player, technology->mData->mField_cc);
         }

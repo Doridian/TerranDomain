@@ -6018,8 +6018,16 @@ void EEMSetAirportCommand::Execute()
                         unit->FUN_005e9664(1);
                     }
                     unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 3);
+#ifdef PORT                                     // the original puts the same one into all three, and each deletes it
+                    if (IsFixed(kFixAirportsAttackWithAllPlanes)) {
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 2);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                    } else
+#endif
+                    {
                     unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 2);
                     unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 1);
+                    }
                     unit->GetGoalQueue(3).FUN_005f5dcf();
                     unit->GetGoalQueue(3).FUN_005f5b43(60000);
                     unit->GetGoalQueue(2).FUN_005f5dcf();

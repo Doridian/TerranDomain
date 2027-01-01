@@ -71,6 +71,9 @@ EEE3DEarthquake::~EEE3DEarthquake()
 {
     if (mGraphic != NULL)
         mGraphic->FUN_004d343b();
+#ifdef PORT                                     // a saved game that breaks off
+    if (mModel != NULL)
+#endif
     mModel->Dereference();
 }
 

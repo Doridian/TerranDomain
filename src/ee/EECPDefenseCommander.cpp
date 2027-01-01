@@ -1047,6 +1047,9 @@ S32 EECPDefenseCommander::FUN_004761b8(EEPlayer *player, EECPMilitaryAidPackage 
                 most = need;
             }
         } else {
+#ifdef PORT                                     // there is nothing to weigh
+            continue;
+#endif
             std::map<U2DPoint<S32>, EECPThreat> threats;
 
             best = town;

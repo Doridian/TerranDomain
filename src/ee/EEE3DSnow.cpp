@@ -71,7 +71,12 @@ S32 EEE3DSnow::FUN_004efdce()
     location.SetZ(mHeight);
 
     RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
-    KEPT ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
+#ifdef PORT
+    KEPT ground = mapTile == NULL || mapTile->GetIsFlat() ?
+#else
+    KEPT ground = mapTile->GetIsFlat() ?
+#endif
+        0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
 
     KEPT turn = offset * kUMTwoPi;
 

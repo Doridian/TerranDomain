@@ -232,6 +232,11 @@ void EEUCAirplane::FUN_005fb8e7(const GE3DPoint &from, EEComplexUnit *unit)
     } else if (attackGround != NULL) {
         place.SetX(attackGround->mLocation.GetX());
         place.SetY(attackGround->mLocation.GetY());
+#ifdef PORT
+    } else if (attack == NULL || attack->mTargetUnit == NULL) {
+        place.SetX(from.GetX());
+        place.SetY(from.GetY());
+#endif
     } else {
         target = attack->mTargetUnit;
         EEComplexUnit *targetComplex = target->mComplexUnit;
@@ -291,6 +296,13 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
 
     switch (unit->GetState()) {
     case kStateBrake:
+#ifdef PORT
+        if (kind == kCarrier && unit->mUnknown1d4 == NULL) {
+            unit->FUN_005efcf0(kStateRequestLanding);
+            FUN_0061ad41(unit);
+            break;
+        }
+#endif
         if (kind == kCarrier)
             FUN_005fcaa8(unit, false);
         // fall through
@@ -386,6 +398,13 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
         break;
     case kStateLand:
     case kStateRecalculateLanding:
+#ifdef PORT
+        if (unit->mUnknown1d4 == NULL) {        // the airport has fallen: another, if there is one
+            unit->FUN_005efcf0(kStateRequestLanding);
+            FUN_0061ad41(unit);
+            break;
+        }
+#endif
         if (kind == 1) {
             switch (unit->mUnknown1d4->mUnknown26c) {
             case 0:
@@ -546,6 +565,9 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
         }
         if (goal->mKind == kGoalAttackUnit) {
             FUN_00633413(unit, target, location, NULL);
+#ifdef PORT
+            if (target != NULL)
+#endif
             if (target->GetComplexUnit() != NULL && !IS_NOTHING(target->GetComplexUnit()->mVelocity)
                 && FUN_00633541(unit, target) > unit->mUpgrade->GetRange() * unit->mUpgrade->GetRange())
                 goal->FUN_006283f8(unit, location);
@@ -905,6 +927,9 @@ void EEUCAirplane::FUN_005fd3d6(EEComplexUnit *unit)
     FUN_0061d72c(unit, x, y, kOnRunway, false);
     place.SetX(x);
     place.SetY(y);
+#ifdef PORT
+    if (EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y)) != NULL)
+#endif
     place.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y))->GetHeight());
     goal = new EEUGLocation(place, false, true, false, 0.0f, false, false);
     if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalExplore)
@@ -952,6 +977,9 @@ void EEUCAirplane::FUN_005fd69d(EEComplexUnit *unit)
     FUN_0061d72c(unit, x, y, kOnRunway, false);
     place.SetX(x);
     place.SetY(y);
+#ifdef PORT
+    if (EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y)) != NULL)
+#endif
     place.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y))->GetHeight());
     goal = new EEUGLocation(place, false, true, false, 0.0f, false, false);
     if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalExplore)
@@ -999,6 +1027,9 @@ void EEUCAirplane::FUN_005fd966(EEComplexUnit *unit)
     FUN_0061d72c(unit, x, y, kOnRunway, false);
     place.SetX(x);
     place.SetY(y);
+#ifdef PORT
+    if (EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y)) != NULL)
+#endif
     place.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y))->GetHeight());
     goal = new EEUGLocation(place, false, true, false, 0.0f, false, false);
     if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalExplore)
@@ -1046,6 +1077,9 @@ void EEUCAirplane::FUN_005fdc2e(EEComplexUnit *unit)
     FUN_0061d72c(unit, x, y, kOnRunway, false);
     place.SetX(x);
     place.SetY(y);
+#ifdef PORT
+    if (EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y)) != NULL)
+#endif
     place.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(x), UMFloor(y))->GetHeight());
     goal = new EEUGLocation(place, false, true, false, 0.0f, false, false);
     if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == kGoalExplore)

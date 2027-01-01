@@ -96,6 +96,11 @@ Who joins a running game is told so by the client, which now knows the error tha
 
 In a game as it is usually played, alone or with others.
 
+The port has all of these fixed but ee:00651a55 and ee:004d4ec4, whose causes aren't known, and ee:005ea87e, for which no such unit
+is known. The switches are in `src/common/Fixes.def`. Most have none: they only look whether something is there before it is used, where the original has crashed, so there is
+nothing of the original's to compare with. An attack whose target is gone counts as won, which is also how one on an open gate without posts
+ends (ee:0060af6f; not shown by a recording).
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | ee:004bcd9d (`EEMSelectTheseUnits`), 004b9446 (`EEMLoadTransport`), 004b49bc (`EEMChangeFormation`) | **In a network game a click on an icon of a unit that dies in that moment ends the game for all** | An unknown unit, passenger or formation crashes the game: the result of the search is used unchecked. In a network game that needs no odd order: it arrives some ticks after the click, and a unit that's gone by then crashes every machine at once. The bar of unit icons sends `EEMSelectTheseUnits` | seen in `tools/netgame.py` for the units (004bcdda), else code | leave the unit out | yes, where it crashed |
@@ -113,7 +118,7 @@ In a game as it is usually played, alone or with others.
 | ee:0060147b (a plane leaves its hangar) | Perhaps a crash when a plane starts and its target has just died | For an order to attack that has lost its target, the way there is made from the target anyway: a null pointer | code | look first | yes, where it crashed |
 | ee:005fd3d6, 005fd69d, 005fd966, 005fdc2e (the way down to an airport) | A crash as a plane lands at an airport near the map's edge | Read the height of the tile at each waypoint without looking whether it's on the map: a null pointer for an airport near the edge | code | look for the tile | yes, where it crashed |
 | ee:005fbba0 (a plane's new state) | Perhaps a crash when an airport falls as a plane lands | `Land` and `RecalculateLanding` read the plane's airport without looking whether it still has one | code, `make difftest` | look first | yes, where it crashed |
-| the same | Perhaps a crash in a game with wonders and computer players | If it's to stop a victory by wonders (`mUnknown60`) and finds no wonder of that team, it goes on with a NULL and crashes. It isn't known whether that can happen | code | look first | yes, where it crashed |
+| ee:0046f4ff (`EECPCombatManager`, whom it attacks) | Perhaps a crash in a game with wonders and computer players | If it's to stop a victory by wonders (`mUnknown60`) and finds no wonder of that team, it goes on with a NULL and crashes. It isn't known whether that can happen | code | look first | yes, where it crashed |
 | ee:0060bad0 (`EEUGAttackUnit`) | A scenario crashes when many effects give orders to the same units | Takes a target of NULL in two places and not in the first, 0060bb19. Seen when many effects gave orders to the same units | played, original and ours | look first | yes, where it crashed |
 | ee:0060af6f, 0054da82 (a unit that attacks a gate) | A crash when an open gate without posts is attacked; a trigger or a cheat has to make it | Takes the part of the gate that isn't open as its target. When all are open there is none, and the next tick of its movement reads the target without looking: a crash (at 0054db83). A gate in a wall always has its posts; one that `HackANewUnit` makes is the door alone, and crashes the game as soon as an enemy attacks it while it's open | played, original and ours | look first | yes, where it crashed |
 | ee:004da3e3, 004da894 (`EEE2DImpact`) | A crash when a certain effect is made at a place; not known to happen | One made for a place has no unit, but if its row ties it to one (`mField_dd`), each tick reads the unit's hit points without looking: a crash | code | ask for the unit | no |

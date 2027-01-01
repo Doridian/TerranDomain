@@ -141,6 +141,10 @@ void EEPMAirplane::FUN_0054da82(EEComplexUnit *unit)
     S32 x;
     S32 y;
 
+#ifdef PORT
+    if (attack != NULL && attack->mTargetUnit == NULL)
+        attack = NULL;
+#endif
     if (unitClass->GetField_344() == 2) {
         // from half its size on the ground up to all of it
         if (position.GetZ() >= unitClass->GetField_1d4()) {
