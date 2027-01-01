@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -49,10 +50,12 @@ def environment(shell: str = "default") -> dict[str, str]:
         raise SystemExit("port: needs cmake, clang, and libjpeg-turbo and FreeType with their headers (or Nix, for flake.nix)")
     wanted = hashlib.sha256((ROOT / "flake.nix").read_bytes() + (ROOT / "flake.lock").read_bytes()).hexdigest()[:16]
     kept = BUILD / f"environment-{'' if shell == 'default' else shell + '-'}{wanted}.sh"
-    if not kept.exists():
+    # Nix removes what nothing refers to: the profile beside it does, and what is gone is fetched again
+    if not kept.exists() or any(not Path(at).exists() for line in re.findall(r"^PATH='(.*)'$", kept.read_text(), re.M)
+                                for at in line.split(":") if at.startswith("/nix/store/")):
         BUILD.mkdir(parents=True, exist_ok=True)
-        done = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "print-dev-env", f".#{shell}"], cwd=ROOT,
-                              capture_output=True, text=True)
+        done = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "print-dev-env", "--profile", str(kept.with_suffix("")),
+                               f".#{shell}"], cwd=ROOT, capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"port: nix print-dev-env:\n{done.stderr}")
         kept.write_text(done.stdout)

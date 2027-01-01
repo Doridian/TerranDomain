@@ -458,6 +458,16 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
 #endif
                 if (unit->mCollisionState == 2) {
                     // it has already looked for a way round, and there was none: it gives up
+#ifdef PORT
+                    EEUGLocation *order;
+                    bool isOrdered = unit->GetMoveOrder(order);
+                    GE3DPoint to;
+                    bool isForced = false;
+                    if (isOrdered) {
+                        to = order->mLocation;
+                        isForced = order->mIsForcedMove;
+                    }
+#endif
                     unit->FUN_005eff37(NULL);
                     unit->mCollisionResolutionCount = 0.0f;
                     unit->FUN_0054a55b(0.0f);
@@ -473,6 +483,10 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
                     else
                         unit->FUN_005efcf0(kStateIdle);
                     unit->GetClass()->FUN_0061ad41(unit);
+#ifdef PORT
+                    if (isOrdered)
+                        unit->TryAgainLater(to, isForced);
+#endif
                 } else if (unit->mCollisionState == 0 && other->GetVelocity() == 0.0f) {
                     unit->FUN_005eff37(other);
                 } else {

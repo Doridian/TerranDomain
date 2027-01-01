@@ -1,6 +1,7 @@
 // EEComplexUnit: "Units\EEComplexUnit.cpp". Loading and saving is in
 // EEComplexUnitSave.cpp.
 #include "EEComplexUnit.h"
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/FSFileSpec.h"
@@ -137,6 +138,11 @@ static inline void LetGo(EEUnit *&unit)
 void EEComplexUnit::FUN_005331a9()
 {
     mCollisionState = 0;
+#ifdef PORT
+    mTryLeft = 0.0f;
+    mTryTime = mTries = mHeldUpSince = mPassesUntil = 0;
+    mIsTryForced = false;
+#endif
     mCollisionTile.SetX(-10000);
     mCollisionTile.SetY(-10000);
     mCollisionResolutionCount = 0.0f;
@@ -573,6 +579,9 @@ void EEComplexUnit::FUN_005e9664(U32 queue)
 {
     SPEND(4, mGoalQueues.size());
     if (queue == 0) {
+#ifdef PORT
+        ForgetToTryAgain();
+#endif
         for (U32 i = 0; i < GetGoalQueue(0).mGoals.size(); i++)
             GetGoalQueue(0).FUN_004fdff9(i)->FUN_0060cace(this);
     }
@@ -1755,6 +1764,11 @@ void EEComplexUnit::FUN_005ecd26(U32 queues, bool isRandom)
     mUnknown346 = false;
     mUnknown308 = 0;
     mCollisionState = 0;
+#ifdef PORT
+    mTryLeft = 0.0f;
+    mTryTime = mTries = mHeldUpSince = mPassesUntil = 0;
+    mIsTryForced = false;
+#endif
     mCollisionTile.SetX(-10000);
     mCollisionTile.SetY(-10000);
     mCollisionResolutionCount = 0.0f;
@@ -3368,8 +3382,108 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
     return is;
 }
 
+#ifdef PORT
+static const float kThere = 3.5f;                           // tiles: nearer to its place it stands among those that are there
+static const U32 kMostTries = 5;
+static const U32 kHeldUp = 3000;                            // ms without getting on, and how long it then passes
+static const U32 kPassing = 4000;
+
+bool EEComplexUnit::GetMoveOrder(EEUGLocation *&order)
+{
+    order = NULL;
+    if (GetPlayer() == NULL || GetPlayer()->GetPlayerNumber() == 0 || mUpgrade == NULL || mUpgrade->GetSpeed() <= 0.0f
+        || (mClass->mTerrain & (kUnitOnLand | kUnitOnWater)) == 0 || mClass->GetClassType() == kClassAirplane
+        || GetGoalQueue(0).mGoals.empty() || GetGoalQueue(0).mGoals.back()->mKind != kGoalLocation)
+        return false;
+    EEUGLocation *last = dynamic_cast<EEUGLocation *>(GetGoalQueue(0).mGoals.back());
+    if (last == NULL || last->mIsAutoWaypoint)
+        return false;
+    order = last;
+    return true;
+}
+
+void EEComplexUnit::TryAgainLater(const GE3DPoint &to, bool isForced)
+{
+    mTryTime = 0;
+    float x = to.GetX() - GetX();
+    float y = to.GetY() - GetY();
+    float left = sqrtf(x * x + y * y);
+    if (!IsFixed(kFixOrdersAreTakenUpAgain) || left <= kThere || mHitPoints <= 0)
+        return;
+    bool isSame = to.GetX() == mTryTo.GetX() && to.GetY() == mTryTo.GetY();
+    mTries = isSame && left > mTryLeft - 1.0f ? mTries + 1 : 0;
+    mTryTo.SetX(to.GetX());
+    mTryTo.SetY(to.GetY());
+    mTryLeft = left;
+    mIsTryForced = isForced;
+    // not all at once
+    if (mTries < kMostTries)
+        mTryTime = gPhysicsThread->GetTime() + 1000 * (1 + mTries) + mUnitID % 8 * 125;
+}
+
+void EEComplexUnit::TryAgain()
+{
+    if (mTryTime == 0)
+        return;
+    if (GetState() != kStateIdle || !GetGoalQueue(0).mGoals.empty() || mUnknown1d8 != NULL || mTile == NULL) {
+        mTryTime = 0;
+    } else if (gPhysicsThread->GetTime() >= mTryTime) {
+        mTryTime = 0;
+        mPassesUntil = gPhysicsThread->GetTime() + kPassing;
+        FUN_005f05bd(new EEUGLocation(mTryTo, true, mIsTryForced, false, 0.0f, false, 0), false, 0);
+        EnterState(kStatePrepareToMove);
+    }
+}
+
+void EEComplexUnit::WatchProgress()
+{
+    U32 now = gPhysicsThread->GetTime();
+    float x = GetX() - mHeldUpAt.GetX();
+    float y = GetY() - mHeldUpAt.GetY();
+    if (mWaypoints.empty() || mCurrentPhysicsAction != kPhysicsActionMove || x * x + y * y > 0.5f) {
+        mHeldUpAt.SetX(GetX());
+        mHeldUpAt.SetY(GetY());
+        mHeldUpSince = now;
+    } else if (now - mHeldUpSince >= kHeldUp) {
+        mHeldUpSince = now;
+        mPassesUntil = now + kPassing;
+    }
+}
+
+bool EEComplexUnit::IsPassing(const EEComplexUnit *other) const
+{
+    U32 now = gPhysicsThread->GetTime();
+    if (now >= mPassesUntil && now >= other->mPassesUntil)
+        return false;
+    const EEPlayer *player = (const EEPlayer *)mPlayer;
+    const EEPlayer *others = (const EEPlayer *)other->mPlayer;
+    return player == others || (player->mIsEnemy[others->mPlayerNumber] == 0 && others->mIsEnemy[player->mPlayerNumber] == 0);
+}
+#endif
+
 void EEComplexUnit::FUN_005f0f7e()
 {
+#ifdef PORT
+    if (IsFixed(kFixOrdersAreTakenUpAgain))
+        TryAgain();
+    if (IsFixed(kFixLargeUnitsPassTheirOwn))
+        WatchProgress();
+    EEUGLocation *order;
+    bool isOnItsWay = GetState() != kStateIdle && GetMoveOrder(order);
+    GE3DPoint to;
+    bool isForced = false;
+    if (isOnItsWay) {
+        to = order->mLocation;
+        isForced = order->mIsForcedMove;
+    }
+    Decide();
+    if (isOnItsWay && GetState() == kStateIdle && GetGoalQueue(0).mGoals.empty())
+        TryAgainLater(to, isForced);
+}
+
+void EEComplexUnit::Decide()
+{
+#endif
     S32 state;
     EEUnitAction *action;
     if (mUnknown347 && mCurrentGoal != NULL && mCurrentGoal->mKind == kGoalGather

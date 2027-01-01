@@ -80,6 +80,9 @@ SEEN: dict[str, tuple[int, Callable[[str], bool]]] = {
     "CitizensUseTheNearestGranary": (2010, lambda dump: any(23 < x < 25 and 43 < y < 45 for x, y in units(dump, 32))),
     # tanks (dbobjects' row 392) in and before the gap
     "LargeUnitsWaitInAJam": (3000, lambda dump: any(35 < y < 45 for _, y in units(dump, 392))),
+    # the same, in and before a gap of two tiles
+    "OrdersAreTakenUpAgain": (3000, lambda dump: any(92 < y < 102 for _, y in units(dump, 392))),
+    "LargeUnitsPassTheirOwn": (3000, lambda dump: any(92 < y < 102 for _, y in units(dump, 392))),
     # what the sender gives is still his, and the other's unit is gone
     "OrdersAreChecked-pays": (50, lambda dump: resource_of(dump, 1, 0) == 500),
     "OrdersAreChecked-others": (50, lambda dump: "\tmUnitID=2000001\t" in dump

@@ -639,12 +639,33 @@ of the original still finds the original's ways:
   as their few nodes were chosen for it.
 - `WaysKnowNewBuildings`: the graph follows a change in the same tick, up to 16 sectors of it.
 
-**Seen**, on 16 small maps with citizens, the same that arrive without and with them: one by one between places by chance
-the way is 6 % shorter (37.7 tiles, now 35.5), twelve through a gap 3 %, two dozen in both directions 5 %, and they are there
-about as much sooner. With tanks as many arrive as before (114, before 115, of 202), those that do both times 5 to 10 % sooner. Whole games
-of four computer players need 10 % more time for everything.
+- `OrdersAreTakenUpAgain`: a unit that stands still more than 3.5 tiles from where it was sent goes on after one to two seconds,
+  and after up to four more tries that bring it no nearer it stays. In the original its order is over then: somebody who stood in
+  the way when its way was looked for makes that end early, and the unit takes the end of its way for its goal. An order to stop, or any other, ends it.
+  It isn't saved: in a loaded game who waits just then has to be sent again.
+- `LargeUnitsPassTheirOwn`: a large unit that didn't get on for three seconds goes through those of its own side for four.
+  Enemies hold it up as before. Small units never held each other up.
 
-Not done: room for large units (3 below), one search for a group (4), and going around each other (6).
+**Seen** (`tools/ways.py`, which puts units into the largest clearing of random maps; of how many that were sent how many come to within
+3.5 tiles of their own places, and the ticks that takes). "Before" has the four fixes above, but not the last two:
+
+| | tanks, before | after | frigates, before | after | battleships, before | after |
+| --- | --- | --- | --- | --- | --- | --- |
+| each alone among others | 390 of 390, 414 | 390 of 390, 409 | 378 of 403, 379 | 391 of 399, 352 | 239 of 398, 470 | 355 of 395, 503 |
+| 12 against 12, through a gap on land | 125 of 144, 763 | 144, 612 | 124 of 144, 548 | 142, 495 | 77 of 144, 754 | 142, 774 |
+| 24 with one order, through a gap on land | 142 of 144, 754 | 144, 620 | 130 of 144, 458 | 141, 458 | 75 of 144, 670 | 144, 780 |
+| 12 across the way of 12 | 144 of 144, 627 | 144, 592 | 102 of 144, 579 | 132, 515 | 46 of 144, 703 | 139, 850 |
+| 12 past 30 that stand | 72 of 72, 524 | 71, 517 | 54 of 72, 815 | 72, 876 | 24 of 72, 747 | 72, 734 |
+
+Men get through all of it with and without them. Games of five computer players take as long as before.
+(An earlier count of tanks here had most of them stand in forests, where the test had put them.)
+
+Looked at and left out:
+
+- **One search for a group**: a hundred units with one order all have their whole way two ticks later, so there is no wait to save.
+- **Room for large units in the search**: only the middle of a unit has to fit through a gap, and narrow places cost a large one twice as much already.
+  What held them up was each other.
+- **Less cost beside ships that lie still** (00412fe7 multiplies it): with a limit of 60 for a tile some came sooner and others not at all.
 
 ### What would fit
 

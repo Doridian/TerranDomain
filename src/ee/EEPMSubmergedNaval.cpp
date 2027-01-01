@@ -266,6 +266,10 @@ void EEPMSubmergedNaval::FUN_005498c4(EEComplexUnit *unit)
                         if (other != NULL
                             && (blocker->GetClass()->GetClassType() == kClassSubmergedNaval || blocker->GetClass()->GetClassType() == kClassSeaAnimal)
                             && other->mUnknown2d8 != 0 && other->mHitPoints > 0) {
+#ifdef PORT
+                            if (IsFixed(kFixLargeUnitsPassTheirOwn) && size >= kLargeSize && unit->IsPassing(other))
+                                continue;
+#endif
                             bool isDone;
                             if (other->GetClass()->GetInnerCollisionSphere() >= kLargeSize && size >= kLargeSize)
                                 isDone = FUN_00548a3c(unit, other);

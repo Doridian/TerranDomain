@@ -519,10 +519,14 @@ void Recording::ReportUnits() const
     for (RTSUnit *each = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; each != NULL; each = each->mLink->mNext) {
         EEComplexUnit *unit = ((EEUnit *)each)->GetComplexUnit();
         if (unit != NULL && unit->mPlayer != NULL && unit->mPlayer->mPlayerNumber != 0 && unit->mTile != NULL
-            && unit->mUpgrade->GetSpeed() > 0.0f)
-            printf("unit\t%u\t%u\t%u\t%u\t%.3f\t%.3f\t%u\t%u\n", mTicks, unit->mPlayer->mPlayerNumber, unit->mUnitID,
+            && unit->mUpgrade->GetSpeed() > 0.0f) {
+            GE3DPoint to(-1.0f, -1.0f, 0.0f);       // the last of its goals
+            if (!unit->GetGoalQueue(0).mGoals.empty())
+                unit->GetGoalQueue(0).mGoals.back()->FUN_0060aaf0(to);
+            printf("unit\t%u\t%u\t%u\t%u\t%.3f\t%.3f\t%u\t%u\t%.2f\t%.2f\n", mTicks, unit->mPlayer->mPlayerNumber, unit->mUnitID,
                    unit->mClass->mClassType, unit->GetX(), unit->GetY(), unit->mAction != NULL ? unit->mAction->mState : 0,
-                   (U32)unit->mWaypoints.size());
+                   (U32)unit->mWaypoints.size(), to.GetX(), to.GetY());
+        }
     }
     fflush(stdout);
 }

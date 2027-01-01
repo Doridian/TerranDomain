@@ -170,7 +170,7 @@ docs/PATHFINDING.md), and the comforts of a modern strategy game. As with
 every change to the simulation, all players of a game need the same.
 
 - [x] Whole ways at once, straight ones, and a graph that knows new buildings ([PATHFINDING.md](PATHFINDING.md), "The port's ways")
-- [ ] Room for large units, one search for a group, going around each other
+- [x] Units that were held up go on, and large ones of a side pass each other (`tools/ways.py` measures it)
 - [ ] Comforts
 
 ## A remaster

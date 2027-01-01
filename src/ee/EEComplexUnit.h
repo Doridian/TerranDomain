@@ -39,6 +39,7 @@ class EETown;
 class EEHerd;
 class EEOrbital;
 class EEUnitBehavior;
+class EEUGLocation;
 class EEUnitGoal;
 class EEUnitSet;
 class EEPPatrolGroup;
@@ -640,6 +641,14 @@ public:
     void FUN_005ee965(bool all);                                    // drops the way of its order
 #ifdef PORT
     void DropAutoWaypoints();                               // the places that the graph put before the goal
+    bool GetMoveOrder(EEUGLocation *&order);                // the place it was sent to, if that is all it was told
+    // It stands still without having got there: it will try again, as long as that brings it nearer
+    void TryAgainLater(const GE3DPoint &to, bool isForced);
+    void TryAgain();                                        // each tick
+    void ForgetToTryAgain() { mTryTime = 0; }
+    void Decide();                                          // what its script says, as in 005f0f7e
+    void WatchProgress();                                   // each tick: whether it's held up by others
+    bool IsPassing(const EEComplexUnit *other) const;       // through another one of its side, as one of them is held up
 #endif
     void FUN_005ef0ad(EEComplexUnit *unit);                         // one less of mUnknownc4
     void FUN_005ef8a8();                                            // it leaves the map, into another unit
@@ -885,6 +894,17 @@ public:
     bool mUnknown345;                                       // 345
     bool mUnknown346;                                       // 346
     bool mUnknown347;                                       // 347
+#ifdef PORT
+    // none of it is saved: what is loaded begins anew
+    GE2DPoint mTryTo;                                       // where it will go again
+    float mTryLeft;                                         // how far that was the last time
+    U32 mTryTime;                                           // when, or 0
+    U32 mTries;                                             // that brought it no nearer
+    bool mIsTryForced;
+    GE2DPoint mHeldUpAt;                                    // where it has been
+    U32 mHeldUpSince;                                       // from this time on, while it wanted to go
+    U32 mPassesUntil;
+#endif
 };
 
 ASSERT_SIZE(EEComplexUnit, 0x348);
