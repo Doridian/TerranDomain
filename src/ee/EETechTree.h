@@ -5,6 +5,7 @@
 #ifndef EE_EETECHTREE_H
 #define EE_EETECHTREE_H
 
+#include "../common/Edition.h"
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/UIHotKey.h"
@@ -20,7 +21,12 @@ class FSFile;
 class FSFileSpec;
 class UWideString;
 
+#ifdef PORT
+const S32 kEpochRoom = 15;              // kEpochCount is in Edition.h: one more in The Art of Conquest
+#else
 const S32 kEpochCount = 14;
+const S32 kEpochRoom = kEpochCount;
+#endif
 const S32 kTechsPerEpoch = 1000;        // an epoch's technologies have ids from (epoch + 1) * 1000
 
 // the resources a technology costs
@@ -321,7 +327,7 @@ private:
     friend class EETechTreeNode;
     friend class GameState;
 
-    EETechTreeEpoch mEpochs[kEpochCount];
+    EETechTreeEpoch mEpochs[kEpochRoom];
     std::vector<S32> mUnknown4a0;                   // from a saved game: the researched
     std::vector<S32> mUnknown4b0;                   // the obsolete
     std::vector<S32> mUnknown4c0;                   // the obsolete in the editor

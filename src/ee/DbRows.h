@@ -8,6 +8,8 @@
 #include "../common/Types.h"
 
 #ifdef PORT
+#include "../common/Edition.h"
+
 class DbRowReader;
 #endif
 
@@ -31,6 +33,7 @@ struct DbAIUnitTargetingRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 160; }
 #endif
 };
 
@@ -54,6 +57,7 @@ struct DbAmbientSoundRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 152; }
 #endif
 };
 
@@ -116,6 +120,7 @@ struct DbAnimalRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 272; }
 #endif
 };
 
@@ -152,6 +157,7 @@ struct DbAreaEffectRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 188; }
 #endif
 };
 
@@ -169,6 +175,7 @@ struct DbButtonRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 224; }
 #endif
 };
 
@@ -218,6 +225,7 @@ struct DbCalamityRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 236; }
 #endif
 };
 
@@ -231,9 +239,14 @@ struct DbCivilizationRow {
     S32 costIncrease;
     S32 unitSet;                        // dbunitset.index
     float bonuses[74];
+#ifdef PORT
+    // The Art of Conquest's, else 0
+    float powerBonuses[46];
+#endif
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return IsConquest() ? 600 : 416; }
 #endif
 };
 
@@ -251,6 +264,7 @@ struct DbCliffTerrainRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 124; }
 #endif
 };
 
@@ -272,6 +286,7 @@ struct DbColorTableRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 168; }
 #endif
 };
 
@@ -298,6 +313,7 @@ struct DbCPBehaviorRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 56; }
 #endif
 };
 
@@ -321,9 +337,18 @@ struct DbEffectRow {
     S32 behavior;
     S32 field_3c;
     S32 field_40;
+#ifdef PORT
+    // The Art of Conquest's, else 0
+    S32 field_aoc_44;
+    S32 field_aoc_48;
+    S32 field_aoc_4c;
+    S32 field_aoc_50;
+    bool field_aoc_54;
+#endif
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return IsConquest() ? 88 : 68; }
 #endif
 };
 
@@ -335,6 +360,7 @@ struct DbEventRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 104; }
 #endif
 };
 
@@ -348,6 +374,7 @@ struct DbFamilyRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 380; }
 #endif
 };
 
@@ -403,6 +430,7 @@ struct DbGameVariantRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 276; }
 #endif
 };
 
@@ -450,6 +478,7 @@ struct DbGfxEffectRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 232; }
 #endif
 };
 
@@ -660,6 +689,7 @@ struct DbGraphicRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 716; }
 #endif
 };
 
@@ -694,6 +724,7 @@ struct DbMusicRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 196; }
 #endif
 };
 
@@ -958,9 +989,18 @@ struct DbObjectRow {
     char field_415[100];
     unsigned char pad_479[3];
     S32 buildTechs[200];                // dbtechtree.id
+#ifdef PORT
+    // The Art of Conquest's, else 0
+    bool field_aoc_2eb;
+    bool field_aoc_381;
+    S32 field_aoc_47c;
+    S32 field_aoc_480;
+    bool field_aoc_7a4;
+#endif
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return IsConquest() ? 1960 : 1948; }
 #endif
 };
 
@@ -976,6 +1016,7 @@ struct DbPremadeCivRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 120; }
 #endif
 };
 
@@ -994,6 +1035,7 @@ struct DbRandomMapRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 132; }
 #endif
 };
 
@@ -1013,6 +1055,7 @@ struct DbSoundRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 132; }
 #endif
 };
 
@@ -1031,6 +1074,7 @@ struct DbStartingResourcesRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 132; }
 #endif
 };
 
@@ -1083,9 +1127,18 @@ struct DbTechTreeRow {
     S32 field_fc;
     S32 field_100;
     S32 field_104;
+#ifdef PORT
+    // The Art of Conquest's, else 0
+    bool field_aoc_f6;
+    bool field_aoc_f7;
+    bool field_aoc_f8;
+    bool field_aoc_f9;
+    bool field_aoc_fa;
+#endif
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return IsConquest() ? 268 : 264; }
 #endif
 };
 
@@ -1122,6 +1175,7 @@ struct DbTerrainRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 204; }
 #endif
 };
 
@@ -1140,6 +1194,7 @@ struct DbTerrainTypeRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 128; }
 #endif
 };
 
@@ -1162,6 +1217,7 @@ struct DbUnitBehaviorRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 124; }
 #endif
 };
 
@@ -1180,6 +1236,7 @@ struct DbUnitSetRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 184; }
 #endif
 };
 
@@ -1226,6 +1283,7 @@ struct DbUpgradeRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 240; }
 #endif
 };
 
@@ -1244,6 +1302,7 @@ struct DbWeaponToHitRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 132; }
 #endif
 };
 
@@ -1260,6 +1319,7 @@ struct DbWorldRow {
 
 #ifdef PORT
     void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 28; }
 #endif
 };
 

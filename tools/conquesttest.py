@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""The Art of Conquest in the native build: games of it played headless (docs/PORT.md, "The Art of Conquest").
+
+  conquesttest.py [NAME...] [--ticks N] [--jobs N] [--sanitize]
+        random games in several epochs and every scenario of its campaigns, or those with NAME in theirs. Each has to
+        run without an error, and is saved half way: the file's every byte has to be what tools/scn.py knows, and the
+        game loaded from it has to go on, twice the same. Nothing compares them with the original.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import coverage  # noqa: E402
+import nativeplay  # noqa: E402
+import port  # noqa: E402
+import replay  # noqa: E402
+import scn  # noqa: E402
+import ssa  # noqa: E402
+
+CONQUEST = port.GAME.parent / "aoc"
+OUT = nativeplay.OUT / "conquest"
+# the size and the type of the map, the computer players, and the first and the last epoch
+RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
+          ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14)]
+
+
+class Game(NamedTuple):
+    name: str
+    start: str                  # the lines of the recording that say what it is
+    ticks: int
+
+
+def scenarios() -> list[tuple[str, str]]:
+    """Each campaign's archive, and its scenarios."""
+    out = []
+    for path in sorted((CONQUEST / "Data" / "Campaigns").glob("*.ssa")):
+        said = subprocess.run([sys.executable, "-I", port.ROOT / "tools" / "ssa.py", "list", path], capture_output=True, text=True, check=True).stdout
+        out += [(path.stem, name) for name in re.findall(r"(scenarios\\.*\.scn)$", said, re.MULTILINE)]
+    return out
+
+
+def games(ticks: int) -> list[Game]:
+    out = []
+    for size, kind, computers, first, last in RANDOM:
+        options = {"Map Size": size, "Map Type": kind, "Starting Epoch": first, "Ending Epoch": last}
+        lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), f"computers\t{computers}"]
+        out.append(Game(f"{size}-{kind}-{first + 1}".replace(" ", ""), "\n".join(lines), ticks * 4))
+    for campaign, file in scenarios():
+        name = re.sub(r"\W+", "-", file.split("_", 1)[1].removesuffix(".scn"))
+        out.append(Game(name, f"start\tcampaign\ncampaign\t{campaign}\nfile\t{file}", ticks))
+    return out
+
+
+def play(name: str, text: str, sanitize: bool, saved: Path | None = None) -> tuple[str, str, Path]:
+    """How it ended, its hashes, and its folder."""
+    own = OUT / name
+    path = OUT / f"{name}.tsv"
+    path.write_text(text)
+    rec = replay.load(path)
+    nativeplay.write_recording(rec, own, OUT / f"{name}.rec")
+    if saved:
+        (own / nativeplay.SAVED).mkdir(parents=True)
+        shutil.copy(saved, own / nativeplay.SAVED / saved.name)
+    hashes = OUT / f"{name}.hash"
+    hashes.unlink(missing_ok=True)
+    start, env = port.command("play", sanitize)
+    done = subprocess.run([*start, CONQUEST, own, OUT / f"{name}.rec", hashes, str(rec.ticks)], capture_output=True, timeout=1200,
+                          env={**(env or os.environ), "TD_BASE": str(port.GAME)})
+    said = (done.stdout + done.stderr).decode("latin-1")
+    (OUT / f"{name}.log").write_text(said)
+    lines = hashes.read_text().splitlines() if hashes.exists() else []
+    if done.returncode or not lines or not lines[-1].startswith("end"):
+        return f"ended with {done.returncode} after {len(lines)} lines: {said.strip()[-400:]}", "", own
+    return "", "\n".join(lines[:-1]), own
+
+
+def check(game: Game, sanitize: bool) -> list[str]:
+    name, text = game.name, f"{game.start}\nseed\t77\nticks\t{game.ticks}\n"
+    file = f"{name}-saved"
+    source = OUT / f"{name}-whole.tsv"
+    source.write_text(text)
+    bad, _, own = play(name, coverage.saving(replay.load(source), game.ticks // 2, file), sanitize)
+    if bad:
+        return [bad]
+    saved = own / nativeplay.SAVED / file
+    if not saved.exists():
+        return [] if replay.last_line(OUT / f"{name}.hash").split("\t")[2] == "over" else ["not saved"]
+    data, kept = saved.read_bytes(), OUT / f"{file}.ees"
+    kept.write_bytes(data)
+    try:
+        said = scn.parse(data, file, ssa.Dcl(), True)
+    except scn.FormatError as e:
+        return [str(e)]
+    if said["header"]["version"] != max(scn.VERSIONS):
+        return [f"saved as version {said['header']['version']}"]
+    again = f"start\tsaved\nfile\t{kept.name}\nseed\t1\nticks\t{game.ticks // 2}\n"
+    runs = [play(f"{name}-loaded{i}", again, sanitize, kept) for i in range(2)]
+    if lines := [f"loaded: {bad}" for bad, _, _ in runs if bad]:
+        return lines
+    return [] if runs[0][1] == runs[1][1] else ["loaded twice: not the same"]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("names", nargs="*")
+    parser.add_argument("--ticks", type=int, default=800, help="of a scenario; a random game has four times that")
+    parser.add_argument("--jobs", type=int, default=int(os.environ.get("TD_JOBS", "4")))
+    parser.add_argument("--sanitize", action="store_true")
+    args = parser.parse_args()
+    if not (CONQUEST / "EE-AOC.exe").exists():
+        print("conquesttest: The Art of Conquest isn't in orig/aoc: nothing to do")
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    those = [g for g in games(args.ticks) if not args.names or any(n.lower() in g.name.lower() for n in args.names)]
+    failed = 0
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for game, lines in zip(those, pool.map(lambda g: check(g, args.sanitize), those)):
+            failed += bool(lines)
+            for line in lines:
+                print(f"{game.name}: {line}", flush=True)
+    print(f"conquesttest: {len(those) - failed} of {len(those)} fine")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

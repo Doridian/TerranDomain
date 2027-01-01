@@ -27,6 +27,24 @@ bool IsGameFolder(const std::string &folder)
     return !folder.empty() && HasFile(FromUTF8(folder), "Empire Earth.exe") && HasFile(FromUTF8(folder), "Language.dll");
 }
 
+bool IsConquestFolder(const std::string &folder)
+{
+    return !folder.empty() && HasFile(FromUTF8(folder), "EE-AOC.exe") && HasFile(FromUTF8(folder), "Language.dll");
+}
+
+std::string FindConquestFolder(const std::string &game, const std::string &unpacked)
+{
+    std::error_code error;
+    std::filesystem::path beside = std::filesystem::absolute(FromUTF8(game), error).lexically_normal();
+    beside = beside.has_filename() ? beside.parent_path() : beside.parent_path().parent_path();
+    for (const char *name : { kInstallerConquest, "aoc" }) {
+        std::string folder = (beside / name).u8string();
+        if (IsConquestFolder(folder))
+            return folder;
+    }
+    return IsConquestFolder(unpacked) ? unpacked : std::string();
+}
+
 // The folder itself, or the one in it: the Gold Edition has the game and its expansion beside each other
 static bool Take(const std::string &folder, std::string &out)
 {
@@ -98,7 +116,8 @@ private:
     bool mIsClosed;
 };
 
-bool UnpackGame(const std::string &installer, const std::string &folder, bool isShown, std::string &problem)
+static bool Unpack(const std::string &installer, const char *part, bool (*isWhole)(const std::string &), const std::string &folder,
+                   bool isShown, std::string &problem)
 {
     struct Stopped {};
     std::error_code error;
@@ -112,14 +131,14 @@ bool UnpackGame(const std::string &installer, const std::string &folder, bool is
     std::filesystem::remove_all(half, error);
     try {
         ProgressWindow window(isShown);
-        problem = InstallerUnpack(*source, kInstallerGame, half.u8string(), [&](uint64_t done, uint64_t all) {
+        problem = InstallerUnpack(*source, part, half.u8string(), [&](uint64_t done, uint64_t all) {
             if (!window.Show(done, all))
                 throw Stopped();
         });
     } catch (const Stopped &) {
         problem = "Unpacking was stopped.";
     }
-    if (problem.empty() && !IsGameFolder(half.u8string()))
+    if (problem.empty() && !isWhole(half.u8string()))
         problem = "The installer doesn't have the whole game in it.";
     if (problem.empty()) {
         // only now, so that what is there is always whole
@@ -131,6 +150,16 @@ bool UnpackGame(const std::string &installer, const std::string &folder, bool is
     }
     std::filesystem::remove_all(half, error);
     return false;
+}
+
+bool UnpackGame(const std::string &installer, const std::string &folder, bool isShown, std::string &problem)
+{
+    return Unpack(installer, kInstallerGame, IsGameFolder, folder, isShown, problem);
+}
+
+bool UnpackConquest(const std::string &installer, const std::string &folder, bool isShown, std::string &problem)
+{
+    return Unpack(installer, kInstallerConquest, IsConquestFolder, folder, isShown, problem);
 }
 
 struct Choice {

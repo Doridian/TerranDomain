@@ -77,6 +77,9 @@ EEMusicObject::EEMusicObject(DbMusicRow &row)
     mKinds[11] = row.field_c0;
     mKinds[12] = row.field_c1;
     mKinds[13] = row.field_c2;
+#ifdef PORT
+    mKinds[14] = row.field_c2;                      // its table has no column for it
+#endif
     mScore = -1;
     mScoreReferenceCount = 0;
     mIsLoading = false;

@@ -78,6 +78,20 @@ struct EEReplacedUnit {
     EEComplexUnit *mTo;
 };
 
+#ifdef PORT
+// What a building makes, or improves: a tech. The Art of Conquest notes with it whether its player had something when it was
+// asked for (aoc:005f5f97, its field_b4e). It's used as the number that it is in the original
+struct EEQueuedTechnology {
+    EEQueuedTechnology(S32 technology = 0, U32 mark = 0) : mTechnology(technology), mMark(mark) {}
+    operator S32() const { return mTechnology; }
+
+    S32 mTechnology;
+    U32 mMark;
+};
+#else
+typedef S32 EEQueuedTechnology;
+#endif
+
 class EEComplexUnit : public EEUnit {
 public:
     EEComplexUnit();
@@ -757,7 +771,7 @@ public:
     static const float DAT_00831480;          // 1
     static const float DAT_00831484;          // 5
 
-    std::vector<S32> mBuildingQueue;                        // 48  "Blg Queue"
+    std::vector<EEQueuedTechnology> mBuildingQueue;         // 48  "Blg Queue"
     std::deque<EEComplexUnit *> mCitizenBuildQueue;         // 58  "Cit Build Que"
     std::vector<EEComplexUnit *> mUnknown6c;                // 6c  the units in it
     std::deque<EEWaypoint> mWaypoints;                      // 7c
@@ -892,6 +906,15 @@ public:
     bool mUnknown343;                                       // 343
     bool mUnknown344;                                       // 344
     bool mUnknown345;                                       // 345
+#ifdef PORT
+    // The Art of Conquest's, by where they are in its class (saved only so far)
+    U32 mConquest328;
+    U32 mConquest32c;
+    bool mConquest355;
+    U32 mConquest358;
+    U16 mConquest35c;
+    float mConquest250;
+#endif
     bool mUnknown346;                                       // 346
     bool mUnknown347;                                       // 347
 #ifdef PORT

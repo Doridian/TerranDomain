@@ -35,6 +35,7 @@ public:
     void Get(unsigned char &value) { value = *mAt++; }
     void Get(char &value) { value = (char)*mAt++; }
     void Get(bool &value) { value = *mAt++ != 0; }
+    void Skip(U32 count) { mAt += count; }
     template <class T, U32 kCount>
     void Get(T (&values)[kCount])
     {
@@ -51,8 +52,8 @@ template <class Row>
 inline S32 DbReadRow(FSFile &file, Row &row, U32 &read)
 {
 #ifdef PORT
-    unsigned char bytes[sizeof(Row)];
-    S32 result = file.Read(bytes, sizeof(bytes), read);
+    unsigned char bytes[sizeof(Row)];                       // at least as long as in the file
+    S32 result = file.Read(bytes, Row::GetFileSize(), read);
     if (result == 0) {
         DbRowReader from(bytes);
         row.Read(from);

@@ -1,0 +1,12 @@
+# A scenario that sets what units may cost a computer player, as a percentage
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	2
+option	Starting Resources	2
+seed	3
+computers	2
+triggers	1
+trigger	all
+effect	0	players=6	kind=6	computer_action=5	field_e8=67	field_110=400
+ticks	3000

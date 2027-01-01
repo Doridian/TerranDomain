@@ -579,6 +579,33 @@ void EEEffect::FUN_004f931c(const GE3DPoint &location, const GEColor &color, flo
     DAT_008d2618.mVertexCount += 4;
 }
 
+#ifdef PORT
+void EEEffect::AddWall(const GE3DPoint &from, const GE3DPoint &to, float height, const GEColor &color,
+                       const GETextureCoordinate &corner, const GETextureCoordinate &size, float opacity,
+                       float alphaReference)
+{
+    if (DAT_008d2618.mVertexCount == 4 * kPicturesTogether)
+        FUN_004f9658();
+    if (alphaReference < DAT_008d2618.mAlphaReference)
+        DAT_008d2618.mAlphaReference = alphaReference;
+
+    GEVector normal(0.0f, -1.0f, 0.0f);
+    float left = corner.GetU();
+    float right = left + size.GetU();
+    float top = corner.GetV();
+    float bottom = top + size.GetV();
+    U32 vertex = DAT_008d2618.mVertexCount;
+
+    DAT_008d2618.mVertices->SetVertex(color, GE3DPoint(to.GetX(), to.GetY(), to.GetZ() + height), normal,
+                                      GETextureCoordinate(left, top), opacity, vertex);
+    DAT_008d2618.mVertices->SetVertex(color, GE3DPoint(from.GetX(), from.GetY(), from.GetZ() + height), normal,
+                                      GETextureCoordinate(right, top), opacity, vertex + 1);
+    DAT_008d2618.mVertices->SetVertex(color, from, normal, GETextureCoordinate(right, bottom), opacity, vertex + 2);
+    DAT_008d2618.mVertices->SetVertex(color, to, normal, GETextureCoordinate(left, bottom), opacity, vertex + 3);
+    DAT_008d2618.mVertexCount += 4;
+}
+#endif
+
 void EEEffect::FUN_004f9569()
 {
     U32 screen = DAT_00918ea8.mValues.mScreenID;

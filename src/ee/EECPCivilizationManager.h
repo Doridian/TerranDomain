@@ -43,6 +43,9 @@ public:
     void FUN_0046cd18();                                    // has the buildings built that it lacks
     void FUN_0046d06b();                                    // has a house built, for the morale
     S32 FUN_0046d0ef();                                     // the class of a transport it can make now
+#ifdef PORT
+    S32 GetConquestTransport();                             // the same for The Art of Conquest (our name)
+#endif
     // of its epoch, the class of
     S32 FUN_0046d1dd();                                     // an antiaircraft gun
     S32 FUN_0046d209();                                     // a fishing boat
@@ -88,6 +91,9 @@ public:
     U32 mTownCenterTime;                            // 68   and the next town centre
     U32 mHouseTime;                                 // 6c   when it looks whether to build a house
     U32 mAirportTime;                               // 70   when it tries again to find a place for an airport
+#ifdef PORT
+    U32 mSpaceDockTime;                             // the same for a space dock (our name)
+#endif
     bool mUnknown74;                                // 74   it has just looked at the buildings
     bool mHasStarted;                               // 75   the first update is done
     bool mMeetsRequirements;                        // 76   it is researching what the next epoch requires

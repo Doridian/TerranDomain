@@ -218,7 +218,7 @@ Measured by comparing the two games' programs (static only, nothing was run): ab
 1,500 functions of `ee` need real work, about 20 of `lle`, 14 of `rmap` and 3 of the
 renderer. 49 classes are new. In an order where each step is something to see:
 
-- [ ] Its data loads: the second folder, the tables' longer records, the fifteenth epoch, scenarios of versions 248 to 250
+- [x] Its data loads: the second folder, the tables' longer records, the fifteenth epoch, scenarios of versions 248 to 250 (`terrandomain --conquest`; [PORT.md](PORT.md), "The Art of Conquest")
 - [ ] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
 - [ ] Who may go where, as a bit for each kind of ground (aoc:00634ad8), and the ways
 - [ ] Spaceships, carriers, aircraft that land

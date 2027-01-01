@@ -94,6 +94,9 @@ public:
     U32 mUnknown4f0;                            // 4f0 3
     U32 mUnknown4f4;                            // 4f4
     unsigned short mUnknown4f8;                 // 4f8
+#ifdef PORT
+    bool mConquest500 = false;                  // The Art of Conquest's
+#endif
     signed char mWaterLevel;                    // 4fa EEPWorldHelper's: 0
     bool mUnknown4fb;                           // 4fb
     bool mIsLoaded;                             // 4fc from a file

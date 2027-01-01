@@ -4,6 +4,7 @@
 #ifndef EE_EEGRAPHICEFFECT_H
 #define EE_EEGRAPHICEFFECT_H
 
+#include "../common/Edition.h"
 #include "../common/StaticAssert.h"
 #include "../lle/UReferenceCounter.h"
 #include "EEGraphicObject.h"
@@ -14,7 +15,12 @@
 class FSFileSpec;
 struct DbGfxEffectRow;
 
+#ifdef PORT
+const U32 kGraphicSetRoom = 72;                 // kGraphicSetCount is in Edition.h
+#else
 const U32 kGraphicSetCount = 70;
+const U32 kGraphicSetRoom = kGraphicSetCount;
+#endif
 
 class EEGraphicEffect : public UReferenceCounter {
 public:
@@ -114,7 +120,7 @@ public:
     bool mField_df;
 
     static std::vector<EEGraphicEffect *> DAT_008d1d40;     // NULL for a deleted row
-    static std::vector<EEGraphicObject *> DAT_008d18d8[kGraphicSetCount];      // by EEGraphicObject's mField_2ac
+    static std::vector<EEGraphicObject *> DAT_008d18d8[kGraphicSetRoom];      // by EEGraphicObject's mField_2ac
     static std::set<U32> DAT_008d18c8;                      // the indices of those noted
 };
 

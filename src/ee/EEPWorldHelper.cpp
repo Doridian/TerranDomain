@@ -1,5 +1,6 @@
 #include "EEPWorldHelper.h"
 
+#include "../common/Edition.h"
 #include "../lle/FSFile.h"
 #include "../lle/UString.h"
 #include "Class_005c2cc2.h"
@@ -42,6 +43,9 @@ EEPWorldHelper::EEPWorldHelper()
     mLastTown = 0;
     mGameSpeed = 0.0f;
     mLastHerd = 0;
+#ifdef PORT
+    mConquest3b = false;
+#endif
     mAreImprovementsAllowed = true;
     mAreTeamsLocked = true;
     mAreCheatCodesAllowed = true;
@@ -63,6 +67,9 @@ EEPWorldHelper::EEPWorldHelper(const EEWorld &world) : FSPersistent(7)
     mAreCheatCodesAllowed = world.mUnknownb9a;
     mLastTown = world.mLastTown;
     mLastHerd = world.mLastHerd;
+#ifdef PORT
+    mConquest3b = world.mConquestba4;
+#endif
 }
 
 FSPersistent *EEPWorldHelper::CreateDefault() const
@@ -89,6 +96,9 @@ S32 EEPWorldHelper::Load(U32 major, U32 minor, FSFile *file)
     READ(mAreCheatCodesAllowed);
     READ(mLastTown);
     READ(mLastHerd);
+    if (IsConquestFile(major, minor)) {
+        READ(mConquest3b);
+    }
 #undef READ
     if (result != keseOK)
         return result;
@@ -128,6 +138,9 @@ void EEPWorldHelper::FUN_0053fe1f(EEGameState &state)
     state.SetUnknown4fe(mAreTeamsLocked);
     state.SetLastTown(mLastTown);
     state.SetLastHerd(mLastHerd);
+#ifdef PORT
+    state.mConquest500 = mConquest3b;
+#endif
 }
 
 S32 EEPWorldHelper::Save(U32 major, U32 minor, FSFile *file)
@@ -145,6 +158,10 @@ S32 EEPWorldHelper::Save(U32 major, U32 minor, FSFile *file)
     file->Write(mAreCheatCodesAllowed);
     file->Write(mLastTown);
     file->Write(mLastHerd);
+#ifdef PORT
+    if (IsConquestFile(major, minor))
+        file->Write(mConquest3b);
+#endif
     FUN_005c2ce9(major, minor, *file);
     return ((EEUIManager *)gUIManager)->mUnknown12c->FUN_0064f6e0(major, minor, *file);
 }

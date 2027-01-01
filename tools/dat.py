@@ -548,6 +548,8 @@ ROWS = {
 }
 # the rows with a constructor, which the original's code runs: record -> the field it clears
 CPP_CLEARS = {"dbcpbehavior": "in_editor"}
+# the records with other fields in The Art of Conquest: the port reads either
+CPP_GROWN = ("dbcivilization", "dbeffects", "dbobjects", "dbtechtree")
 CPP_TYPES = {"i32": "S32", "u32": "U32", "f32": "float", "u8": "unsigned char", "bool": "bool", "char": "char",
              "pad": "unsigned char"}
 CPP_HEADER = """\
@@ -568,7 +570,7 @@ def cpp_name(f: Field) -> str:
 def cpp_rows(schema: Schema) -> dict[str, str]:
     """The header with a struct for each record, and for the port what reads them."""
     header = [CPP_HEADER + "#ifndef EE_DBROWS_H", "#define EE_DBROWS_H", "", '#include "../common/StaticAssert.h"',
-              '#include "../common/Types.h"', "", "#ifdef PORT", "class DbRowReader;", "#endif", ""]
+              '#include "../common/Types.h"', "", "#ifdef PORT", '#include "../common/Edition.h"', "", "class DbRowReader;", "#endif", ""]
     source = [CPP_HEADER + "//", "// How the port reads them: field by field, whatever its compiler does with a struct.",
               "#ifdef PORT", '#include "DbRows.h"', '#include "DbRowReader.h"', ""]
     for record, name in ROWS.items():
@@ -578,13 +580,29 @@ def cpp_rows(schema: Schema) -> dict[str, str]:
             line = f"    {CPP_TYPES[f.type]} {cpp_name(f)}{f'[{f.count}]' if f.count is not None else ''};"
             note = "a string of Language.dll" if f.ref == "language" else f.ref
             header.append(f"{line:<40}// {note}" if note else line)
+        others = schema.row(record, "aoc") if record in CPP_GROWN else []
+        size = sum(f.size for f in fields)
+        if others:
+            header += ["#ifdef PORT", "    // The Art of Conquest's, else 0"]
+            header += [f"    {CPP_TYPES[f.type]} {cpp_name(f)}{f'[{f.count}]' if f.count is not None else ''};"
+                       for f in others if f not in fields and f.type != "pad"]
+            header += ["#endif"]
         cleared = [cpp_name(f) for f in fields if f.name == CPP_CLEARS.get(record)]
         if cleared:
             header += ["", f"    {name}() {{ {cleared[0]} = false; }}"]
-        header += ["", "#ifdef PORT", "    void Read(DbRowReader &from);", "#endif", "};", "",
+        header += ["", "#ifdef PORT", "    void Read(DbRowReader &from);",
+                   *([f"    static U32 GetFileSize() {{ return IsConquest() ? {sum(f.size for f in others)} : {size}; }}"] if others else
+                     [f"    static U32 GetFileSize() {{ return {size}; }}"]),
+                   "#endif", "};", "",
                    f"ASSERT_SIZE({name}, 0x{sum(f.size for f in fields):x});", ""]
         source += [f"void {name}::Read(DbRowReader &from)", "{"]
+        if others:
+            source += ["    if (IsConquest()) {"]
+            source += [f"        from.Skip({f.size});" if f.type == "pad" and f not in fields else f"        from.Get({cpp_name(f)});" for f in others]
+            source += ["        return;", "    }"]
         source += [f"    from.Get({cpp_name(f)});" for f in fields]
+        source += [f"    memset({name}, 0, sizeof({name}));" if f.count is not None else f"    {name} = 0;"
+                   for f in others if f not in fields and f.type != "pad" for name in [cpp_name(f)]]
         source += ["}", ""]
     return {"DbRows.h": "\n".join([*header, "#endif", ""]), "DbRows.cpp": "\n".join([*source, "#endif", ""])}
 

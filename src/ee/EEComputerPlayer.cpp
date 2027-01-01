@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEComputerPlayer.h"
 
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
@@ -2845,6 +2846,17 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mExpansionSecondsEasy);
         READ(mExpansionSecondsMedium);
         READ(mExpansionSecondsHard);
+#ifdef PORT
+        if (IsConquestFile(major, minor)) {
+            READ(mConquestf14);
+            READ(mConquestf1c);
+            READ(mConquestf18);
+            READ(mConquestf20);
+            READ(mConquesteb8);
+            READ(mConquestdfc);
+            READ(mConquestbe8);
+        }
+#endif
     }
     return result;
 }
@@ -2913,24 +2925,30 @@ void EEComputerPlayer::FUN_0043d3ab()
             names.push_back(UString("Austria"));
         if (epoch >= 4 && epoch <= 8)
             names.push_back(UString("Ottoman Empire"));
-        if (epoch >= 8 && epoch <= 13 && !isWithoutSea)
+        if (epoch >= 8 && epoch <= kEpochCount - 1 && !isWithoutSea)
             names.push_back(UString("United States"));
-        if (epoch >= 8 && epoch <= 13)
+        if (epoch >= 8 && epoch <= kEpochCount - 1)
             names.push_back(UString("Germany"));
-        if (epoch >= 8 && epoch <= 13)
+        if (epoch >= 8 && epoch <= kEpochCount - 1)
             names.push_back(UString("Russia"));
-        if (epoch >= 8 && epoch <= 13 && !isWithoutSea)
+        if (epoch >= 8 && epoch <= kEpochCount - 1 && !isWithoutSea)
             names.push_back(UString("Great Britain"));
-        if (epoch >= 8 && epoch <= 13)
+        if (epoch >= 8 && epoch <= kEpochCount - 1)
             names.push_back(UString("Italy"));
-        if (epoch >= 8 && epoch <= 13)
+        if (epoch >= 8 && epoch <= kEpochCount - 1)
             names.push_back(UString("France"));
-        if (epoch >= 11 && epoch <= 13)
+        if (epoch >= 11 && epoch <= kEpochCount - 1)
             names.push_back(UString("Rebel Forces"));
-        if (epoch >= 11 && epoch <= 13)
+        if (epoch >= 11 && epoch <= kEpochCount - 1)
             names.push_back(UString("China"));
-        if (epoch >= 12 && epoch <= 13)
+        if (epoch >= 12 && epoch <= kEpochCount - 1)
             names.push_back(UString("Novaya Russia"));
+#ifdef PORT
+        if (epoch >= 12 && map != NULL && map->mIsSpace) {
+            names.push_back(UString("Japan"));
+            names.push_back(UString("Korea"));
+        }
+#endif
         if (names.size() > 0) {
             S32 index = gPhysicsThread->FUN_005531c2(0, names.size() - 1);
 
@@ -3381,6 +3399,17 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
     WRITE(mExpansionSecondsEasy);
     WRITE(mExpansionSecondsMedium);
     WRITE(mExpansionSecondsHard);
+#ifdef PORT
+    if (IsConquestFile(major, minor)) {
+        WRITE(mConquestf14);
+        WRITE(mConquestf1c);
+        WRITE(mConquestf18);
+        WRITE(mConquestf20);
+        WRITE(mConquesteb8);
+        WRITE(mConquestdfc);
+        WRITE(mConquestbe8);
+    }
+#endif
     return result;
 }
 

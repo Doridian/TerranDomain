@@ -1,5 +1,6 @@
 #include "EECPResearchManager.h"
 
+#include "../common/Edition.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
@@ -163,6 +164,11 @@ bool EECPResearchManager::FUN_00485c8f(EETechTreeNode *node, S32 &cost)
 
 S32 EECPResearchManager::FUN_00485d95(U32 major, U32 minor, FSFile &file)
 {
+#ifdef PORT
+    U32 epochs = GetSavedEpochs(major, minor);
+#else
+    const U32 epochs = kEpochCount;
+#endif
     S32 result = keseOK;
     U32 count;
     S32 technology;
@@ -184,7 +190,7 @@ S32 EECPResearchManager::FUN_00485d95(U32 major, U32 minor, FSFile &file)
         }
     }
     if (result == keseOK)
-        for (i = 0; i < kEpochCount && result == keseOK; i++) {
+        for (i = 0; i < epochs && result == keseOK; i++) {
             result = file.Read(count);
             if (result == keseOK) {
                 mToResearch[i].clear();

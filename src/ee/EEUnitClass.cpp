@@ -131,7 +131,7 @@ struct UnitClassLess {
     }
 };
 
-EEUnitClass *EEUnitClass::DAT_009418a0[kUnitClassCount];
+EEUnitClass *EEUnitClass::DAT_009418a0[kUnitClassRoom];
 std::vector<U32> EEUnitClass::DAT_00941890;
 
 EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physicsModel)
@@ -1941,6 +1941,18 @@ void EEUnitClass::FUN_00620c31(EEComplexUnit *unit)
 
 U32 EEUnitClass::FUN_00620eed()
 {
+#ifdef PORT
+    if (IsConquest()) {                 // aoc:00634ea2: seaplanes start from naval yards, and there are space carriers
+        if (mIndex == kUnitAirport)
+            return 5;
+        if (mIndex == kNavalYard)
+            return 3;
+        if (((mClassType == kClassNavalBuilding || mClassType == kClassSpaceCarrier) && mField_344 != 0)
+            || mClassType == kClassBuilding || mClassType == kClassAirplane || mClassType == kClassSpaceFighter)
+            return 2;
+        return 1;
+    }
+#endif
     if (mIndex == kUnitAirport)
         return 4;
     if (mIndex == 126 || mIndex == 127 || mClassType == kClassBuilding || mClassType == kClassAirplane)
@@ -2279,7 +2291,7 @@ void EEUnitClass::FUN_0062188d()
     FSFileSpec *theDbFile = NULL;
     S32 theResult;
     EEUnitClass *unitClass;
-    U32 counts[kClassTypeCount];
+    U32 counts[kClassTypeRoom];
     U32 count;
     U32 total;
     U32 i;

@@ -28,7 +28,11 @@ public:
     UString mName;                              // 4
     UString mDescription;                       // 14
     static const U32 DAT_0082c90c;              // the version that this game writes: 0,
+#ifdef PORT
+    static const U32 &DAT_0082c910;             // and the edition's
+#else
     static const U32 DAT_0082c910;              // and 231
+#endif
 
     U32 mMajor;                                 // 24 the version of what comes after
     U32 mMinor;                                 // 28

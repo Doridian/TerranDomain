@@ -250,6 +250,14 @@ static void FUN_00536364()
     theResult = EEMusicObject::Create(*theDbFile);
     VERIFY(1054, theResult == keseOK);
     delete theDbFile;
+#ifdef PORT                                     // The Art of Conquest's table of families needs it (aoc:005414a3)
+    theResult = DAT_0091978c->FindFile(DAT_008d17d8, theDbFile);
+    VERIFY(1163, theResult == keseOK);
+    VERIFY(1164, theDbFile != NULL);
+    theResult = DAT_00917bb0.FUN_004d6c57(*theDbFile);
+    VERIFY(1166, theResult == keseOK);
+    delete theDbFile;
+#endif
     theResult = DAT_0091978c->FindFile(DAT_008d1838, theDbFile);
     VERIFY(1059, theResult == keseOK);
     VERIFY(1060, theDbFile != NULL);
@@ -328,12 +336,14 @@ static void FUN_00536364()
     theResult = EERandomMapTable::Create(*theDbFile);
     VERIFY(1158, theResult == keseOK);
     delete theDbFile;
+#ifndef PORT
     theResult = DAT_0091978c->FindFile(DAT_008d17d8, theDbFile);
     VERIFY(1163, theResult == keseOK);
     VERIFY(1164, theDbFile != NULL);
     theResult = DAT_00917bb0.FUN_004d6c57(*theDbFile);
     VERIFY(1166, theResult == keseOK);
     delete theDbFile;
+#endif
     theResult = DAT_0091978c->FindFile(DAT_008d1788, theDbFile);
     VERIFY(1171, theResult == keseOK);
     VERIFY(1172, theDbFile != NULL);

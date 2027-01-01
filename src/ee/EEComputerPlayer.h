@@ -502,6 +502,17 @@ public:
 
     static const UString DAT_008cf598;            // the names of what it saves
     static const UString DAT_008cf580;
+
+#ifdef PORT
+    // The Art of Conquest's, by where they are in its class (saved only so far)
+    S32 mConquestf14;
+    S32 mConquestf1c;
+    S32 mConquestf18;
+    S32 mConquestf20;
+    S32 mConquesteb8;
+    S32 mConquestdfc;
+    U32 mConquestbe8;
+#endif
 };
 
 ASSERT_SIZE(EEComputerPlayer, 0xf08);

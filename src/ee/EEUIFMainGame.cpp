@@ -109,7 +109,11 @@ const S32 kStringPaused = 0x76c1;
 const S32 kStringNotPaused = 0x76c2;
 const S32 kStringFramesPerSecond = 0x7674;
 const S32 kStringWaiting = 0x7796;
+#ifdef PORT
+#define kStringWonderTime (0x7a32 + (IsConquest() ? 1 : 0))
+#else
 const S32 kStringWonderTime = 0x7a32;
+#endif
 
 // The keys of the hot keys, by their places on the keyboard: DirectInput's codes (these names and those
 // below: ours)
@@ -209,7 +213,7 @@ void Class_0064c3a1::FUN_0064c561(const GE2DPoint &point)
                     player = number;
                 } else
                     player = EEWorld::DAT_00918300.GetOwnPlayer()->GetPlayerNumber();
-                DAT_0091984c->ProcessLocalUserInput(new EEMHackANewUnit(0x300, point, (unsigned char)player), 0xff);
+                DAT_0091984c->ProcessLocalUserInput(new EEMHackANewUnit(kUnitClassCount, point, (unsigned char)player), 0xff);
                 break;
             }
             }

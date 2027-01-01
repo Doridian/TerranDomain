@@ -24,7 +24,6 @@
 const S32 kSome = 1000;
 const S32 kMany = 100000;
 const U32 kNotSelected = 10;                    // added to the number of a player: all but what's selected
-const S32 kLastEpoch = 14;
 
 // The texts of the resource file
 enum {
@@ -515,7 +514,7 @@ void EECheatCodes::FUN_00520f3e(S32 epoch, U32 player)
     if (player <= EEWorld::DAT_00918300.mPlayerCount) {
         EEPlayer *thePlayer = EEWorld::DAT_00918300.GetPlayer(player);
 
-        if (epoch < kLastEpoch && epoch > 0 && epoch > thePlayer->mTechTree->GetCurrentEpoch())
+        if (epoch < kEpochCount && epoch > 0 && epoch > thePlayer->mTechTree->GetCurrentEpoch())
             thePlayer->mTechTree->FUN_005bc893(epoch);
     }
 }

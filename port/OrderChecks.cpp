@@ -36,7 +36,6 @@ enum {
     kChatTypes = 4,
     kColors = 16, kTeams = 4, kCitizenBonuses = 20,     // the lobby's lists
     kBlankButton = 11,                                  // dbtechtree.button: what no menu offers
-    kLoadedClass = 0x300,                               // EEMHackANewUnit::mObject: the one of EEMLoadUnitData
     kGameSpeedLimits = 43                               // a row of the world's table
 };
 static const U32 kMostTribute = 99999;                  // the dialog's
@@ -392,8 +391,8 @@ static bool IsGateAllowed(const EEMBuildGate &order, EEPlayer &sender)
 
 static bool IsNewUnitAllowed(const EEMHackANewUnit &order, EEPlayer &sender)
 {
-    S32 index = order.mObject == kLoadedClass ? (S32)sender.mUnknowna2c : order.mObject;
-    if (index == kLoadedClass)
+    S32 index = order.mObject == kUnitClassCount ? (S32)sender.mUnknowna2c : order.mObject;
+    if (index == kUnitClassCount)
         return true;                                    // none is chosen, and none is made
     // the world is a player, too: trees and animals are its
     if (!IsClass(index) || (order.mPlayer != 0 && !IsAnyPlayer(order.mPlayer)) || !IsOnMap(order.mPoint))
@@ -520,7 +519,7 @@ bool IsOrderAllowed(const EEMessage &order)
     case kEEMCheatCode:
         return IsCheatAllowed(As<EEMCheatCode>(order).mCheat);
     case kEEMLoadUnitData:
-        return As<EEMLoadUnitData>(order).mObject == kLoadedClass || IsClass(As<EEMLoadUnitData>(order).mObject);
+        return As<EEMLoadUnitData>(order).mObject == kUnitClassCount || IsClass(As<EEMLoadUnitData>(order).mObject);
     case kEEMHackANewUnit:
         return IsNewUnitAllowed(As<EEMHackANewUnit>(order), sender);
 

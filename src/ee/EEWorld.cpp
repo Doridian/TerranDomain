@@ -125,6 +125,9 @@ EEWorld::EEWorld()
     mUnknownb9f = false;
     mLastTown = 0;
     mLastHerd = 0;
+#ifdef PORT
+    mConquestba4 = false;
+#endif
     mUnknownb99 = false;
     mUnknownb90 = 0;
     mField_b94 = 0;
@@ -373,14 +376,14 @@ void EEWorld::FUN_0053b7ab()
     mTeams.clear();
     EECalamityManager::Instance()->FUN_004a8aa4();
     for (U32 i = 1; i < mPlayerCount; i++) {
-        if (mPlayers[i] != NULL && GetPlayer(i)->mUnknowna2c < 768) {
+        if (mPlayers[i] != NULL && GetPlayer(i)->mUnknowna2c < kUnitClassCount) {
             for (U32 j = 1; j < mPlayerCount; j++) {
                 if (mPlayers[j] != NULL) {
                     GetPlayer(j)->FUN_0055c0a2(GetPlayer(i)->mUnknowna2c);
                     GetPlayer(j)->FUN_0055c07f(GetPlayer(i)->mUnknowna2c);
                 }
             }
-            GetPlayer(i)->FUN_0055bbe0(768);
+            GetPlayer(i)->FUN_0055bbe0(kUnitClassCount);
         }
     }
     RTSWorld::FUN_0053b7ab();
@@ -817,6 +820,9 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     mUnknownb8c = state->mUnknown4f0;
     mLastTown = state->mUnknown4f4;
     mLastHerd = state->mUnknown4f8;
+#ifdef PORT
+    mConquestba4 = state->mConquest500;
+#endif
     DAT_008cf760 = 0;
     FUN_0052f26a(mMap);
     gUserInterfaceThread->FUN_006620a1(17.0f / 30.0f);
@@ -1045,7 +1051,7 @@ void EEWorld::FUN_0052f327(EEGameState *state)
         if (state->mIsLoaded && player->mPlayerNumber < state->mMap->mPlayerCount)
             state->mMap->FUN_00519022(player);
         techTree->FUN_005bc173(DAT_00918300.mUnknownb98, true);
-        for (j = 0; j < 768; j++) {
+        for (j = 0; j < kUnitClassCount; j++) {
             EEUnitClassUpgrade *upgrade = player->mUpgrades[j];
 
             if (upgrade != NULL) {

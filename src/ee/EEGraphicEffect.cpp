@@ -12,7 +12,7 @@
 #include "EEPhysics.h"
 
 std::vector<EEGraphicEffect *> EEGraphicEffect::DAT_008d1d40;
-std::vector<EEGraphicObject *> EEGraphicEffect::DAT_008d18d8[kGraphicSetCount];
+std::vector<EEGraphicObject *> EEGraphicEffect::DAT_008d18d8[kGraphicSetRoom];
 std::set<U32> EEGraphicEffect::DAT_008d18c8;
 
 EEGraphicEffect::EEGraphicEffect(DbGfxEffectRow &row)

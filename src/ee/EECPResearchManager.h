@@ -42,7 +42,7 @@ public:
     void FUN_00486b90(S32 technology);              // notes that it chose one
 
     std::vector<S32> mCandidates;                   // 4    what it can choose from
-    std::vector<S32> mToResearch[kEpochCount];      // 14   by epoch
+    std::vector<S32> mToResearch[kEpochRoom];      // 14   by epoch
     std::vector<Chosen> mChosen;                    // f4   the last five, the latest first
     EECPCivilizationManager *mCivilization;         // 104
     EEComputerPlayer *mPlayer;                      // 108

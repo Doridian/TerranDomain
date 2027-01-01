@@ -222,6 +222,12 @@ portplay: port
 fixtest: port
 	$(PY) tools/fixtest.py $(NAME) $(if $(JOBS),--jobs $(JOBS))
 
+# The Art of Conquest in the native build: random games and its scenarios, played, saved and loaded (docs/PORT.md, "The Art
+# of Conquest"; NAME=part of a name, JOBS=n; nothing without orig/aoc)
+.PHONY: conquesttest
+conquesttest: port
+	$(PY) tools/conquesttest.py $(NAME) $(if $(JOBS),--jobs $(JOBS))
+
 # a network game of several native copies on this machine, compared tick for tick, with orders at random (docs/NETWORK.md,
 # "A game of several copies"; REC=recordings, COPIES="native windows", LOSS=10, SEND=1, SERVER=direct or through, JOBS=n)
 .PHONY: nettest

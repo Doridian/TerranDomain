@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EECPBuildManager.h"
 
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
@@ -1121,6 +1122,11 @@ bool EECPBuildManager::FUN_00467b1e(U32 unitClass, U2DPoint<S32> &place)
 
 S32 EECPBuildManager::FUN_00467d18(U32 major, U32 minor, FSFile &file)
 {
+#ifdef PORT
+    U32 epochs = GetSavedEpochs(major, minor);
+#else
+    const U32 epochs = kEpochCount;
+#endif
     S32 result = keseOK;
     U2DPoint<S32> place;
     U32 count;
@@ -1129,7 +1135,7 @@ S32 EECPBuildManager::FUN_00467d18(U32 major, U32 minor, FSFile &file)
     U32 i;
 
     if (major == 0 && minor < 220) {
-        for (epoch = 0; epoch < kEpochCount && result == keseOK; epoch++) {
+        for (epoch = 0; epoch < epochs && result == keseOK; epoch++) {
             mToBuild[epoch].clear();
             result = file.Read(count);
             if (result == keseOK)
@@ -1144,7 +1150,7 @@ S32 EECPBuildManager::FUN_00467d18(U32 major, U32 minor, FSFile &file)
         if (result == keseOK)
             result = place.Load(file);
     } else {
-        for (epoch = 0; epoch < kEpochCount && result == keseOK; epoch++) {
+        for (epoch = 0; epoch < epochs && result == keseOK; epoch++) {
             mToBuild[epoch].clear();
             result = file.Read(count);
             if (result == keseOK)

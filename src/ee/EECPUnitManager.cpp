@@ -27,6 +27,7 @@
 #include "EmpireEarth.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #ifdef PORT
 #include "../../port/FairComputer.h"
@@ -447,6 +448,11 @@ S32 EECPUnitManager::FUN_0048f84e(bool hasUnits, bool hasQueued)
 
 S32 EECPUnitManager::FUN_0048f8d6(U32 major, U32 minor, FSFile &file)
 {
+#ifdef PORT
+    U32 epochs = GetSavedEpochs(major, minor);
+#else
+    const U32 epochs = kEpochCount;
+#endif
     S32 result = keseOK;
     QueuedUnits_0049014f units;
     U32 i;
@@ -454,7 +460,7 @@ S32 EECPUnitManager::FUN_0048f8d6(U32 major, U32 minor, FSFile &file)
     U32 unitClass;
     U32 value;
 
-    for (i = 0; i < kEpochCount && result == keseOK; i++) {
+    for (i = 0; i < epochs && result == keseOK; i++) {
         result = file.Read(count);
         if (result == keseOK) {
             mToTrain[i].clear();

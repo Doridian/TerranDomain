@@ -192,6 +192,12 @@ void EETerrainTable::FUN_004d5934()
     U32 i = 0;
     for (U32 number = count; number > 0; number--) {
         name = "";
+#ifdef PORT
+        const char *ending = strrchr((const char *)mTextureName, '.');          // some have one in The Art of Conquest
+        if (ending != NULL)
+            sprintf(name, "%.*s_%d%s", (int)(ending - (const char *)mTextureName), (const char *)mTextureName, number, ending);
+        else
+#endif
         sprintf(name, "%s_%d", (const char *)mTextureName, number);
         mTextures[i++] = FUN_004d586f(name);
     }

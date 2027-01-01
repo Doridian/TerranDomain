@@ -160,7 +160,7 @@ class Checker:
 def sources() -> list[Unit]:
     """src/'s, and port/'s but for the programs and what needs a library's headers (FreeType, SDL): make port has those."""
     return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
-        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp"), *PORT.glob("render/*.cpp")])
+        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp"), *PORT.glob("render/*.cpp"), *(ROOT / "src" / "aoc").glob("*.cpp")])
            if s.name not in WITH_LIBRARY]
 
 

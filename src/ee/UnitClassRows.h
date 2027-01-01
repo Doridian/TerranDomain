@@ -53,7 +53,12 @@ enum {
     kNavalMine = 386,
     kFemaleCitizen = 480,
     kCyberLaboratory = 586,
-    kAntiMatterStorm = 660
+    kAntiMatterStorm = 660,
+    kSpaceDock = 728,                   // these are The Art of Conquest's
+    kSpaceTransport = 756,
+    kSpaceWall = 766,
+    kSpaceGate = 767,
+    kMissileTower = 768
 };
 
 #endif

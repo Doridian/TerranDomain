@@ -59,6 +59,7 @@ make import         # orig/ from the GOG installer, sha1-checked; make check: st
 make analyze MOD=x  # module x in ghidra/ee from orig/ + config/x/, then build/map/x/ (analyze-all: every one)
 make exports MOD=x  # its exports and imports as declarations, a header per class (docs/ENGINE.md)
 make compare OBJ=x.obj MOD=x V=1   # our compiled functions against the original's
+make conquesttest                  # The Art of Conquest in the native build: its scenarios play, save and load
 make difftest MOD=lle              # our functions run against the original's, same inputs (docs/DECOMPILING.md)
 make selftest typecheck            # the checks CI runs
 make speed                         # the tools are as fast as they were (docs/DECOMPILING.md)

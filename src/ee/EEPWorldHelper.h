@@ -34,6 +34,9 @@ public:
     U32 mWondersToWin;                                          // 2c
     S32 mLastTown;                                              // 30
     unsigned short mLastHerd;                                   // 34
+#ifdef PORT
+    bool mConquest3b;                                           // The Art of Conquest's
+#endif
     signed char mWaterLevel;                                    // 36 always 0; the name is the label's
     bool mIsVictoryEnabled;                                     // 37
     bool mAreImprovementsAllowed;                               // 38

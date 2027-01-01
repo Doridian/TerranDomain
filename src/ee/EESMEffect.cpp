@@ -1889,10 +1889,12 @@ void EESMEffect::FUN_005b0581()
                 break;
             case 67:
 #ifdef PORT
-                player->mUnitCostMedium = mUnknown110;      // where it's used it's taken for a percentage
-#else
-                SetPercent(player->mUnitCostMedium, mUnknown110);
+                if (IsFixed(kFixScenariosCostsArePercentages)) {
+                    player->mUnitCostMedium = mUnknown110;  // where it's used it's taken for a percentage
+                    break;
+                }
 #endif
+                SetPercent(player->mUnitCostMedium, mUnknown110);
                 break;
             case 68:
                 SetNumber(player->mUnknownc5c, mUnknown110);

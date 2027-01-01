@@ -1,8 +1,9 @@
 // TerranDomain: Empire Earth, to play.
 //   terrandomain [--game DIR|INSTALLER] [--own DIR] [--fullscreen] [--size WxH] [--join CODE] [--server ADDRESS]
-//                [--script FILE [--hidden]] [SWITCH...]
+//                [--conquest] [--script FILE [--hidden]] [SWITCH...]
 // --game: Empire Earth's directory, as the GOG installer has it, or that installer, which is unpacked once (else $TD_GAME, or what
 // FindGameFolder finds or the player chooses);
+// --conquest: the expansion, The Art of Conquest, which is found beside the game, or in that installer;
 // --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
 // --join: the game with this code, or at this address; --server: another meeting server than the public one (docs/NETWORK.md);
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
@@ -25,6 +26,7 @@
 #include "../platform/Platform.h"
 #include "../platform/Registry.h"
 #include "../film/Film.h"
+#include "../../src/common/Edition.h"
 #include "../../src/common/Fixes.h"
 #include "../../src/common/Look.h"
 #include "../music/Music.h"
@@ -141,7 +143,7 @@ int main(int count, char **arguments)
     std::string server = "netplay.doridian.net";
 #endif
     const char *script = NULL;
-    bool hasFilms = true;
+    bool hasFilms = true, isConquest = false, hasOwn = false;
     WindowOptions options = { 1024, 768, false, true };
     for (int i = 1; i < count; i++) {
         std::string argument = arguments[i];
@@ -149,7 +151,7 @@ int main(int count, char **arguments)
         if (argument == "--game" && hasMore)
             game = arguments[++i];
         else if (argument == "--own" && hasMore)
-            own = arguments[++i];
+            own = arguments[++i], hasOwn = true;
         else if (argument == "--script" && hasMore)
             script = arguments[++i];
         else if (argument == "--size" && hasMore)
@@ -158,6 +160,8 @@ int main(int count, char **arguments)
             server = arguments[++i];
         else if (argument == "--join" && hasMore)           // the original's switch, with one's own name (CommandLine.cpp)
             switches += std::string(switches.empty() ? "" : " ") + "-joinbyip \"*\" \"" + arguments[++i] + "\"";
+        else if (argument == "--conquest")
+            isConquest = true;
         else if (argument == "--fullscreen")
             options.mIsFullScreen = true;
         else if (argument == "--hidden")
@@ -168,14 +172,15 @@ int main(int count, char **arguments)
             printf("TerranDomain %s\n", TD_RELEASE);
             return 0;
         } else if (argument.compare(0, 2, "--") == 0) {
-            fprintf(stderr, "terrandomain [--game DIR|INSTALLER] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
+            fprintf(stderr, "terrandomain [--game DIR|INSTALLER] [--own DIR] [--fullscreen] [--size WxH] [--conquest] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
             return 2;
         } else
             switches += (switches.empty() ? "" : " ") + argument;
     }
     std::filesystem::create_directories(own, error);
 #ifndef __EMSCRIPTEN__
-    const std::string unpacked = own + "/installed";
+    const std::string unpacked = own + "/installed", unpackedConquest = own + "/installed-conquest";
+    std::string conquest;
     if (game.empty())
         game = FindGameFolder(own + "/game-folder.txt", unpacked, options.mIsShown);
     else if (std::filesystem::is_regular_file(std::filesystem::u8path(game), error)) {
@@ -184,7 +189,15 @@ int main(int count, char **arguments)
             fprintf(stderr, "terrandomain: %s: %s\n", game.c_str(), problem.c_str());
             return 2;
         }
+        if (isConquest && !IsConquestFolder(unpackedConquest) && !UnpackConquest(game, unpackedConquest, options.mIsShown, problem)) {
+            fprintf(stderr, "terrandomain: %s: %s\n", game.c_str(), problem.c_str());
+            return 2;
+        }
         game = unpacked;
+    }
+    if (isConquest && (conquest = FindConquestFolder(game, unpackedConquest)).empty()) {
+        fprintf(stderr, "terrandomain: no The Art of Conquest beside %s: give GOG's installer of both with --game\n", game.c_str());
+        return 2;
     }
     UsePackagedFonts();
 #endif
@@ -192,6 +205,16 @@ int main(int count, char **arguments)
         fprintf(stderr, "terrandomain: give Empire Earth's directory with --game\n");
         return 2;
     }
+#ifndef __EMSCRIPTEN__
+    if (isConquest) {
+        // its settings and saved games are its own
+        if (!hasOwn)
+            own = std::filesystem::path(own).parent_path().string() + "/conquest";
+        std::filesystem::create_directories(own, error);
+        EditionSetConquest(game.c_str());
+        game = conquest;
+    }
+#endif
     PlatformMount('C', own, true);
     PlatformMount('C', game, false);
     if (PlatformFindFile("C:\\Language.dll").empty()) {

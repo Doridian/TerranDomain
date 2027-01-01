@@ -76,7 +76,7 @@ public:
     const U2DPoint<S32> &GetStart() const { return mStart; }
     void GetStart(U2DPoint<S32> &start) const { start = mStart; }
 
-    std::deque<QueuedBuilding> mToBuild[kEpochCount];               // 4
+    std::deque<QueuedBuilding> mToBuild[kEpochRoom];               // 4
     std::vector<U2DPoint<S32> > mCoast;             // 11c  the tiles by the sea it started at, nearest first
     U2DPoint<S32> mStart;                           // 12c  where the player started; kOffTheMap for nowhere yet
     EECPCivilizationManager *mCivilization;         // 134

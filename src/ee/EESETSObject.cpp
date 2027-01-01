@@ -38,7 +38,13 @@
 #define HIDE(control) control->SetDisplayMode(kDisplayHidden)
 
 // The mType list has the types of units first, and then the sets
+#ifdef PORT
+#define kFirstSet (U32)(IsConquest() ? 0x75 : 0x71)
+#define kStringTypes (IsConquest() ? 0x7ccf : 0x7d01)
+#else
 const U32 kFirstSet = 0x71;                     // (our name)
+const S32 kStringTypes = 0x7d01;                // (our name)
+#endif
 
 bool EESETSObject::DAT_008ada00 = true;
 
@@ -160,7 +166,7 @@ EESETSObject::EESETSObject(GEFont *font, UIForm *form, U32 &index)
     location.SetY(mTypeLabel->GetRectangle().GetBottom() + 1.0f);
     names.resize(kFirstSet);
     for (i = 0; i < kFirstSet; i++)
-        gResource->GetString(0x7d01 + i, names[i]);
+        gResource->GetString(kStringTypes + i, names[i]);
     gResource->GetString(0x7711, format);
     for (set = 0, i++; set < DAT_00917570.FUN_0040dd91(); set++) {
         if (DAT_00917570.FUN_0040dd73(set) != NULL && DAT_00917570.FUN_0040dd73(set)->mUnknown39 == true) {

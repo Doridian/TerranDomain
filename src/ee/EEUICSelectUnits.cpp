@@ -160,7 +160,7 @@ S32 EEUICSelectUnits::MouseLButtonUp()
             rectangle.SetTop(rectangle.GetBottom());
             rectangle.SetBottom(top);
         }
-        mLasso->FUN_0040337d(rectangle, flags, 0x2ff, 0);
+        mLasso->FUN_0040337d(rectangle, flags, kUnitClassCount - 1, 0);
     } else if (DAT_00919470.GetViewRectangle().Contains(GetMouseLocation()))
         mClick->FUN_00403c1e(flags);
     gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));

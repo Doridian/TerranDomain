@@ -383,6 +383,9 @@ void EEMap::FUN_005123b3()
     mChecksumPosition = 0;
     FUN_0051371f();
     mUnknown181730 = 0;
+#ifdef PORT
+    mIsSpace = false;
+#endif
     EETerrainTable::FUN_004d5d21(mTerrainMesh.GetGlobalWaterSetID())->FUN_004d579a(mTerrainMesh);
 }
 

@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPDefenseCommander.h"
 
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
@@ -1165,6 +1166,13 @@ S32 EECPDefenseCommander::FUN_0047648f(U32 major, U32 minor, FSFile &file)
         if (result == keseOK)
             result = file.Read(mNextShips);
     }
+#ifdef PORT
+    if (result == keseOK && IsConquestFile(major, minor)) {
+        result = file.Read(mConquest48);
+        if (result == keseOK)
+            result = file.Read(mConquest4c);
+    }
+#endif
     return result;
 }
 
@@ -1483,6 +1491,13 @@ S32 EECPDefenseCommander::FUN_00477656(U32 major, U32 minor, FSFile &file)
             result = file.Write(mFreed[i]);
     if (result == keseOK)
         result = file.Write(mNextShips);
+#ifdef PORT
+    if (result == keseOK && IsConquestFile(major, minor)) {
+        result = file.Write(mConquest48);
+        if (result == keseOK)
+            result = file.Write(mConquest4c);
+    }
+#endif
     return result;
 }
 

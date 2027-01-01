@@ -30,6 +30,15 @@
 const U32 kNameNoObject = 13001;        // a string of Language.dll (our name)
 
 // What an object's mType can mean, besides 0 for any (our names)
+#ifdef PORT
+// The Art of Conquest has an epoch and three families more, and what follows moves up
+#define kTypeLastEpoch (U32)kEpochCount
+#define kTypeFirstFamily (kTypeLastEpoch + 1)
+#define kTypeLastFamily (kTypeLastEpoch + kNumFamilies)
+#define kTypeFirstKind (kTypeLastFamily + 1)
+#define kTypeLastKind (kTypeLastFamily + 41)
+#define kTypeFirstSet (kTypeLastKind + 1)
+#else
 enum {
     kTypeLastEpoch = 14,                // 1 for the first epoch
     kTypeFirstFamily = 15,              // rows of dbfamily
@@ -38,6 +47,7 @@ enum {
     kTypeLastKind = 112,
     kTypeFirstSet = 113                 // rows of dbunitset
 };
+#endif
 
 // A unit's own number in percent of what it can be at most: 100 if that's nothing
 #define SET_PERCENT(value, most)                          \

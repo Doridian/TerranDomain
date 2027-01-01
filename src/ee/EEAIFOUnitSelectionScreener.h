@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "EETechTree.h"
 
 class EEComputerPlayer;
 class EEUnitClass;
@@ -35,7 +36,7 @@ public:
     EEAIFOFavoriteUnitScreener(EEComputerPlayer *player, bool inAir, bool onLand, bool onWater, S32 epoch, S32 age)
         : mPlayer(player), mAge(age), mInAir(inAir), mOnWater(onWater), mOnLand(onLand)
     {
-        if (epoch >= 0 && epoch < 14)
+        if (epoch >= 0 && epoch < kEpochCount)
             mEpoch = epoch;
         else
             mEpoch = 0;

@@ -1,5 +1,6 @@
 #include "EEUGAttackUnit.h"
 
+#include "../common/Edition.h"
 #include "../lle/FSFile.h"
 #include "../lle/UWideString.h"
 #include "DbFamily.h"
@@ -241,6 +242,11 @@ S32 EEUGAttackUnit::FUN_006285c3(U32 major, U32 minor, FSFile &file)
     }
     if (result == keseOK)
         result = file.Read(mLastKnownTargetY);
+#ifdef PORT
+    mConquest40 = false;
+    if (result == keseOK && IsConquestFile(major, minor))
+        result = file.Read(mConquest40);
+#endif
     return result;
 }
 
@@ -301,6 +307,10 @@ S32 EEUGAttackUnit::FUN_006286af(U32 major, U32 minor, FSFile &file)
         result = file.Write(mLastKnownTargetX);
     if (result == keseOK)
         result = file.Write(mLastKnownTargetY);
+#ifdef PORT
+    if (result == keseOK && IsConquestFile(major, minor))
+        result = file.Write(mConquest40);
+#endif
     return result;
 }
 

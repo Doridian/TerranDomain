@@ -23,6 +23,7 @@
 #include "EERandomMap.h"
 #include "EEScenarioManager.h"
 #include "EEStartingResources.h"
+#include "EETechTree.h"
 #include "EETerrainTable.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
@@ -283,7 +284,7 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
             }
             mSeed = gUserInterfaceThread->mSeed;
 #ifdef PORT
-            if (IsFixed(kFixRandomMapsAreOfTheirEpoch) && options.mStartingEpoch == 14) {
+            if (IsFixed(kFixRandomMapsAreOfTheirEpoch) && options.mStartingEpoch == kEpochCount) {
                 EEGameOptions drawn;
 
                 // as it's drawn again below
@@ -303,7 +304,7 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
         if (options.mGameType == kGameTypeEditor)   // a scenario's computer players are the original's
             mOptions.mDifficultyLevel &= ~kComputersPlayFair;
 #endif
-        if (options.mStartingEpoch == 14) {
+        if (options.mStartingEpoch == kEpochCount) {
             random.SetSeed(gUserInterfaceThread->mSeed);
             mOptions.mStartingEpoch = random.Generate(0, options.mEndingEpoch);
         }

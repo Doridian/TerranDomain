@@ -32,6 +32,7 @@
 #include "EEPSaveGameHeader.h"
 #include "EEServer.h"
 #include "EEStartingResources.h"
+#include "EETechTree.h"
 #include "EEUICPing.h"
 #include "EEUIEGameSetupEvents.h"
 #include "EEUIELEActivateMultiPlayerClient.h"
@@ -139,8 +140,8 @@ enum {
 };
 
 const U32 kNumPlayersShown = 8;                 // the form has no room for more
-const U32 kNumEpochs = 14;
-const U32 kNoEpoch = 14;                        // the line after the last epoch
+#define kNumEpochs (U32)kEpochCount
+#define kNoEpoch (U32)kEpochCount              // the line after the last epoch
 const U32 kNumCitizenBonuses = 20;
 const U32 kNumTeams = 4;
 const U32 kNumMapSizes = 6;

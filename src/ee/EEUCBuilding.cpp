@@ -64,7 +64,11 @@ bool EEUCBuilding::FUN_00600a5c(EEComplexUnit *unit)
         if (plane->GetPlayer()->Slot74()) {
             // the queue for its kind
             S32 family = plane->mClass->mFamily;
+#ifdef PORT
+            if (family == 5 || (IsConquest() && family == 57)) {        // space fighters
+#else
             if (family == 5) {
+#endif
                 if (!unit->GetGoalQueue(1).FUN_005f5b1c() && unit->FUN_005e154f(1) != NULL)
                     isWanted = true;
             } else if (family == 20) {
@@ -428,7 +432,11 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
         } else {
             S32 family = plane->mClass->mFamily;
             if (plane->mClass->mClassType == kClassAirplane) {
-                if (family == 5) {
+    #ifdef PORT
+            if (family == 5 || (IsConquest() && family == 57)) {        // space fighters
+#else
+            if (family == 5) {
+#endif
                     queue = 1;
                     goal = unit->FUN_005e154f(1);
                 } else if (family == 20) {

@@ -17,8 +17,9 @@ public:
 // NULL if there is no such file
 InstallerSource *InstallerOpenFile(const std::string &path);
 
-// The folder that the installer makes for the game itself
+// The folders that the installer makes: for the game itself, and for its expansion
 extern const char kInstallerGame[];
+extern const char kInstallerConquest[];
 
 // Puts the files of one of the installer's folders into `to`, each checked against the sum that the installer has for it.
 // `progress` gets how much of how many bytes is done. What went wrong, or empty.

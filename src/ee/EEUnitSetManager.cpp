@@ -6,8 +6,9 @@
 #include "EEUnitClass.h"
 #include "EEUnitSet.h"
 
+#ifndef PORT
 const U32 kNumFamilies = 0x39;
-const U32 kNumClasses = 0x300;
+#endif
 
 EEUnitSet::EEUnitSet()
 {
@@ -34,7 +35,7 @@ void EEUnitSet::FUN_0052bf39(EEUnitSetFunctor *functor)
 {
     bool goesOn = true;
 
-    for (U32 i = 1; i != kNumClasses; i++) {
+    for (U32 i = 1; i != kUnitClassCount; i++) {
         if (!goesOn)
             break;
         if (FUN_0052bfa4(i))

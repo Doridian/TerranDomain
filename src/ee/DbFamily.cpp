@@ -7,6 +7,7 @@
 #include "EEPlayer.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
+#include "EEWorldTable.h"
 
 float **DAT_008d200c;
 float **DAT_008d2008;
@@ -24,7 +25,7 @@ S32 FUN_004d5ff9(FSFileSpec &file)
         FUN_004d6699();
     file.Open(kfsaRead);
     result = file.Read(count);
-    if (result == keseOK && count <= kMaxFamilies) {
+    if (result == keseOK && count <= kNumFamilies) {
         DAT_008d2014 = count;
         DAT_008d200c = new float *[count];
         DAT_008d2010 = new float *[count];
@@ -108,6 +109,13 @@ S32 FUN_004d5ff9(FSFileSpec &file)
         }
         for (i = 0; i < count; i++) {
             for (U32 j = 0; j < kFamilyColumns; j++) {
+#ifdef PORT
+                if (IsConquest()) {
+                    DAT_008d2008[i][j] = DAT_008d200c[i][j] * (float)DAT_00917bb0.GetField_0(kDamageByDifficulty);
+                    DAT_008d2010[i][j] = DAT_008d200c[i][j] * (float)DAT_00917bb0.GetField_4(kDamageByDifficulty);
+                    continue;
+                }
+#endif
                 DAT_008d2008[i][j] = DAT_008d200c[i][j] * 0.714f;
                 DAT_008d2010[i][j] = DAT_008d200c[i][j] * 1.4f;
             }

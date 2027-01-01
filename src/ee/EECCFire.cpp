@@ -49,8 +49,15 @@ void EECCFire::Slot20(const DbCalamityRow &row)
 {
     FUN_004a87b0(row);
     mSoundObject = EESoundObject::FUN_00405a58(row.field_d4);
+#ifdef PORT
+    if (row.field_94 > 0) {                 // The Art of Conquest's burning arrows have none
+        mBeginEffect = EEGraphicEffect::FUN_00404c83(row.field_94);
+        mBeginEffect->Reference();
+    }
+#else
     mBeginEffect = EEGraphicEffect::FUN_00404c83(row.field_94);
     mBeginEffect->Reference();
+#endif
     mSpreadEffect = EEGraphicEffect::FUN_00404c83(row.field_98);
     mSpreadEffect->Reference();
     mFirstDamage = row.field_b8;
@@ -64,6 +71,9 @@ void EECCFire::Slot20(const DbCalamityRow &row)
 
 void EECCFire::Slot28(EEPlayer *player, bool used)
 {
+#ifdef PORT
+    if (mBeginEffect != NULL)
+#endif
     mBeginEffect->FUN_004d15a2(used);
     mSpreadEffect->FUN_004d15a2(used);
     if (mSoundObject != NULL)

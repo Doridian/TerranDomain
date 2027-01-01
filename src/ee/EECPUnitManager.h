@@ -116,7 +116,7 @@ public:
     void FUN_0048fab5();                            // forgets them all
 
     std::map<U32, std::deque<EEComplexUnit *> *> mUnits;            // 0
-    std::deque<QueuedUnits_0049014f> mToTrain[kEpochCount];         // c    by the epoch of what trains them
+    std::deque<QueuedUnits_0049014f> mToTrain[kEpochRoom];         // c    by the epoch of what trains them
     std::map<U32, U32> mCounts;         // 124  how many of a class are in them
     EECPCivilizationManager *mCivilization;     // 130
     EEComputerPlayer *mPlayer;          // 134

@@ -32,5 +32,8 @@ extern EEWorldTable DAT_00917bb0;
 
 // Rows of it (our names)
 const U32 kPointsOfNewCivilization = 76;
+#ifdef PORT
+const U32 kDamageByDifficulty = 89;             // The Art of Conquest's: the weaker and the stronger share of EEToHitTable
+#endif
 
 #endif

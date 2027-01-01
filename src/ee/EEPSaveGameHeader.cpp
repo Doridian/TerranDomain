@@ -1,11 +1,18 @@
 #include "EEPSaveGameHeader.h"
 
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/FSMemoryFile.h"
 
 const U32 EEPSaveGameHeader::DAT_0082c90c = 0;
+#ifdef PORT
+const U32 &EEPSaveGameHeader::DAT_0082c910 = kSaveVersion;
+#else
 const U32 EEPSaveGameHeader::DAT_0082c910 = 231;
+#endif
 
 UString EEPSaveGameHeader::DAT_009199e8("EEPSaveGameHeader-MajorVersion");
 UString EEPSaveGameHeader::DAT_009199d0("EEPSaveGameHeader-MinorVersion");

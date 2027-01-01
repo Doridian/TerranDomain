@@ -201,7 +201,7 @@ played several times as fast as by the original under Wine, and starts in a frac
 
 `tools/nativesaves.py` has each recording saved on one tick by both and compares the files field by field, as
 `tools/scn.py` reads them. Then both files are loaded natively and the original's by the original, and all go the same
-way for 1,000 ticks. 28 of 28 do. What may differ is listed in the tool with its reason: the clock, what only
+way for 1,000 ticks. 28 of 28 do. A loaded game meets things that the recording doesn't, so this is to be run after every change of the simulation, as `tools/nativeplay.py` is. What may differ is listed in the tool with its reason: the clock, what only
 drawing or the interface sets, and three fields that the original doesn't set. One of them, whether an area of resources is the
 computer player's own, isn't in a saved game either, so the original goes on with whatever was in memory (`greeks`; BUGS.md).
 Another is the place a unit goes back to, where it has none: a new unit keeps that of the unit whose memory it got.

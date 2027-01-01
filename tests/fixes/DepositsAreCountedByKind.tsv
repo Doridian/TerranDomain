@@ -1,0 +1,6 @@
+# A town with few deposits of gold and iron, and citizens for more
+start	campaign
+campaign	EETheGreeks
+file	scenarios\een1ve1s_young alexander.scn
+seed	12
+ticks	5000

@@ -112,7 +112,8 @@ if(SDL3_FOUND)
     endif()
 endif()
 
-file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
+# with The Art of Conquest's own classes
+file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp" "${root}/src/aoc/*.cpp")
 # orders at random are the harness's
 add_library(game STATIC ${game} Comforts.cpp FairComputer.cpp Inlines.cpp OrderChecks.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
 target_link_libraries(game PUBLIC engine network)

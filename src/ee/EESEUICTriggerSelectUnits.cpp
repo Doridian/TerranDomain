@@ -66,7 +66,7 @@ S32 EESEUICTriggerSelectUnits::MouseLButtonUp()
         if (mIsRightButton)
             ((EESEALasso *)mLasso)->FUN_005972b9(rectangle, 2);
         else
-            mLasso->FUN_0040337d(rectangle, EEAMouseClick::kAdds, 0x2ff, 0);
+            mLasso->FUN_0040337d(rectangle, EEAMouseClick::kAdds, kUnitClassCount - 1, 0);
     } else if (DAT_00919470.GetViewRectangle().Contains(GetMouseLocation())) {
         if (mIsRightButton)
             mClick->FUN_00403cf1(place.GetX(), place.GetY(), true, EEAMouseClick::kIsQueued, false, 0.0f, false);

@@ -1,5 +1,6 @@
 // The events of the form with the statistics after a game (EEUIEPGSE*): what fills it when it opens, its tabs, the
 // players' lines in the graphs, and leaving it.
+#include "EETechTree.h"
 #include "EEUIPGSLineGraph.h"
 
 #include "../common/Spend.h"
@@ -70,9 +71,17 @@ const U32 kEventPlayerUnChecked = 168;
 const S32 kStringGraph = 0x79e0;                // the first of the graphs' titles
 const S32 kStringGraphTitle = 0x7a01;           // what follows it
 const S32 kStringGraphX = 0x7a02;
+#ifdef PORT
+#define kStringNoEpoch (0x7a30 + (IsConquest() ? 1 : 0))              // an epoch that a player didn't reach
+#else
 const S32 kStringNoEpoch = 0x7a30;              // an epoch that a player didn't reach
+#endif
 const S32 kStringStatistics = 0x7a00;
+#ifdef PORT
+#define kStringSeparator (0x7a31 + (IsConquest() ? 1 : 0))
+#else
 const S32 kStringSeparator = 0x7a31;
+#endif
 const S32 kStringSummary = 0x7a05;
 const S32 kStringTimeline = 0x7a06;
 const S32 kStringMilitary = 0x7a07;
@@ -710,7 +719,7 @@ static void FUN_005d3d70(UIForm *form)
     UWideString text;
     Class_00532ba5 result;
     U32 lastEpoch = 0;
-    U32 firstEpoch = 14;
+    U32 firstEpoch = kEpochCount;
     EEUIPGSLineGraph *lines = (EEUIPGSLineGraph *)form->GetControl(kGraph);
     EEPGSFormManager *manager = (EEPGSFormManager *)form->GetFormManager();
     U32 player;

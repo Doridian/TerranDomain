@@ -1,5 +1,6 @@
 #include "EETechTree.h"
 
+#include "../common/Edition.h"
 #include "../lle/ESChecksum.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
@@ -354,6 +355,11 @@ void EETechTree::FUN_005bc173(bool isLoaded, bool all)
 
 S32 EETechTree::FUN_005bc1f2(U32 major, U32 minor, FSFile &file)
 {
+#ifdef PORT
+    S32 epochs = GetSavedEpochs(major, minor);
+#else
+    const S32 epochs = kEpochCount;
+#endif
     S32 theNumEpochs = 0;
     S32 theNumTechIDs = 0;
     S32 theCurrentTechID;
@@ -393,7 +399,7 @@ S32 EETechTree::FUN_005bc1f2(U32 major, U32 minor, FSFile &file)
                     if (theResult == keseOK)
                         theResult = file.Read(mEndEpoch);
                 }
-                for (epoch = 0; epoch < kEpochCount; epoch++)
+                for (epoch = 0; epoch < epochs; epoch++)
                     mEpochs[epoch].FUN_005bda10(major, minor, file);
                 for (epoch = mCurrentEpoch; epoch >= 0; epoch--)
                     mUnknown4a0.insert(mUnknown4a0.begin(), epoch);

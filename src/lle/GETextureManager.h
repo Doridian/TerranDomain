@@ -56,6 +56,9 @@ private:
 
     TextureMap mTextures;
     TSCriticalSection *mCriticalSection;
+#ifdef PORT
+    UString GetPathOf(const UString &name);      // the file with a texture
+#endif
     FSPath *mTexturePath;
     GEScreen *mScreen;
     U32 mMemoryFootprint;                       // in bytes
@@ -69,5 +72,9 @@ inline S32 GETexture::Promote()
         return 0;
     return mManager->PromoteTexture(mFrameTexture);
 }
+
+#ifdef PORT
+bool HasEnding(const UString &name, const char *ending);         // case doesn't matter
+#endif
 
 #endif

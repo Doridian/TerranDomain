@@ -49,6 +49,12 @@ class RTSMap;
 class RTSTile;
 
 const U32 kSavedGroupCount = 20;
+#ifdef PORT
+const S32 kAirTrafficRoom = 4;                  // kAirTrafficKinds is in Edition.h
+#else
+const S32 kAirTrafficKinds = 2;
+const S32 kAirTrafficRoom = kAirTrafficKinds;
+#endif
 const U32 kPlayerCount = 17;                    // with the world
 
 // An improvement of a unit class that a player waits for.
@@ -370,7 +376,7 @@ public:
     EESelectedGroup *mPredictedSelection;                           // 9c0 with its orders that haven't come back yet
     EESelectedGroup *mUnknown9c4;                                   // 9c4
     EEUnitSet *mUnknown9c8;                                         // 9c8 the classes that a wonder heals
-    EEAirTrafficControl *mAirTrafficControls[2];                    // 9cc
+    EEAirTrafficControl *mAirTrafficControls[kAirTrafficRoom];                    // 9cc
     EETechTree *mTechTree;                                          // 9d4
     EEUnit *mUnknown9d8;                                            // 9d8 these two as the selections
     EEUnit *mUnknown9dc;                                            // 9dc
@@ -392,6 +398,14 @@ public:
     U32 mUnknownae4;                                                // ae4
     S32 mUnknownae8;                                                // ae8 1
     U32 mUnknownaec;                                                // aec
+#ifdef PORT
+    // The Art of Conquest's, by where they are in its class (saved only so far)
+    U32 mConquestae8;
+    S32 mConquestb50[5];
+    S32 mConquestb64[5];
+    S32 mConquestb78;
+    U32 mConquestaec;
+#endif
     S32 mResources[7];                                              // af0 by the kind of resource, from 2
     S32 mUnknownb0c;                                                // b0c
     S32 mUnknownb10;                                                // b10

@@ -37,6 +37,8 @@ const S32 kEffectIsOver = 7;                        // Slot4c: EEEffectManager e
 #define kTwoPi 6.2831855f
 const U32 kPicturesTogether = 512;                  // that are drawn at once
 
+class GETextureCoordinate;
+
 class EEEffect : public UReferenceCounter {
 public:
     // those of one texture are drawn together (our name)
@@ -129,6 +131,13 @@ public:
     // and one that faces the camera
     static void FUN_004f931c(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
                              float brightness, float alphaReference);
+
+#ifdef PORT
+    // an upright one between two places, for The Art of Conquest (aoc:00503ac8, our name)
+    static void AddWall(const GE3DPoint &from, const GE3DPoint &to, float height, const GEColor &color,
+                        const GETextureCoordinate &corner, const GETextureCoordinate &size, float opacity,
+                        float alphaReference);
+#endif
 
     static KEPT FUN_004f8c48(float low, float high);           // random numbers: not the world's, as each player
     static S32 FUN_004f8c62(S32 low, S32 high);                 // sees others

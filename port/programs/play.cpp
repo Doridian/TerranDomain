@@ -14,6 +14,7 @@
 
 #include <windows.h>
 
+#include "../../src/common/Edition.h"
 #include "../../src/common/Fixes.h"
 #include "../RandomMaps.h"
 #include "../network/Network.h"
@@ -96,6 +97,9 @@ int main(int count, char **arguments)
     }
     PlatformMount('C', own, true);
     PlatformMount('C', arguments[1], false);
+    const char *base = getenv("TD_BASE");                   // then GAME is The Art of Conquest's, and this Empire Earth's
+    if (base != NULL && base[0] != 0)
+        EditionSetConquest(base);
     PlatformOpenRegistry(own + "/settings.txt");
     RenderRegister();
     RandomMapsRegister();

@@ -5,12 +5,15 @@
 #ifndef EE_DBFAMILY_H
 #define EE_DBFAMILY_H
 
+#include "../common/Edition.h"
 #include "../common/Types.h"
 
 class FSFileSpec;
 
 const U32 kFamilyColumns = 68;
-const U32 kMaxFamilies = 57;
+#ifndef PORT
+const U32 kNumFamilies = 57;
+#endif
 
 extern float **DAT_008d200c;        // the file's
 extern float **DAT_008d2008;        // 0.714 of it

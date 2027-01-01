@@ -16,6 +16,7 @@
 #include <vector>
 
 const char kInstallerGame[] = "Empire Earth";
+const char kInstallerConquest[] = "Empire Earth - The Art of Conquest";
 
 typedef std::vector<uint8_t> Bytes;
 

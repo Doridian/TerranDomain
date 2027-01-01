@@ -1,5 +1,6 @@
 #include "GETextureManager.h"
 
+#include "../common/Edition.h"
 #include "ErrorSystem.h"
 #include "FSPath.h"
 #include "GEScreen.h"
@@ -8,6 +9,14 @@
 #include <vector>
 
 static U32 sMadeTextureCount = 0;
+
+#ifdef PORT
+bool HasEnding(const UString &name, const char *ending)
+{
+    size_t length = strlen(name), had = strlen(ending);
+    return length >= had && _stricmp((const char *)name + length - had, ending) == 0;
+}
+#endif
 
 // The original looks up the names of a file that failed, for a message that
 // isn't in this build.
@@ -44,9 +53,35 @@ void GETextureManager::DumpAllLoadedMedia(FSFileSpec &file)
     mCriticalSection->Leave();
 }
 
-GETexture *GETextureManager::LoadTexture(const UString &name, const GETextureDescription &description)
+#ifdef PORT
+// The Art of Conquest has most of its textures as plain pictures, which come before the other kind, wherever that is, and some of
+// its names have the ending (aoc's lle:10033cd4)
+UString GETextureManager::GetPathOf(const UString &name)
 {
     UString path = name + ".sst";
+    if (!IsConquest())
+        return path;
+    if (HasEnding(name, ".sst"))
+        return name;
+    UString picture = name + ".tga";
+    FSFileSpec *file = 0;
+    mCriticalSection->Enter();
+    bool isPicture = mTextures.find(picture) != mTextures.end();
+    if (!isPicture && mTextures.find(path) == mTextures.end())
+        isPicture = mTexturePath->FindFile(picture, file) == keseOK;
+    mCriticalSection->Leave();
+    delete file;
+    return isPicture ? picture : path;
+}
+#endif
+
+GETexture *GETextureManager::LoadTexture(const UString &name, const GETextureDescription &description)
+{
+#ifdef PORT
+    UString path = GetPathOf(name);
+#else
+    UString path = name + ".sst";
+#endif
     GESurfaceDescription surface;
     GETexture *texture = 0;
     FSFileSpec *file = 0;
@@ -120,7 +155,11 @@ S32 GETextureManager::PromoteTexture(GETexture *texture)
 S32 GETextureManager::ReloadTexture(const UString &name, const GETextureDescription &description)
 {
     S32 result;
+#ifdef PORT
+    UString path = GetPathOf(name);
+#else
     UString path = name + ".sst";
+#endif
     GESurfaceDescription surface;
     FSFileSpec *file = 0;
     TextureMap::iterator i;

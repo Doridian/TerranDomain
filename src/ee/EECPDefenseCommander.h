@@ -174,6 +174,12 @@ public:
     U32 mNextShips;                                     // 40   when it looks whether it has enough of them (our name)
     U32 mNextCitizens;                                  // 44   when it looks whether these are to attack (our name)
     bool mIsActive;                                     // 48   it has chosen the task
+
+#ifdef PORT
+    // The Art of Conquest's, by where they are in its class (saved only so far)
+    U32 mConquest48;
+    U32 mConquest4c;
+#endif
 };
 
 ASSERT_SIZE(EECPDefenseCommander, 0x4c);

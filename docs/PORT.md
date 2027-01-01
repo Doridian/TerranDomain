@@ -492,7 +492,7 @@ with shift, and of several selected buildings the one with the least to do train
 | All units of a class on the whole map | Ctrl and a double click. Without Ctrl it's those in sight, as before |
 | One rally point for several buildings | selected together, all get it. In the original it's only the first |
 
-In a browser Ctrl+Tab is the browser's own, except in full screen where it lets the page have it; Tab still goes through them one by one.
+In a browser Ctrl+Tab is the browser's own. Tab still goes through the idle citizens one by one.
 
 None of it is the simulation's: selections and rally points go out as the original's messages, so others in a network game don't notice.
 
@@ -519,6 +519,25 @@ editor's. The maps' scripts know six sizes, so for them these are Gigantic: as m
 proportions, but larger. The small map's picture of the units has more pixels there (`GetMiniMapWorldSize`).
 
 The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of version 10 and older can't join such a game.
+
+## The Art of Conquest
+
+`terrandomain --conquest` plays the expansion. It is unfinished: its data is there, what its program does otherwise mostly isn't
+([ROADMAP.md](ROADMAP.md), phase 7).
+
+- **One program is both games.** `IsConquest()` (`src/common/Edition.h`) says which it is, set before anything of the game runs.
+  The sizes that grew, such as `kEpochCount`, are constants for VC6 and variables in the port. Classes that only the expansion
+  has are in `src/aoc/`.
+- **Two folders.** The expansion brings only what it adds or changes and takes the rest from Empire Earth's folder. It is found beside that one, as
+  in the Gold Edition, or unpacked from GOG's installer. Its settings and saved games are its own. For `play` the expansion is GAME and
+  `TD_BASE` is Empire Earth. Not in browsers yet.
+- **What works**: random maps of the types that both games have, with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
+- **What is only kept**: fields of its saved games that nothing uses yet are called `mConquest` and the original's offset. They are read and written, so that
+  nothing of a file is lost.
+- **What isn't there yet**: space, its five types of map, spaceships, the powers, its calamities, its unit scripts, and a computer player that knows of them.
+
+`make conquesttest` plays random games and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
+game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 
 ## Fixes that can be switched
 

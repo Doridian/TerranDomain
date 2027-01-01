@@ -133,6 +133,9 @@ EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player)
     mTownCenterTime = 0;
     mHouseTime = 0;
     mAirportTime = 0;
+#ifdef PORT
+    mSpaceDockTime = 0;
+#endif
     mIsTimeNeeded = true;
 }
 
@@ -432,8 +435,41 @@ void EECPCivilizationManager::FUN_0046d06b()
     }
 }
 
+#ifdef PORT
+// As below, for The Art of Conquest (aoc:0046fbe2): in space it's by space docks
+S32 EECPCivilizationManager::GetConquestTransport()
+{
+    U2DPoint<S32> place;
+    EETechTree *tree = mPlayer->mTechTree;
+    bool isSpace = EEWorld::DAT_00918300.GetMap()->mIsSpace;
+    bool isBySea = mUnits->FUN_0048f885(kDock) != 0;
+    bool isByAir = mUnits->FUN_0048f885(kAirport) != 0 && !isSpace;
+    bool isBySpace = mUnits->FUN_0048f885(kSpaceDock) != 0;
+
+    if (!isByAir && !isBySea && !isBySpace && tree != NULL) {
+        U32 time = gPhysicsThread->mTime;
+        U32 &next = isSpace ? mSpaceDockTime : mAirportTime;
+        U32 building = isSpace ? kSpaceDock : kAirport;
+        EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(building));
+
+        if (technology != NULL && tree->GetCurrentEpoch() >= technology->mEpoch && (next == 0 || time > next)) {
+            (isSpace ? isBySpace : isByAir) = mBuild->FUN_00467b1e(building, place);
+            next = time + 120000 + (next == 0 ? mPlayer->GetPlayerNumber() * 17000 : 0);
+        }
+        isBySea = !isSpace && !isByAir;
+    }
+    if (isBySpace && tree->GetCurrentEpoch() == 14)
+        return kSpaceTransport;
+    return FUN_0046d327(isBySea, isByAir);
+}
+#endif
+
 S32 EECPCivilizationManager::FUN_0046d0ef()
 {
+#ifdef PORT
+    if (IsConquest())
+        return GetConquestTransport();
+#endif
     U2DPoint<S32> place;
     EETechTree *tree = mPlayer->mTechTree;
     U32 time = gPhysicsThread->mTime;
@@ -473,6 +509,11 @@ S32 EECPCivilizationManager::FUN_0046d1dd()
     case 13:
         unitClass = kAntiAirMissile;
         break;
+#ifdef PORT
+    case 14:
+        unitClass = kMissileTower;
+        break;
+#endif
     }
     return unitClass;
 }
@@ -500,6 +541,9 @@ S32 EECPCivilizationManager::FUN_0046d209()
     case 11:
     case 12:
     case 13:
+#ifdef PORT
+    case 14:
+#endif
         unitClass = kFishingBoatModern;
         break;
     }
@@ -539,6 +583,11 @@ S32 EECPCivilizationManager::FUN_0046d23b()
     case 13:
         unitClass = 294;
         break;
+#ifdef PORT
+    case 14:
+        unitClass = kSpaceGate;
+        break;
+#endif
     }
     return unitClass;
 }
@@ -576,6 +625,11 @@ S32 EECPCivilizationManager::FUN_0046d2b1()
     case 13:
         unitClass = 466;
         break;
+#ifdef PORT
+    case 14:
+        unitClass = 765;
+        break;
+#endif
     }
     return unitClass;
 }
@@ -617,6 +671,9 @@ S32 EECPCivilizationManager::FUN_0046d327(bool isBySea, bool isByAir)
         ship = kTransportAtomic;
         goto byAirOrSea;
     case 13:
+#ifdef PORT
+    case 14:
+#endif
         ship = kTransportGargantua;
     byAirOrSea:
         if (isByAir)
@@ -657,6 +714,11 @@ S32 EECPCivilizationManager::FUN_0046d3c7()
     case 13:
         unitClass = 472;
         break;
+#ifdef PORT
+    case 14:
+        unitClass = kSpaceWall;
+        break;
+#endif
     }
     return unitClass;
 }

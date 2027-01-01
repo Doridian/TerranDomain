@@ -56,6 +56,9 @@
 #include "EEGraphicEffect.h"
 #include "EEComplexUnit.h"
 #include "EEUnit.h"
+#ifdef PORT
+#include "../aoc/EEE3DEnergyWall.h"
+#endif
 
 UString EEEffectManager::DAT_008d26a8("EEEffectManager-Data");
 U32 EEEffectManager::DAT_008d26b8;
@@ -228,6 +231,14 @@ S32 EEEffectManager::FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, U32 *id
         case kEffectParticleEmitter:
             started = new EEE3DParticleEmitter(unit, effect, kEffectParticleEmitter, weapon);
             break;
+#ifdef PORT
+        case kEffectEnergyWall:
+            if (unit != NULL && unit->GetComplexUnit() != NULL)
+                started = new EEE3DEnergyWall(unit, effect);
+            else
+                result = kEffectNotSeen;
+            break;
+#endif
         case kEffectShield:
             if (unit != NULL && unit->GetComplexUnit() != NULL)
                 started = new EEE3DShield(unit, effect);
@@ -706,6 +717,11 @@ S32 EEEffectManager::Load(U32 major, U32 minor, FSFile *file)
                 case kEffectPulseCannonBall:
                     effect = new EEE3DPulseCannonBall(kEffectPulseCannonBall);
                     break;
+#ifdef PORT
+                case kEffectEnergyWall:
+                    effect = new EEE3DEnergyWall();
+                    break;
+#endif
                 case kEffectShield:
                     effect = new EEE3DShield();
                     break;

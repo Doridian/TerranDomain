@@ -255,7 +255,7 @@ DIFFTEST(Families, "FUN_004d5ff9")
     while (t.Case(100)) {
         U32 i;
         TableFile file(t, "family.dat");
-        U32 count = t.OneIn(5) ? kMaxFamilies + t.Random(0, 1) : t.Random(0, 10);
+        U32 count = t.OneIn(5) ? kNumFamilies + t.Random(0, 1) : t.Random(0, 10);
         file.Add(count);
         for (i = 0; i < count; i++) {
             DbFamilyRow row;

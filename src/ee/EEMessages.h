@@ -780,7 +780,7 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const { return "Hack A New Unit"; }
 
-    S32 mObject;                    // 0x300 for the one of EEMLoadUnitData
+    S32 mObject;                    // kUnitClassCount for the one of EEMLoadUnitData
     GE2DPoint mPoint;
     unsigned char mPlayer;
 };

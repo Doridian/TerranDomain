@@ -1,5 +1,6 @@
 #include "EEPhysics.h"
 
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
@@ -356,6 +357,9 @@ void EEPhysics::FUN_0054650e()
     mUnknowne3 = true;
     mUnknowne4 = false;
     mUnknowne5 = false;
+#ifdef PORT
+    mConqueste8 = true;
+#endif
     mUnknowne6 = false;
     mUnknowne7 = false;
     FUN_00545c3d();
@@ -434,6 +438,10 @@ S32 EEPhysics::FUN_0054664b(U32 major, U32 minor, FSFile &file)
                 }
             }
         }
+#ifdef PORT
+        if (result == keseOK && major == 0 && minor >= 250)
+            result = file.Read(mConqueste8);
+#endif
     }
     return result;
 }
@@ -804,6 +812,10 @@ S32 EEPhysics::FUN_0054744b(U32 major, U32 minor, FSFile &file)
                 WRITE(value)
                 WRITE(mUnknowne0) WRITE(mUnknown9c) WRITE(mUnknowne3) WRITE(mUnknowne4) WRITE(mUnknowne5)
                     result = file.Write(mUnknowne6);
+#ifdef PORT
+                if (result == keseOK && IsConquestFile(major, minor))
+                    result = file.Write(mConqueste8);
+#endif
             }
         }
     }

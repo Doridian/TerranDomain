@@ -7,6 +7,7 @@
 #ifndef EE_EEUNITCLASS_H
 #define EE_EEUNITCLASS_H
 
+#include "../common/Edition.h"
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
@@ -35,7 +36,12 @@ class GETransformation;
 struct DbObjectRow;
 struct Passable_0061e60c;
 
+#ifdef PORT
+const S32 kUnitClassRoom = 871;                  // kUnitClassCount is in Edition.h: more in The Art of Conquest
+#else
 const S32 kUnitClassCount = 768;
+const S32 kUnitClassRoom = kUnitClassCount;
+#endif
 const S32 kNoTechnology = 100000;                // in place of a dbtechtree.id
 
 // units by dbobjects.index (our names)
@@ -80,7 +86,17 @@ enum {
     kClassSeaAnimal,
     kClassAirAnimal,
     kClassFortress,
-    kClassTypeCount
+#ifdef PORT
+    kClassPriestTower,                  // The Art of Conquest's, after its units (our names)
+    kClassCapitalShip,
+    kClassSpaceCarrier,
+    kClassSpaceTransport,
+    kClassSpaceFighter,
+    kClassTypeRoom                      // kClassTypeCount is in Edition.h
+#else
+    kClassTypeCount,
+    kClassTypeRoom = kClassTypeCount
+#endif
 };
 
 // EEUnitClass::mTerrain
@@ -319,7 +335,7 @@ public:
     }
 
 
-    static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
+    static EEUnitClass *DAT_009418a0[kUnitClassRoom];              // by dbobjects.index; NULL for a deleted row
     static const float DAT_00832060;                                // -10000: no yaw
     static const float DAT_00832064;
     static const float DAT_00832068;

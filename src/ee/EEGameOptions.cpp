@@ -17,7 +17,9 @@
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\EEGameOptions.cpp", line, #condition)
 
+#ifndef PORT
 const S32 kEpochCount = 14;
+#endif
 
 static EEPlayerOptions DAT_00913390;    // the defaults
 

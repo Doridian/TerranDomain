@@ -2,6 +2,7 @@
 // the class, in an object before that of EEComplexUnit.cpp (docs/OBJECTS.md).
 // What a unit saves, in order: docs/FORMATS.md.
 #include "EEComplexUnit.h"
+#include "../common/Edition.h"
 #include "../lle/FSFile.h"
 #include "EEGraphicObject.h"
 #include "EEHerd.h"
@@ -1494,8 +1495,17 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             for (i = 0; i < count && result == keseOK; i++) {
                 result = file.Read(object);
+#ifdef PORT
+                U32 mark = 0;
+                if (result == keseOK && IsConquestFile(major, minor))
+                    result = file.Read(mark);
+#endif
                 if (result == keseOK)
+#ifdef PORT
+                    mBuildingQueue.push_back(EEQueuedTechnology(object, mark));
+#else
                     mBuildingQueue.push_back(object);
+#endif
             }
             mCitizenBuildQueue.clear();
             result = file.Read(count);
@@ -1848,6 +1858,22 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = mUnknown124.Load(file);
             if (result == keseOK)
                 result = file.Read(mUnknown31c);
+#ifdef PORT
+            if (IsConquestFile(major, minor)) {
+                if (result == keseOK)
+                    result = file.Read(mConquest328);
+                if (result == keseOK)
+                    result = file.Read(mConquest355);
+                if (result == keseOK)
+                    result = file.Read(mConquest358);
+                if (result == keseOK)
+                    result = file.Read(mConquest35c);
+                if (result == keseOK)
+                    result = file.Read(mConquest250);
+                if (result == keseOK)
+                    result = file.Read(mConquest32c);
+            }
+#endif
         }
     }
     return result;
@@ -1887,7 +1913,7 @@ S32 EEComplexUnit::FUN_00628e89(U32 major, U32 minor)
 {
     std::vector<S32> unused;
     std::vector<EEComplexUnit *> inside;
-    std::vector<S32> building;
+    std::vector<EEQueuedTechnology> building;
     bool hasFailed = false;
     bool isLost = false;
     bool isLocation = false;
@@ -2023,7 +2049,7 @@ S32 EEComplexUnit::FUN_00628e89(U32 major, U32 minor)
             EETechTreeNode *node = GetPlayer()->mTechTree->FUN_004019a1(technology);
             if (node != NULL) {
                 if (node->mData->mObject >= 0 && EEUnitClass::FUN_005e7c16(node->mData->mObject) != NULL)
-                    building.push_back(technology);
+                    building.push_back(mBuildingQueue[j]);
                 else
                     node->mUnknown1d = false;
             }
@@ -2178,6 +2204,10 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
         for (i = 0; i < count && result == keseOK; i++) {
             object = mBuildingQueue[i];
             result = file.Write(object);
+#ifdef PORT
+            if (result == keseOK && IsConquestFile(major, minor))
+                result = file.Write(mBuildingQueue[i].mMark);
+#endif
         }
         S32 citizens = mCitizenBuildQueue.size();
         count = 0;
@@ -2535,6 +2565,22 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
             result = mUnknown124.Save(file);
         if (result == keseOK)
             result = file.Write(mUnknown31c);
+#ifdef PORT
+        if (IsConquestFile(major, minor)) {
+            if (result == keseOK)
+                result = file.Write(mConquest328);
+            if (result == keseOK)
+                result = file.Write(mConquest355);
+            if (result == keseOK)
+                result = file.Write(mConquest358);
+            if (result == keseOK)
+                result = file.Write(mConquest35c);
+            if (result == keseOK)
+                result = file.Write(mConquest250);
+            if (result == keseOK)
+                result = file.Write(mConquest32c);
+        }
+#endif
     }
     return result;
 }

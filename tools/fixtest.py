@@ -102,6 +102,8 @@ CHANGED = {         # the recording in config/ee/replay, and its ticks
     "ScenariosAircraftFaceTheMiddle": ("effects", 200),
     "ScenariosSetBothNumbers": ("effects", 3943),
     "ScenariosMinutesAreMinutes": ("ScenariosMinutesAreMinutes", 20),
+    "ScenariosCostsArePercentages": ("ScenariosCostsArePercentages", 3000),
+    "DepositsAreCountedByKind": ("DepositsAreCountedByKind", 5000),
     "RandomMapsAreOfTheirEpoch": ("RandomMapsAreOfTheirEpoch", 3),
     "ShotsAimAheadOnSlopes": ("arsenal-land", 600),
     "TownsThreatsAreWeighed": ("arsenal-land", 1500),

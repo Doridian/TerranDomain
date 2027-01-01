@@ -20,6 +20,13 @@ struct SSTHeader {
 
 GERasterizer *GETexture::sRasterizer;
 
+// What kind of picture comes next, in GETexture::Load
+#ifdef PORT
+#define READ_KIND() (isPicture ? keseOK : source->Read(kind))
+#else
+#define READ_KIND() source->Read(kind)
+#endif
+
 #ifdef PORT
 #include <atomic>
 
@@ -196,9 +203,29 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
     }
     mNumMipLevelsToDrop = mipLevelsToDrop;
     mCreateMIPMaps = createMIPMaps;
+#ifdef PORT
+    // one of The Art of Conquest's: only the picture, whose own header has its size (aoc's lle:10032ec4)
+    bool isPicture = HasEnding(file.GetFile(), ".tga");
+    if (isPicture) {
+        unsigned char own[18];
+        result = source->Read(own, sizeof(own), length);
+        if (result != keseOK || length != sizeof(own))
+            return result;
+        source->SetPosition(0, kFSFromStart, false);
+        header.mIsCompressed = false;
+        header.mMipLevelCount = 1;
+        header.mFrameCount = 1;
+        header.mWidth = own[12] | own[13] << 8;
+        header.mHeight = own[14] | own[15] << 8;
+        kind = kImageFileTGA;
+    } else {
+#endif
     result = source->Read((unsigned char *)&header, sizeof(header), length);
     if (result != keseOK || length != sizeof(header))
         return result;
+#ifdef PORT
+    }
+#endif
     if (frameFormat == kFramesAsTextures) {
         mFrameFormat = kFramesAsTextures;
         mFrames = new GETexture *[header.mFrameCount];
@@ -259,7 +286,7 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
                 }
                 mFrameCount = header.mFrameCount;
                 for (i = 0; i < header.mFrameCount; i++) {
-                    if (screen->CreateSurface(full, &surface) == keseOK && source->Read(kind) == keseOK
+                    if (screen->CreateSurface(full, &surface) == keseOK && READ_KIND() == keseOK
                         && surface->Load(*source, kind) == keseOK) {
                         GESurface *current = surface;
                         for (level = 1; level < (S32)full.mMipLevelCount; level++) {
@@ -337,7 +364,7 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
             GESurface *current = surface;
             GESurface *target = sheet;
             for (level = 0; level < header.mMipLevelCount; level++) {
-                result = source->Read(kind);
+                result = READ_KIND();
                 if (result != keseOK)
                     goto done;
                 result = current->Load(*source, kind);

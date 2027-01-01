@@ -501,6 +501,14 @@ void EEComplexUnit::FUN_00628b8e()
         || ((EEWorld::DAT_00918300.mUnknownb99 == true || UShutdownInProgress() == true) && mUnknown345))
         GetPlayer()->FUN_0055c07f(mClass->mIndex);
     mUnknown345 = false;
+#ifdef PORT
+    mConquest328 = 0;
+    mConquest32c = 0;
+    mConquest355 = false;
+    mConquest358 = 0;
+    mConquest35c = 0;
+    mConquest250 = 0.0f;
+#endif
 }
 
 void EEComplexUnit::FUN_005e9412()
@@ -1787,6 +1795,14 @@ void EEComplexUnit::FUN_005ecd26(U32 queues, bool isRandom)
     mUnknown33d = false;
     mUnknown33c = false;
     mUnknown345 = false;
+#ifdef PORT
+    mConquest328 = 0;
+    mConquest32c = 0;
+    mConquest355 = false;
+    mConquest358 = 0;
+    mConquest35c = 0;
+    mConquest250 = 0.0f;
+#endif
     mProjectileStart.SetX(0.0f);
     mProjectileStart.SetY(0.0f);
     mProjectileStart.SetZ(0.0f);
@@ -2486,7 +2502,7 @@ void EEComplexUnit::FUN_005eec61()
 {
     if (mBuildingQueue.size() > 0) {
         while (mBuildingQueue.size() > 0) {
-            std::vector<S32>::iterator first = mBuildingQueue.begin();
+            std::vector<EEQueuedTechnology>::iterator first = mBuildingQueue.begin();
             S32 technology = *first;
             mBuildingQueue.erase(first);
             EETechTreeNode *node = GetPlayer()->GetTechTree()->FUN_004019a1(technology);
@@ -2718,12 +2734,12 @@ void EEComplexUnit::FUN_005ef6a7()
 
 void EEComplexUnit::FUN_005ef738(S32 technology, bool all)
 {
-    std::vector<S32> others;
+    std::vector<EEQueuedTechnology> others;
     bool goesOn = true;
     bool isFound = false;
     if (mBuildingQueue.size() > 0) {
         while (mBuildingQueue.size() > 0) {
-            std::vector<S32>::iterator first = mBuildingQueue.begin();
+            std::vector<EEQueuedTechnology>::iterator first = mBuildingQueue.begin();
             S32 queued = *first;
             mBuildingQueue.erase(first);
             if (FUN_0062c665(queued, technology) && goesOn) {
@@ -2785,7 +2801,7 @@ void EEComplexUnit::FUN_005ef9e0(S32 x, S32 y)
         waypoint->GetPlayer()->FUN_0055fd76(waypoint, false);
 }
 
-static inline S32 FirstOf(std::vector<S32> &technologies)
+static inline S32 FirstOf(std::vector<EEQueuedTechnology> &technologies)
 {
     return *technologies.begin();
 }

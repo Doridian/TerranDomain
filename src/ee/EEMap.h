@@ -110,6 +110,10 @@ public:
     bool GetIsIslands() const { return (mUnknown181730 & 1) == 1; }     // these two (our names)
     bool GetIsWithoutSea() const { return (mUnknown181730 & 2) == 2; }
 
+#ifdef PORT
+    bool mIsSpace;                                      // The Art of Conquest's: space in place of the sea (our name)
+
+#endif
     URandom mRandom;                                    // 181710
     EEEffectsTable *mEffectRegions;                     // 181720 squares of 10 tiles
     RTSRegionTable<EEComplexUnit *> *mUnitRegions;      // 181724 and of 3

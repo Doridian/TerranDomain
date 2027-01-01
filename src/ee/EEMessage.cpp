@@ -2682,9 +2682,9 @@ void EEMHackANewUnit::Execute()
     U32 number = mPlayer;
     EEWorld::DAT_00918300.GetMap()->FUN_004039ac((U32)mPoint.GetX(), (U32)mPoint.GetY());
     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
-    if (mObject == 0x300)
+    if (mObject == kUnitClassCount)
         mObject = sender->mUnknowna2c;
-    if (mObject == 0x300)
+    if (mObject == kUnitClassCount)
         return;
     EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[mObject];
     // the world's

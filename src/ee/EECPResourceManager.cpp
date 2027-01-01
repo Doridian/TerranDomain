@@ -37,6 +37,7 @@
 #include "UnitFunctions.h"
 #ifdef PORT
 #include "../../port/FairComputer.h"
+#include "../common/Fixes.h"
 #endif
 
 #include <algorithm>
@@ -1392,7 +1393,8 @@ bool EECPResourceManager::FUN_0048d0a2()
 
                 if (i != kFood && i != kWood) {
 #ifdef PORT
-                    deposits = 0;
+                    if (IsFixed(kFixDepositsAreCountedByKind))
+                        deposits = 0;
 #endif
                     for (U32 j = 0; j < player->FUN_0046bf56(); j++) {
                         resources = player->FUN_0043142d(j)->mResources;

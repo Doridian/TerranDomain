@@ -3,6 +3,7 @@
 #include "../lle/NESynchronousCommunications.h"
 #include "EEAMouseClick.h"
 #include "EEMessages.h"
+#include "EEUnitClass.h"
 #include "EEUserInterface.h"
 #include "EmpireEarth.h"
 
@@ -16,7 +17,7 @@ void EEALasso::FUN_0040164c()
 
 void EEALasso::FUN_0040337d(const GERectangle &rectangle, U32 flags, U32 kinds, U32 unitID)
 {
-    if (kinds < 0x2ff) {
+    if (kinds < kUnitClassCount - 1) {
         if (kinds == 0xdf)
             mMessage = new EEMSelectPatrolGroup(unitID);
         else if (flags == 0)

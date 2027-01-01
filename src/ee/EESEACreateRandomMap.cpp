@@ -25,7 +25,6 @@
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Scenario Editor Actions\\EESEACreateRandomMap.cpp"
 
-const S32 kLatestEpoch = 13;                    // (our name)
 
 EESEACreateRandomMap::EESEACreateRandomMap(U32 mapSize, U32 script)
 {
@@ -41,7 +40,7 @@ void EESEACreateRandomMap::FUN_0040164c()
     std::vector<EEPlayer *> players;
     std::vector<EEPlayer *> playing;
     EEMap *theMap = NULL;
-    S32 epoch = kLatestEpoch;
+    S32 epoch = kEpochCount - 1;
     U32 own = EEWorld::DAT_00918300.GetOwnPlayer()->GetPlayerNumber();
     U32 ownPlace = 0;
     S32 width;

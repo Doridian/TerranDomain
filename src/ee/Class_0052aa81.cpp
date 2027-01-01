@@ -9,8 +9,10 @@
 #include "../lle/FileSystem.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
+#include "EETechTree.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Edition.h"
 #include "../common/Look.h"
 #endif
 
@@ -302,6 +304,12 @@ S32 Class_0052aa81::FUN_00527b5a()
         }
     }
     mValues.mInstalledFromDirectory.ToUpper();
+#ifdef PORT
+    if (IsConquest()) {                     // where EditionSetConquest puts it
+        mValues.mInstalledFromVolume = "D:";
+        mValues.mInstalledFromDirectory = "\\";
+    }
+#endif
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Player Name"), text);
     if (result == keseOK) {
         mValues.mPlayerName = text;
@@ -766,8 +774,8 @@ S32 Class_0052aa81::FUN_0052a19a()
     if (result == keseOK) {
         mValues.mEndingEpoch = value;
     } else {
-        mValues.mEndingEpoch = 13;
-        value = 13;
+        mValues.mEndingEpoch = kEpochCount - 1;
+        value = kEpochCount - 1;
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Ending Epoch"), value);
     }
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Game Unit Limit"), value);

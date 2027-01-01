@@ -47,6 +47,7 @@
 #include "RTSPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#include "../common/Edition.h"
 #include "../common/Spend.h"
 #include "../common/Fixes.h"
 
@@ -234,7 +235,7 @@ EEPlayer::~EEPlayer()
     DAT_00913b60.FUN_0040e926(this);
     delete mTechTree;
     mTechTree = NULL;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < kAirTrafficKinds; i++) {
         delete mAirTrafficControls[i];
         mAirTrafficControls[i] = NULL;
     }
@@ -1557,7 +1558,7 @@ void EEPlayer::FUN_00557182()
     }
     mTechTree = new EETechTree;
     *mTechTree = DAT_00917de8;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < kAirTrafficKinds; i++)
         mAirTrafficControls[i] = new EEAirTrafficControl(this);
     mUnknowna34 = 1.0f;
     mUnknownae8 = 1;
@@ -1576,6 +1577,13 @@ void EEPlayer::FUN_00557182()
     mUnknownb40 = false;
     mUnknownb41 = false;
     mUnknownaec = 0;
+#ifdef PORT
+    mConquestae8 = 0;
+    for (U32 c = 0; c < 5; c++)
+        mConquestb50[c] = mConquestb64[c] = 0;
+    mConquestb78 = 0;
+    mConquestaec = 0;
+#endif
     mUnknownb42 = false;
     mUnknown9c8 = NULL;
     mUnknowna30 = 0;
@@ -1753,7 +1761,7 @@ void EEPlayer::FUN_00558fa5(std::vector<EEReplacedUnit> &units)
 
     for (EEComplexUnit *other = NULL; (other = FUN_00558f13(other)) != NULL;)
         other->FUN_005ee5b3(units);
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < kAirTrafficKinds; i++)
         mAirTrafficControls[i]->FUN_00543710(units);
     for (std::vector<EEReplacedUnit>::iterator at = units.begin(); at != units.end();
          ++at) {
@@ -2097,7 +2105,7 @@ S32 EEPlayer::FUN_0055a06c(U32 major, U32 minor)
 
 void EEPlayer::FUN_0055a569(S32 value)
 {
-    if (Slot74() && value >= 0 && value < 14)
+    if (Slot74() && value >= 0 && value < kEpochCount)
         for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
             EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(i));
 
@@ -2417,7 +2425,7 @@ void EEPlayer::FUN_0055c0a2(U32 unitClass)
 
 void EEPlayer::FUN_0055c0c5()
 {
-    for (S32 i = 0; i < 2; i++)
+    for (S32 i = 0; i < kAirTrafficKinds; i++)
         mAirTrafficControls[i]->FUN_0054401a();
 }
 
@@ -3267,6 +3275,20 @@ S32 EEPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             if (result == keseOK)
                 mUnknown90c.push_back(id);
         }
+#ifdef PORT
+        if (IsConquestFile(major, minor)) {
+            if (result == keseOK)
+                result = file.Read(mConquestae8);
+            for (i = 0; i < 5 && result == keseOK; i++)
+                result = file.Read(mConquestb50[i]);
+            for (i = 0; i < 5 && result == keseOK; i++)
+                result = file.Read(mConquestb64[i]);
+            if (result == keseOK)
+                result = file.Read(mConquestb78);
+            if (result == keseOK)
+                result = file.Read(mConquestaec);
+        }
+#endif
     loaded:
         if (major == 0 && minor < 226) {
             mUnknown8f8.LetGo();
@@ -3291,7 +3313,7 @@ S32 EEPlayer::FUN_0055fd9b(U32 major, U32 minor)
     RTSPlayer::FUN_0055fd9b(major, minor);
     for (i = 0; i < mPatrolGroups.size(); i++)
         mPatrolGroups[i]->FUN_00552ae1(major, minor);
-    for (j = 0; j < 2; j++)
+    for (j = 0; j < kAirTrafficKinds; j++)
         result = mAirTrafficControls[j]->FUN_00543b3a(major, minor);
     mUnknown8c8.clear();
     if (mPlayerNumber >= 1)
@@ -3497,11 +3519,11 @@ S32 EEPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
         file.Write(mIsEnemy[count]);
         file.Write(mUnknownb2c[count]);
     }
-    count = 2;
+    count = kAirTrafficKinds;
     result = file.Write(count);
     if (result != keseOK)
         goto done;
-    for (i = 0; i < 2 && result == keseOK; i++)
+    for (i = 0; i < kAirTrafficKinds && result == keseOK; i++)
         result = mAirTrafficControls[i]->FUN_00543cf3(major, minor, file);
     if (result != keseOK)
         goto done;
@@ -3614,6 +3636,20 @@ S32 EEPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
         id = (*unit)->GetUnitID();
         result = file.Write(id);
     }
+#ifdef PORT
+    if (IsConquestFile(major, minor)) {
+        if (result == keseOK)
+            result = file.Write(mConquestae8);
+        for (i = 0; i < 5 && result == keseOK; i++)
+            result = file.Write(mConquestb50[i]);
+        for (i = 0; i < 5 && result == keseOK; i++)
+            result = file.Write(mConquestb64[i]);
+        if (result == keseOK)
+            result = file.Write(mConquestb78);
+        if (result == keseOK)
+            result = file.Write(mConquestaec);
+    }
+#endif
 done:
     return result;
 }

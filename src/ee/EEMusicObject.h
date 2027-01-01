@@ -14,7 +14,11 @@
 class FSFileSpec;
 struct DbMusicRow;
 
+#ifdef PORT
+const U32 kMusicKindCount = 15;                 // with the epoch of The Art of Conquest
+#else
 const U32 kMusicKindCount = 14;
+#endif
 
 class EEMusicObject : public UReferenceCounter {
 public:
