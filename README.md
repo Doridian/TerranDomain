@@ -23,11 +23,11 @@ docs/ROADMAP.md has the plan, and docs/PORT.md how the port is made.
 
 ## Playing it
 
-- **In a browser**: <https://doridian.github.io/TerranDomain/>, which copies the
-  game from your own folder into the browser.
+- **In a browser**: <https://doridian.github.io/TerranDomain/>, which puts the
+  game into the browser from GOG's installer or from your own folder.
 - **On Linux, Windows or macOS**: a package of the
-  [releases](https://github.com/Doridian/TerranDomain/releases). It asks for the
-  folder where the game is installed.
+  [releases](https://github.com/Doridian/TerranDomain/releases). It asks for
+  GOG's installer, which it unpacks by itself, or for the folder where the game is installed.
 
 docs/RUNNING.md, "The port", has the options and how to play with others.
 

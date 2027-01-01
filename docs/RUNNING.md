@@ -86,6 +86,7 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, $TD_GAME, 
 
 | | |
 | --- | --- |
+| `--game DIR` | the game's folder; or GOG's installer (`setup_empire_earth_gold_….exe`), which is unpacked once, into `installed/` of the own folder, without running it |
 | `--own DIR` | where saved games, settings and logs go; default `~/.local/share/terrandomain/game`. Nothing is written into the game's folder |
 | `--size WxH`, `--fullscreen` | the window's size, which the picture has, too, and follows when it changes |
 | `TD_LOOK` | in the environment: `original` for the original's picture (its resolution from the settings, 4:3, units that move with the ticks), `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows`, `-waves` or `-light` for one part of that ([PORT.md](PORT.md#the-look)) |
@@ -132,8 +133,8 @@ through the server ([NETWORK.md](NETWORK.md#over-the-internet)). Use `--server A
 python3 -m http.server -d build/port/web/site 8000 --bind 127.0.0.1    # and open http://127.0.0.1:8000/
 ```
 
-The page asks for the game's folder and copies its files, about 400 MB, into the browser's storage. They aren't sent
-anywhere. Settings and saved games are kept there, too, for this address only: another port or name is another page to the browser. Its
+The page asks for GOG's installer, which it unpacks, or the game's folder, and puts the files, about 400 MB, into the browser's
+storage. They aren't sent anywhere. Settings and saved games are kept there, too, for this address only: another port or name is another page to the browser. Its
 button for removing the game's files leaves the saved games. From another machine it has to be https. A switch
 goes into the address: `?argument=--no-films`.
 

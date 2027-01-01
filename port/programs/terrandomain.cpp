@@ -1,13 +1,17 @@
 // TerranDomain: Empire Earth, to play.
-//   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--join CODE] [--server ADDRESS]
+//   terrandomain [--game DIR|INSTALLER] [--own DIR] [--fullscreen] [--size WxH] [--join CODE] [--server ADDRESS]
 //                [--script FILE [--hidden]] [SWITCH...]
-// --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or what FindGameFolder finds or the player chooses);
+// --game: Empire Earth's directory, as the GOG installer has it, or that installer, which is unpacked once (else $TD_GAME, or what
+// FindGameFolder finds or the player chooses);
 // --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
 // --join: the game with this code, or at this address; --server: another meeting server than the public one (docs/NETWORK.md);
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
 #ifdef TD_HAS_PICTURE
 #ifdef __EMSCRIPTEN__
 #include <emscripten/wasmfs.h>
+#include "../installer/Installer.h"
+#include <emscripten/threading.h>
+#include <memory>
 #endif
 #include <SDL3/SDL.h>
 #include <filesystem>
@@ -68,6 +72,36 @@ static std::string Variable(const char *name, const std::string &otherwise)
     return value != NULL && value[0] != 0 ? value : otherwise;
 }
 
+#ifdef __EMSCRIPTEN__
+// port/web/library.ts: the file that was chosen on the page. Reading answers later, with 1, or -1 if it failed
+extern "C" double InstallerWebGetSize();
+extern "C" void InstallerWebRead(double at, void *data, size_t size, int *answer);
+extern "C" void InstallerWebTell(double done, double all);
+
+class WebSource : public InstallerSource {
+public:
+    virtual uint64_t GetSize() { return (uint64_t)InstallerWebGetSize(); }
+    virtual bool Read(uint64_t at, void *data, size_t size)
+    {
+        int answer = 0;
+        InstallerWebRead((double)at, data, size, &answer);
+        while (__atomic_load_n(&answer, __ATOMIC_SEQ_CST) == 0)
+            emscripten_futex_wait(&answer, 0, 1000);
+        return __atomic_load_n(&answer, __ATOMIC_SEQ_CST) == 1;
+    }
+};
+
+// For the page, which starts the program once for this (port/web/page.ts)
+static int UnpackOnPage(const std::string &folder)
+{
+    WebSource source;
+    std::string problem = InstallerUnpack(source, kInstallerGame, folder, [](uint64_t done, uint64_t all) { InstallerWebTell((double)done, (double)all); });
+    if (!problem.empty())
+        fprintf(stderr, "%s\n", problem.c_str());
+    return problem.empty() ? 0 : 1;
+}
+#endif
+
 #ifndef __EMSCRIPTEN__
 // A package has free fonts with it, for systems that have none
 static void UsePackagedFonts()
@@ -93,6 +127,8 @@ int main(int count, char **arguments)
     wasmfs_create_directory("/player", 0777, wasmfs_create_opfs_backend());
     game = "/player/TerranDomain/game";
     std::string own = "/player/TerranDomain/own";
+    if (count == 2 && strcmp(arguments[1], "--unpack") == 0)
+        HostExit(UnpackOnPage(game));
 #elif defined(_WIN32)
     std::string own = Variable("LOCALAPPDATA", ".") + "/TerranDomain/game";
 #else
@@ -132,15 +168,24 @@ int main(int count, char **arguments)
             printf("TerranDomain %s\n", TD_RELEASE);
             return 0;
         } else if (argument.compare(0, 2, "--") == 0) {
-            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
+            fprintf(stderr, "terrandomain [--game DIR|INSTALLER] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
             return 2;
         } else
             switches += (switches.empty() ? "" : " ") + argument;
     }
     std::filesystem::create_directories(own, error);
 #ifndef __EMSCRIPTEN__
+    const std::string unpacked = own + "/installed";
     if (game.empty())
-        game = FindGameFolder(own + "/game-folder.txt", options.mIsShown);
+        game = FindGameFolder(own + "/game-folder.txt", unpacked, options.mIsShown);
+    else if (std::filesystem::is_regular_file(std::filesystem::u8path(game), error)) {
+        std::string problem;
+        if (!IsGameFolder(unpacked) && !UnpackGame(game, unpacked, options.mIsShown, problem)) {
+            fprintf(stderr, "terrandomain: %s: %s\n", game.c_str(), problem.c_str());
+            return 2;
+        }
+        game = unpacked;
+    }
     UsePackagedFonts();
 #endif
     if (game.empty()) {

@@ -23,6 +23,8 @@ when it comes in.
 | Liberation Sans and Serif, DejaVu Sans (the page only) | `terrandomain.data` beside the page, from `flake.nix` | SIL Open Font License 1.1; Bitstream Vera's license |
 | TypeScript and Node's types | not here: `npm ci` fetches them to check and compile `port/web/` and `tools/*.mts`; nothing of them is in the page | Apache 2.0; MIT |
 | LLVM's libc++, libunwind and compiler-rt, and MinGW-w64's runtime (the packages for Windows) | within the program and DLLs beside it, from llvm-mingw | Apache 2.0 with LLVM's exceptions; Zope Public License 2.1 and others |
+| LZMA SDK 26.07: the decoders of LZMA and LZMA2, by Igor Pavlov | `port/installer/lzma/`, unchanged | public domain |
+| innoextract, by Daniel Scharrer: what is known of Inno Setup's format | `port/installer/Installer.cpp` is written after it; none of its code is here | zlib license |
 | Liberation Sans, Serif and Mono, DejaVu Sans (the packages for Linux and macOS) | files in the package | SIL Open Font License 1.1; Bitstream Vera's license |
 | Khronos' headers of OpenGL ES 3 | not here: `tools/package.py` fetches them | MIT |
 

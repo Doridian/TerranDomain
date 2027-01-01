@@ -80,13 +80,18 @@ file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
 add_library(render STATIC ${render})
 target_link_libraries(render PUBLIC engine)
 
+# GOG's installer, unpacked: nothing of the engine or of include/
+file(GLOB installer CONFIGURE_DEPENDS installer/*.cpp installer/lzma/*.c)
+add_library(installer STATIC ${installer})
+target_compile_features(installer PUBLIC cxx_std_17)
+
 # the device that draws and the sound, where there is SDL3
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL3 IMPORTED_TARGET sdl3)
 if(SDL3_FOUND)
     file(GLOB picture CONFIGURE_DEPENDS picture/*.cpp)
     add_library(picture STATIC ${picture})
-    target_link_libraries(picture PUBLIC render PkgConfig::SDL3)
+    target_link_libraries(picture PUBLIC render installer PkgConfig::SDL3)
     target_compile_definitions(picture PUBLIC TD_HAS_PICTURE)
 
     pkg_check_modules(MPG123 REQUIRED IMPORTED_TARGET libmpg123)
@@ -126,6 +131,9 @@ target_link_libraries(silent PUBLIC game)
 
 # one program for each source in programs/
 file(GLOB programs CONFIGURE_DEPENDS programs/*.cpp)
+if(WIN32)           # only for a test on Linux
+    list(FILTER programs EXCLUDE REGEX "/unpack\\.cpp$")
+endif()
 foreach(source IN LISTS programs)
     get_filename_component(name "${source}" NAME_WE)
     add_executable(${name} "${source}")
@@ -139,6 +147,9 @@ foreach(source IN LISTS programs)
 endforeach()
 target_link_libraries(play PRIVATE silent network)
 target_link_libraries(packets PRIVATE silent)
+if(TARGET unpack)
+    target_link_libraries(unpack PRIVATE installer)
+endif()
 target_link_libraries(terrandomain PRIVATE silent network)
 set(TD_RELEASE "development" CACHE STRING "what --version says: a release's tag")
 target_compile_definitions(terrandomain PRIVATE "TD_RELEASE=\"${TD_RELEASE}\"")

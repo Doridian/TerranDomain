@@ -51,6 +51,46 @@ function wanted(files: File[]): Chosen[] {
         .filter(({ path }) => (path[0] ?? "").toLowerCase() !== "redist" && !last(path).toLowerCase().endsWith(".exe"));
 }
 
+// So that a folder that is only half there isn't taken for the game
+async function finish(): Promise<void> {
+    await (await (await (await folder()).getFileHandle(kDone, { create: true })).createWritable()).close();
+    // so that the browser doesn't throw it away when it needs room
+    await navigator.storage.persist();
+    at("progress", HTMLProgressElement).hidden = true;
+}
+
+// GOG's installer, by the program, in a worker of its own
+async function unpack(installer: File): Promise<void> {
+    const to = await folder();
+    await to.removeEntry("game", { recursive: true }).catch(() => {});
+    at("choose", HTMLElement).hidden = true;
+    at("progress", HTMLProgressElement).hidden = false;
+    at("problem", HTMLElement).textContent = "";
+    tell("Loading …");
+    let said = "";
+    const code = await new Promise<number>((resolve, reject) => {
+        startTerranDomain({
+            arguments: ["--unpack"],
+            installer,
+            unpacked: (done, all) => {
+                at("progress", HTMLProgressElement).value = done / all;
+                tell(`Unpacking: ${Math.round(done / 1e6)} of ${Math.round(all / 1e6)} MB`);
+            },
+            print: (text) => console.log(text),
+            printErr: (text) => { console.warn(text); said = text; },
+            ended: resolve,
+            onAbort: (what) => reject(new Error("Unpacking has stopped: " + what)),
+        }).catch(reject);
+    });
+    at("progress", HTMLProgressElement).hidden = true;
+    if (code !== 0) {
+        await to.removeEntry("game", { recursive: true }).catch(() => {});
+        throw new Error(said || "The installer can't be unpacked.");
+    }
+    await finish();
+    location.reload();          // the program is there once more, for the game
+}
+
 async function copy(files: File[]): Promise<void> {
     const list = wanted(files);
     const to = await folder();
@@ -70,10 +110,7 @@ async function copy(files: File[]): Promise<void> {
         at("progress", HTMLProgressElement).value = done / all;
         tell(`Copying: ${Math.round(done / 1e6)} of ${Math.round(all / 1e6)} MB`);
     }
-    await (await (await to.getFileHandle(kDone, { create: true })).createWritable()).close();
-    // so that the browser doesn't throw it away when it needs room
-    await navigator.storage.persist();
-    at("progress", HTMLProgressElement).hidden = true;
+    await finish();
 }
 
 // What the page's address asks for: ?join=CODE, a game of somebody's, and ?argument=, whatever the program takes
@@ -129,6 +166,13 @@ async function start(): Promise<void> {
     });
     at("folder", HTMLElement).onclick = () => at("files", HTMLInputElement).click();
     at("files", HTMLInputElement).onchange = () => { copy([...(at("files", HTMLInputElement).files ?? [])]).then(show).catch(async (error) => { await show(); fail(error); }); };
+    at("installer", HTMLElement).onclick = () => at("setup", HTMLInputElement).click();
+    at("setup", HTMLInputElement).onchange = () => {
+        const chosen = at("setup", HTMLInputElement).files?.[0];
+        at("setup", HTMLInputElement).value = "";           // the same one may be chosen again
+        if (chosen)
+            unpack(chosen).catch(async (error) => { await show(); fail(error); });
+    };
     at("play", HTMLElement).onclick = () => { play().catch(fail); };
     at("remove", HTMLElement).onclick = async () => {
         const place = await folder();

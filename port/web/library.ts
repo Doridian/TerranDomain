@@ -70,6 +70,30 @@ addToLibrary({
             one.socket = undefined;
         socket?.close();
     },
+    // terrandomain.cpp: GOG's installer, as the player has chosen it. It's read while the program's thread waits
+    InstallerWebGetSize__proxy: "sync",
+    InstallerWebGetSize__sig: "d",
+    InstallerWebGetSize: (): number => Module.installer?.size ?? 0,
+    InstallerWebRead__proxy: "async",
+    InstallerWebRead__sig: "vdppp",
+    InstallerWebRead: (at: number, to: number, size: number, answer: number): void => {
+        const tell = (value: number): void => {
+            Atomics.store(HEAP32, answer >> 2, value);
+            Atomics.notify(HEAP32, answer >> 2);
+        };
+        const part = Module.installer?.slice(at, at + size);
+        if (!part) {
+            tell(-1);
+            return;
+        }
+        part.arrayBuffer().then((data) => {
+            HEAPU8.set(new Uint8Array(data), to);
+            tell(data.byteLength === size ? 1 : -1);
+        }).catch(() => tell(-1));
+    },
+    InstallerWebTell__proxy: "async",
+    InstallerWebTell__sig: "vdd",
+    InstallerWebTell: (done: number, all: number): void => { Module.unpacked?.(done, all); },
     // Host.cpp: ends the program, which the C library only does for its own worker
     HostEndProgram__proxy: "sync",
     HostEndProgram__sig: "vi",

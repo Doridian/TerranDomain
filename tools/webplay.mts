@@ -8,11 +8,12 @@
 // browser's profile stays there, with the game's files in it, and is used again.
 // --at: the page at this address, such as the published one, and not the one built here. With ?argument=--no-films no film
 // takes the first clicks.
+// $TD_GAME: the folder to choose, or GOG's installer, and not orig/ee.
 // Needs chromium ($CHROMIUM or in the path).
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { existsSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 
 const kRoot = resolve(import.meta.dirname, "..");
@@ -135,9 +136,13 @@ try {
     await until(`crossOriginIsolated && (${shown("choose")} || ${shown("ready")})`, "the page has no threads or no menu");
     if (await ask(shown("choose"))) {
         const { root } = await send("DOM.getDocument");
-        const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector: "#files" });
-        await send("DOM.setFileInputFiles", { nodeId, files: [resolve(process.env.TD_GAME ?? join(kRoot, "orig/ee"))] });
-        await until(shown("ready"), "the files aren't copied", 120000);
+        const game = resolve(process.env.TD_GAME ?? join(kRoot, "orig/ee"));
+        const selector = statSync(game).isFile() ? "#setup" : "#files";
+        const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector });
+        const before = Date.now();
+        await send("DOM.setFileInputFiles", { nodeId, files: [game] });
+        await until(`crossOriginIsolated && ${shown("ready")}`, "the files aren't there", 120000);
+        say(`the game's files are there after ${((Date.now() - before) / 1000).toFixed(1)} s`);
     }
     // the game copies its picture to the canvas once a frame
     await ask(`{ const real = WebGL2RenderingContext.prototype.blitFramebuffer; globalThis.framesShown = 0;

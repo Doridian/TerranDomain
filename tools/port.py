@@ -353,6 +353,22 @@ def test_maps(sanitize: bool) -> str:
     return f"{len(seeds) * 3} random maps are the same after each of {steps} steps"
 
 
+def test_installer(sanitize: bool) -> str:
+    """GOG's installer, if it's there, unpacked as the port does, against game.sha1."""
+    installers = sorted(((ROOT / "orig").resolve().parent / "empire_earth_gold_edition").glob("setup_empire_earth_gold_2.0.0.3466*.exe"))
+    if not installers:
+        return "no installer in empire_earth_gold_edition/, nothing compared"
+    sums = [line.split(maxsplit=1) for line in (ROOT / "game.sha1").read_text().splitlines() if line and not line.startswith("#")]
+    for folder_name, part in (("Empire Earth", "ee/"), ("Empire Earth - The Art of Conquest", "aoc/")):
+        with tempfile.TemporaryDirectory(dir=BUILD) as at:
+            run(sanitize, "unpack", str(installers[0]), folder_name, at)
+            for wanted, name in sums:
+                name = name.strip().lstrip("*").removeprefix("./")
+                if name.startswith(part) and hashlib.sha1((Path(at) / name[len(part):]).read_bytes()).hexdigest() != wanted:
+                    raise AssertionError(f"{name} isn't as game.sha1 has it")
+    return f"{len(sums)} files of the installer, as game.sha1 has them"
+
+
 TESTS: dict[str, Callable[[bool], str]] = {name[5:]: f for name, f in list(globals().items()) if name.startswith("test_")}
 
 

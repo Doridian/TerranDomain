@@ -87,7 +87,8 @@ Node: `porttest` and `portplay` take `WEB=1`. The game is a page, `build/port/we
 - **The threads are workers**, and the first one is, too, so that it may wait. So the game's threads stay as they are, and nothing of the
   start or the end had to be cut into steps. A browser only gives a page memory that threads share if the server sends two headers
   (COOP and COEP). Not every server can, GitHub Pages for one: `headers.ts`, a service worker, adds them in the browser.
-- **The files** are copied once from the player's folder into the browser's own storage (OPFS), as `TerranDomain/game`; `TerranDomain/own` has
+- **The files** are copied once from the player's folder, or unpacked from GOG's installer (below), into the browser's own storage
+  (OPFS), as `TerranDomain/game`; `TerranDomain/own` has
   the settings and saved games. Each call of that storage goes to another thread and back, so `Files.cpp` keeps the lists
   of the game's folders and reads its files by 64 KB, and `Registry.cpp` writes the settings when none changed for a moment.
 - **The picture** is OpenGL ES 3's calls, written to a list by the game's thread and done by the page's (`port/picture/WebGL.h`), one picture
@@ -122,7 +123,12 @@ checked by its hash, builds them, and then the port with them. `.github/workflow
 - **On Windows the libraries stay DLLs.** The port defines functions with the names of Windows' own, which a library within the program
   would call instead of the system's.
 - **Started from its icon**, the program looks for the game where it is, where it was last time and where GOG's installer puts it, and
-  then asks for the folder (`port/picture/GameFolder.cpp`).
+  then asks for GOG's installer or the folder (`port/picture/GameFolder.cpp`).
+- **GOG's installer** is unpacked by `port/installer/`, without running it: Inno Setup 5.6.2's format, in which GOG has each file in
+  parts packed by zlib, with the names in the calls of its script. Every part is checked against its sum. It takes 3 seconds, 17 in a
+  browser, where the program runs once for it (`--unpack`) and reads the chosen file piece by piece. `make porttest NAME=installer`
+  compares all files of both games with `game.sha1`. Another version of Inno Setup is refused, with the advice to install the game.
+  Seen with 2.0.0.2974 (both builds) and 2.0.0.3466.
 - Seen (December 2026): the AppImage's program in a bare Ubuntu 22.04 up to the menus; the 28 recordings on every tick with the
   Windows package's build, under Wine. Not tried with the game: ARM and macOS, where CI only starts the program.
 
@@ -487,6 +493,15 @@ Three things that the original seems to have meant but never did change how ever
 They are bits of the difficulty (`kRules` in `src/ee/EEGameOptions.h`), as the computer players' rules are, so saved games and messages
 have them without another format, and older saved games have none. The settings keep them as `Rules`. A recording for `play` chooses them with the
 line `rules` and the sum of the bits. `tools/fixtest.py` tries prices and weather; the rate isn't to be seen there, as recordings have their own.
+
+## Greater maps
+
+A random map can be larger than Gigantic, which is 220 tiles a side: Enormous (320), Colossal (440) and Planetary (640,
+over 8 times the area). They are sizes 6 to 8 of `Map Size` (`src/ee/EEGameOptions.cpp`), in the game's setup and the
+editor's. The maps' scripts know six sizes, so for them these are Gigantic: as many players, and land and water in the same
+proportions, but larger. The small map's picture of the units has more pixels there (`GetMiniMapWorldSize`).
+
+The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of version 10 and older can't join such a game.
 
 ## Fixes that can be switched
 
