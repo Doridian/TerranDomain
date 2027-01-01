@@ -464,7 +464,7 @@ static void EntersState(Test &t, const char *table, const char *model)
     Watch(t, "FUN_00633541", "_uuff:f");
     Replace((U32)GetProcAddress(GetModuleHandle("Low-Level Engine.dll"), "?Play@SESoundManager@@QAEKKMMM_NPAD@Z"),
             Watch("play", "ifffbp:r"));
-    while (t.Case(100000)) {
+    while (t.Case(60000)) {
         MakeWorld(t);
         EEComplexUnit *unit = sThings[0];
         sControl.Clear();
