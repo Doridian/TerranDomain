@@ -60,6 +60,22 @@ become 0 to 1 between `MinIntElevation` and `MaxIntElevation`. The code can
 print errors with the file and line, and has places for a user's keywords and
 functions, but nothing in the module turns these on.
 
+## Space
+
+The Art of Conquest's generator is the same with a little more, and the port has both in one. On a map with
+`IsSpaceMap (1)` what isn't land is space.
+
+- `NumMoons`, `MoonSize`, `MoonResources`: round lands of nobody outside the players' ring, each with gold and iron.
+  They come last of the neutral lands. In the grid of owners they have bit 0x8000 beside a neutral's 0x400.
+- `MapCharacteristics` has three more values: 4 planets, 8 Earth, 16 Mars. Earth and Mars are one
+  planet, a circle of three quarters of what the border leaves of the map's radius. On a map of planets each land is
+  one with a climate of its own: a hundred of the terrain regions' numbers belong to a climate, and which is the
+  first is drawn for each map. Trees go by the climate, too.
+- `ee` makes the lands round and gives space its height and its ground (`EERandomMap.cpp`).
+
+Nothing compares these maps with the original's: its module has other structures, and the tests call
+Empire Earth's. Maps of the base game's types are the same as before after every step.
+
 ## Random numbers
 
 There are three generators, all `lle`'s `URandom` (`src/lle/URandom.h`):

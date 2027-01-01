@@ -102,6 +102,13 @@ enum {
     kStateDead = 6003,
     kStateResourcesDepleting = 6004,
     kStateKill = 6005,
+#ifdef PORT
+    // The Art of Conquest's (docs/UNITAI.md)
+    kStateSwitchToAttackGround = 2033,
+    kStateHitTarget = 6007,
+    kStateKillSilently = 6008,
+    kStateFadingOutInSpace = 6009,
+#endif
     kStateEngage = 7000,
     kStateDisband = 7001,
     kStatePrepareToMove = 8000,
@@ -307,6 +314,11 @@ enum {
     kTriggerLocationOffMap = 5027,
     kTriggerLocationWayOffMap = 5028,
     kTriggerOneAndAHalfSecondsElapsed = 5029,
+#ifdef PORT
+    kTriggerLocationInSpace = 5031,
+    kTriggerUnitHitSpace = 5033,
+    kTriggerReachedBottomOfSpace = 5034,
+#endif
     kTriggerDyingAnimationFinished = 6000,
     kTriggerResourcesRottedAway = 6001,
     kTriggerUnitRottedAway = 6002,

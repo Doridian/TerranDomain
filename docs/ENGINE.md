@@ -523,7 +523,16 @@ the arrays above are only between `lle` and the renderer.
 - The waves are the renderer's: the surface's points go up and down by a sine of x * y and the
   time, and so does the ground more than 0.5 under water, a little.
 
-Space as a kind of its own beside water needs a kind per tile (or per body) in
+Space, as the port draws it for The Art of Conquest (`src/aoc/GETerrainMeshSpace.cpp`, `src/aoc/SpaceSky.cpp`):
+
+- A tile with bit 7 has no ground. Where it meets ground, its corners (bits 0 to 3, as a shore's) say which
+  of 16 shapes of rim it gets, and some of them a cliff that hangs down from the rim.
+- Under everything are two shells of stars, drawn before the ground; there is no sky and there are no clouds.
+- The fog can't darken what has no ground, so on these maps it is drawn as black polygons over it, with the
+  opacity that is missing from what is seen.
+- What falls over a rim fades until it is 6 deep, then it is gone (the units' scripts do that, [UNITAI.md](UNITAI.md)).
+
+Water of different looks on one map still needs a kind per tile (or per body) in
 place of that one state: its own texture set, colours, waves (none) and opacity,
 and with them a list of materials for each kind, as `mWaterMaterials` is one for
 all. Heights needn't change if space keeps z < 0 for its ground; what `ee` asks of

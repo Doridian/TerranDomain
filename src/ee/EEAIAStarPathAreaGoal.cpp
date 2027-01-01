@@ -128,7 +128,16 @@ bool EEAIAStarPathAreaGoal::FUN_0041b627(RTSTile *tile, EEMap *map, S32 x, S32 y
                 } else
                     result = false;
                 break;
+#ifdef PORT
+            case kContinentSpace:
+                result = tile->mTerrainType == kTerrainSpace && !map->IsOnEdge(x, y);
+                break;
+#endif
             case kContinentLand:
+#ifdef PORT
+                if (tile->mTerrainType == kTerrainSpace)
+                    break;
+#endif
                 if (tile->mTerrainType != kTerrainDeepWater && tile->mTerrainType != kTerrainCliff && !map->IsOnEdge(x, y))
                     result = FUN_0042ca21(tile) == 0;
                 else
@@ -143,6 +152,11 @@ bool EEAIAStarPathAreaGoal::FUN_0041b627(RTSTile *tile, EEMap *map, S32 x, S32 y
             case kTerrainCliff:
                 *kind = 9;                                      // not kContinentCliff: nothing else belongs to it then
                 break;
+#ifdef PORT
+            case kTerrainSpace:
+                *kind = kContinentSpace;
+                break;
+#endif
             case kTerrainShallowWater:
                 *kind = isShallowWater ? kContinentWater : kContinentLand;
                 break;
@@ -215,6 +229,11 @@ bool EEAIAStarPathAreaGoal::FUN_0041d4a0(S32 x, S32 y, bool isEnd)
                 case kPathAreaCliff:
                     result = tile->mTerrainType == kTerrainCliff;
                     break;
+#ifdef PORT
+                case kPathAreaSpace:
+                    result = tile->mTerrainType == kTerrainSpace;
+                    break;
+#endif
                 case kPathAreaForest: {
                     S32 tree = FUN_0042ca21(tile);
                     result = tree != 0;
@@ -410,6 +429,10 @@ bool EEAIAStarPathAreaGoal::FUN_0041d4a0(S32 x, S32 y, bool isEnd)
                     mAreaKind = kPathAreaDeepPositive;
                 else
                     mAreaKind = kPathAreaDeepWater;
+#ifdef PORT
+            } else if (mContinentKind == kContinentSpace) {
+                mAreaKind = kPathAreaSpace;
+#endif
             } else if (mContinentKind == kContinentOutside) {
                 mAreaKind = kPathAreaOutside;
                 if (machine != NULL)

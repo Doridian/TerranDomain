@@ -86,6 +86,9 @@ public:
     void FUN_00423452(EEMap *map);                              // the continents
     void FUN_004235f0(ContinentMachine &machine, EEMap *map);  // which one each tile is of, and their shores
     void FUN_00423c9d(EEMap *map);                              // the hills
+#ifdef PORT
+    enum { kFindSpaceAreas = 4 };                               // FUN_00425f9f's (our name)
+#endif
     void FUN_00423e3f(EEMap *map, S32 what);                    // what ships reach, and what walks (EEAIAStarPathAreaGoal)
     void FUN_004240d3(EEMap *map);                              // the path areas and forests, then the sectors
     void FUN_0042434f(EEMap *map, EEAIAStarPathAreaStorage *areas);     // the sectors and their subsectors

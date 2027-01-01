@@ -98,6 +98,12 @@ GETerrainMesh::~GETerrainMesh()
 
 void GETerrainMesh::ComputeShorelines(U32 x, U32 y)
 {
+#ifdef PORT
+    if (GetIsSpaceTile(x, y)) {
+        ComputeSpaceEdges(x, y);
+        return;
+    }
+#endif
     if (GetIsWaterTile(x, y)) {
         U32 info = kWater;
         if (GetIsValidTile(x - 1, y + 1) && !GetIsWaterTile(x - 1, y + 1))
@@ -242,6 +248,9 @@ void GETerrainMesh::CreateFlatMesh(S32 width, S32 height)
     InitializePlanes();
     mMinimumZ = 0.0f;
     mMaximumZ = 0.0f;
+#ifdef PORT
+    mSpaceTileCount = 0;
+#endif
 }
 
 void GETerrainMesh::CreateNewEdgeVertex(S32 x, S32 y, float z)
@@ -1548,6 +1557,11 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                 mTerrainPointVisibility[column + 1][line] = true;
                 mTerrainPointVisibility[column][line + 1] = true;
                 mTerrainPointVisibility[column + 1][line + 1] = true;
+#ifdef PORT
+                bool isBySpace = GetIsSpaceMap() && AddBySpace(x, y, polygon);
+                materialCount = mTerrainMaterials.size();
+                if (!isBySpace) {
+#endif
 
                 U32 textureSetID = GetTextureSetID(x, y);
                 GETextureSet *textures = mTextureSets[textureSetID];
@@ -2096,6 +2110,9 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                         }
                     }
                 }
+#ifdef PORT
+                }
+#endif
 
                 if (GetIsWaterTile(x, y)) {
                     GETMRenderVertex *bottomLeftWater = &mWaterVertices[column][line];
@@ -2172,6 +2189,10 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
             }
         }
 
+#ifdef PORT
+        if (GetIsSpaceMap())                    // the stars are around it, not its sides
+            isFrontVisible = isBackVisible = isLeftVisible = isRightVisible = false;
+#endif
         if (isFrontVisible)
             GenerateFrontEdgePolygons(viewport, front, polygon, firstEdgeVertex);
         if (isBackVisible)
@@ -2218,6 +2239,10 @@ S32 GETerrainMesh::Load(U32, U32, FSFile &file)
                 result = file.Read(mTileRows[i].mTiles[j].mWaterInfo);
                 if (result != 0)
                     break;
+#ifdef PORT
+                if (mTileRows[i].mTiles[j].mWaterInfo & kTileSpace)
+                    mSpaceTileCount++;
+#endif
             }
         }
     }

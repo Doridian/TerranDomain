@@ -81,6 +81,10 @@ The Art of Conquest adds
 
 and drops the state `Stop`.
 
+The port has `LocationInSpace` (5031), `UnitHitSpace` (5033), `ReachedBottomOfSpace` (5034), `SwitchToAttackGround`
+(2033), `HitTarget` (6007), `KillSilently` (6008) and `FadingOutInSpace` (6009); the others are still unknown words
+to it. `HitTarget` does what `Dying` did for a projectile, its damage too, and `Dying` is then as any unit's.
+
 62 triggers are only names: no class or goal tests them, so they're never
 true. The scripts use two of them, `BoardedTransport` and
 `UnitNotInWeaponRange` (docs/BUGS.md). States without an action, such as

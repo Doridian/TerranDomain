@@ -43,6 +43,12 @@ bool EELandClumps::IsAvailable(S32 x, S32 y)
 {
     bool isAvailable = FUN_10007a8d(x, y);
 
+#ifdef PORT
+    if (isAvailable && mMap->areas[mArea].isMoon)
+        return GE2DPoint(x, y).DistanceTo(mMap->flatClumps[mArea][mCurrent].center) <= mMap->moonSize * 0.8f;
+    if (isAvailable && mWaterBorder > 0 && mMap->IsOnePlanet())
+        return GE2DPoint(x, y).DistanceTo(mMap->moonRing.center) <= mMap->GetPlanetRadius();
+#endif
     if (isAvailable && mWaterBorder > 0)
     {
         S32 border = URound(mMap->random.Generate(0.75f, 1.0f) * mWaterBorder);
@@ -68,6 +74,10 @@ void EELandClumps::AddTile(S32 x, S32 y, bool)
 
     EEClumps::AddTile(x, y, false);
     (*mLand)[x][y] = mIsNeutral ? mNumber + kNeutralOwner : mNumber + 1;
+#ifdef PORT
+    if (mMap->areas[mArea].isMoon)
+        (*mLand)[x][y] |= kMoonOwner;
+#endif
     mMap->flatClumps[mArea][mCurrent].FUN_100092e6(tile);
 }
 

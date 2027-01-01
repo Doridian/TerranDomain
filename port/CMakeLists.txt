@@ -69,6 +69,7 @@ add_library(platform STATIC ${platform} "${root}/tools/dcl.c")
 target_link_libraries(platform PUBLIC dialect Threads::Threads PRIVATE Freetype::Freetype)
 
 file(GLOB engine CONFIGURE_DEPENDS "${root}/src/lle/*.cpp")
+list(APPEND engine "${root}/src/aoc/GETerrainMeshSpace.cpp")
 add_library(engine STATIC ${engine})
 target_link_libraries(engine PUBLIC platform JPEG::JPEG)
 
@@ -114,6 +115,7 @@ endif()
 
 # with The Art of Conquest's own classes
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp" "${root}/src/aoc/*.cpp")
+list(REMOVE_ITEM game "${root}/src/aoc/GETerrainMeshSpace.cpp")
 # orders at random are the harness's
 add_library(game STATIC ${game} Comforts.cpp FairComputer.cpp Inlines.cpp OrderChecks.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
 target_link_libraries(game PUBLIC engine network)

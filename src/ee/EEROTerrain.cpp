@@ -15,6 +15,7 @@
 #include "EEMap.h"
 #include "EEPlayer.h"
 #ifdef PORT
+#include "../aoc/SpaceSky.h"
 #include "EEROUnits.h"
 #endif
 #include "EEUIFScenarioEditor.h"
@@ -64,6 +65,12 @@ void EEROTerrain::FUN_00506fb9()
 
     FUN_0050130d();
     FUN_00509219();
+#ifdef PORT
+    if (map->GetTerrainMesh().GetIsSpaceMap()) {
+        SpaceSky::Update();
+        DAT_008d2a80 = GEColor(0.0f, 0.0f, 0.0f);   // the fog's
+    } else
+#endif
     if (DAT_00918ea8.mValues.mDisplayClouds)
         FUN_00508a49();
     FUN_00503a7f();
@@ -385,6 +392,30 @@ void EEROTerrain::FUN_00508390()
 #ifdef PORT
     EEROUnits::DrawShadows();
 #endif
+#ifdef PORT
+    // the stars first: the ground has holes, and what isn't explored of them is darkened
+    bool isSpace = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetIsSpaceMap();
+
+    if (isSpace) {
+        float rear = DAT_008d2768.GetRearClippingDistance();
+
+        DAT_00919794->SetZCompare(kCompareLessEqual, screen);
+        DAT_00919794->SetAlphaTesting(0, screen);
+        DAT_00919794->SetShadingColorSource(kShadingColorVertex, screen);
+        DAT_00919794->SetCulling(kCullNone);
+        DAT_00919794->SetFog(0, screen);
+        DAT_00919794->SetBlending(kBlendOne, kBlendZero, screen);
+        DAT_00919794->SetZBuffer(kZBufferTest, screen);
+        FUN_0050496b();
+        DAT_008d2768.SetRearClippingDistance(kSkyRearDistance);
+        DAT_008d2768.SetDepthRange(1.0f, 1.0f);
+        DAT_00919794->SetViewport(DAT_008d2768, screen);
+        SpaceSky::Draw(screen, DAT_00918ea8.mValues.mDisplayClouds);
+        DAT_008d2768.SetRearClippingDistance(rear);
+        DAT_008d2768.SetDepthRange(0.0f, 1.0f);
+        DAT_00919794->SetViewport(DAT_008d2768, screen);
+    }
+#endif
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     DAT_00919794->SetZCompare(kCompareLessEqual, screen);
@@ -412,8 +443,15 @@ void EEROTerrain::FUN_00508390()
     DAT_008d2768.SetRearClippingDistance(kSkyRearDistance);
     DAT_008d2768.SetDepthRange(1.0f, 1.0f);
     DAT_00919794->SetViewport(DAT_008d2768, screen);
+#ifdef PORT
+    if (!isSpace)
+#endif
     DAT_00919794->DrawSky(DAT_00912c5c, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
+#ifdef PORT
+    if (DAT_00918ea8.mValues.mDisplayClouds && !isSpace) {
+#else
     if (DAT_00918ea8.mValues.mDisplayClouds) {
+#endif
         DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
         FUN_00504915();
         DAT_00919794->DrawSky(DAT_00912c60, screen, 1.0f, false);
@@ -501,6 +539,9 @@ void EEROTerrain::FUN_005089c2(bool isBackwards)
 
 void EEROTerrain::FUN_005089ee()
 {
+#ifdef PORT
+    SpaceSky::Release();
+#endif
     DAT_00912c5c->Dereference();
     if (DAT_00912c60 != NULL)
         DAT_00912c60->Dereference();

@@ -65,6 +65,29 @@ S32 FUN_10002173(RandomMap &map, float)
             map.areas.push_back(area);
         }
     }
+#ifdef PORT
+    if (map.numMoons != 0) {
+        points.resize(map.numMoons);
+        FUN_1000b0fc(map.random, map.moonRing, points);
+        if (points.size() > 1) {
+            KEPT distance = FUN_1000ae2c(points, map.moonRing, kPushStep, map.convergentSampleSize,
+                                          map.convergentThreshold, map.maxLoopCount);
+            FUN_1000ad52(points, map.moonRing, kPushStep, distance, map.maxLoopCount);
+        }
+        for (i = 0; i < points.size(); i++) {
+            area.radius = 0.0f;
+            area.number = i + map.numOuterNeutrals + map.numInnerNeutrals;
+            area.isNeutral = true;
+            area.isOuter = true;
+            area.isMoon = true;
+            area.isPlaced = false;
+            area.tileCount = 0;
+            area.team = kMoonTeam;
+            area.position = points[i];
+            map.areas.push_back(area);
+        }
+    }
+#endif
     FUN_10003ae0(map);
     return 0;
 }
@@ -265,6 +288,10 @@ void FUN_10003ae0(RandomMap &map)
     GEVector direction;
     GE2DPoint center((KEPT)map.height * 0.5f, (KEPT)map.width * 0.5f);
     S32 border = map.minimumStartPositionToMapEdge + map.waterBorder;
+#ifdef PORT
+    if (map.IsOnePlanet())
+        border = map.minimumStartPositionToMapEdge;
+#endif
     // the greater side of what the players start with
     S32 start;
     if (Abs(map.start.GetRight() - map.start.GetLeft()) > Abs(map.start.GetBottom() - map.start.GetTop()))
@@ -281,6 +308,12 @@ void FUN_10003ae0(RandomMap &map)
         direction.Normalize();
         float push = map.areas[i].isOuter ? (KEPT)map.outerPushFromMapCenter : (KEPT)map.innerPushFromMapCenter;
         S32 toEdge = map.areas[i].isNeutral ? border : start + border;
+#ifdef PORT
+        if (map.areas[i].isMoon) {
+            push = 1.0f;
+            toEdge = 0;
+        }
+#endif
         bool isSearching = true;
         for (U32 j = 0; j < map.maxLoopCount && isSearching; j++) {
             U32 x = RoundUnsigned(direction.GetX() * push + position.GetX());

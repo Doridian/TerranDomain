@@ -46,7 +46,13 @@ enum {                                          // our names
     kShoreTopLeft = 4,                          // x, y + 1
     kShoreTopRight = 8,                         // x + 1, y + 1
     kShoreBottomRight = 0x10                    // x + 1, y
+#ifdef PORT
+    , kTileSpace = 0x80                             // The Art of Conquest's: not ground nor water. The corners are those that have ground
+#endif
 };
+#ifdef PORT
+const float kHidesUnseen = -1.0f;               // an opacity: black, as much as the point isn't seen
+#endif
 
 class LLE_API GETerrainMesh {
 public:
@@ -59,6 +65,9 @@ public:
         float mVisibility;                      // 1, less in the fog of war: times the colour
         U32 mUnused;
         U32 mClipFlags;                         // of the planes it's outside of
+#ifdef PORT
+        const GETMRenderVertex *mSeenAs = nullptr;  // whose visibility it has, if not its own
+#endif
     };
     struct GETMPolygon {
         GETMRenderVertex *mVertices[3];
@@ -162,7 +171,17 @@ public:
     {
         return y < mTileRowCount && x - mTileRows[y].mStart < mTileRows[y].mLength;
     }
+#ifdef PORT
+    bool GetIsWaterTile(U32 x, U32 y) const { U32 info = GetWaterInfo(x, y); return info > 0 && (info & kTileSpace) == 0; }
+    // space, as The Art of Conquest has it (src/aoc/GETerrainMeshSpace.cpp)
+    bool GetIsSpaceMap() const { return mSpaceTileCount != 0; }
+    bool GetIsSpaceTile(U32 x, U32 y) const;
+    void SetIsSpace(U32 x, U32 y, bool isSpace);
+    U32 NumSpaceCliffTextures() const { return mSpaceCliffTextures.size(); }
+    void SetSpaceCliffTextures(const std::vector<GETexture *> &textures);   // 8 cliffs, 5 edges, of which the last is rock
+#else
     bool GetIsWaterTile(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart].mWaterInfo > 0; }
+#endif
     bool GetIsEdgeTile(S32 x, S32 y) const
     {
         return x + y == mLeftEdge || y - x == mTopEdge || x + y == mRightEdge || x - y == mBottomEdge;
@@ -185,7 +204,11 @@ public:
         else
             tile.mReferenceCount = 2;
     }
+#ifdef PORT
+    void SetIsWater(U32 x, U32 y, bool isWater) { if (!GetIsSpaceTile(x, y)) SetWaterInfo(x, y, isWater ? kWater : 0); }
+#else
     void SetIsWater(U32 x, U32 y, bool isWater) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mWaterInfo = isWater ? kWater : 0; }
+#endif
     void SetTextureSet(U32 x, U32 y, U32 id) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mTextureSetID = (unsigned char)id; }
     void SetTileReferenceCount(U32 x, U32 y, U32 count) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mReferenceCount = (unsigned short)count; }
     void SetWaterInfo(U32 x, U32 y, unsigned char info) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mWaterInfo = info; }
@@ -278,6 +301,15 @@ private:
     void AddDenormalizedPointToList(const GEViewport &viewport, GE3DPoint &point, std::vector<U2DPoint<float> > &points,
                                     bool orthographic);
     bool DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, float &at) const;
+#ifdef PORT
+    void ComputeSpaceEdges(U32 x, U32 y);
+    bool AddBySpace(U32 x, U32 y, GETMPolygon *&polygon);
+    void AddSpaceTile(U32 x, U32 y, GETMPolygon *&polygon);
+    void AddTilePolygons(U32 x, U32 y, const GETextureCoordinate *coordinates, const float *opacities, U32 material, GETMPolygon *&polygon);
+    void AddCliffPolygons(U32 x, U32 y, const float *line, GETexture *texture, GETMPolygon *&polygon);
+    GETMRenderVertex *AddCliffVertex(float x, float y, float z, const GETMRenderVertex *ground);
+    U32 GetMaterialOf(GETexture *texture);
+#endif
 
     std::map<GETexture *, U32 BY_TEXTURE> mTerrainMaterialMap;     // a texture's place in the next
     std::vector<GETMMaterial> mTerrainMaterials;        // the first one has no texture: beyond the edges
@@ -326,6 +358,10 @@ private:
     U32 mFractalSeed;
     bool mTerrainPointVisibility[kVisiblePoints][kVisiblePoints];
     bool mWaterPointVisibility[kVisiblePoints][kVisiblePoints];
+#ifdef PORT
+    U32 mSpaceTileCount = 0;
+    std::vector<GETexture *> mSpaceCliffTextures;
+#endif
 
     static const UString sPlayableWidthID;
     static const UString sPlayableHeightID;

@@ -1343,6 +1343,9 @@ void EEUCAirplane::FUN_00604e69(EEComplexUnit *unit)
     }
     }
     FUN_006048ab(unit);
+#ifdef PORT
+    FadeInSpace(unit);
+#endif
 }
 
 void EEComplexUnit::FUN_005fe930()

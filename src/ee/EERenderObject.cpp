@@ -31,6 +31,7 @@
 #include "EmpireEarth.h"
 #include "../common/Spend.h"
 #ifdef PORT
+#include "../aoc/SpaceSky.h"
 #include "../../port/Comforts.h"
 #endif
 #ifdef PORT
@@ -1276,6 +1277,8 @@ void EERenderObject::FUN_00503a7f()
     if (!DAT_009128cb) {
         FUN_0050130d();
 #ifdef PORT
+        if (map->GetTerrainMesh().GetIsSpaceMap())
+            SpaceSky::GiveCliffTextures();
         map->GetTerrainMesh().UpdateVisibleTerrain(GetCamera(), viewport, 2, 1, 3, DAT_00918ea8.mValues.mUnknown5b5);
 #else
         map->GetTerrainMesh().UpdateVisibleTerrain(EEWorld::DAT_00918300.mUnknown1c, viewport, 2, 1, 3, DAT_00918ea8.mValues.mUnknown5b5);
@@ -1566,6 +1569,12 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
         isTransparent = true;
         opacity = kTransparentOpacity;
     } else if (complexUnit != NULL) {
+#ifdef PORT
+        if (complexUnit->GetState() == kStateFadingOutInSpace) {
+            opacity = complexUnit->mUnknown218;
+            isTransparent = true;
+        } else
+#endif
         if (complexUnit->GetState() != kStateUnitRotting) {
             if (complexUnit->mUnknown339 && !DAT_0091986c) {
                 KEPT value = complexUnit->mUnknown218;

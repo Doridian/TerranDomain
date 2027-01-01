@@ -1,5 +1,6 @@
 #include "EEUCMissile.h"
 
+#include "../common/Edition.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GETransformation.h"
 #include "../lle/SESoundManager.h"
@@ -115,7 +116,21 @@ void EEUCMissile::FUN_0061ad41(EEComplexUnit *unit)
     GE3DPoint ground(0.0f, 0.0f, 0.0f);
     EEUGAttackUnit *goal = (EEUGAttackUnit *)unit->mCurrentGoal;
 
+#ifdef PORT
+    // The Art of Conquest's scripts do with HitTarget what the base game's do with Dying
+    U32 state = unit->GetState();
+    if (IsConquest()) {
+        if (state == kStateDying) {
+            EEUnitClass::FUN_0061ad41(unit);
+            return;
+        }
+        if (state == kStateHitTarget)
+            state = kStateDying;
+    }
+    switch (state) {
+#else
     switch (unit->GetState()) {
+#endif
     case kStateSelectNewTarget:
         if (goal->mTargetUnit->mHitPoints < 1) {
             unit->FUN_005efcf0(kStateDying);
@@ -123,6 +138,15 @@ void EEUCMissile::FUN_0061ad41(EEComplexUnit *unit)
         } else
             goal->FUN_0060b544(goal->mTargetUnit->mComplexUnit->mUnknown1d8);
         break;
+#ifdef PORT
+    case kStateSwitchToAttackGround: {
+        goal->FUN_0060aaf0(location);
+        unit->FUN_005f05bd(new EEUGAttackGround(location, goal->mUnknown1c), false, 0);
+        unit->FUN_005efcf0(kStateAdvance);
+        FUN_0061ad41(unit);
+        break;
+    }
+#endif
     case kStateDying: {
         unit->mModel.GetLocation().GetPosition(location);
         if (location.GetZ() < 0.0f && unit->mTile->mHeight < 0.0f && goal->mKind != kGoalAttackUnit
@@ -233,6 +257,10 @@ S32 EEUCMissile::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
             }
         }
         break;
+#ifdef PORT
+    case kTriggerUnitHitSpace:
+        break;
+#endif
     case kTriggerNewTargetSelected:
         isTrue = true;
         break;

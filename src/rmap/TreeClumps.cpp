@@ -19,6 +19,11 @@ EETreeClumps::EETreeClumps(RandomMap &map, BoolGrid &taken, float chaos, U32 cou
     for (U32 i = 0; i < areas; i++)
         if (!map.areas[i].isNeutral)
             mPlayers.push_back(map.areas[i].position);
+#ifdef PORT
+    if (map.climates != 0)
+        mForest = 0;                    // the climate says it, tile by tile
+    else
+#endif
     mForest = map.availableForests[map.randomIntegers.Generate(0, map.availableForests.size() - 1)];
 }
 
@@ -58,6 +63,10 @@ void EETreeClumps::AddTile(S32 x, S32 y, bool take)
     tree.position.SetY(y);
     tree.type = kResourceTree;
     tree.kind = mForest;
+#ifdef PORT
+    if (mMap->climates != 0)
+        tree.kind = mMap->availableForests[mMap->GetClimate((*mLand)[x][y])];
+#endif
     mResources->push_back(tree);
     EEClumps::AddTile(x, y, take);
 }

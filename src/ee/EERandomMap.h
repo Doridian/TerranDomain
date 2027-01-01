@@ -58,6 +58,10 @@ private:
     void FUN_0066e482();                        // marks what's taken: start units, walls, cliffs
     void FUN_0066e88b(const GE2DPoint &from, const GE2DPoint &to);      // of a wall
     void FUN_0066ea64(U32 x, U32 y, EETerrainTable *terrain);           // one of a terrain's plants, perhaps
+#ifdef PORT
+    void ShapePlanets();
+    float GetRegion(U32 x, U32 y, float value);
+#endif
     void PaintTiles();
     void FUN_0066f0d5();                        // the resources, and their ground
     S32 FUN_0066f4a6(U32 generator, EEMap *map, U32 seed);

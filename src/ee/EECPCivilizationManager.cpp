@@ -441,7 +441,7 @@ S32 EECPCivilizationManager::GetConquestTransport()
 {
     U2DPoint<S32> place;
     EETechTree *tree = mPlayer->mTechTree;
-    bool isSpace = EEWorld::DAT_00918300.GetMap()->mIsSpace;
+    bool isSpace = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetIsSpaceMap();
     bool isBySea = mUnits->FUN_0048f885(kDock) != 0;
     bool isByAir = mUnits->FUN_0048f885(kAirport) != 0 && !isSpace;
     bool isBySpace = mUnits->FUN_0048f885(kSpaceDock) != 0;

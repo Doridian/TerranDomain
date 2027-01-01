@@ -21,7 +21,10 @@ enum {
     kPathAreaDeepPositive = 11,
     kPathAreaBuilding = 12,
     kPathAreaWall = 13,
-    kPathAreaGate = 14
+    kPathAreaGate = 14,
+#ifdef PORT
+    kPathAreaSpace = 15                 // The Art of Conquest's
+#endif
 };
 
 class EEAIPathArea : public EEAIArea {

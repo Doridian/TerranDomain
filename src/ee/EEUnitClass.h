@@ -282,6 +282,9 @@ public:
     KEPT GetField_360() const { return mField_360; }
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetFlightTime() const { return mFlightTime; }
+#ifdef PORT
+    static void FadeInSpace(EEComplexUnit *unit);       // what fell off a planet, as The Art of Conquest shows it
+#endif
     U32 GetAmmunition() const { return mAmmunition; }          // (our name)
     S32 GetLeadership() const { return mLeadership; }
     S32 GetField_38c() const { return mField_38c; }

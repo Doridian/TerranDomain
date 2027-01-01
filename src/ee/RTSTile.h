@@ -21,8 +21,15 @@ class RTSMap;
 enum {
     kTerrainDeepWater = 1,
     kTerrainCliff = 9,
+#ifdef PORT
+    kTerrainSpace = 12,                         // The Art of Conquest's
+#endif
+
     kTerrainShallowWater = 10
 };
+#ifdef PORT
+const float kSpaceDepth = 6.0f;                  // how far down what falls into space is seen
+#endif
 
 // A unit's place in the list of a tile's. It holds a reference to it.
 class RTSTUnitList {

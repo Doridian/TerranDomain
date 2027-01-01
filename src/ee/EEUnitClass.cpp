@@ -233,6 +233,9 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mCanEnter[9] = row.field_2e7;
     mCanEnter[10] = row.field_2e8;
     mCanEnter[11] = row.field_2ea;
+#ifdef PORT
+    mCanEnter[kTerrainSpace] = row.field_aoc_2eb;
+#endif
     mField_3ac = row.field_3ac;
     mField_249 = row.field_249;
     mField_b8 = row.field_b8;
@@ -1024,6 +1027,9 @@ void EEUnitClass::FUN_0061e60c(EEUnit *, Passable_0061e60c &passable)
             passable.mIsPassable[14] = true;
     } else
         memset(passable.mIsPassable, true, sizeof passable.mIsPassable);
+#ifdef PORT
+    passable.mIsPassable[kPathAreaSpace] = mCanEnter[kTerrainSpace];
+#endif
 }
 
 void EEUnitClass::FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch)
@@ -3782,6 +3788,18 @@ void EEUnitClass::FUN_006256fb(EEComplexUnit *unit)
     }
     FUN_006048ab(unit);
 }
+
+#ifdef PORT
+void EEUnitClass::FadeInSpace(EEComplexUnit *unit)
+{
+    float z = unit->mModel.GetLocation().GetZ();
+    if (unit->GetState() != kStateFadingOutInSpace || z >= 0.0f)
+        return;
+    float shown = 1.0f + z / kSpaceDepth;
+    for (EEComplexUnit *part = unit; part != NULL; part = part->mUnknown1d0)
+        part->SetUnknown218(shown > 0.0f ? shown : 0.0f);
+}
+#endif
 
 void EEUnitClass::FUN_00625842(EEComplexUnit *unit)
 {

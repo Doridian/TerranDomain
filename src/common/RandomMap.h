@@ -27,11 +27,24 @@ typedef std::vector<std::vector<S32> > OwnerGrid;
 // OwnerGrid's: 0 is water; a player's land has the player's number, from 1 on;
 // neutral land kNeutralOwner and its index
 enum { kNeutralOwner = 0x400 };
+#ifdef PORT
+enum { kMoonOwner = 0x8000 };   // The Art of Conquest's: with a neutral owner, a moon's
+
+// of a map's characteristics (The Art of Conquest's), by the scripts' names
+enum {
+    kPlanetsMap = 4,            // every land is a planet with a climate of its own
+    kEarthMap = 8,              // one planet in the map's middle
+    kMarsMap = 16               // and another
+};
+#endif
 
 // a land area's team when it is no player's
 enum {
     kOuterNeutralTeam = -15,
-    kInnerNeutralTeam = -16
+    kInnerNeutralTeam = -16,
+#ifdef PORT
+    kMoonTeam = -14,
+#endif
 };
 
 // the resources, in the order of the arrays below
@@ -62,6 +75,9 @@ struct RandomMapLandArea {      // a player's or a neutral's
     bool isNeutral;
     bool isOuter;
     bool isPlaced;
+#ifdef PORT
+    bool isMoon = false;        // a neutral one that is round and small, The Art of Conquest's
+#endif
 };
 
 struct RandomMapUnitName {      // for the names in a script
@@ -296,6 +312,22 @@ struct RandomMap {
     bool filterHeightMap;
     bool testingLandDistribution;
     bool generateShallows;
+#ifdef PORT
+    // The Art of Conquest's: what isn't land is space. The fields above keep their places, so these
+    // come last. moonRing, mapRadius, climates and firstClimate are the game's (our names)
+    bool isSpaceMap = false;
+    U32 numMoons = 0;
+    U32 moonSize = 5;                                   // about what its side would be
+    U32 moonResources = 5;                              // gold and iron on each
+    RandomMapRing moonRing;                             // outside the players'
+    float mapRadius = 0.0f;
+    U32 climates = 0;                                   // of a planets' map: a hundred of the terrain regions' numbers each
+    U32 firstClimate = 0;                               // drawn for each map
+
+    U32 GetClimate(S32 owner) const { return climates != 0 ? (firstClimate + owner) % climates : 0; }
+    float GetPlanetRadius() const { return (mapRadius - waterBorder) * 0.75f; }     // Earth's or Mars's
+    bool IsOnePlanet() const { return isSpaceMap && (mapCharacteristics & (kEarthMap | kMarsMap)) != 0; }
+#endif
 };
 
 #ifndef PORT

@@ -78,6 +78,12 @@ bool FUN_100140e6(const RandomMap &map, S32 type, U32 x, U32 y)
             isPossible = true;
     }
     if (isPossible) {
+#ifdef PORT
+        // nothing grows on a moon, nor on a planet that has no kind of forest
+        if (type == kResourceTree
+            && ((map.land[x][y] & kMoonOwner) != 0 || map.GetClimate(map.land[x][y]) >= map.availableForests.size()))
+            return false;
+#endif
         if (type == kResourceTree)
             isPossible = !map.occupied[x][y] && map.heights[x][y] <= map.maxTreeElevation
                 && map.heights[x][y] >= map.landElevationThreshold
@@ -105,6 +111,32 @@ bool FUN_100151f9(const RandomMap &map, U32 x, U32 y)
     return false;
 }
 
+#ifdef PORT
+// Gold and iron on the moons: aoc rmap:100170a8
+static void PlaceMoonResources(RandomMap &map)
+{
+    for (U32 i = 0; i < map.areas.size(); i++) {
+        const RandomMapLandArea &area = map.areas[i];
+        if (!area.isMoon || area.tileCount == 0)
+            continue;
+        U32 count = 0;
+        for (U32 tries = 0; tries < map.moonResources * 64 && count < map.moonResources; tries++) {
+            RandomMapResource resource;
+            resource.position = area.tiles[map.randomIntegers.Generate(0, area.tileCount - 1)];
+            U32 x = FloorUnsigned(resource.position.GetX());
+            U32 y = FloorUnsigned(resource.position.GetY());
+            if (FUN_10013628(map.valid, x, y, 1) || FUN_100134b4(map.valid, map.land, x, y, 1) || map.occupied[x][y])
+                continue;
+            resource.type = map.random.Generate() < 0.5f ? kResourceGold : kResourceSteel;
+            resource.kind = 0;
+            map.resources.push_back(resource);
+            FUN_1001376f(map.occupied, x, y, 4);
+            count++;
+        }
+    }
+}
+#endif
+
 S32 FUN_10002bc6(RandomMap &map)
 {
     PlacedPoints placed;
@@ -113,6 +145,9 @@ S32 FUN_10002bc6(RandomMap &map)
     placed.resize(map.areas.size());
     for (i = 0; i < map.areas.size(); i++)
         placed[i].push_back(map.areas[i].position);
+#ifdef PORT
+    PlaceMoonResources(map);
+#endif
     for (i = 0; i < kResourceTypes; i++)
         FUN_10014aad(map, placed, i);
     FUN_1001568e(map, placed);
@@ -380,6 +415,12 @@ void FUN_10014e36(RandomMap &map, PlacedPoints &placed, S32 type, const GE2DPoin
 
     resource.type = type;
     resource.position = point;
+#ifdef PORT
+    if (type == kResourceTree && map.climates != 0)
+        resource.kind = map.availableForests[map.GetClimate(
+            map.land[FloorUnsigned(point.GetX())][FloorUnsigned(point.GetY())])];
+    else
+#endif
     if (type == kResourceTree)
         resource.kind = map.availableForests[map.randomIntegers.Generate(0, map.availableForests.size() - 1)];
 #ifdef PORT
@@ -440,6 +481,10 @@ void FUN_1001533d(RandomMap &map, PlacedPoints &placed, S32 type, U32 area)
     GE2DPoint best;
     U32 loops = map.maxLoopCount;
 
+#ifdef PORT
+    if (map.areas[area].isMoon)
+        return;
+#endif
     for (U32 n = FUN_10015666(map, type, area); n != 0; n--) {
         bool isPlaced = false;
         bool hasBest = false;

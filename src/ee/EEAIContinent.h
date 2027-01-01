@@ -12,7 +12,10 @@ enum {
     kContinentLand = 1,
     kContinentWater = 2,
     kContinentCliff = 3,
-    kContinentOutside = 4               // beyond the map's edge
+    kContinentOutside = 4,              // beyond the map's edge
+#ifdef PORT
+    kContinentSpace = 5                 // (The Art of Conquest has it as 4, and the edge as 5)
+#endif
 };
 
 class EEAIContinent : public EEAIArea {

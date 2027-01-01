@@ -524,9 +524,13 @@ void RenderRasterizer::DrawMaterial(std::vector<GETerrainMesh::GETMPolygon *> &p
         const GETerrainMesh::GETMPolygon &polygon = *polygons[i];
         for (U32 j = 0; j < 3; j++) {
             const GETerrainMesh::GETMRenderVertex &vertex = *polygon.mVertices[j];
-            mVertices.push_back(VertexAt(vertex.mPoint, Pack(vertex.mColor.GetRed() * vertex.mVisibility,
-                                                            vertex.mColor.GetGreen() * vertex.mVisibility,
-                                                            vertex.mColor.GetBlue() * vertex.mVisibility, polygon.mOpacity[j]),
+            float seen = vertex.mSeenAs != NULL ? vertex.mSeenAs->mVisibility : vertex.mVisibility;
+            if (polygon.mOpacity[j] == kHidesUnseen) {
+                mVertices.push_back(VertexAt(vertex.mPoint, Pack(0.0f, 0.0f, 0.0f, 1.0f - seen)));
+                continue;
+            }
+            mVertices.push_back(VertexAt(vertex.mPoint, Pack(vertex.mColor.GetRed() * seen, vertex.mColor.GetGreen() * seen,
+                                                            vertex.mColor.GetBlue() * seen, polygon.mOpacity[j]),
                                          polygon.mCoordinates[j].GetU(), polygon.mCoordinates[j].GetV()));
         }
     }
@@ -544,7 +548,14 @@ S32 RenderRasterizer::Draw(GETerrainMesh &mesh, U32 screen, bool orthographic)
         std::map<GETexture *, U32 BY_TEXTURE> &map = mesh.GetTerrainMaterialMap();
         for (std::map<GETexture *, U32 BY_TEXTURE>::iterator each = map.begin(); each != map.end(); ++each) {
             SetTexture(each->first, screen);
+            // what isn't seen of space is dark, and behind everything: the cliffs go down into it
+            U32 zBuffer = GetZBuffer(screen);
+            bool isSpace = each->first == NULL && mesh.GetIsSpaceMap();
+            if (isSpace)
+                SetZBuffer(kZBufferTest, screen);
             DrawMaterial(mesh.GetTerrainMaterialList()[each->second].mPolygons, screen);
+            if (isSpace)
+                SetZBuffer(zBuffer, screen);
         }
         mHasViewportChanged = true;
         return keseOK;

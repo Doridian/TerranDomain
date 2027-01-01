@@ -219,8 +219,10 @@ Measured by comparing the two games' programs (static only, nothing was run): ab
 renderer. 49 classes are new. In an order where each step is something to see:
 
 - [x] Its data loads: the second folder, the tables' longer records, the fifteenth epoch, scenarios of versions 248 to 250 (`terrandomain --conquest`; [PORT.md](PORT.md), "The Art of Conquest")
-- [ ] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
-- [ ] Who may go where, as a bit for each kind of ground (aoc:00634ad8), and the ways
+- [x] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
+- [x] Who may go where, and the ways: space is a continent and a path area of its own. By the unit's class so far; the
+  expansion asks a mask of bits that techs can change (aoc:00634ad8), which comes with the powers
+- [ ] Our own maps with water and space together, and planets as large as a Large or Gigantic map
 - [ ] Spaceships, carriers, aircraft that land
 - [ ] The civilizations' powers
 - [ ] Calamities and their looks

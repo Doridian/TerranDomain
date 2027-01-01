@@ -305,6 +305,10 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
     float pitchVelocity = unit->mAngularVelocity.GetPitch();
     float yawVelocity = unit->mAngularVelocity.GetYaw();
     bool isFlying = position.GetZ() > 0.0f;
+#ifdef PORT
+    bool isFading = unit->GetState() == kStateFadingOutInSpace;     // into space it goes on as it falls
+    isFlying = isFlying || isFading;
+#endif
     S32 x;
     S32 y;
 
@@ -369,6 +373,9 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
             location.SetPosition(newPosition.GetX(), newPosition.GetY(), newPosition.GetZ());
         }
         isFlying = newPosition.GetZ() > 0.0f;
+#ifdef PORT
+        isFlying = isFlying || isFading;
+#endif
         if (!isFlying) {
             unit->FUN_005efd6d(kAnimation5, -1, false);
             if (tile->GetHeight() < 0.0f && unit->GetClass()->GetField_260() != NULL)
@@ -381,6 +388,12 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
         newPosition.SetZ(position.GetZ() - time * 0.5f);
         location.SetPosition(newPosition.GetX(), newPosition.GetY(), newPosition.GetZ());
     }
+#ifdef PORT
+    if (tile->mTerrainType == kTerrainSpace) {
+        FUN_0063854f(location, unit, x, y);
+        return;
+    }
+#endif
     if (newPosition.GetZ() < tile->GetHeight()) {
         unit->FUN_0054a55b(0.0f);
         if (tile->GetHeight() >= 0.0f) {

@@ -146,6 +146,11 @@ bool EEAIAStarPathSectorGoal::FUN_0041ec45(RTSTile *, S32 x, S32 y, bool isEnd)
                 if (tile->mTerrainType == kTerrainCliff)
                     result = true;
                 break;
+#ifdef PORT
+            case kPathAreaSpace:
+                result = tile->mTerrainType == kTerrainSpace;
+                break;
+#endif
             case kPathAreaForest:
                 result = FUN_0042ca21(tile) != 0;
                 break;
@@ -310,6 +315,10 @@ bool EEAIAStarPathSectorGoal::FUN_0041ec45(RTSTile *, S32 x, S32 y, bool isEnd)
                 mAreaKind = kPathAreaDeepPositive;
             else
                 mAreaKind = kPathAreaDeepWater;
+#ifdef PORT
+        } else if (mContinentKind == kContinentSpace) {
+            mAreaKind = kPathAreaSpace;
+#endif
         } else if (mContinentKind == kContinentOutside) {
             mAreaKind = kPathAreaOutside;
             if (machine != NULL)

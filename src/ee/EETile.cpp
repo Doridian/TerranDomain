@@ -104,6 +104,13 @@ void EETile::FUN_0051a04e(U32 terrainType, const U2DPoint<S32> &at, RTSMap *map)
     EEMap *ours = dynamic_cast<EEMap *>(map);
     GETerrainMesh &mesh = ours->GetTerrainMesh();
     U32 result = terrainType;
+#ifdef PORT
+    mesh.SetIsSpace(at.GetX(), at.GetY(), terrainType == kTerrainSpace);
+    if (terrainType == kTerrainSpace) {
+        mTerrainType = terrainType;
+        return;
+    }
+#endif
     if (mHeight < 0.0f) {
         if (GetHeight() < -(RTSMap::DAT_009130e4 * 0.75f)) {
             result = kTerrainDeepWater;

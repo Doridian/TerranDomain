@@ -34,6 +34,12 @@ enum RandomMapKeywordId {
     kKeywordGenerateShallows = 208,
     kKeywordShallowsElevation = 209,
     kKeywordLandfillPercentage = 210,
+#ifdef PORT
+    kKeywordIsSpaceMap = 211,               // The Art of Conquest's
+    kKeywordNumMoons = 212,
+    kKeywordMoonSize = 213,
+    kKeywordMoonResources = 214,
+#endif
     kKeywordPlayerInnerRadius = 300,
     kKeywordPlayerOuterRadius = 301,
     kKeywordPlayerPercentFlat = 303,

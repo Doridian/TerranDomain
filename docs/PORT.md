@@ -531,10 +531,11 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Two folders.** The expansion brings only what it adds or changes and takes the rest from Empire Earth's folder. It is found beside that one, as
   in the Gold Edition, or unpacked from GOG's installer. Its settings and saved games are its own. For `play` the expansion is GAME and
   `TD_BASE` is Empire Earth. Not in browsers yet.
-- **What works**: random maps of the types that both games have, with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
+- **What works**: random maps of all types, the five in space too, with the fifteenth epoch, and the 26 scenarios, which play and can be saved and loaded.
 - **What is only kept**: fields of its saved games that nothing uses yet are called `mConquest` and the original's offset. They are read and written, so that
   nothing of a file is lost.
-- **What isn't there yet**: space, its five types of map, spaceships, the powers, its calamities, its unit scripts, and a computer player that knows of them.
+- **Space**: nothing that walks or sails enters it, and no way leads through it. Until there are spaceships, only aircraft get from one planet to another.
+- **What isn't there yet**: spaceships, the powers, its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
 
 `make conquesttest` plays random games and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.

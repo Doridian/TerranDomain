@@ -76,6 +76,10 @@ void EERandomMap::FUN_0066b369()
     GE2DPoint point;
     U32 size = mMap.size;
 
+#ifdef PORT
+    if (mMap.isSpaceMap)
+        ShapePlanets();
+#endif
     mMap.water.clear();
     for (U32 x = 0; x < size; x++) {
         for (U32 y = 0; y < size; y++) {
@@ -88,10 +92,55 @@ void EERandomMap::FUN_0066b369()
     }
 }
 
+#ifdef PORT
+// Before the heights are made (aoc:00684149): the planet of an Earth or Mars map is round, and space has no holes of a
+// tile in the others.
+void EERandomMap::ShapePlanets()
+{
+    OwnerGrid &land = mMap.land;
+    U32 size = mMap.size;
+    U32 x;
+    U32 y;
+
+    if (mMap.IsOnePlanet()) {
+        float radius = mMap.GetPlanetRadius();
+        for (x = 0; x < size; x++)
+            for (y = 0; y < size; y++)
+                if (mMap.valid[x][y] && land[x][y] == 0
+                    && GE2DPoint((float)x, (float)y).DistanceTo(mMap.moonRing.center) <= radius)
+                    land[x][y] = kNeutralOwner;
+        return;
+    }
+    for (x = 1; x < size; x++)
+        for (y = 1; y < size; y++) {
+            if (!mMap.valid[x][y] || land[x][y] != 0)
+                continue;
+            U32 count = 0;
+            S32 owner = 0;
+            for (U32 i = x - 1; i <= x + 1; i++)
+                for (U32 j = y - 1; j <= y + 1; j++)
+                    if (land[i][j] != 0) {
+                        owner = land[i][j];
+                        count++;
+                    }
+            if (count > 4)
+                land[x][y] = owner;
+        }
+}
+#endif
+
 S32 EERandomMap::FUN_0066b434()
 {
     S32 result;
 
+#ifdef PORT
+    // the last region's numbers say how many climates there are, a hundred numbers each (aoc:0068449e)
+    mMap.climates = 0;
+    if ((mMap.mapCharacteristics & kPlanetsMap) != 0 && !mMap.terrainRegions.empty()) {
+        mMap.climates = (URound(mMap.terrainRegions.back().high * 100.0f) + 1) / 100;
+        mMap.firstClimate = mMap.randomIntegers.Generate(0, mMap.climates);
+    }
+#endif
     result = mGeneratePlayerPositions(mMap);
     gUserInterfaceThread->FUN_006620a1(0.1f);
     if (result == keseOK) {
@@ -170,6 +219,10 @@ bool FUN_0066b631(RandomMap &map, EEMap *gameMap)
 #endif
                     RTSTile *tile = gameMap->GetTile(x, y);
                     isValid = tile != NULL && tile->mHeight >= 0.0f;
+#ifdef PORT
+                    if (isValid && tile->mTerrainType == kTerrainSpace)
+                        isValid = false;
+#endif
                 }
         }
     }
@@ -473,6 +526,13 @@ void EERandomMap::FUN_0066cca2()
                 if (UMAbs((height * range + lowest) * slope - (mean * range + lowest) * slope)
                     >= slope * mMap.heightMapSmoothness)
                     mMap.heights[x][y] = mean;
+#ifdef PORT
+                if (mMap.isSpaceMap) {
+                    if (height * range + lowest < 0.0f && RandomMapIsWater(mMap.land, x, y))
+                        mMap.heights[x][y] = seaLevel;
+                    continue;
+                }
+#endif
                 // the map's edges stay above water
                 if (mGameMap->FUN_004039ac(x, y) == NULL || mGameMap->FUN_004039ac(x - 1, y) == NULL
                     || mGameMap->GetTile(x - 1, y - 1) == NULL || mGameMap->GetTile(x, y - 1) == NULL)
@@ -841,6 +901,12 @@ void EERandomMap::FUN_0066e07e()
     mMap.neutralRing.center = GE2DPoint(mGameMap->GetSize() * 0.5f, mGameMap->GetSize() * 0.5f);
     mMap.neutralRing.inner = radius * mMap.neutralInnerRadius;
     mMap.neutralRing.outer = radius * mMap.neutralOuterRadius;
+#ifdef PORT
+    mMap.mapRadius = mapSize * 0.5f;
+    mMap.moonRing.center = mMap.playerRing.center;
+    mMap.moonRing.inner = (mMap.mapRadius - mMap.playerRing.outer) * 0.5f + mMap.playerRing.outer;
+    mMap.moonRing.outer = mMap.mapRadius;
+#endif
 }
 
 void EERandomMap::FUN_0066e482()
@@ -908,6 +974,10 @@ void EERandomMap::FUN_0066e88b(const GE2DPoint &from, const GE2DPoint &to)
 void EERandomMap::FUN_0066ea64(U32 x, U32 y, EETerrainTable *terrain)
 {
     SPEND(2, mMap.areas.size());
+#ifdef PORT
+    if (mMap.isSpaceMap && RandomMapIsNearEdge(mMap.valid, x, y, 3))
+        return;
+#endif
     if (terrain->GetObjectCount() > 0 && !mMap.occupied[x][y]) {
         S32 chance = terrain->mField_a4;
         if (mMap.random.Generate() <= chance * 0.01f && !RandomMapIsNearEdge(mMap.valid, x, y, 1)) {
@@ -920,6 +990,31 @@ void EERandomMap::FUN_0066ea64(U32 x, U32 y, EETerrainTable *terrain)
         }
     }
 }
+
+#ifdef PORT
+// The terrain region's number of a tile where there are several climates: Mars has the second of its script, a moon one
+// of its own four from the eleventh on, a planet one by its owner (aoc:00687d37).
+float EERandomMap::GetRegion(U32 x, U32 y, float value)
+{
+    S32 owner = mMap.land[x][y];
+    U32 climate;
+
+    if ((owner & kMoonOwner) != 0)
+        climate = ((owner + 1) & 3) + 10;
+    else if ((mMap.mapCharacteristics & kMarsMap) != 0)
+        climate = 1;
+    else if (mMap.climates != 0)
+        climate = mMap.GetClimate(owner);
+    else
+        return value;
+    S32 number = URound(value * 100.0f);
+    if (number < 0)
+        number = 0;
+    else if (number > 99)
+        number = 99;
+    return (number + climate * 100) * 0.01f;
+}
+#endif
 
 void EERandomMap::PaintTiles()
 {
@@ -937,6 +1032,11 @@ void EERandomMap::PaintTiles()
             if (tile != NULL && tile->mHeight >= 0.0f) {
                 U32 terrain = mMap.terrains.size();
                 value = URound(fractal.GetValue(x, y) * 100.0f) * 0.01f;
+#ifdef PORT
+                if (tile->mTerrainType == kTerrainSpace)
+                    continue;
+                value = GetRegion(x, y, value);
+#endif
                 for (U32 i = 0; i < mMap.terrainRegions.size(); i++)
                     if (value >= mMap.terrainRegions[i].low && value <= mMap.terrainRegions[i].high) {
                         terrain = mMap.terrainRegions[i].terrain;
@@ -1049,6 +1149,11 @@ void EERandomMap::FUN_0066f0d5()
                 unitClass->FUN_0061e7ba((*mPlayers)[0], UMFloor(resource->position.GetX()),
                                         UMFloor(resource->position.GetY()), mGameMap, yaw);
             }
+#ifdef PORT
+            if (tile->mTerrainType == kTerrainSpace
+                || (mMap.land[UMFloor(resource->position.GetX())][UMFloor(resource->position.GetY())] & kMoonOwner) != 0)
+                texture = -1;
+#endif
             if (texture != -1)
                 mGameMap->FUN_00512d13(UMFloor(resource->position.GetX()), UMFloor(resource->position.GetY()), texture);
         }
@@ -1099,6 +1204,15 @@ void EERandomMap::FUN_0066f59d()
     float slope = mGameMap->GetMaximumSlope();
     U32 size = mMap.width + 1;
 
+#ifdef PORT
+    S32 space = -1;                     // the row of dbterrain that is space
+    if (mMap.isSpaceMap)
+        for (U32 row = 0; row < EETerrainTable::GetCount() && space == -1; row++) {
+            const EETerrainTable *table = EETerrainTable::FUN_004d5d21(row);
+            if (table != NULL && table->mField_78 == kTerrainSpace)
+                space = row;
+        }
+#endif
     EETerrainTypeTable::FUN_00513be7(EETerrainTable::FUN_004d5d21(mesh.GetGlobalWaterSetID())->mField_88);
     for (U32 x = 0; x < size; x++) {
         for (U32 y = 0; y < size; y++) {
@@ -1110,7 +1224,19 @@ void EERandomMap::FUN_0066f59d()
                     z = (KEPT)mMap.minIntElevation;
                 if (z > -0.25f && z < 0.0f)
                     z = 0.0f;
+#ifdef PORT
+                if (mMap.isSpaceMap && z < 0.0f)
+                    z = 0.0f;
+#endif
                 z = z * slope;
+#ifdef PORT
+                if (mMap.isSpaceMap && RandomMapIsWater(mMap.land, x, y)) {
+                    mGameMap->GetTerrainMesh().SetZ(x, y, 0.0f);
+                    if (space != -1 && mGameMap->FUN_004039ac(x, y) != NULL)
+                        mGameMap->FUN_00512d13(x, y, space);
+                    continue;
+                }
+#endif
                 mGameMap->GetTerrainMesh().SetZ(x, y, z);
                 if (z < 0.0f)
                     mesh.SetWaterColorSet(x, y);

@@ -402,6 +402,10 @@ U16 EEAIContinentManager::FUN_00425f9f(const U2DPoint<S32> &tile, S32 which) con
             result = area->mShipArea;
         else if (which == 2)
             result = area->mLandArea;
+#ifdef PORT
+        else if (which == kFindSpaceAreas && area->mKind == kPathAreaSpace)
+            result = area->mContinent;          // nothing divides space, so the continent is enough
+#endif
     }
     return result;
 }
@@ -639,6 +643,10 @@ S32 EEAIContinentManager::FUN_00422934(const U2DPoint<S32> &tile)
             result = kPathAreaOutside;
         else if (continent->mKind == kContinentCliff)
             result = kPathAreaCliff;
+#ifdef PORT
+        else if (continent->mKind == kContinentSpace)
+            result = kPathAreaSpace;
+#endif
     }
     return result;
 }
@@ -1034,6 +1042,9 @@ void EEAIContinentManager::FUN_00423e3f(EEMap *map, S32 what)
                     isIt = tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater;
                 else
                     isIt = tile->mTerrainType != kTerrainDeepWater;
+#ifdef PORT
+                isIt = isIt && tile->mTerrainType != kTerrainSpace;
+#endif
                 if (isIt == true) {
                     EEAIPathArea *area = areas[x * size + y];
                     if (area != NULL && area->mKind != kPathAreaForest) {
@@ -1548,6 +1559,9 @@ U16 EEAIContinentManager::FUN_00425219(S32 what, const U2DPoint<S32> &tile, S32 
                     if (area != NULL) {
                         switch (area->mKind) {
                         case kPathAreaDeepWater:
+#ifdef PORT
+                        case kPathAreaSpace:
+#endif
                             break;
                         case kPathAreaCliff:
                         case kPathAreaForest:
@@ -1826,6 +1840,9 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
                     if (ships == 0)
                         ships = (U16)mUnknown118++;
                     made->mShipArea = ships;
+#ifdef PORT
+                } else if (mapTile->mTerrainType == kTerrainSpace) {
+#endif
                 } else if (kind != kPathAreaForest) {
                     U16 land = FUN_00425219(EEAIAStarPathAreaGoal::kFindLandAreas, tile, kind);
                     if (land == 0)

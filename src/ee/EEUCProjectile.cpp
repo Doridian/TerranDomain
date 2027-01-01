@@ -1,5 +1,6 @@
 #include "EEUCProjectile.h"
 
+#include "../common/Edition.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GETransformation.h"
 #include "../lle/SESoundManager.h"
@@ -108,7 +109,21 @@ void EEUCProjectile::FUN_0061ad41(EEComplexUnit *unit)
     GE3DPoint ground(0.0f, 0.0f, 0.0f);
     EEUGAttackUnit *goal = (EEUGAttackUnit *)unit->mCurrentGoal;
 
+#ifdef PORT
+    // The Art of Conquest's scripts do with HitTarget what the base game's do with Dying
+    U32 state = unit->GetState();
+    if (IsConquest()) {
+        if (state == kStateDying) {
+            EEUnitClass::FUN_0061ad41(unit);
+            return;
+        }
+        if (state == kStateHitTarget)
+            state = kStateDying;
+    }
+    switch (state) {
+#else
     switch (unit->GetState()) {
+#endif
     case kStateSelectNewTarget:
         if (goal->mTargetUnit->mHitPoints < 1) {
             location.SetX(goal->mTargetUnit->mTileX);
@@ -154,6 +169,12 @@ void EEUCProjectile::FUN_0061ad41(EEComplexUnit *unit)
             unit->FUN_005efcf0(kStateDead);
             FUN_0061ad41(unit);
         }
+#ifdef PORT
+        else if (IsConquest()) {
+            unit->FUN_005efcf0(kStateDying);
+            FUN_0061ad41(unit);
+        }
+#endif
         break;
     }
     default:
@@ -214,6 +235,14 @@ S32 EEUCProjectile::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
             }
         }
         break;
+#ifdef PORT
+    case kTriggerFlightTimeAlarm:
+        if (IsConquest())
+            isTrue = unit->mFlightTime >= unit->mUpgrade->GetFlightTime();
+        else
+            result = EEUnitClass::FUN_0061b677(unit, trigger);
+        break;
+#endif
     case kTriggerNewTargetSelected:
         isTrue = true;
         break;
@@ -277,6 +306,9 @@ void EEUCProjectile::FUN_00604e69(EEComplexUnit *unit)
     if (passed == 0)
         passed = 1;
     unit->SetFlightTime(passed + unit->mFlightTime);
+#ifdef PORT
+    FadeInSpace(unit);
+#endif
 }
 
 void EEUCProjectile::FUN_006211ec(EEUnit *unit)

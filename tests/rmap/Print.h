@@ -69,7 +69,12 @@ static void PrintMap(const RandomMap &map)
     U32 j;
 
     Part fields("fields");
+#ifdef PORT
+    // as far as the original's struct goes: The Art of Conquest's come after it
+    fields.AddWords(&map.start, ((const char *)&map.generateShallows - (const char *)&map.start) / 4 * 4 + 4);
+#else
     fields.AddWords(&map.start, (const char *)(&map + 1) - (const char *)&map.start);
+#endif
     fields.AddWords(map.resourcePlacementLimit, sizeof map.resourcePlacementLimit);
     fields.Print();
     Part random("random");

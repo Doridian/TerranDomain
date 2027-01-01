@@ -223,6 +223,15 @@ void EEUnitClass::FUN_0061ad41(EEComplexUnit *unit)
     case kStateKill:
         unit->FUN_00616c31(true, false, false);
         break;
+#ifdef PORT
+    case kStateKillSilently:
+        unit->FUN_00616c31(false, false, false);
+        break;
+    case kStateFadingOutInSpace:
+        for (EEComplexUnit *part = unit; part != NULL; part = part->mUnknown1d0)
+            part->SetUnknown218(1.0f);
+        break;
+#endif
     case kStatePrepareToMove: {
         U32 attempts = unit->mCurrentGoal->mUnknown18;
         if (attempts <= (U32)unit->mCurrentGoal->FUN_006285bf()) {
@@ -611,6 +620,19 @@ S32 EEUnitClass::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
         case kTriggerHasGroupAttack:
             is = unit->mUnknown200 != NULL && unit->mUnknown200->mUnknowna4->mField_bc;
             break;
+#ifdef PORT
+        case kTriggerLocationInSpace: {
+            const RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(unit->GetX()), UMFloor(unit->GetY()));
+            is = tile != NULL && tile->mTerrainType == kTerrainSpace;
+            break;
+        }
+        case kTriggerUnitHitSpace:
+            is = unit->mTile != NULL && unit->mTile->mTerrainType == kTerrainSpace && unit->mModel.GetLocation().GetZ() <= 0.0f;
+            break;
+        case kTriggerReachedBottomOfSpace:
+            is = unit->mModel.GetLocation().GetZ() <= -kSpaceDepth;
+            break;
+#endif
         case kTriggerAlwaysTrue:
             is = true;
             break;

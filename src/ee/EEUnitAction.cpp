@@ -227,6 +227,11 @@ void EEUnitTrigger::FUN_00617cfc()
     FUN_00617c34("ImAFarmer", kTriggerImAFarmer);
     FUN_00617c34("InitalObstacleDetected", kTriggerInitalObstacleDetected);
     FUN_00617c34("Invalid", kTriggerInvalid);
+#ifdef PORT
+    FUN_00617c34("LocationInSpace", kTriggerLocationInSpace);
+    FUN_00617c34("UnitHitSpace", kTriggerUnitHitSpace);
+    FUN_00617c34("ReachedBottomOfSpace", kTriggerReachedBottomOfSpace);
+#endif
     FUN_00617c34("IsAttackerInRetaliationRange", kTriggerIsAttackerInRetaliationRange);
     FUN_00617c34("IsAnimal", kTriggerIsAnimal);
     FUN_00617c34("IsAnimalLeader", kTriggerIsAnimalLeader);
@@ -566,6 +571,12 @@ void EEUnitAction::FUN_00619030()
     FUN_00618e11("InitialCollisionResolution", kStateInitialCollisionResolution);
     FUN_00618e11("InsufficientResources", kStateInsufficientResources);
     FUN_00618e11("Invalid", kStateInvalid);
+#ifdef PORT
+    FUN_00618e11("SwitchToAttackGround", kStateSwitchToAttackGround);
+    FUN_00618e11("HitTarget", kStateHitTarget);
+    FUN_00618e11("KillSilently", kStateKillSilently);
+    FUN_00618e11("FadingOutInSpace", kStateFadingOutInSpace);
+#endif
     FUN_00618e11("Kill", kStateKill);
     FUN_00618e11("Land", kStateLand);
     FUN_00618e11("LaunchNextAirplane", kStateLaunchNextAirplane);

@@ -12,6 +12,10 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/TMTimer.h"
 
+#ifdef PORT
+const float kMoonChaos = 0.8f;      // (our name)
+#endif
+
 S32 FUN_1000115e(RandomMap &map)
 {
     std::vector<S32> added;
@@ -24,7 +28,11 @@ S32 FUN_1000115e(RandomMap &map)
     float ofInner = map.innerNeutralPercentLand;
     float land = (KEPT)RoundUnsigned((KEPT)map.validTiles * map.percentLand);
     U32 playerTiles = RoundUnsigned(land * ofPlayers * map.playerPercentFlat
+#ifdef PORT
+                                    / (areas - map.numOuterNeutrals - map.numInnerNeutrals - map.numMoons));
+#else
                                     / (areas - map.numOuterNeutrals - map.numInnerNeutrals));
+#endif
     U32 innerTiles = RoundUnsigned(land * ofInner * map.innerNeutralPercentFlat / map.numInnerNeutrals);
     U32 outerTiles = RoundUnsigned(land * ofOuter * map.outerNeutralPercentFlat / map.numOuterNeutrals);
 
@@ -41,6 +49,12 @@ S32 FUN_1000115e(RandomMap &map)
             chaos = map.playerFlatChaos;
             count = map.playerFlatClumps;
             tiles = playerTiles;
+#ifdef PORT
+        } else if (map.areas[i].isMoon) {
+            chaos = kMoonChaos;
+            count = 1;
+            tiles = map.moonSize * map.moonSize;
+#endif
         } else if (!map.areas[i].isOuter) {
             chaos = map.innerNeutralFlatChaos;
             count = map.innerNeutralFlatClumps;
@@ -105,6 +119,12 @@ S32 FUN_1000149a(RandomMap &map, LandClumpsFactory create, bool withPlayers, boo
             chaos = map.playerLandChaos;
             count = map.playerLandClumps;
             tiles = playerTiles;
+#ifdef PORT
+        } else if (map.areas[i].isMoon) {
+            chaos = kMoonChaos;
+            count = 1;
+            tiles = map.moonSize * map.moonSize;
+#endif
         } else if (!map.areas[i].isOuter) {
             chaos = map.innerNeutralLandChaos;
             count = map.innerNeutralLandClumps;
@@ -178,6 +198,10 @@ S32 FUN_10001b86(RandomMap &map)
     ESDebugOut("CMUCreateTrees start of function\n");
     if (map.availableForests.empty())
         return 0;
+#ifdef PORT
+    if (map.maxClumpsPerForest * map.forestsPerPlayer == 0)
+        return 0;
+#endif
     added.resize(map.areas.size());
 
     float ofOuter = map.outerNeutralPercentLand;
@@ -185,7 +209,11 @@ S32 FUN_10001b86(RandomMap &map)
     float ofInner = map.innerNeutralPercentLand;
     float land = (KEPT)RoundUnsigned((KEPT)map.validTiles * map.percentLand);
     U32 playerTiles = RoundUnsigned(land * ofPlayers * map.playerTreePercentage
+#ifdef PORT
+                                    / (areas - map.numOuterNeutrals - map.numInnerNeutrals - map.numMoons));
+#else
                                     / (areas - map.numOuterNeutrals - map.numInnerNeutrals));
+#endif
     U32 innerTiles = RoundUnsigned(land * ofInner * map.innerNeutralTreePercentage / map.numInnerNeutrals);
     U32 outerTiles = RoundUnsigned(land * ofOuter * map.outerNeutralTreePercentage / map.numOuterNeutrals);
     float chaos = map.forestChaosLevel;
@@ -193,6 +221,10 @@ S32 FUN_10001b86(RandomMap &map)
     for (U32 i = 0; i < map.areas.size(); i++) {
         U32 count = map.maxClumpsPerForest;
         U32 forests = map.forestsPerPlayer;
+#ifdef PORT
+        if (map.areas[i].isMoon)
+            continue;
+#endif
         U32 tilesPerClump;
         if (!map.areas[i].isNeutral)
             tilesPerClump = playerTiles / (forests * count);

@@ -2944,7 +2944,7 @@ void EEComputerPlayer::FUN_0043d3ab()
         if (epoch >= 12 && epoch <= kEpochCount - 1)
             names.push_back(UString("Novaya Russia"));
 #ifdef PORT
-        if (epoch >= 12 && map != NULL && map->mIsSpace) {
+        if (epoch >= 12 && map != NULL && map->GetTerrainMesh().GetIsSpaceMap()) {
             names.push_back(UString("Japan"));
             names.push_back(UString("Korea"));
         }

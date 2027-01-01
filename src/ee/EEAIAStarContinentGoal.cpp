@@ -60,7 +60,16 @@ bool EEAIAStarContinentGoal::FUN_0041d4a0(U32 x, U32 y, bool isEnd)
     if (tile != NULL) {
         bool isOfKind = false;
         if (mKind == kContinentLand)
+#ifdef PORT
+            isOfKind = tile->mTerrainType != kTerrainDeepWater && tile->mTerrainType != kTerrainCliff
+                && tile->mTerrainType != kTerrainSpace;
+#else
             isOfKind = tile->mTerrainType != kTerrainDeepWater && tile->mTerrainType != kTerrainCliff;
+#endif
+#ifdef PORT
+        else if (mKind == kContinentSpace)
+            isOfKind = tile->mTerrainType == kTerrainSpace;
+#endif
         else if (mKind == kContinentWater)
             isOfKind = tile->mTerrainType == kTerrainDeepWater;
         else if (mKind == kContinentCliff)
@@ -75,6 +84,11 @@ bool EEAIAStarContinentGoal::FUN_0041d4a0(U32 x, U32 y, bool isEnd)
             case kTerrainCliff:
                 mKind = kContinentCliff;
                 break;
+#ifdef PORT
+            case kTerrainSpace:
+                mKind = kContinentSpace;
+                break;
+#endif
             default:
                 mKind = kContinentLand;
                 break;

@@ -402,6 +402,12 @@ void FUN_1000c6d0()
     FUN_1000d398("InnerPushFromMapCenter", kKeywordInnerPushFromMapCenter, kIntegers);
     FUN_1000d398("MinimumStartPositionToMapEdge", kKeywordMinimumStartPositionToMapEdge, kIntegers);
     FUN_1000d398("MapCharacteristics", kKeywordMapCharacteristics, kIntegers);
+#ifdef PORT
+    FUN_1000d398("IsSpaceMap", kKeywordIsSpaceMap, kIntegers);
+    FUN_1000d398("NumMoons", kKeywordNumMoons, kIntegers);
+    FUN_1000d398("MoonSize", kKeywordMoonSize, kIntegers);
+    FUN_1000d398("MoonResources", kKeywordMoonResources, kIntegers);
+#endif
 }
 
 void FUN_1000d398(const UString &name, S32 id, S32 arguments)
@@ -424,6 +430,11 @@ void FUN_1000d40c(RandomMap &map)
     gMacros.clear();
     FUN_1000dbb8("IslandMap", "1");
     FUN_1000dbb8("WaterlessMap", "2");
+#ifdef PORT
+    FUN_1000dbb8("PlanetsMap", "4");
+    FUN_1000dbb8("EarthMap", "8");
+    FUN_1000dbb8("MarsMap", "16");
+#endif
     FUN_1000dbb8("true", "1");
     FUN_1000dbb8("false", "0");
 #ifdef PORT
@@ -870,6 +881,20 @@ void FUN_1000dfb6(RandomMap &map, const UString &line)
     case kKeywordGenerateShallows:
         map.generateShallows = first == 1;
         break;
+#ifdef PORT
+    case kKeywordIsSpaceMap:
+        map.isSpaceMap = first == 1;
+        break;
+    case kKeywordNumMoons:
+        map.numMoons = first > 0 ? first : 0;
+        break;
+    case kKeywordMoonSize:
+        map.moonSize = first > 0 ? first : 1;
+        break;
+    case kKeywordMoonResources:
+        map.moonResources = first > 0 ? first : 0;
+        break;
+#endif
     case kKeywordAvailableForests:
         map.availableForests.clear();
         for (i = 0; i < integers.size(); i++)
@@ -1299,4 +1324,10 @@ void FUN_1000ff4d(RandomMap &map)
     map.outerPushFromMapCenter = 0;
     map.innerPushFromMapCenter = 0;
     map.minimumStartPositionToMapEdge = 0;
+#ifdef PORT
+    map.isSpaceMap = false;
+    map.numMoons = 0;
+    map.moonSize = 5;
+    map.moonResources = 5;
+#endif
 }

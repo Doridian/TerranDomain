@@ -359,6 +359,10 @@ Some classes (hover tanks, amphibious mechs) may enter land and water. **Slopes
 never block**: a cliff does only by its texture, and height only makes a unit
 slower. No terrain or class of the data is a bridge or space by name.
 
+The Art of Conquest has type 12, space, which a class enters by a field of its own (+0x2eb of its `dbobjects`).
+In the port it is a kind of continent (5; 4 in the expansion, where the map's edge is 5) and of path area (15, as
+there), so nothing else joins it to the land beside it.
+
 Then by who is on it (virtual +0x48 of each occupant):
 
 - a unit that can move: never blocks (but see "Large units" below);

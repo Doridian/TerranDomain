@@ -30,7 +30,9 @@ CONQUEST = port.GAME.parent / "aoc"
 OUT = nativeplay.OUT / "conquest"
 # the size and the type of the map, the computer players, and the first and the last epoch
 RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
-          ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14)]
+          ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14), ("Small", "Earth", 3, 13, 14),
+          ("Medium", "Mars", 3, 13, 14), ("Large", "Large Planets", 4, 14, 14), ("Medium", "Small Planets", 3, 10, 14),
+          ("Small", "Tournament Planets", 2, 14, 14)]
 
 
 class Game(NamedTuple):
