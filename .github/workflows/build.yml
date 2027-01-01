@@ -64,7 +64,7 @@ jobs:
           path: build/package/terrandomain-linux-${{ matrix.arch }}.AppImage
 
   windows:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: CMake and what the libraries are built with
