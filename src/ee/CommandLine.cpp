@@ -251,6 +251,10 @@ bool FUN_00522a36(const char *commandLine)
                     showsMenu = FUN_005227e4(arguments[1], arguments[3]);
             } else if (FUN_00522774(text, "joinbyip")) {
                 text.Tokenize(DAT_00913308, arguments);
+#ifdef PORT
+                if (arguments.size() == 4 && arguments[1] == "*")           // the port's --join: one's own name
+                    arguments[1] = UString(DAT_00918ea8.GetPlayerName());
+#endif
                 if (arguments.size() == 4)
                     showsMenu = FUN_0052290d(arguments[1], arguments[3]);
             } else if (FUN_00522774(text, "update_saved_games")) {

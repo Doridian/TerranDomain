@@ -22,6 +22,9 @@
 #include "EEWonNet.h"
 #include "EmpireEarth.h"
 #include "WONCDKey.h"
+#ifdef PORT
+#include "../../port/network/Network.h"
+#endif
 
 // The forms, the controls and their groups, and the texts (our names)
 const U32 kFormNewAccount = 0x24;
@@ -63,6 +66,17 @@ UString DAT_008cf538("");
 static const char *DAT_008a0590 = "EmpireEarth";
 static bool DAT_008cf548;                       // the lobby is to be asked for a newer game, once there is a key
 
+#ifdef PORT
+// In the list of the internet's games the first line is for one's own (EEAFindGames)
+static bool HostsOverInternet(UIForm *form)
+{
+    U32 selection;
+
+    return ((UIRadioButton *)form->GetControl(kPlayInLobby))->GetIsChecked()
+        && ((UIListBox<UWideString> *)form->GetControl(kGames))->GetCurrentSelection(selection) == 0 && selection == 0;
+}
+#endif
+
 S32 EEUIEMSStartGame::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
@@ -75,14 +89,23 @@ S32 EEUIEMSStartGame::ProcessEvent(UIForm *form, UIEntity *)
         mTimer->Start();
     } else
         mTimer->Start();
+#ifdef PORT
+    if (((UIRadioButton *)form->GetControl(kHost))->GetIsChecked() || HostsOverInternet(form)) {
+#else
     if (((UIRadioButton *)form->GetControl(kHost))->GetIsChecked()) {
+#endif
         EEAction *action = new EEAJoinOrHostAGame(
             EEAJoinOrHostAGame::kHost, UWideString(((UIEditBox *)form->GetControl(kName))->GetText(0)),
             UWideString(((UIEditBox *)form->GetControl(kGameName))->GetText(0)));
 
         gUserInterfaceThread->FUN_0066192f(action);
         action->Dereference();
+#ifdef PORT
+    } else if (((UIRadioButton *)form->GetControl(kJoin))->GetIsChecked()
+               || ((UIRadioButton *)form->GetControl(kPlayInLobby))->GetIsChecked()) {
+#else
     } else if (((UIRadioButton *)form->GetControl(kJoin))->GetIsChecked()) {
+#endif
         if (((UIListBox<UWideString> *)form->GetControl(kGames))->GetCurrentSelection(selection) == 0) {
             EEAction *action = new EEAJoinOrHostAGame(
                 EEAJoinOrHostAGame::kJoinDetected,
@@ -124,6 +147,9 @@ S32 EEUIEMSJoinGame::ProcessEvent(UIForm *form, UIEntity *)
     UWideString text;
     EEWonNet *lobby = DAT_00919850;
 
+#ifdef PORT
+    NetworkSetInternet(((UIRadioButton *)form->GetControl(kPlayInLobby))->GetIsChecked());
+#endif
     DAT_00919850 = NULL;
     delete lobby;
     if (DAT_0091984c == NULL) {
@@ -155,6 +181,9 @@ S32 EEUIEMSHostGame::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
 
+#ifdef PORT
+    NetworkSetInternet(false);
+#endif
     if (DAT_0091984c != NULL)
         DAT_0091984c->SearchForGame(false);
 
@@ -208,6 +237,14 @@ static void FUN_004107aa(const char *text);
 
 S32 EEUIEMSPlaySierra::ProcessEvent(UIForm *form, UIEntity *)
 {
+#ifdef PORT
+    // The lobby is gone. In its place is the list of games at the port's own server, which is like the local network's
+    UIEvent *event = new EEUIEMSJoinGame;
+
+    event->ProcessEvent(form, NULL);
+    event->Dereference();
+    return 0;
+#endif
     UWideString text;
 
     form->GetEntityGroup(kGroupHost)->Disable();
@@ -345,6 +382,9 @@ S32 EEUIEMSOpenMultiplayerScreen::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
 
+#ifdef PORT
+    NetworkSetInternet(((UIRadioButton *)form->GetControl(kPlayInLobby))->GetIsChecked());
+#endif
     FUN_00410fe0(new EEUIEMSMainMenu, form->GetControl(kMainMenu), kTriggerButtonUp);
     FUN_00410fe0(new EEUIEMSHostGame, form->GetControl(kHost), kTriggerChecked);
     FUN_00410fe0(new EEUIEMSJoinGame, form->GetControl(kJoin), kTriggerChecked);

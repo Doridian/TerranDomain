@@ -5,12 +5,87 @@
 #include <string.h>
 
 #ifdef __EMSCRIPTEN__
-// a page has no datagrams
-DatagramSocket *DatagramSocket::Open(uint16_t) { return NULL; }
-DatagramSocket::~DatagramSocket() {}
-bool DatagramSocket::Send(const NetworkAddress &, const void *, size_t) { return false; }
-size_t DatagramSocket::Receive(void *, size_t, NetworkAddress &, unsigned int) { return 0; }
-bool NetworkFindAddress(const std::string &, uint16_t, NetworkAddress &) { return false; }
+#include <condition_variable>
+#include <deque>
+#include <emscripten/emscripten.h>
+#include <mutex>
+#include <vector>
+
+// A page has no datagrams, but a WebSocket, each message of which is one (server/internal/meet/web.go). It belongs to the
+// page's own thread, as no other ever gets to hear of what came: port/web/library.ts
+struct Inbox {
+    std::mutex mAccess;
+    std::condition_variable mHasCome;
+    std::deque<std::vector<unsigned char> > mAll;
+    int mSocket;
+};
+
+extern "C" {
+int NetworkWebOpen(const char *url, Inbox *inbox);
+void NetworkWebSend(int socket, unsigned char *data, int size);             // frees it
+void NetworkWebClose(int socket);
+
+EMSCRIPTEN_KEEPALIVE void NetworkWebHear(Inbox *inbox, const unsigned char *data, int size)
+{
+    std::lock_guard<std::mutex> lock(inbox->mAccess);
+    if (inbox->mAll.size() >= 1024)                 // nobody takes them
+        return;
+    inbox->mAll.push_back(std::vector<unsigned char>(data, data + size));
+    inbox->mHasCome.notify_one();
+}
+}
+
+static std::string sServerUrl;
+static const NetworkAddress kServer = { 0, 1 };     // stands for it
+
+DatagramSocket *DatagramSocket::Open(uint16_t)
+{
+    Inbox *inbox = new Inbox;
+    inbox->mSocket = NetworkWebOpen(sServerUrl.c_str(), inbox);
+    return new DatagramSocket((intptr_t)inbox);
+}
+
+DatagramSocket::~DatagramSocket()
+{
+    Inbox *inbox = (Inbox *)mHandle;
+    NetworkWebClose(inbox->mSocket);                // after this it hears nothing
+    delete inbox;
+}
+
+bool DatagramSocket::Send(const NetworkAddress &to, const void *data, size_t size)
+{
+    unsigned char *copy = to == kServer ? (unsigned char *)malloc(size) : NULL;
+    if (copy == NULL)
+        return false;
+    memcpy(copy, data, size);
+    NetworkWebSend(((const Inbox *)mHandle)->mSocket, copy, (int)size);
+    return true;
+}
+
+size_t DatagramSocket::Receive(void *data, size_t size, NetworkAddress &from, unsigned int milliseconds)
+{
+    Inbox *inbox = (Inbox *)mHandle;
+    std::unique_lock<std::mutex> lock(inbox->mAccess);
+    if (!inbox->mHasCome.wait_for(lock, std::chrono::milliseconds(milliseconds), [&] { return !inbox->mAll.empty(); }))
+        return 0;
+    std::vector<unsigned char> first;
+    first.swap(inbox->mAll.front());
+    inbox->mAll.pop_front();
+    from = kServer;
+    size_t count = first.size() < size ? first.size() : size;
+    memcpy(data, first.data(), count);
+    return count;
+}
+
+bool NetworkFindAddress(const std::string &text, uint16_t, NetworkAddress &address)
+{
+    if (text.compare(0, 6, "wss://") != 0 && text.compare(0, 5, "ws://") != 0)
+        return false;
+    sServerUrl = text;
+    address = kServer;
+    return true;
+}
+
 std::string NetworkGetText(const NetworkAddress &) { return ""; }
 std::string NetworkGetOwnAddress() { return "127.0.0.1"; }
 #else

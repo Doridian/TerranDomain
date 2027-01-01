@@ -98,6 +98,13 @@ NESynchronousClient::~NESynchronousClient()
 {
     if (mLastResponse != NULL)
         mLastResponse->Dereference();
+#ifdef PORT
+    // The original leaves them open, and their plug-in's thread sets events that are deleted below (docs/BUGS.md, lle:10052461)
+    if (mXferConnection != NULL)
+        mXferConnection->Close();
+    if (mConnection != NULL)
+        mConnection->Close();
+#endif
     SearchForGame(false);
     TSScheduler::DestroyThread(mReceiveThread);
     TSScheduler::DestroyThread(mMainThread);

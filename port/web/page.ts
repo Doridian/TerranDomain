@@ -76,6 +76,13 @@ async function copy(files: File[]): Promise<void> {
     at("progress", HTMLProgressElement).hidden = true;
 }
 
+// What the page's address asks for: ?join=CODE, a game of somebody's, and ?argument=, whatever the program takes
+function wishes(): string[] {
+    const query = new URLSearchParams(location.search);
+    const code = query.get("join") ?? "";
+    return [...(/^[a-z0-9]{10}$/.test(code) ? ["--join", code] : []), ...query.getAll("argument")];
+}
+
 async function play(): Promise<void> {
     at("ready", HTMLElement).hidden = true;
     tell("Loading …");
@@ -89,7 +96,7 @@ async function play(): Promise<void> {
     canvas.style.display = "block";
     await startTerranDomain({
         canvas,
-        arguments: new URLSearchParams(location.search).getAll("argument"),
+        arguments: wishes(),
         print: (text) => console.log(text),
         printErr: (text) => console.warn(text),
         setStatus: (text) => { if (text) tell(text); },

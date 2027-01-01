@@ -67,11 +67,34 @@ struct Way {
     uint64_t mThrough;                              // 0: directly
 };
 
-static bool sHasServer;                             // the meeting server, and where it is
+static std::string sServerName;                     // the meeting server; "": none
+static std::atomic<bool> sHasServer;                // it has been found, and is there:
 static NetworkAddress sServer;
+static std::atomic<bool> sIsInternet;
 static bool sIsNeverDirect;                         // for tests
 static const U32 kCodeLength = 10;                  // a game's at the server
 static const std::chrono::milliseconds kOpenEvery(8000), kAskEvery(8000), kKnockEvery(300), kKnockFor(5000), kDirectFor(3000);
+
+// Asking for its address may take seconds, and nobody waits for it: what is sent before is as good as lost
+static void FindServer()
+{
+    static std::atomic<bool> sIsFinding;
+    if (sServerName.empty() || sHasServer || sIsFinding.exchange(true))
+        return;
+    std::function<void()> find = [] {
+        NetworkAddress address;
+        if (NetworkFindAddress(sServerName, 33335, address)) {
+            sServer = address;
+            sHasServer = true;
+        }
+        sIsFinding = false;
+    };
+#ifdef __EMSCRIPTEN__
+    find();                                         // there is nothing to ask
+#else
+    std::thread(find).detach();
+#endif
+}
 
 static void Put(Bytes &bytes, uint64_t value, U32 size)
 {
@@ -163,7 +186,7 @@ protected:
             return Send(to.mAddress, bytes);
         Bytes whole = Begin(kThrough, to.mThrough);
         whole.insert(whole.end(), bytes.begin(), bytes.end());
-        return Send(sServer, whole);
+        return SendServer(whole);
     }
 
     // What the server wants proved begins with the proof; the server tells it when it's another one
@@ -172,8 +195,10 @@ protected:
         Bytes bytes = Begin(kind);
         Put(bytes, mProof, 8);
         bytes.insert(bytes.end(), rest.begin(), rest.end());
-        Send(sServer, bytes);
+        SendServer(bytes);
     }
+
+    bool SendServer(const Bytes &bytes) { return sHasServer && Send(sServer, bytes); }
 
     bool Send(const NetworkAddress &to, const Bytes &bytes)
     {
@@ -570,7 +595,8 @@ private:
 class Server : public Listener {
 public:
     Server(const UString &service, const UWideString &name, bool isFound, TSEvent *input)
-        : mService(service), mName(name), mIsFound(isFound), mInput(input), mAllowsNew(true), mRoom(NetworkGetRandom() | 1)
+        : mService(service), mName(name), mIsFound(isFound), mInput(input), mAllowsNew(true),
+          mIsMet(sIsInternet && !sServerName.empty()), mRoom(NetworkGetRandom() | 1)
     {
     }
 
@@ -580,8 +606,8 @@ public:
         while (Clock::now() < until && !HasAllArrived())
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         Stop();
-        if (IsMet())
-            Listener::Send(sServer, Begin(kClose, mRoom));
+        if (mIsMet)
+            SendServer(Begin(kClose, mRoom));
     }
 
     void AllowNew(bool allow) { mAllowsNew = allow; }
@@ -690,8 +716,6 @@ private:
         Send(client.mWay, bytes);
         client.mSent = Clock::now();
     }
-
-    bool IsMet() const { return sHasServer; }
 
     virtual void HearServer(Kind kind, const unsigned char *data, U32 size)
     {
@@ -804,7 +828,7 @@ private:
     {
         std::lock_guard<std::mutex> lock(mAccess);
         Clock::time_point now = Clock::now();
-        if (IsMet())
+        if (mIsMet)
             KeepMeeting();
         for (Each &client : mClients) {
             if (!client.mIsGone)
@@ -845,13 +869,14 @@ private:
         Clock::time_point mUntil;
     };
 
+    bool mIsMet;                        // by the meeting server
     uint64_t mRoom;                     // at the meeting server, which nobody else is told
     std::string mCode;
     std::vector<Knocked> mKnocking;
     Clock::time_point mOpened, mKnocked;
 };
 
-// --- games on the local network
+// --- games on the local network, or the meeting server's
 
 class Searcher : public Listener {
 public:
@@ -860,7 +885,7 @@ public:
         Clock::time_point mSeen;
     };
 
-    explicit Searcher(const UString &service) : mService(service), mNumber((U32)NetworkGetRandom()) {}
+    explicit Searcher(const UString &service) : mIsInternet(sIsInternet), mService(service), mNumber((U32)NetworkGetRandom()) {}
     ~Searcher() { Stop(); }
 
     std::vector<Game> Get()
@@ -870,6 +895,7 @@ public:
     }
 
     const UString &GetService() const { return mService; }
+    bool IsInternet() const { return mIsInternet; }
 
 private:
     // The meeting server's games, whose address is their code
@@ -881,6 +907,9 @@ private:
         std::string code, name, service;
         while (GetText(data, size, at, code) && GetText(data, size, at, name) && GetText(data, size, at, service)) {
             from++;
+            for (char &c : name)
+                if ((unsigned char)c < ' ')
+                    c = ' ';
             Game game = { code, name, Clock::now() };
             if (service == (const char *)mService)
                 Add(game);
@@ -899,10 +928,6 @@ private:
                 return;
             }
         }
-        // one that's found here, too, answers at once: nobody needs the way by the server
-        for (Game &each : mGames)
-            if (each.mName == game.mName && each.mAddress.size() != kCodeLength)
-                return;
         mGames.push_back(game);
     }
 
@@ -931,6 +956,8 @@ private:
     virtual void Pass()
     {
         Clock::time_point now = Clock::now();
+        if (mIsInternet)
+            FindServer();                           // again, if there was no network
         {
             std::lock_guard<std::mutex> lock(mAccess);
             for (size_t i = mGames.size(); i-- > 0;)
@@ -940,6 +967,13 @@ private:
         if (now - mAsked < kSearchEvery)
             return;
         mAsked = now;
+        if (mIsInternet) {
+            Bytes wanted;
+            Put(wanted, mNumber, 4);
+            Put(wanted, mFrom, 2);
+            SendServer(kList, wanted);
+            return;
+        }
         Bytes bytes = Begin(kSearch);
         Put(bytes, mNumber, 4);
         const char *service = mService;
@@ -947,15 +981,10 @@ private:
         NetworkAddress here = { 0x7f000001, sPort }, all = { kEveryHost, sPort };
         Listener::Send(here, bytes);
         Listener::Send(all, bytes);
-        if (sHasServer) {
-            Bytes wanted;
-            Put(wanted, mNumber, 4);
-            Put(wanted, mFrom, 2);
-            SendServer(kList, wanted);
-        }
     }
 
     std::mutex mAccess;
+    bool mIsInternet;
     UString mService;
     U32 mNumber;
     std::vector<Game> mGames;
@@ -975,6 +1004,8 @@ static std::shared_ptr<Client> sFiles;              // whose files XferReceive a
 static std::mutex sFilesAccess;
 static std::unique_ptr<Searcher> sSearcher;
 static std::mutex sSearcherAccess;
+static Server *sHosted;                             // over the internet
+static std::mutex sHostedAccess;
 
 static Link &LinkOf(const NEConnection *connection) { return *(Link *)connection->GetData(); }
 static Server &ServerOf(const NEServer *server) { return *(Server *)server->GetData(); }
@@ -1013,6 +1044,10 @@ static S32 CloseConnection(NEConnection *connection)
 
 static S32 CloseServer(NEServer *server)
 {
+    {
+        std::lock_guard<std::mutex> lock(sHostedAccess);
+        sHosted = NULL;
+    }
     delete (Server *)server->GetData();
     server->SetData(NULL);
     return keseOK;
@@ -1025,11 +1060,13 @@ static S32 Connect(const UString &address, const UString &, const UWideString &,
     if (protocol != kProtocolDatagrams)
         return kErrorNotSupported;
     std::string code = (const char *)address;
-    bool isCode = sHasServer && code.size() == kCodeLength
-        && std::all_of(code.begin(), code.end(), [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); });
-    if (isCode)
-        server = sServer;
-    else if (!NetworkFindAddress(code, sPort, server))
+    // in the letters and digits that the server uses, or many a computer's name would be one
+    bool isCode = !sServerName.empty() && code.size() == kCodeLength
+        && code.find_first_not_of("abcdefghijkmnpqrstuvwxyz23456789") == std::string::npos;
+    if (isCode) {
+        server.mHost = server.mPort = 0;            // it goes by the code
+        FindServer();
+    } else if (!NetworkFindAddress(code, sPort, server))
         return kErrorNotFound;
     std::shared_ptr<Client> client = std::make_shared<Client>(server, isCode ? code : "", input);
     if (!client->Start(0))
@@ -1091,7 +1128,11 @@ static S32 GetDetectedGame(U32 index, UString &address, UString &service, UWideS
         return kErrorOutOfRange;
     address = games[index].mAddress.c_str();
     service = sSearcher->GetService();
-    name = games[index].mName.c_str();
+    // the game joins by the name
+    bool isOnly = true;
+    for (U32 i = 0; i < games.size(); i++)
+        isOnly = isOnly && (i == index || games[i].mName != games[index].mName);
+    name = (isOnly ? games[index].mName : games[index].mName + " (" + games[index].mAddress + ")").c_str();
     return keseOK;
 }
 
@@ -1100,7 +1141,7 @@ static S32 SearchForGame(const UString &, const UString &service, bool start)
     std::lock_guard<std::mutex> lock(sSearcherAccess);
     if (!start)
         sSearcher.reset();
-    else if (sSearcher == NULL && service.GetLength() > 0 && service.GetLength() < 0x100) {
+    else if ((sSearcher == NULL || sSearcher->IsInternet() != sIsInternet) && service.GetLength() > 0 && service.GetLength() < 0x100) {
         sSearcher.reset(new Searcher(service));
         if (!sSearcher->Start(0))
             sSearcher.reset();
@@ -1138,16 +1179,21 @@ static S32 Publish(const UString &service, const UWideString &name, U32 protocol
     if (protocol != kProtocolDatagrams)
         return kErrorNotSupported;
     sIsPortTaken = false;
-    if (!isHidden && IsNameTaken(service, name))
+    if (sIsInternet && !isHidden)
+        FindServer();
+    if (!isHidden && !sIsInternet && IsNameTaken(service, name))
         return kErrorNative;
     Server *made = new Server(service, name, !isHidden && answersSearches, input);
     // A game of one player has no port, so that it also starts while another copy has it (docs/BUGS.md, lle:10053460)
-    sIsPortTaken = !isHidden && !made->Start(sPort);
+    // over the internet any port will do, as the server tells it
+    sIsPortTaken = !isHidden && !made->Start(sPort) && !(sIsInternet && made->Start(0));
     if (sIsPortTaken) {
         delete made;
         return kErrorNative;
     }
     server->SetData(made);
+    std::lock_guard<std::mutex> lock(sHostedAccess);
+    sHosted = sIsInternet && !isHidden ? made : NULL;
     return keseOK;
 }
 
@@ -1222,14 +1268,41 @@ bool NetworkIsPortTaken(unsigned &port)
     return sIsPortTaken;
 }
 
-void NetworkRegister()
+void NetworkSetInternet(bool isInternet)
+{
+#ifndef __EMSCRIPTEN__
+    sIsInternet = isInternet;
+#endif
+}
+
+bool NetworkIsInternet() { return sIsInternet; }
+
+std::string NetworkWaitForCode(unsigned int milliseconds)
+{
+    Clock::time_point until = Clock::now() + std::chrono::milliseconds(milliseconds);
+    for (;;) {
+        {
+            std::lock_guard<std::mutex> lock(sHostedAccess);
+            std::string code = sHosted != NULL ? sHosted->GetCode() : "";
+            if (!code.empty() || sHosted == NULL || Clock::now() >= until)
+                return code;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+}
+
+void NetworkRegister(const std::string &server)
 {
     if (const char *port = getenv("TD_PORT"))
         sPort = (U16)atoi(port);
     if (const char *loss = getenv("TD_LOSS"))
         sLoss = min((U32)atoi(loss), 50u);
-    if (const char *server = getenv("TD_SERVER"))           // none is known yet
-        sHasServer = NetworkFindAddress(server, 33335, sServer);
+    const char *other = getenv("TD_SERVER");
+    sServerName = other != NULL ? other : server;
+#ifdef __EMSCRIPTEN__
+    sIsInternet = true;
+    FindServer();                                   // a socket goes nowhere else
+#endif
     if (const char *isDirect = getenv("TD_DIRECT"))
         sIsNeverDirect = strcmp(isDirect, "0") == 0;
     NESynchronousServer::SetMaxTickSize(NEPacket::kLargest);

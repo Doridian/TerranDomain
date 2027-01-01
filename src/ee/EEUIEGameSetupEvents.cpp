@@ -48,6 +48,10 @@
 
 #include <stdlib.h>
 #include <string.h>
+#ifdef PORT
+#include "../../port/network/Network.h"
+#include "EEAAddChatMessage.h"
+#endif
 
 // All names of numbers here are ours
 const U32 kFormLoad = 4;
@@ -2113,6 +2117,16 @@ S32 EEUIELEActivateMultiPlayerServer::ProcessEvent(UIForm *form, UIEntity *)
 
     lagging->SetIsBlinking(true);
     lagging->SetDisplayMode(kDisplayHidden);
+#ifdef PORT
+    if (NetworkIsInternet()) {
+        std::string code = NetworkWaitForCode(3000);
+        EEAction *line = new EEAAddChatMessage(
+            UWideString((code.empty() ? "The server for internet games doesn't answer." : "Others can join by this code: " + code).c_str()), true);
+
+        gUserInterfaceThread->FUN_0066192f(line);
+        line->Dereference();
+    }
+#endif
     return 0;
 }
 

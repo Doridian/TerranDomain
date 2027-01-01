@@ -587,10 +587,16 @@ Everything goes as datagrams over UDP port 33334 (the guests' ports are any). Ea
 
 `server/` is a program in Go that brings players together (`make server`, `make server-check`). It knows nothing of the game: it has the
 list of open games, tells a guest and a host each other's address, and hands datagrams on between them where they can't reach each other.
-There are no accounts. None runs yet: `TD_SERVER=ADDRESS[:PORT]` in the environment names one (its port is UDP 33335), else there is none.
+There are no accounts.
+
+The public one is part of the play server of the author's ports, `foxden-netplay` in FoxDen/core, which has a copy of `server/internal/meet`:
+change it here, then copy it there. Programs reach it at UDP `netplay.doridian.net:33335`, pages at `wss://netplay.doridian.net/terrandomain`.
+`terrandomain --server ADDRESS` takes another, and `TD_SERVER` in the environment goes before both (`""`: none).
+
+The port only speaks to it when somebody chooses "Play on Internet" or joins by a code. A game hosted for the local network isn't told of.
 
 - **A host** tells it every 8 s that its game is there, and gets a code of ten letters and digits. Whoever has the code joins by it, in the
-  place of an address. Games hosted by the menu are in the list of "Join Network Game", too, until they begin.
+  place of an address. Until they begin, games are also in the list of "Play on Internet".
 - **A guest** asks for a code. Both ends then hear the other's address, as the server sees it, and knock there, which opens the way through
   most routers. Everything goes through the server until the guest hears the host directly, and again when that stops for 3 s. Messages are
   numbered, so none is lost or doubled by the change.
@@ -598,10 +604,13 @@ There are no accounts. None runs yet: `TD_SERVER=ADDRESS[:PORT]` in the environm
   so nobody can have the server write to others.
 - **Limits**: 8 games and 32 guests for each address, 2000 games, 128 KB a second through the server for a guest each way. Who is silent for
   30 s is forgotten. What goes through is handed on unread and kept nowhere.
-- **Not yet**: browsers (by WebTransport), a code or link in the menus, IPv6, encryption. The players of a game see each other's
-  addresses, as on a local network.
+- **A page** has no datagrams. It opens a WebSocket (`port/web/library.ts`), each message of which is one datagram, and everything goes through
+  the server, for the others in the game with it as well. The server takes 32 connections from an address.
+- **Not yet**: IPv6, encryption between programs. The players of a game see each other's addresses, as on a local network, but not that
+  of who plays on a page.
 
 `make nettest SERVER=direct` plays by a server on this machine and ends it once the game runs; `SERVER=through` closes the direct way.
+With that, `COPIES="native web"` has the browser's build play, too, by Node.
 
 ## A game of several copies
 

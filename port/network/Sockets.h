@@ -1,4 +1,4 @@
-// Datagrams over the system's sockets. Nothing here is of the engine or of port/include, as Sockets.cpp needs the
+// Datagrams over the system's sockets; on a page over a WebSocket to the meeting server, the only one it reaches. Nothing here is of the engine or of port/include, as Sockets.cpp needs the
 // system's own headers.
 #ifndef TD_SOCKETS_H
 #define TD_SOCKETS_H
@@ -33,7 +33,7 @@ private:
     intptr_t mHandle;
 };
 
-// "name", "1.2.3.4", either with ":port" behind it; false if nobody has that name. May take seconds
+// "name", "1.2.3.4", either with ":port" behind it, or on a page "wss://name/path", one in all; false if nobody has that name. May take seconds
 bool NetworkFindAddress(const std::string &text, uint16_t otherwisePort, NetworkAddress &address);
 std::string NetworkGetText(const NetworkAddress &address);          // without the port
 std::string NetworkGetOwnAddress();         // by which others on the way out of here see this computer

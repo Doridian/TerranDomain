@@ -1,4 +1,4 @@
-package main
+package meet
 
 import (
 	"net"
@@ -10,7 +10,7 @@ type udpPeer struct {
 	from   netip.AddrPort
 }
 
-func (p udpPeer) send(datagram []byte)    { p.socket.WriteToUDPAddrPort(datagram, p.from) }
+func (p udpPeer) send(datagram []byte)    { _, _ = p.socket.WriteToUDPAddrPort(datagram, p.from) }
 func (p udpPeer) key() string             { return "udp " + p.from.String() }
 func (p udpPeer) host() string            { return hostOf(p.from.Addr()) }
 func (p udpPeer) address() netip.AddrPort { return p.from }
@@ -24,8 +24,8 @@ func hostOf(a netip.Addr) string {
 	return a.String()
 }
 
-// serveUDP takes datagrams until the socket is closed.
-func (s *server) serveUDP(socket *net.UDPConn) error {
+// ServeUDP takes datagrams until the socket is closed.
+func (s *Server) ServeUDP(socket *net.UDPConn) error {
 	data := make([]byte, 2048)
 	for {
 		n, from, err := socket.ReadFromUDPAddrPort(data)

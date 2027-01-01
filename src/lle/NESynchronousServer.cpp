@@ -194,13 +194,19 @@ NESynchronousServer::~NESynchronousServer()
         TSScheduler::DestroyCriticalSection(mPauseUnpauseLock);
         TSScheduler::DestroyCriticalSection(mSendCommunicationsTickLock);
     }
+#ifdef PORT
+    if (mGameWasPublished == true)                  // before the events that it sets
+        mServer->Close();
+#endif
     TSScheduler::DestroyEvent(mInputAvailableEvent);
     TSScheduler::DestroyEvent(mXferInputAvailableEvent);
     TSScheduler::DestroyEvent(mXferAcceptEvent);
     TSScheduler::DestroyEvent(mXferStuffWaitingToGoEvent);
     delete mMessageManager;
+#ifndef PORT
     if (mGameWasPublished == true)
         mServer->Close();
+#endif
 }
 
 void NESynchronousServer::AbortXfer(U32 xferID)

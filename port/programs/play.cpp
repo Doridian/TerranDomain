@@ -100,9 +100,11 @@ int main(int count, char **arguments)
     RenderRegister();
     RandomMapsRegister();
     SilentRegisterSound();
-    if (replay.mPeople != 0 || replay.mNumber != 0)
-        NetworkRegister();
-    else
+    if (replay.mPeople != 0 || replay.mNumber != 0) {
+        const char *server = getenv("TD_SERVER");
+        NetworkRegister("");
+        NetworkSetInternet(server != NULL && server[0] != 0);
+    } else
         SilentRegisterNetwork();
     if (!ReplayOpen(replay))
         return 2;

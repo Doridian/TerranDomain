@@ -7,6 +7,9 @@
 #include "EEClient.h"
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/network/Network.h"
+#endif
 
 const U32 kFormFindGames = 30;
 
@@ -71,6 +74,12 @@ void EEAFindGames::FUN_0040164c()
             selection = (U32)-1;
             mList->DeleteAllEntries();
         }
+#ifdef PORT
+        if (NetworkIsInternet()) {                  // the first line hosts one (EEUIEMSStartGame)
+            mNames.push_front(new UWideString("< Host a game >"));
+            count++;
+        }
+#endif
         for (U32 j = 0; j < count; j++) {
             if (!mNames.empty()) {
                 if (**mNames.begin() == selected)

@@ -87,6 +87,8 @@ build/port/make/terrandomain --game DIR    # by hand; without --game, the curren
 | `--size WxH`, `--fullscreen` | the window's size, which the picture has, too, and follows when it changes |
 | `TD_LOOK` | in the environment: `original` for the original's picture (its resolution from the settings, 4:3, units that move with the ticks), `-fill`, `-smooth`, `-edges`, `-sharp`, `-far`, `-shadows`, `-waves` or `-light` for one part of that ([PORT.md](PORT.md#the-look)) |
 | `--no-films` | starts without the introduction. Escape, the space bar or a click skips one film |
+| `--join CODE` | joins the game with this code, or at this address |
+| `--server ADDRESS` | another server for games over the internet than the public one |
 | `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown, and no sound |
 | `TD_FIX` | in the environment: which of the original's bugs are fixed (`src/common/Fixes.def`), `all` if it isn't set; `none` plays as the original does, `-NAME` leaves one out ([PORT.md](PORT.md#fixes-that-can-be-switched)) |
 | other switches | the original's, below |
@@ -104,8 +106,20 @@ DLLs. Put them into a folder of their own and start it with `--game`, or in the 
   empty (a VPN without broadcasts); the host finds it by "Show my IP address".
 
 The host's computer has to let UDP port 33334 in; the others need nothing. Everybody needs the same version of TerranDomain and another
-player name; the first one is `Player` and a number. It doesn't play with the original game, and not yet over the internet or in a
-browser ([ROADMAP.md](ROADMAP.md)).
+player name; the first one is `Player` and a number. It doesn't play with the original game.
+
+### Over the internet
+
+"Multiplayer", "Play on Internet", in the program or in a browser, which can play with each other:
+
+- **Hosting**: the list's first line, `< Host a game >`. The setup's chat then shows the game's code. The game is also in everybody's list,
+  by the name under "Host Network Game", until it starts.
+- **Joining**: a game of the list, or a code under "Join By IP Address", or `terrandomain --join CODE`. For a browser the code can be part of a
+  link: `https://doridian.github.io/TerranDomain/?join=CODE`.
+
+No port has to be opened. The games are found by a server at `netplay.doridian.net`, which the port asks only for these games. The players'
+programs then try to reach each other directly and so see each other's addresses; where that fails, and always for browsers, the game goes
+through the server ([NETWORK.md](NETWORK.md#over-the-internet)). Use `--server ADDRESS` for a server of your own (`make server`).
 
 ### In a browser
 
@@ -115,7 +129,7 @@ browser ([ROADMAP.md](ROADMAP.md)).
 python3 -m http.server -d build/port/web/site 8000 --bind 127.0.0.1    # and open http://127.0.0.1:8000/
 ```
 
-The page asks for the game's folder and copies its files, about 400 MB, into the browser's storage. Nothing is sent
+The page asks for the game's folder and copies its files, about 400 MB, into the browser's storage. They aren't sent
 anywhere. Settings and saved games are kept there, too, for this address only: another port or name is another page to the browser. Its
 button for removing the game's files leaves the saved games. From another machine it has to be https. A switch
 goes into the address: `?argument=--no-films`.

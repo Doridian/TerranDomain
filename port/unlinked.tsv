@@ -9,6 +9,9 @@ AIL_*	an audio library in Miles' place, behind SPIM.h's functions
 RegisterAILShutdown	the same
 GetAdaptersInfo	the new transport: which addresses this machine has
 NetworkIsPortTaken	port/network/Network.cpp, the new transport
+NetworkIsInternet	the same
+NetworkSetInternet	the same
+NetworkWaitForCode*	the same
 jpeg_*	libjpeg-turbo
 Font*	port/platform/Fonts.cpp, with FreeType, which this check does without
 EEWonNet::*	a lobby of the port's (docs/PORT.md, "The lobby")

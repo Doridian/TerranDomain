@@ -5,7 +5,8 @@
                     a recording's map, settings and computer players (default: all with a random map; its orders are left
                     out), played by a person for each copy, over the port's own transport. Every copy hashes its state
                     after every tick. Says whether they stayed the same, or after which tick which part differed
-                    --copies: two to eight words, native, sanitize (the native one with the sanitizers) or windows; default: native native
+                    --copies: two to eight words, native, sanitize (the native one with the sanitizers), windows or web
+                    (by Node, always through the server); default: native native
                     --random: every copy gives orders at random for its own player, every so many ticks
                     REC can also be a scenario or saved game (.scn, .ees), which all have or with --send only the host
                     --dump FIRST-LAST: the state of each copy on these ticks, in build/nativenet/REC/1.dump and so on
@@ -23,6 +24,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,13 +42,14 @@ MOST_PLAYERS = 8
 
 
 def start_of(copy: str) -> tuple[list[str], dict[str, str]]:
-    os.environ.pop("TD_WINDOWS", None)
-    if copy == "windows":
-        os.environ["TD_WINDOWS"] = "1"
+    variable = {"windows": "TD_WINDOWS", "web": "TD_WEB_BUILD"}.get(copy)
+    if variable:
+        os.environ[variable] = "1"
     try:
         return port.command("play", copy == "sanitize")
     finally:
-        os.environ.pop("TD_WINDOWS", None)
+        if variable:
+            del os.environ[variable]
 
 
 def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, loss: int, file: Path | None = None, send: bool = False,
@@ -61,7 +64,8 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
     try:
         if server:
             met = f"127.0.0.1:{free_port()}"
-            running.append(start_server(met))
+            web = f"127.0.0.1:{free_port(socket.SOCK_STREAM)}"
+            running.append(start_server(met, web))
         for i, copy in enumerate(copies):
             own, path, hashes = out / str(i + 1), out / f"{i + 1}.rec", out / f"{i + 1}.hash"
             out.mkdir(parents=True, exist_ok=True)
@@ -81,13 +85,14 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             who += ["--send", str(out / "go")] if send else []
             env = {**env, "TD_PORT": str(number), "TD_FIX": fixes.split()[i % len(fixes.split())] if fixes else os.environ.get("TD_FIX", "all"), "TD_LOSS": str(loss)}
             if server:
-                env = {**env, "TD_SERVER": met, "TD_DIRECT": "0" if server == "through" else "1"}
+                env = {**env, "TD_SERVER": f"ws://{web}/" if copy == "web" else met, "TD_DIRECT": "0" if server == "through" else "1"}
             with open(out / f"{i + 1}.log", "w") as log:
                 running.append(subprocess.Popen(["nice", "-n", "10", *start, *who, *more, str(ROOT / "orig" / "ee"), str(own), str(path),
                                                  str(hashes), str(ticks), *([*dump.split("-"), str(out / f"{i + 1}.dump")] if dump else [])], stdout=log, stderr=log, env=env))
             lines.append(netgame.Lines(hashes))
             if not i:           # who asks before there is a host waits 10 s to ask again
-                wait_for_host(number, running[-1], hashes, out / "1.log")
+                if copy != "web":
+                    wait_for_host(number, running[-1], hashes, out / "1.log")
                 if server:
                     address = code_of(out / "1.log")
         if file and send:
@@ -122,11 +127,13 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, at_random: str, l
             process.wait()
 
 
-def start_server(address: str) -> subprocess.Popen[bytes]:
+def start_server(address: str, web: str) -> subprocess.Popen[bytes]:
     """The meeting server (server/), by which the guests find the host."""
     program = ROOT / "build" / "server" / "terrandomain-server"
-    subprocess.run(["go", "build", "-o", str(program), "."], cwd=ROOT / "server", check=True)
-    return subprocess.Popen([str(program), "-listen", address], stderr=subprocess.DEVNULL)
+    made = program.with_name(f"{program.name}-{os.getpid()}-{threading.get_ident()}")      # others may be starting it now
+    subprocess.run(["go", "build", "-o", str(made), "."], cwd=ROOT / "server", check=True)
+    made.replace(program)
+    return subprocess.Popen([str(program), "-listen", address, "-web", web], stderr=subprocess.DEVNULL)
 
 
 def code_of(log: Path) -> str:
@@ -138,9 +145,9 @@ def code_of(log: Path) -> str:
     raise replay.ReplayError("the host has no code from the server")
 
 
-def free_port() -> int:
+def free_port(kind: int = socket.SOCK_DGRAM) -> int:
     """One that no other game has, whoever started it: who finds another host there joins the wrong game."""
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+    with socket.socket(socket.AF_INET, kind) as s:
         s.bind(("", 0))
         return int(s.getsockname()[1])
 
@@ -192,8 +199,10 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
     copies = args.copies.replace(",", " ").split()
-    if not 2 <= len(copies) <= MOST_PLAYERS or set(copies) - {"native", "windows", "sanitize"}:
-        raise replay.ReplayError("--copies: two to eight words, native, sanitize or windows")
+    if not 2 <= len(copies) <= MOST_PLAYERS or set(copies) - {"native", "windows", "sanitize", "web"}:
+        raise replay.ReplayError("--copies: two to eight words, native, sanitize, windows or web")
+    if "web" in copies and args.server != "through":
+        raise replay.ReplayError("--copies web: only with --server through")
     files = {r.stem: r for r in args.recordings if r.suffix.lower() in (".scn", ".ees")}
     if args.send and not files:
         raise replay.ReplayError("--send: a scenario or saved game")

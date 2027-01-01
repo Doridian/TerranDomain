@@ -1,7 +1,9 @@
 // TerranDomain: Empire Earth, to play.
-//   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--script FILE [--hidden]] [SWITCH...]
+//   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--join CODE] [--server ADDRESS]
+//                [--script FILE [--hidden]] [SWITCH...]
 // --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or where the program is started);
 // --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
+// --join: the game with this code, or at this address; --server: another meeting server than the public one (docs/NETWORK.md);
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
 #ifdef TD_HAS_PICTURE
 #ifdef __EMSCRIPTEN__
@@ -79,6 +81,11 @@ int main(int count, char **arguments)
     std::string own = Variable("XDG_DATA_HOME", Variable("HOME", ".") + "/.local/share") + "/terrandomain/game";
 #endif
     std::string switches;
+#ifdef __EMSCRIPTEN__
+    std::string server = "wss://netplay.doridian.net/terrandomain";
+#else
+    std::string server = "netplay.doridian.net";
+#endif
     const char *script = NULL;
     bool hasFilms = true;
     WindowOptions options = { 1024, 768, false, true };
@@ -93,6 +100,10 @@ int main(int count, char **arguments)
             script = arguments[++i];
         else if (argument == "--size" && hasMore)
             sscanf(arguments[++i], "%dx%d", &options.mWidth, &options.mHeight);
+        else if (argument == "--server" && hasMore)
+            server = arguments[++i];
+        else if (argument == "--join" && hasMore)           // the original's switch, with one's own name (CommandLine.cpp)
+            switches += std::string(switches.empty() ? "" : " ") + "-joinbyip \"*\" \"" + arguments[++i] + "\"";
         else if (argument == "--fullscreen")
             options.mIsFullScreen = true;
         else if (argument == "--hidden")
@@ -100,7 +111,7 @@ int main(int count, char **arguments)
         else if (argument == "--no-films")
             hasFilms = false;
         else if (argument.compare(0, 2, "--") == 0) {
-            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [SWITCH...]\n");
+            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
             return 2;
         } else
             switches += (switches.empty() ? "" : " ") + argument;
@@ -134,7 +145,7 @@ int main(int count, char **arguments)
     if (hasFilms)
         FilmRegister();
 #endif
-    NetworkRegister();
+    NetworkRegister(server);
     switches.push_back(0);
     WinMain(NULL, NULL, &switches[0], 0);
     PlatformSaveRegistry();

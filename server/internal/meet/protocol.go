@@ -1,4 +1,9 @@
-package main
+// Package meet brings the players of TerranDomain together over the internet (its docs/NETWORK.md, "Over the internet"): a
+// list of open games, the addresses by which a guest and a host try to reach each other, and the way through here where they
+// can't, or where one is a browser. It knows nothing of the game. Datagrams come by UDP, or each as a message of a WebSocket.
+//
+// It is TerranDomain's server/internal/meet; FoxDen/core's netplay/internal/meet is a copy.
+package meet
 
 import (
 	"encoding/binary"

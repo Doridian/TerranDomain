@@ -1,4 +1,4 @@
-package main
+package meet
 
 import (
 	"math/rand"
@@ -33,13 +33,13 @@ func (p *testPeer) last(t *testing.T, kind byte) *reader {
 }
 
 // proved sends what make gives for a proof, first without one.
-func proved(t *testing.T, s *server, p *testPeer, make func(proof uint64) writer) {
+func proved(t *testing.T, s *Server, p *testPeer, make func(proof uint64) writer) {
 	t.Helper()
 	s.hear(p, make(0))
 	s.hear(p, make(p.last(t, kindProve).u64()))
 }
 
-func openGame(t *testing.T, s *server, p *testPeer, room uint64, listed byte, name string) string {
+func openGame(t *testing.T, s *Server, p *testPeer, room uint64, listed byte, name string) string {
 	t.Helper()
 	proved(t, s, p, func(proof uint64) writer {
 		w := begin(kindOpen)
@@ -61,7 +61,7 @@ func openGame(t *testing.T, s *server, p *testPeer, room uint64, listed byte, na
 	return code
 }
 
-func askFor(t *testing.T, s *server, p *testPeer, client uint64, code string) {
+func askFor(t *testing.T, s *Server, p *testPeer, client uint64, code string) {
 	t.Helper()
 	proved(t, s, p, func(proof uint64) writer {
 		w := begin(kindAsk)
@@ -89,7 +89,7 @@ func count(p *testPeer, kind byte) int {
 }
 
 func TestGame(t *testing.T) {
-	s := newServer(usualLimits)
+	s := newServer(Usual)
 	now := time.Now()
 	s.now = func() time.Time { return now }
 	host := &testPeer{name: "host", at: "192.0.2.1:1000"}
@@ -129,7 +129,7 @@ func TestGame(t *testing.T) {
 		t.Fatal("a game that isn't there")
 	}
 
-	now = now.Add(usualLimits.silence + time.Second)
+	now = now.Add(Usual.silence + time.Second)
 	s.tidy()
 	if len(s.rooms)+len(s.codes)+len(s.guests)+len(s.gamesOf)+len(s.guestsOf) != 0 {
 		t.Fatal("something is left")
@@ -137,7 +137,7 @@ func TestGame(t *testing.T) {
 }
 
 func TestProofIsForOneAddress(t *testing.T) {
-	s := newServer(usualLimits)
+	s := newServer(Usual)
 	a, b := &testPeer{name: "a", at: "192.0.2.1:1"}, &testPeer{name: "b", at: "192.0.2.2:1"}
 	w := begin(kindAsk)
 	w.u64(0)
@@ -155,7 +155,7 @@ func TestProofIsForOneAddress(t *testing.T) {
 }
 
 func TestLimits(t *testing.T) {
-	l := usualLimits
+	l := Usual
 	s := newServer(l)
 	now := time.Now()
 	s.now = func() time.Time { return now }
@@ -193,7 +193,7 @@ func TestLimits(t *testing.T) {
 }
 
 func TestNonsense(t *testing.T) {
-	s := newServer(usualLimits)
+	s := newServer(Usual)
 	p := &testPeer{name: "p", at: "192.0.2.1:1"}
 	random := rand.New(rand.NewSource(1))
 	proof := s.proof(p, s.now().Unix()/60)

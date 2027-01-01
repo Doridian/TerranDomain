@@ -1,4 +1,4 @@
-package main
+package meet
 
 import (
 	"crypto/hmac"
@@ -22,8 +22,11 @@ type peer interface {
 	address() netip.AddrPort
 }
 
-type limits struct {
-	games        int           // at once
+// Limits are for what strangers can use up here.
+type Limits struct {
+	Games        int           // at once
+	connections  int           // of browsers, at once
+	ofAddress    int           // of them from one address
 	gamesOfHost  int           // from one address
 	guests       int           // of one game
 	guestsOfHost int           // from one address, in all games
@@ -32,7 +35,8 @@ type limits struct {
 	burst        float64
 }
 
-var usualLimits = limits{games: 2000, gamesOfHost: 8, guests: 32, guestsOfHost: 32, silence: 30 * time.Second,
+// Usual are the limits for a server on the internet.
+var Usual = Limits{Games: 2000, connections: 1024, ofAddress: 32, gamesOfHost: 8, guests: 32, guestsOfHost: 32, silence: 30 * time.Second,
 	bytes: 128 << 10, burst: 1 << 20}
 
 type game struct {
@@ -61,7 +65,7 @@ type bucket struct {
 	at   time.Time
 }
 
-func (b *bucket) take(size int, now time.Time, l *limits) bool {
+func (b *bucket) take(size int, now time.Time, l *Limits) bool {
 	if b.at.IsZero() {
 		b.left = l.burst
 	} else {
@@ -75,8 +79,9 @@ func (b *bucket) take(size int, now time.Time, l *limits) bool {
 	return true
 }
 
-type server struct {
-	limits limits
+// A Server has the games and who is in them. Serve it by ServeUDP, as an http.Handler for WebSockets, or both.
+type Server struct {
+	limits Limits
 	now    func() time.Time
 	secret [32]byte
 
@@ -86,25 +91,39 @@ type server struct {
 	guests map[uint64]*guest
 	// how many games and guests an address has
 	gamesOf, guestsOf map[string]int
+	// browsers' connections, and how many an address has
+	connections   int
+	connectionsOf map[string]int
 }
 
-func newServer(l limits) *server {
-	s := &server{limits: l, now: time.Now, codes: map[string]*game{}, rooms: map[uint64]*game{}, guests: map[uint64]*guest{},
-		gamesOf: map[string]int{}, guestsOf: map[string]int{}}
-	rand.Read(s.secret[:])
+// New makes a server, which forgets by itself who has been silent for too long.
+func New(l Limits) *Server {
+	s := newServer(l)
+	go func() {
+		for range time.Tick(5 * time.Second) {
+			s.tidy()
+		}
+	}()
+	return s
+}
+
+func newServer(l Limits) *Server {
+	s := &Server{limits: l, now: time.Now, codes: map[string]*game{}, rooms: map[uint64]*game{}, guests: map[uint64]*guest{},
+		gamesOf: map[string]int{}, guestsOf: map[string]int{}, connectionsOf: map[string]int{}}
+	_, _ = rand.Read(s.secret[:])
 	return s
 }
 
 // proof is a number that only who gets datagrams at that address can know, so that nobody has the server write to
 // somebody else, or opens games in their name. It changes every minute, and the last one is still good.
-func (s *server) proof(p peer, minute int64) uint64 {
+func (s *Server) proof(p peer, minute int64) uint64 {
 	mac := hmac.New(sha256.New, s.secret[:])
-	binary.Write(mac, binary.LittleEndian, minute)
+	mac.Write(binary.LittleEndian.AppendUint64(nil, uint64(minute)))
 	mac.Write([]byte(p.key()))
 	return binary.LittleEndian.Uint64(mac.Sum(nil)) | 1
 }
 
-func (s *server) isProved(p peer, proof uint64) bool {
+func (s *Server) isProved(p peer, proof uint64) bool {
 	minute := s.now().Unix() / 60
 	if proof == s.proof(p, minute) || proof == s.proof(p, minute-1) {
 		return true
@@ -116,7 +135,7 @@ func (s *server) isProved(p peer, proof uint64) bool {
 }
 
 // hear takes one datagram. What makes no sense is dropped without an answer.
-func (s *server) hear(p peer, data []byte) {
+func (s *Server) hear(p peer, data []byte) {
 	if len(data) < headerSize || len(data) > largestDatagram || data[0] != 'T' || data[1] != 'D' || data[2] != protocolVersion {
 		return
 	}
@@ -140,7 +159,7 @@ func (s *server) hear(p peer, data []byte) {
 }
 
 // open makes a game, or says that it's still there, which a host does every few seconds.
-func (s *server) open(p peer, r *reader) {
+func (s *Server) open(p peer, r *reader) {
 	proof, room := r.u64(), r.u64()
 	isListed, name, version := r.u8() != 0, r.text(longestName), r.text(longestVersion)
 	if r.err != nil || room == 0 || name == "" || !s.isProved(p, proof) {
@@ -148,7 +167,7 @@ func (s *server) open(p peer, r *reader) {
 	}
 	g := s.rooms[room]
 	if g == nil {
-		if len(s.rooms) >= s.limits.games || s.gamesOf[p.host()] >= s.limits.gamesOfHost {
+		if len(s.rooms) >= s.limits.Games || s.gamesOf[p.host()] >= s.limits.gamesOfHost {
 			return
 		}
 		g = &game{room: room, code: s.newCode(), host: p, guests: map[uint64]*guest{}}
@@ -170,10 +189,10 @@ func (s *server) open(p peer, r *reader) {
 // Without letters and digits that look alike. Who knows the code of a game that isn't listed may join it.
 const codeLetters = "abcdefghijkmnpqrstuvwxyz23456789"
 
-func (s *server) newCode() string {
+func (s *Server) newCode() string {
 	for {
 		code := make([]byte, codeLength)
-		rand.Read(code)
+		_, _ = rand.Read(code)
 		for i := range code {
 			code[i] = codeLetters[int(code[i])%len(codeLetters)]
 		}
@@ -183,7 +202,7 @@ func (s *server) newCode() string {
 	}
 }
 
-func (s *server) list(p peer, r *reader) {
+func (s *Server) list(p peer, r *reader) {
 	proof, number, from := r.u64(), r.u32(), int(r.u16())
 	if r.err != nil || !s.isProved(p, proof) {
 		return
@@ -213,7 +232,7 @@ func (s *server) list(p peer, r *reader) {
 
 // ask brings a guest and a host together: each is told the other's address, and both try it. Until that works, and if it
 // never does, they write through here.
-func (s *server) ask(p peer, r *reader) {
+func (s *Server) ask(p peer, r *reader) {
 	proof, client, code := r.u64(), r.u64(), r.text(codeLength)
 	if r.err != nil || client == 0 || !s.isProved(p, proof) {
 		return
@@ -257,7 +276,7 @@ func meet(client uint64, isThere bool, address string) writer {
 }
 
 // through hands a datagram on as it is, to the other of the two.
-func (s *server) through(p peer, r *reader, data []byte) {
+func (s *Server) through(p peer, r *reader, data []byte) {
 	one := s.guests[r.u64()]
 	if r.err != nil || one == nil {
 		return
@@ -283,13 +302,13 @@ func addressText(p peer) string {
 	return ""
 }
 
-func (s *server) less(counts map[string]int, host string) {
+func (s *Server) less(counts map[string]int, host string) {
 	if counts[host]--; counts[host] <= 0 {
 		delete(counts, host)
 	}
 }
 
-func (s *server) forget(g *game) {
+func (s *Server) forget(g *game) {
 	for _, one := range g.guests {
 		s.forgetGuest(one)
 	}
@@ -298,14 +317,14 @@ func (s *server) forget(g *game) {
 	delete(s.codes, g.code)
 }
 
-func (s *server) forgetGuest(one *guest) {
+func (s *Server) forgetGuest(one *guest) {
 	s.less(s.guestsOf, one.peer.host())
 	delete(s.guests, one.client)
 	delete(one.game.guests, one.client)
 }
 
 // tidy forgets who has been silent for too long.
-func (s *server) tidy() {
+func (s *Server) tidy() {
 	s.lock.Lock()
 	defer s.lock.Unlock()
 	now := s.now()

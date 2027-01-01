@@ -146,8 +146,9 @@ trusts from the network without a check is checked.
 - [x] What the original trusts from the network is checked ([NETWORK.md](NETWORK.md#what-a-port-has-to-check))
 - [ ] The network's bugs of [BUGS.md](BUGS.md)
 - [x] The server that brings players together, with the way through it where the direct one is closed (`server/`)
-- [ ] It runs somewhere, and the menus have codes and links
-- [ ] The browser
+- [x] The menus have its games and their codes; links for the browser
+- [x] The browser, through the server
+- [ ] The server runs at `netplay.doridian.net`
 
 ## A better computer player
 
