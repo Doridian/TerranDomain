@@ -148,7 +148,7 @@ trusts from the network without a check is checked.
 - [x] The server that brings players together, with the way through it where the direct one is closed (`server/`)
 - [x] The menus have its games and their codes; links for the browser
 - [x] The browser, through the server
-- [ ] The server runs at `netplay.doridian.net`
+- [x] The server runs at `netplay.doridian.net`
 
 ## A better computer player
 
