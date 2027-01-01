@@ -29,6 +29,7 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
+#include "../common/Fixes.h"
 
 const S32 kStringNoFile = 0x1bf0;               // keeCouldntOpenFile in the original
 const S32 kStringComputer = 0x7621;
@@ -64,6 +65,19 @@ void EEGameState::FUN_00525793()
     FUN_005258aa();
     FUN_00526a78();
 }
+
+#ifdef PORT
+// After a part that couldn't be loaded. Those before it have numbers of units
+// where pointers are to come, so their destructors can't run (the original's do,
+// and crash): the memory is given up
+void EEGameState::ForgetWhatIsLoaded()
+{
+    mUnknown4b0.clear();
+    mPlayers.clear();
+    FUN_005258aa();
+    FUN_00526a78();
+}
+#endif
 
 void EEGameState::FUN_0052586e()
 {
@@ -268,6 +282,17 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
                 }
             }
             mSeed = gUserInterfaceThread->mSeed;
+#ifdef PORT
+            if (IsFixed(kFixRandomMapsAreOfTheirEpoch) && options.mStartingEpoch == 14) {
+                EEGameOptions drawn;
+
+                // as it's drawn again below
+                drawn = options;
+                random.SetSeed(gUserInterfaceThread->mSeed);
+                drawn.mStartingEpoch = random.Generate(0, options.mEndingEpoch);
+                FUN_0066d402(drawn, players, ownPlace, options.mMapType, mSeed, mMap, location);
+            } else
+#endif
             FUN_0066d402(options, players, ownPlace, options.mMapType, mSeed, mMap, location);
             mCamera = location;
         }
@@ -336,7 +361,13 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
         isMade = false;
         if ((file != NULL ? file->Open(1) : 9) == keseOK) {
             if (FUN_0054139e(file, error)) {
+#ifdef PORT
+                gResource->GetString(0x1bf1, error);            // in case: the original shows an empty message
+#endif
                 if (loader.FUN_0053dee3(*file)) {
+#ifdef PORT
+                    error = "";
+#endif
                     isMade = true;
                     if (options.mGameType == kGameTypeSavedGame) {
                         if (mOptions.mField_380.GetLength() > 0 && mOptions.mField_3fc > 0) {

@@ -73,6 +73,26 @@ FSPersistent *EEPWorldHelper::CreateDefault() const
 // Nothing here looks whether the reading worked
 S32 EEPWorldHelper::Load(U32 major, U32 minor, FSFile *file)
 {
+#ifdef PORT
+    S32 result = FUN_0053ff94(major, minor, file, mTeams);
+
+#define READ(value) if (result == keseOK) result = file->Read(value)
+    READ(mWondersToWin);
+    READ(mTimeOfDay);
+    READ(mWaterLevel);
+    READ(mZoom);
+    READ(mPopulationLimit);
+    READ(mGameSpeed);
+    READ(mIsVictoryEnabled);
+    READ(mAreImprovementsAllowed);
+    READ(mAreTeamsLocked);
+    READ(mAreCheatCodesAllowed);
+    READ(mLastTown);
+    READ(mLastHerd);
+#undef READ
+    if (result != keseOK)
+        return result;
+#else
     FUN_0053ff94(major, minor, file, mTeams);
     file->Read(mWondersToWin);
     file->Read(mTimeOfDay);
@@ -86,6 +106,7 @@ S32 EEPWorldHelper::Load(U32 major, U32 minor, FSFile *file)
     file->Read(mAreCheatCodesAllowed);
     file->Read(mLastTown);
     file->Read(mLastHerd);
+#endif
     FUN_005c2c10(major, minor, *file);
     return ((EEUIManager *)gUIManager)->mUnknown12c->FUN_0064f69a(major, minor, *file);
 }

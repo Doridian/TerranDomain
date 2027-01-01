@@ -409,7 +409,13 @@ S32 GESurface::SaveAsJPG(FSFileSpec &file)
             jpeg_set_quality(&info, 80, TRUE);
             jpeg_start_compress(&info, TRUE);
             row = (*info.mem->alloc_sarray)((j_common_ptr)&info, JPOOL_IMAGE, width * 3 + (width & 3), 1);
+#ifdef PORT
+            bool isLocked = Lock() == keseOK;
+
+            if (isLocked) {
+#else
             if (Lock() == keseOK) {
+#endif
                 U32 bytesPerRow = GetBytesPerRow();
 
                 if (GetPixelDepth() == 32) {
@@ -439,6 +445,9 @@ S32 GESurface::SaveAsJPG(FSFileSpec &file)
                 }
             }
             Unlock();
+#ifdef PORT
+            if (isLocked)               // else libjpeg ends the program: no line was written
+#endif
             jpeg_finish_compress(&info);
             jpeg_destroy_compress(&info);
         }
@@ -504,7 +513,13 @@ S32 GESurface::SaveAsJPG2(FSFileSpec &file)
             jpeg_start_compress(&info, TRUE);
             rowSize = width * 3 + (width & 3);
             row = (*info.mem->alloc_sarray)((j_common_ptr)&info, JPOOL_IMAGE, rowSize, 1);
+#ifdef PORT
+            bool isLocked = Lock() == keseOK;
+
+            if (isLocked) {
+#else
             if (Lock() == keseOK) {
+#endif
                 bytesPerRow = GetBytesPerRow();
                 if (GetPixelDepth() == 32) {
                     for (U32 y = 0; y < height; y++) {
@@ -532,6 +547,9 @@ S32 GESurface::SaveAsJPG2(FSFileSpec &file)
                     }
                 }
             }
+#ifdef PORT
+            if (isLocked)               // else libjpeg ends the program: no line was written
+#endif
             jpeg_finish_compress(&info);
             jpeg_destroy_compress(&info);
             alphaPosition = ftell(stream);

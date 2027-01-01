@@ -44,6 +44,10 @@ S32 EETeam::Load(U32 major, U32 minor, FSFile *file)
         if (result == 0)
             result = file->Read(mPlayers[i]);
     }
+#ifdef PORT
+    if (result != 0)
+        return result;
+#endif
     return mVictoryCondition->FUN_0052c559(major, minor, file);     // the list's result is lost
 }
 

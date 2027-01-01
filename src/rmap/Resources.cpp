@@ -1,4 +1,5 @@
 #include "Resources.h"
+#include "../common/Fixes.h"
 
 #include <math.h>
 
@@ -319,6 +320,10 @@ void FUN_10014b19(RandomMap &map, PlacedPoints &placed, S32 type, U32 area)
 
     if (map.areas[area].tileCount == 0)
         return;
+#ifdef PORT
+    if (type == kResourceFish && map.water.empty())
+        return;                 // the original takes tile -1 and crashes
+#endif
     for (U32 n = map.resourcePerPlayer[type]; n != 0; n--) {
         bool isPlaced = false;
         bool hasBest = false;
@@ -530,6 +535,17 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
                             // a squared distance, and one that isn't
                             KEPT off = distance - (map.ringResources[i].minimum > distance ? (KEPT)map.ringResources[i].minimum
                                                                                             : (KEPT)map.ringResources[i].maximum);
+#ifdef PORT
+                            if (IsFixed(kFixRingResourcesAreInTheirRing)) {
+                                KEPT limit = map.ringResources[i].minimum;
+
+                                off = distance - limit * limit;
+                                if (distance > limit * limit) {
+                                    limit = map.ringResources[i].maximum;
+                                    off = distance - limit * limit;
+                                }
+                            }
+#endif
                             off = Abs(off);
                             if (hasBest) {
                                 if (off < bestOff) {

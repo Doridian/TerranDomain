@@ -163,7 +163,15 @@ S32 EEPPlayerEventList::FUN_0055f047(U32 major, U32 minor, FSFile &file)
         for (U32 i = 0; i < count; i++) {
             EEPPlayerEvent *event = new EEPPlayerEvent(nowhere, nowhere, 0, 0.0f, -1);
 
+#ifdef PORT
+            result = event->FUN_0055e9ee(major, minor, file);
+            if (result != keseOK) {
+                delete event;
+                break;
+            }
+#else
             event->FUN_0055e9ee(major, minor, file);
+#endif
             mEvents.push_back(event);
         }
     return result;

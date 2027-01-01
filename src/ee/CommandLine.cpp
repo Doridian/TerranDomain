@@ -28,6 +28,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <vector>
+#ifdef PORT
+#include <string>
+#endif
 
 const U32 kFormMainScreen = 12;
 
@@ -133,6 +136,9 @@ void FUN_005221dc()
             found.SetVolume(gStartupVolume);
             found.SetDirectory(gStartupDirectory + "Data\\Saved Games\\");
             found.SetFile(names[i]);
+#ifdef PORT
+            if (result == 0)            // one that can't be converted stays
+#endif
             found.Delete();
         }
 
@@ -162,6 +168,9 @@ void FUN_005221dc()
             found.SetVolume(gStartupVolume);
             found.SetDirectory(gStartupDirectory + "Data\\Scenarios\\");
             found.SetFile(names[i]);
+#ifdef PORT
+            if (result == 0)            // one that can't be converted stays
+#endif
             found.Delete();
         }
         fprintf(stream, "Conversion completed!\n");
@@ -184,6 +193,30 @@ bool FUN_00522774(UString text, UString start)
         isIt = true;
     return isIt;
 }
+
+#ifdef PORT
+// As Tokenize with "-/", but not inside quotes: a saved game's name may have both
+static bool SplitSwitches(const UString &line, std::vector<UString> &switches)
+{
+    std::string text;
+    bool isQuoted = false;
+
+    switches.clear();
+    for (const char *at = line;; at++) {
+        if (*at == '"')
+            isQuoted = !isQuoted;
+        if (*at == '\0' || (!isQuoted && (*at == '-' || *at == '/'))) {
+            if (!text.empty())
+                switches.push_back(UString(text.c_str()));
+            text.clear();
+            if (*at == '\0')
+                break;
+        } else
+            text += *at;
+    }
+    return !switches.empty();
+}
+#endif
 
 // Hosts a game under these names
 bool FUN_005227e4(const UString &playerName, const UString &game)
@@ -242,7 +275,11 @@ bool FUN_00522a36(const char *commandLine)
         return true;
     }
 #endif
+#ifdef PORT
+    if (SplitSwitches(line, switches)) {
+#else
     if (line.Tokenize(DAT_00913328, switches)) {
+#endif
         for (std::vector<UString>::iterator i = switches.begin(); i != switches.end(); i++) {
             text = *i;
             if (FUN_00522774(text, "hostgame")) {

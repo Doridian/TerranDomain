@@ -1185,7 +1185,14 @@ void EEAIContinentManager::FUN_0042434f(EEMap *map, EEAIAStarPathAreaStorage *ar
         size = 21;
         DAT_00917d00.mUnknownc8 = 18;
     } else
+#ifdef PORT
+    {
+        size = 23;
+        DAT_00917d00.mUnknownc8 = 20;
+    }
+#else
         DAT_00917d00.mUnknownc8 = 14;
+#endif
     machine.SetSize(map->GetSize(), map->GetSize());
     mSectorRegions.FUN_0042e485(map, size);
     mSectors.resize(mSectorRegions.mCountY * mSectorRegions.mCountX + 1, NULL);

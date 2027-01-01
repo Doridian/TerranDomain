@@ -1,0 +1,8 @@
+# A map for an epoch that is drawn (14)
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	14
+seed	1
+computers	3
+ticks	3

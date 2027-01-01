@@ -159,8 +159,15 @@ bool FUN_0066b631(RandomMap &map, EEMap *gameMap)
             U32 y = UMFloor(map.areas[i].position.GetY() + map.start.GetBottom());
             U32 toX = UMFloor(map.areas[i].position.GetX() + map.start.GetRight()) + 1;
             U32 toY = UMFloor(map.areas[i].position.GetY() + map.start.GetTop()) + 1;
+#ifdef PORT
+            U32 top = y;
+#endif
             for (; x < toX && isValid; x++)
+#ifdef PORT
+                for (y = top; y < toY && isValid; y++) {
+#else
                 for (; y < toY && isValid; y++) {       // y never goes back: only the first column is looked at
+#endif
                     RTSTile *tile = gameMap->GetTile(x, y);
                     isValid = tile != NULL && tile->mHeight >= 0.0f;
                 }
@@ -545,7 +552,11 @@ S32 FUN_0066d402(const EEGameOptions &options, const std::vector<EEPlayer *> &pl
                 seed = randomMap->mMap.randomIntegers.Generate(0, kLargestSeed);
                 tries++;
                 delete randomMap;
+#ifdef PORT
+            } while (!isValid && tries <= kMaxTries * 10);
+#else
             } while (!isValid && tries <= kMaxTries);
+#endif
             ESDebugOut("!Playable random map created after %d attempts.\n", tries);
             module->Unload();
             break;

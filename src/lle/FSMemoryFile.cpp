@@ -352,6 +352,9 @@ S32 FSMemoryFile::Read(unsigned char *data, U32 size, U32 &read)
         } else {
             read = 0;
             result = kErrorEndOfFile;
+#ifdef PORT
+            mHasReadPastEnd = true;
+#endif
         }
     }
     return result;

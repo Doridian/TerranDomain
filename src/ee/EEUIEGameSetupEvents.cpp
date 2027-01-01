@@ -49,6 +49,8 @@
 #include <stdlib.h>
 #include <string.h>
 #ifdef PORT
+#include <random>
+
 #include "../../port/network/Network.h"
 #include "EEAAddChatMessage.h"
 #endif
@@ -474,8 +476,13 @@ S32 EEUIELEStart::ProcessEvent(UIForm *form, UIEntity *)
         ((EEServer *)DAT_0091984c)->ResetXfer();
         ((EEServer *)DAT_0091984c)->mLoadingState = 1;
         ((EEServer *)DAT_0091984c)->AllowNewPlayers(false);
+#ifdef PORT
+        // the original's rand() has only 32768 maps for given settings
+        DAT_0091984c->ProcessGuaranteedLocalUserInput(new EEMStartLoading(humans, std::random_device()()), kNESlotAll);
+#else
         srand(TMGetTime());
         DAT_0091984c->ProcessGuaranteedLocalUserInput(new EEMStartLoading(humans, rand()), kNESlotAll);
+#endif
         DAT_00918ea8.FUN_0052bc48(EEWorld::DAT_00918300.GetGameOptions());
         form->GetControl(kStart)->SetDisplayMode(kDisplayHidden);
     }

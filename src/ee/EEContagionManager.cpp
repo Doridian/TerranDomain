@@ -160,6 +160,10 @@ S32 EEContagionHelper::FUN_004aee76()
         unit = (EEComplexUnit *)EEWorld::DAT_00918300.FUN_0053b889(*id);
         if (unit != NULL && unit->mComplexUnit != NULL)
             unit->mComplexUnit->mUnknown250 |= mCalamity->mClass->mUnitStatus;
+#ifdef PORT
+        if (unit == NULL)
+            continue;
+#endif
         unit->Reference();
         mUnits.push_back(unit);
     }

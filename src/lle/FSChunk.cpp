@@ -83,6 +83,10 @@ S32 FSChunk::LoadPersistentFromChunk(FSPersistent *&persistent)
         if (persistent != NULL) {
             FSFile *file = BuildFileToUse();
             result = persistent->Load(mMajorVersion, mMinorVersion, file);
+#ifdef PORT
+            if (result == keseOK && mData->HasReadPastEnd())
+                result = kErrorEndOfFile;
+#endif
         } else
             result = kErrorNotFound;
     } else
@@ -143,6 +147,10 @@ S32 FSChunk::SavePersistentToChunk(U32 majorVersion, U32 minorVersion, FSPersist
             mTagID = persistent->GetTagID();
             mChunkSize = size;
         }
+#ifdef PORT
+        else
+            return kErrorFailed;            // the original says that all is well
+#endif
     }
     return keseOK;
 }

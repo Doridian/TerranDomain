@@ -67,6 +67,12 @@ public:
     S32 Save(FSFile &file);
     S32 Save(FSFile &file, U32 size);
 
+#ifdef PORT
+    // Whether anything has asked for more than there is. Much of what loads a
+    // saved game doesn't look at each result (docs/BUGS.md)
+    bool HasReadPastEnd() const { return mHasReadPastEnd; }
+#endif
+
 protected:
     void ClearData()
     {
@@ -86,6 +92,9 @@ private:
     U32 mAllocatedSize;
     U32 mIncrement;
     bool mDoubles;                      // grows by its size, not by mIncrement
+#ifdef PORT
+    bool mHasReadPastEnd = false;
+#endif
 };
 
 ASSERT_SIZE(FSMemoryFile, 0x78);

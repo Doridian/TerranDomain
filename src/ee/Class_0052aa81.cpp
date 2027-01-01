@@ -502,7 +502,11 @@ S32 Class_0052aa81::FUN_00527b5a()
         mValues.mLastScenarioFile = (const char *)text;
     } else {
         mValues.mLastScenarioFile = Class_0052779d::DAT_009133e8.mLastScenarioFile;
+#ifdef PORT
+        text = (const char *)mValues.mLastScenarioFile;
+#else
         text = (const char *)mValues.mLastGameFile;
+#endif
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Last Scenario File"), text);
     }
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Show Blood"), value);
@@ -622,7 +626,11 @@ S32 Class_0052aa81::FUN_00527b5a()
         mValues.mButtonMIPLevelsToDrop = value;
     } else {
         mValues.mButtonMIPLevelsToDrop = Class_0052779d::DAT_009133e8.mButtonMIPLevelsToDrop;
+#ifdef PORT
+        value = mValues.mButtonMIPLevelsToDrop;
+#else
         value = mValues.mButtonMIPLevelsToDrop != 0;
+#endif
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Button MIP Levels to Drop"), value);
     }
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Terrain MIP Levels to Drop"), value);
@@ -630,7 +638,11 @@ S32 Class_0052aa81::FUN_00527b5a()
         mValues.mTerrainMIPLevelsToDrop = value;
     } else {
         mValues.mTerrainMIPLevelsToDrop = Class_0052779d::DAT_009133e8.mTerrainMIPLevelsToDrop;
+#ifdef PORT
+        value = mValues.mTerrainMIPLevelsToDrop;
+#else
         value = mValues.mTerrainMIPLevelsToDrop != 0;
+#endif
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Terrain MIP Levels to Drop"), value);
     }
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Animation Smoothing"), value);
@@ -854,6 +866,13 @@ S32 Class_0052aa81::FUN_0052a19a()
     return keseOK;
 }
 
+// The original cuts it, so that many go down by one
+#ifdef PORT
+#define ROUNDED + 0.5f
+#else
+#define ROUNDED
+#endif
+
 S32 Class_0052aa81::FUN_0052aa81()
 {
     UWideString rasterizer(mValues.mRasterizerName);
@@ -868,15 +887,15 @@ S32 Class_0052aa81::FUN_0052aa81()
 
     mRegistry.CreateRegistryKey(kCurrentUser, UWideString(kKey));
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Rasterizer Name"), rasterizer);
-    value = (S32)(mValues.mMouseSensitivity * 100.0f);
+    value = (S32)(mValues.mMouseSensitivity * 100.0f ROUNDED);
     if (value <= 1)
         value = 1;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Mouse Sensitivity"), value);
-    value = (S32)(mValues.mSideScrollSpeed * 100.0f);
+    value = (S32)(mValues.mSideScrollSpeed * 100.0f ROUNDED);
     if (value <= 1)
         value = 1;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Side Scroll Speed"), value);
-    value = (S32)(mValues.mGrabScrollSpeed * 100.0f);
+    value = (S32)(mValues.mGrabScrollSpeed * 100.0f ROUNDED);
     if (value <= 1)
         value = 1;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Grab Scroll Speed"), value);
@@ -913,9 +932,9 @@ S32 Class_0052aa81::FUN_0052aa81()
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Sierra.com Game Name"), mValues.mSierraGameName);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Last Game File"), gameFile);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Last Scenario File"), scenarioFile);
-    value = (S32)(mValues.mMusicVolume * 100.0f);
+    value = (S32)(mValues.mMusicVolume * 100.0f ROUNDED);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Music Volume"), value);
-    value = (S32)(mValues.mSoundVolume * 100.0f);
+    value = (S32)(mValues.mSoundVolume * 100.0f ROUNDED);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Sound Volume"), value);
     value = mValues.mReverbEnabled ? 1 : 0;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Reverb Enabled"), value);
@@ -942,7 +961,7 @@ S32 Class_0052aa81::FUN_0052aa81()
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Right Hand Mouse Orientation"), value);
     value = mValues.mMusicEnabled ? 1 : 0;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Music Enabled"), value);
-    value = (S32)(mValues.mMaxNumberOfSounds * 100.0f);
+    value = (S32)(mValues.mMaxNumberOfSounds * 100.0f ROUNDED);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Max Number Of Sounds (percent)"), value);
     value = mValues.mZoomStyle;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("ZoomStyle"), value);
@@ -958,7 +977,7 @@ S32 Class_0052aa81::FUN_0052aa81()
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Button MIP Levels to Drop"), value);
     value = mValues.mTerrainMIPLevelsToDrop;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Terrain MIP Levels to Drop"), value);
-    value = (S32)(mValues.mZoomLock * 100.0f);
+    value = (S32)(mValues.mZoomLock * 100.0f ROUNDED);
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Zoom Lock"), value);
     value = mValues.mEffectDetail;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Effect Detail"), value);

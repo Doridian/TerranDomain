@@ -216,7 +216,11 @@ bool Class_0053db01::FUN_0053dfe7(FSFile *file, FSFile *chunksFile)
     }
     if (!isLoaded) {
         FUN_0053bb63("Load game file is corrupt.", false, NULL);
+#ifdef PORT
+        mState->ForgetWhatIsLoaded();
+#else
         mState->FUN_00525793();
+#endif
     }
     mState->mIsLoaded = isLoaded;
     mState->WriteUnlock();

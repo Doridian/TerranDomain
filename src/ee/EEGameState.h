@@ -30,6 +30,9 @@ public:
     // a file (a saved game, a scenario, a campaign's scenario). False, with a text, if it can't
     bool FUN_0052599b(const EEGameOptions &options, UWideString &error);
     void FUN_00525793();                        // lets go of all it has
+#ifdef PORT
+    void ForgetWhatIsLoaded();
+#endif
     void FUN_005258aa();                        // empties it, but deletes nothing
     void FUN_00526a78();                        // forgets what the world has taken over
     void FUN_00474e82(U32 major, U32 minor);    // after loading: empty

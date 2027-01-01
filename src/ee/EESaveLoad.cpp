@@ -528,6 +528,9 @@ bool FUN_0054139e(FSFile *file, UWideString &error)
     bool isValid = false;
 
     error = "";
+#ifdef PORT
+    DAT_00919ae8 = "";
+#endif
     file->Close();
     if (file->Open(kfsaRead) == keseOK) {
         if (memory.Load(*file) == keseOK &&
@@ -536,6 +539,10 @@ bool FUN_0054139e(FSFile *file, UWideString &error)
             isValid = true;
             file->Close();
             file->Open(kfsaRead);
+#ifdef PORT
+        } else if (DAT_00919ae8.GetLength() > 0) {          // what exactly is wrong
+            error = DAT_00919ae8;
+#endif
         } else if (::gResource->GetString(0x1bf1, error) != keseOK)
             ESVerify("C:\\sssi development\\Empire Earth\\Persistent\\EESaveLoad.cpp", 0x3bf,
                      "::gResource->GetString(keeslSaveGameInvalid, outErrorMessage) == keseOK");

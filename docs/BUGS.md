@@ -301,6 +301,13 @@ The port has these fixed (2026-12-31), with a switch where a recording shows it,
 
 ## Maps, start, saved games and settings
 
+The port has these fixed (2026-12-31). One place catches all damaged saved games: a part whose reader asked for more than
+there is counts as not loaded (`FSChunk::LoadPersistentFromChunk`), whoever lost the error. What was loaded until then is given up without its
+destructors, which crash on it in the original, and the player is told. All 37 of the campaigns' scenarios load with that, and of a saved game with any
+one part cut short none does. A failure while saving can't come from a part any more, as they are written to memory first
+(ee:00540b4a's fix). Not fixed: `Filter.txt`, which is for debugging; `Victory Allowed`, which is still read and not used; damaged JPEGs, as nothing in the game reads one; and the crash of "restart",
+whose cause isn't known.
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | ee:0066b631 | Now and then a random map where a player starts beside or in water, without room to build | Whether a random map is valid: every tile of each player's start area should be dry, but the inner loop's y never goes back to its start, so only the leftmost column is looked at. A start with water in the middle passes ([GAMECODE.md](GAMECODE.md)) | code | set y back for each column | yes, other maps |
@@ -321,7 +328,7 @@ The port has these fixed (2026-12-31), with a switch where a recording shows it,
 | ee:00522a36 (the command line) | A saved game with `-` or `/` in its name can't be started from the command line | `-` and `/` start a new switch inside quotation marks, too: `loadgame` can't load a file with one in its name | code | skip what is in quotation marks | no |
 | ee:0052823c and what reads the settings after it (`Class_0052aa81`) | With settings missing in the registry, wrong ones are written | Three settings go wrong: when `Last Scenario File` is missing, the last saved game's name is written as its default; when the two for MIP levels to drop (buttons, terrain) are missing, 0 or 1 is written in place of the number; `Victory Allowed` is read and never used | code | write the right defaults | no |
 | ee:0052823c | No way to play in a window | Full screen only: the flag is set to 1 in the code, and no setting changes it | code | a setting for it (the port has windows) | no |
-| lle:1001c2a6 (reads `Filter.txt`) | Lines with a comment in the chat's word list are taken for words | Lines that start with `;` aren't skipped: the character is taken for a length | code | skip them | no |
+| lle:1001c2a6 (reads `Filter.txt`) | Nothing: the file says which messages for a debugger are shown | Lines that start with `;` aren't skipped: the character is taken for a length | code | skip them | no |
 | lle:10059061 (`SEConductor::UninitializeConductor`) | The game hangs at its end if DirectMusic didn't start | Waits for ever if the thread for DirectMusic's events couldn't be started | code | don't wait | no |
 | ee:0042434f | Slower path finding on maps over 220 | The size of the path finding's sectors is chosen by the map's size up to 220 and left at its initial 7 above, the value for the smallest. A campaign map of 225 x 165 exists | code | a size for them | yes |
 | rmap:1001568e (ring resources) | Gold, stone and iron around a start may be nearer or farther than the script says | When no tile has the right distances, it takes the one that came nearest, but compares a squared distance with limits that aren't squared, so it goes for a distance near the square root of the greatest one | code | square the limits | yes, other maps |
