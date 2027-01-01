@@ -340,6 +340,10 @@ void EECPCivilizationManager::FUN_0046cd18()
                                 else
                                     unfinished++;
                         }
+#ifdef PORT
+                        else if (IsFixed(kFixFarmsAreCounted))
+                            count = unfinished = 0;
+#endif
                     }
                 } else
                     count = mUnits->FUN_0048f885(unitClass);

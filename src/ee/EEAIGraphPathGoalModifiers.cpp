@@ -38,6 +38,10 @@ U32 EEAIGPGModiferUseInfluenceCostsBase::FUN_0041404d(EEAIAStarGraphNode *from, 
 {
     EEInfluenceTable *influence = EEWorld::DAT_00918300.mInfluence;
     U2DPoint<S32> region(to->mCenter.GetX() / influence->mTilesPerRegion, to->mCenter.GetY() / influence->mTilesPerRegion);
+#ifdef PORT
+    if (!isAll && mEnemy < 0)
+        return 1;
+#endif
     return 1 + (isAll ? influence->FUN_004a05e4(mPlayer, region, true) : influence->FUN_00414bcb(mEnemy, region));
 }
 

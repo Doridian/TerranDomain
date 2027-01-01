@@ -3555,6 +3555,9 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
                                     EEUnitGoal *goal = unit->FUN_005e154f(queue);
                                     if (goal->mKind != kGoalAttackUnit) {
                                         goal->FUN_0060aaf0(to);     // the original's: hasGoal stays false
+#ifdef PORT
+                                        hasGoal = true;
+#endif
                                     } else {
                                         EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
                                         if (attack->mTargetUnit != NULL) {

@@ -9,6 +9,7 @@
 #include "EEUnitGoal.h"
 #include "EEWorld.h"
 #include "RTSRegionTable.h"
+#include "../common/Fixes.h"
 
 const S32 kFirstPoints = 4;                             // of a path, which stay (our name)
 const S32 kMostLeftOut = 3;                             // one after another (our name)
@@ -45,6 +46,10 @@ void FUN_006291a0(EEUnit *unit, std::vector<GE3DPoint> *path, bool isSmoothed)
         S32 lastY = UMFloor(path->begin()[0].GetY());
         S32 lastX = UMFloor(path->begin()[0].GetX());
 
+#ifdef PORT
+        if (IsFixed(kFixShipsWaysBeginAtTheShip))
+            tile.SetXY(lastX, lastY);
+#endif
         for (S32 i = 1; i < count - 1; i++) {
             EEComplexUnit *ship = (EEComplexUnit *)unit;
             bool isKept = true;

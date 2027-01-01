@@ -22,6 +22,7 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFamilies.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -104,7 +105,11 @@ void EECPIntelligencePlayerFile::FUN_0047c94a(EEComplexUnit *unit)
 
             // ee's mistake: the number of tiles against a power (docs/BUGS.md)
             for (i = armies.size() - 2; i >= 0; i--)
+#ifdef PORT
+                if ((IsFixed(kFixArmiesAreComparedByPower) ? armies[i]->mPower : (S32)armies[i]->mTiles.Size()) > most) {
+#else
                 if (armies.begin()[i]->mTiles.Size() > most) {
+#endif
                     largest = armies[i];
                     most = largest->mPower;
                 }
@@ -198,6 +203,11 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
                     // ee's mistake: this is what is left of the time, not what has gone by (docs/BUGS.md)
                     S32 percent = (S32)((KEPT)time / DAT_00917bb0.GetField_10(kWonderSeconds) * 100.0f);
 
+#ifdef PORT
+                    // what has gone by, so that the one who is nearest to it has the most
+                    if (IsFixed(kFixTheNearestVictoryIsStopped))
+                        percent = percent < 100 ? 100 - percent : 1;
+#endif
                     if (percent > mUnknown80)
                         mUnknown80 = percent;
                 }

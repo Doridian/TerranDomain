@@ -48,6 +48,7 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 #include <stdio.h>
@@ -1243,6 +1244,12 @@ EETown *EEPlayer::FUN_0055691a(const U2DPoint<S32> &tile, U2DPoint<S32> &nearest
             its = mTowns[i]->FUN_00411423(tile);
             if (its.DistanceToSquared(tile) < least) {
                 nearest = its;
+#ifdef PORT
+                if (IsFixed(kFixTownsAreMeasuredFromThePlace)) {
+                    town = candidate;
+                    least = its.DistanceToSquared(tile);
+                } else
+#endif
                 least = its.DistanceToSquared(its);
             }
         } else {
@@ -1421,6 +1428,10 @@ bool EEPlayer::FUN_00556ed1(EETechTreeNode *technology, S32 unitClass, S32 count
             S32 amount = mResources[i];
 
             result = amount >= FUN_004a0229(technology->FUN_005be8b4(i, unitClass, 1.0f)) * count;
+#ifdef PORT
+            if (FUN_004a0229(technology->FUN_005be8b4(i, unitClass, 1.0f)) <= 0)
+                result = false;             // what costs nothing of it isn't the one that pays
+#endif
         }
         if (result == true) {
             U32 needed = technology->mData->mField_c8;
@@ -1491,7 +1502,11 @@ bool EEPlayer::FUN_00557115(EETechTreeNode *technology, S32 unitClass, S32 count
     bool result = FUN_00556faa(technology, unitClass, 1.0f, count);
 
     if (!result)
+#ifdef PORT
+        result = FUN_00556ed1(technology, unitClass, count);
+#else
         result = FUN_00556ed1(technology, count, 1);
+#endif
     return result;
 }
 
@@ -2333,7 +2348,11 @@ void EEPlayer::FUN_0055be2c(EETechTreeNode *technology, S32 unitClass, float sha
         if (resource == 1) {
             for (i = kFood; i < kCostCount; i++) {
                 amount = FUN_004a0229((S32)(technology->FUN_005be8b4(i, unitClass, 1.0f) * share));
+#ifdef PORT
+                if (amount > 0 && mResources[i] >= amount) {
+#else
                 if (mResources[i] <= amount) {      // sic: it takes from one that has too little
+#endif
                     FUN_0055be18(i, amount);
                     break;
                 }
@@ -3766,6 +3785,10 @@ void EEPlayer::FUN_0055b4ad(EEUnit *building)
                 unit->FUN_005e9770();
                 unit->FUN_005efcf0(kStateIdle);
                 unit->mClass->FUN_0061ad41(unit);
+#ifdef PORT
+                if (IsFixed(kFixUnitsMakeWayToTheNearestTile))
+                    break;
+#endif
             }
         }
     }

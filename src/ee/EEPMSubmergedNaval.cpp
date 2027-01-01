@@ -20,6 +20,7 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #define kPi 3.1415927f
 
@@ -380,11 +381,18 @@ bool EEPMSubmergedNaval::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offse
                         else
                             isFree = unit->mUnknown2e0 != 3;
                     }
-                    for (RTSTileUnit *node = tile->mFirstUnit; isFree && node != NULL; node = node->mNext) {
+    #ifdef PORT
+                bool isOpen = isFree;       // for units of its kind
+#endif
+                for (RTSTileUnit *node = tile->mFirstUnit; isFree && node != NULL; node = node->mNext) {
                         blocker = (EEUnit *)node->mUnit;
                         isFree = blocker->FUN_006167c7(unit);
                     }
-                    if (isFree && unit->GetTileX() - x != 0 && unit->GetTileY() - y != 0) {
+    #ifdef PORT
+                if (IsFixed(kFixTerrainIsNotTakenForAUnit) && (isFree || !isOpen))
+                    blocker = NULL;
+#endif
+                if (isFree && unit->GetTileX() - x != 0 && unit->GetTileY() - y != 0) {
                         // not between two that are blocked
                         U2DPoint<S32> beside;
                         beside.SetXY(x, unit->GetTileY());

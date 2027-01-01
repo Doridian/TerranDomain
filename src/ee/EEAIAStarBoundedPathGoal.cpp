@@ -8,11 +8,20 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
+#ifdef PORT
+#define IS_NARROW(tile, x, y) \
+    (tile != NULL \
+     && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
+         || mArea != (IsFixed(kFixBigUnitsLookAroundThem) ? DAT_00917bc8.FUN_00412f4c(other.GetX(), other.GetY()) \
+                                                        : DAT_00917bc8.FUN_00412f4c(x, y))))
+#else
 #define IS_NARROW(tile, x, y) \
     (tile != NULL \
      && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
          || mArea != DAT_00917bc8.FUN_00412f4c(x, y)))
+#endif
 
 EEAIAStarBoundedPathGoal::EEAIAStarBoundedPathGoal() : mBoundedModifier(NULL), mIsLarge(true)
 {
@@ -76,9 +85,17 @@ bool EEAIAStarBoundedPathGoal::FUN_0041cca8(EEAIAStarNode *node)
                     if (mMachine->mNoCorners && UMAbs(dx) == 1 && UMAbs(dy) == 1) {
                         // meant are perhaps the two tiles between them; these are the one
                         // behind the node, and the goal
+#ifdef PORT
+                        if (IsFixed(kFixCornersOfTheGoalAreTested))
+                            result = FUN_0041d4a0(mGoal.GetX(), node->mY, false) && FUN_0041d4a0(node->mX, mGoal.GetY(), false);
+                        else {
+#endif
                         result = FUN_0041d4a0(node->mX + dx, node->mY + dy, false);
                         if (result)
                             result = FUN_0041d4a0(node->mX - dx, node->mY - dy, false);
+#ifdef PORT
+                        }
+#endif
                     }
                 }
             }

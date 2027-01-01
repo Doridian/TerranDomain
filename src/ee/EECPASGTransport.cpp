@@ -267,10 +267,10 @@ U2DPoint<S32> EECPASGAirTransport::FUN_0045b1dc(bool isAnyAlly)
                 && mUnknown190->mAllies[i]->mTowns.size() > 0)
                 players.push_back(mUnknown190->mAllies[i]);
     // meant to be any number, but it's 0 or 1: docs/BUGS.md
-    FUN_0040cfc7(players, URound(gPhysicsThread->mRandom.Generate()));
+    FUN_0040cfc7(players, SHUFFLE_SEED());
     towns = players[0]->mTowns;
     if (towns.size() != 0) {
-        FUN_0040cfc7(towns, URound(gPhysicsThread->mRandom.Generate()));
+        FUN_0040cfc7(towns, SHUFFLE_SEED());
         if (towns[0] != NULL) {
             U2DPoint<S32> at = towns[0]->FUN_004115b4();
 
@@ -640,7 +640,7 @@ U2DPoint<S32> EECPASGSeaTransport::FUN_0045b1dc(bool isAnyAlly)
             GETransformation location;
             GE3DPoint from(0.0f, 0.0f, 0.0f);
 
-            FUN_0040cfc7(homes, URound(gPhysicsThread->mRandom.Generate()));
+            FUN_0040cfc7(homes, SHUFFLE_SEED());
             if (FUN_0062d91e(from, mUnits.begin()[0]->mUnit->GetClass(), homes.begin()[0], false, location))
                 mUnknowne4.mTile = U2DPoint<S32>(UMFloor(location.GetX()), UMFloor(location.GetY()));
         }

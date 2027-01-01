@@ -8,11 +8,20 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
+#ifdef PORT
+#define IS_NARROW(tile, x, y) \
+    (tile != NULL \
+     && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
+         || mArea != (IsFixed(kFixBigUnitsLookAroundThem) ? DAT_00917bc8.FUN_00412f4c(other.GetX(), other.GetY()) \
+                                                        : DAT_00917bc8.FUN_00412f4c(x, y))))
+#else
 #define IS_NARROW(tile, x, y) \
     (tile != NULL \
      && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
          || mArea != DAT_00917bc8.FUN_00412f4c(x, y)))
+#endif
 
 EEAIAStarPathfindingGoal::EEAIAStarPathfindingGoal()
 {

@@ -24,6 +24,7 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -647,13 +648,25 @@ bool EEHerd::FUN_0049e022()
     }
     if (closest != NULL) {
         EEComplexUnit *prey = NULL;
+#ifdef PORT
+        float nearest = 0.0f;
+#endif
 
         // the original's: it doesn't use the distance, and takes the first
         const std::vector<EEComplexUnit *> &units = closest->mUnits;
 
         for (i = units.size() - 1; i >= 0; i--) {
+#ifdef PORT
+            float distance = leader->FUN_00406d5e(units[i]);
+
+            if (prey == NULL || distance < nearest) {
+                nearest = distance;
+                prey = units[i];
+            }
+#else
             leader->FUN_00406d5e(units[i]);
             prey = units[i];
+#endif
         }
         if (prey != NULL)
             FUN_0049f0c3(prey);
@@ -1148,6 +1161,10 @@ U32 EEHerd::FUN_0049f4fb(U32 time)
         FUN_0049eea6(gPhysicsThread->FUN_004605b6(mUnits), true);
         // the original's: it isn't after now, but at the start of the game
         mNextHunt = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_d0(), mUnknowna4->GetField_d4());
+#ifdef PORT
+        if (IsFixed(kFixHerdsRestAfterAHunt))
+            mNextHunt += time;
+#endif
         mUnknownc4 = kHerdWanders;
     }
     return kTick;

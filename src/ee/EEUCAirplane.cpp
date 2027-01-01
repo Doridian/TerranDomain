@@ -718,6 +718,14 @@ void EEUCAirplane::FUN_005fcaa8(EEComplexUnit *unit, bool isNew)
             float turn = (float)(radius * kLanes) / UMTan(kTurn) + lane;
             KEPT dx = from.GetX() - (x - turn);
             KEPT dy = from.GetY() - y;
+#ifdef PORT
+            {       // where the carrier's way down begins
+                behind.SetY(-turn);
+                deck.Apply(behind, place);
+                dx = from.GetX() - place.GetX();
+                dy = from.GetY() - place.GetY();
+            }
+#endif
             if (dx * dx + dy * dy <= radius * kNear) {
                 place.SetX(x);
                 place.SetY(y);
@@ -908,6 +916,9 @@ void EEUCAirplane::FUN_005fd3d6(EEComplexUnit *unit)
     lane = radius * kLanes;
     float width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
     KEPT along = from.GetX() - (float)(start - width);
+#ifdef PORT
+    along = from.GetX() - (float)(start + width);
+#endif
     KEPT across = from.GetY() - y;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(start);
@@ -958,6 +969,9 @@ void EEUCAirplane::FUN_005fd69d(EEComplexUnit *unit)
     lane = radius * kLanes;
     float width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
     KEPT along = from.GetY() - (float)(start - width);
+#ifdef PORT
+    along = from.GetY() - (float)(start + width);
+#endif
     KEPT across = from.GetX() - x;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(x);

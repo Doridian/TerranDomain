@@ -45,6 +45,21 @@
             count++
 
 // the comparison of a SplashSorter. It isn't optimised: turn that off around it
+#ifdef PORT
+#define SPLASH_SORTER(Kind) \
+    template <> \
+    bool SplashSorter<Kind>::operator()(EECPASTargetUnit *first, EECPASTargetUnit *second) const \
+    { \
+        S32 left = first->GetNeighbours(); \
+        S32 right = second->GetNeighbours(); \
+\
+        /* all who use it take the last, which is to be the one with the most */ \
+        if (left != right) \
+            return IsFixed(kFixCalamitiesHitTheMost) ? left < right : left > right; \
+        return first->GetUnit()->GetTilePoint().DistanceToSquared(mTile) \
+            > second->GetUnit()->GetTilePoint().DistanceToSquared(mTile); \
+    }
+#else
 #define SPLASH_SORTER(Kind) \
     template <> \
     bool SplashSorter<Kind>::operator()(EECPASTargetUnit *first, EECPASTargetUnit *second) const \
@@ -62,6 +77,7 @@
             isSo = true; \
         return isSo; \
     }
+#endif
 
 // the one in the middle of the targets, or else the last that will do
 #define TAKE_MIDDLE_TARGET(tiles, targets, found) \

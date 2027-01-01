@@ -705,6 +705,10 @@ void EECPPersonnel::FUN_00482b10()
 
                     for (i = people.size() - 1; i >= 0 && !isUnseen; i--)
                         isUnseen = unit->mHitPoints > 0 && !FUN_00631b64(unit, people[i], true);
+#ifdef PORT
+                    for (i = people.size() - 1; i >= 0 && isUnseen; i--)
+                        isUnseen = !FUN_00631b64(unit, people[i], true);
+#endif
                     if (isUnseen)
                         old.push_back(unit);
                     break;
@@ -1106,7 +1110,7 @@ void EECPPersonnel::FUN_00483d97(EEComplexUnit *unit)
         else {
             DAT_00917bc8.FUN_0042559f(continents, there->mNumber);
             if (!continents.empty()) {
-                FUN_0040cfc7(continents, URound(gPhysicsThread->mRandom.Generate()));
+                FUN_0040cfc7(continents, SHUFFLE_SEED());
                 while (!continents.empty()) {
                     if (DAT_00917bc8.FUN_0042c48a(continents.back()) != NULL
                         && DAT_00917bc8.FUN_0042c48a(continents.back())->mKind == kContinentLand) {
@@ -1124,7 +1128,7 @@ void EECPPersonnel::FUN_00483d97(EEComplexUnit *unit)
 
         land->FUN_004220cb(area, tiles);
         if (!tiles.empty()) {
-            FUN_0040cfc7(tiles, URound(gPhysicsThread->mRandom.Generate()));
+            FUN_0040cfc7(tiles, SHUFFLE_SEED());
             for (i = kUnloadTries - 1; i >= 0 && !tiles.empty(); i--) {
                 unload->SetUnloadTile(tiles.back());
                 if (unload->FUN_00615cbc())

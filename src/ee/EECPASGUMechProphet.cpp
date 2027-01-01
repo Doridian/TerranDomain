@@ -24,6 +24,7 @@
 
 #include "CalamityAnalyzers.inl"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #pragma optimize("", off)
 SPLASH_SORTER(EECPASGUMechProphet)
@@ -227,6 +228,10 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
 
             KEPT distance = mProphet->mUnit->FUN_00406d5e(target);
             KEPT reach = mProphet->mUnit->mUpgrade->mRange * 2.0f;
+#ifdef PORT
+            if (IsFixed(kFixProphetsAndHeroesFleeInTime))
+                reach = reach * reach;          // as the distance is
+#endif
 
             ADD_FOR_DISTANCE(value, distance, reach)
 
@@ -253,6 +258,10 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
 
         KEPT distance = unit->FUN_00406d5e(mTarget);
         KEPT reach = unit->mUpgrade->mRange * 2.0f;
+#ifdef PORT
+        if (IsFixed(kFixProphetsAndHeroesFleeInTime))
+            reach = reach * reach;
+#endif
 
         ADD_FOR_DISTANCE(value, distance, reach)
         if (IsMadeAgainst(mTarget->mClass, unitClass->GetIndex()))

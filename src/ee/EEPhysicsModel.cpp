@@ -576,6 +576,12 @@ bool EEPhysicsModel::FUN_00549179(EEComplexUnit *unit, EEComplexUnit *other)
         float push = (reach - distance) * (size / otherSize);
         float pushX = dx < 0.0f ? push * part : -(push * part);
         float pushY = dy < 0.0f ? (1.0f - part) * push : -((1.0f - part) * push);
+#ifdef PORT
+        if (dx == 0.0f && dy == 0.0f && unit->GetUnitID() < other->GetUnitID()) {
+            pushX = -pushX;
+            pushY = -pushY;
+        }
+#endif
 
         if (unit->GetWaypointCount() == 1) {
             // it goes to where the other one is: it's there
@@ -683,6 +689,10 @@ void EEPhysicsModel::FUN_005498c4(EEComplexUnit *unit)
 
     for (UList<EEComplexUnit *>::Node *node = unit->mUnknownc4.GetFirst(); node != NULL; node = node->mNext) {
         EEComplexUnit *other = node->mData;
+#ifdef PORT
+        if (IsFixed(kFixPushingIsDecidedForEach))
+            isPushing = true;
+#endif
         if (other->mUnknown347) {
             unsigned char otherKind = other->GetCurrentGoalKind();
             if (otherKind == kGoalGather || otherKind == kGoalBuildRepair) {

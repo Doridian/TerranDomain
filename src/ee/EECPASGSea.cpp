@@ -420,6 +420,14 @@ void EECPASGSea::FUN_0045eb89(U32 time)
         else if (FUN_0045e888(kGroupIfAttackOver, time))
             FUN_0045e6d1(kGroupIdle, time);
         break;
+#ifdef PORT
+    case kGroupPatrols:                 // as on land
+        if (FUN_0045e888(kGroupIfTaskGoesOn, time))
+            FUN_0045e6d1(kGroupGuards, time);
+        else
+            FUN_0045e6d1(kGroupIdle, time);
+        break;
+#endif
     default:
         FUN_0045e6d1(kGroupIdle, time);
     }

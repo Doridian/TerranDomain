@@ -25,6 +25,7 @@
 
 #include "CalamityAnalyzers.inl"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #pragma optimize("", off)
 SPLASH_SORTER(EECPASGUProphet)
@@ -262,6 +263,9 @@ KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409ec0(float value, bool isTo
                 else
                     result = 0.0f;
             }
+#ifdef PORT
+            isFound = result != 0.0f;
+#endif
         }
     }
     return result;
@@ -275,7 +279,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409dac()
     FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenOnlyBuildings(mProphet, this, true));
     if (targets.size() > 0)
         // the seed is only 0 or 1: docs/BUGS.md
-        FUN_0040cfc7(targets, URound(gPhysicsThread->mRandom.Generate()));
+        FUN_0040cfc7(targets, SHUFFLE_SEED());
     TAKE_LAST_TARGET(targets, found, (void)0);
     return found;
 }
@@ -367,6 +371,10 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00409dac()
         FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenOnlyWonders(mProphet, this, true));
         if (targets.size() > 0) {
             std::sort(targets.begin(), targets.end(), NearestTargetSorter(mProphet->FUN_0040986c()->FUN_00409823()));
+#ifdef PORT
+            if (IsFixed(kFixCalamitiesHitTheMost))
+                std::reverse(targets.begin(), targets.end());       // the nearest is taken first
+#endif
             TAKE_LAST_TARGET(targets, found, (void)0);
         }
     }

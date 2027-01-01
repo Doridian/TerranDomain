@@ -11,6 +11,7 @@
 #include "EEComplexUnit.h"
 #include "EEUnitClass.h"
 #include "UnitsByNumber.h"
+#include "../common/Fixes.h"
 
 // how often it goes around, each time further by a degree (our names)
 static const float kRounds = 5.0f;
@@ -36,7 +37,11 @@ void FUN_00635463(const GE3DPoint &center, float radius, float from, float to, S
         S32 x = UMFloor(UMCos(from) * radius + tileX);
         S32 y = UMFloor(UMSin(from) * radius + tileY);
 
+#ifdef PORT
+        if (IsFixed(kFixShipsSeeAllPlaces) ? x != lastX || y != lastY : x != lastX && y != lastY) {
+#else
         if (x != lastX && y != lastY) {
+#endif
             lastX = x;
             lastY = y;
             FUN_0063379d(tileX, tileY, x, y, line, true, false);

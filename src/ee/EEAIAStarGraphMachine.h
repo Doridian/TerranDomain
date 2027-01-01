@@ -4,6 +4,7 @@
 #ifndef EE_EEAIASTARGRAPHMACHINE_H
 #define EE_EEAIASTARGRAPHMACHINE_H
 
+#include "../common/Fixes.h"
 #include "EEAIAStarGraphMachineBase.h"
 #include "EEAIAStarGraphStorage.h"
 #include "../common/Spend.h"
@@ -197,7 +198,21 @@ EEAIAStarGraphNode *EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a6380(
     EEAIAStarGraphNode *closed = this->FUN_0041a7ac(mTarget);
     if (open != NULL) {
         if (closed != NULL) {
+#ifdef PORT
+            bool isOpen = open->mTotal <= closed->mTotal;
+
+            if (IsFixed(kFixUnitsStopNearestToTheirGoal)) {
+                S32 x = open->mX - mTarget.GetX(), y = open->mY - mTarget.GetY();
+                S32 otherX = closed->mX - mTarget.GetX(), otherY = closed->mY - mTarget.GetY();
+                S32 one = x * x + y * y, other = otherX * otherX + otherY * otherY;
+
+                if (one != other)
+                    isOpen = one < other;
+            }
+            if (isOpen) {
+#else
             if (open->mTotal <= closed->mTotal) {
+#endif
                 this->FUN_0041a28c(closed);
             } else {
                 this->FUN_0041a2d7(open);

@@ -618,6 +618,10 @@ bool EEUGBuildRepair::FUN_0060cdcf()
         FUN_00629759(mPlayer, mTargetType, tile, false, units);
         if (units.size() > 1 || (units.size() == 1 && units[0] != mTargetUnit))
             result = true;
+#ifdef PORT
+        else if (result)
+            break;
+#endif
         else
             result = false;
     }

@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EECPBuildManager.h"
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
@@ -379,6 +380,11 @@ bool EECPBuildManager::FUN_0046580a(QueuedBuilding building)
                     } else {
                         target = FUN_0062ef8a(mPlayer, index, place.GetX(), place.GetY());
                     }
+#ifdef PORT
+                    // the farm is queued again
+                    if (index == kFarm && target == NULL)
+                        return true;
+#endif
                     EEUGBuildRepair *goal = new EEUGBuildRepair(citizen->GetPlayer(), target, false);
 
                     citizen->FUN_005e9664(0);
@@ -836,6 +842,10 @@ bool EECPBuildManager::FUN_00466c95(U32 unitClass, S32 size, U2DPoint<S32> &plac
                 result = FUN_004686e0(area, unitClass, mCoast[i], size, false, true);
                 if (result && units->FUN_0048f41c(mCoast[i], unitClass) != NULL)
                     place = mCoast[i];
+#ifdef PORT
+                else
+                    result = false;
+#endif
             }
         }
     }
@@ -1143,6 +1153,10 @@ S32 EECPBuildManager::FUN_00467d18(U32 major, U32 minor, FSFile &file)
         if (result == keseOK)
             result = file.Read(mBuildTime);
     }
+#ifdef PORT
+    if (IsFixed(kFixStartsAreLoaded) && result == keseOK)
+        mStart = place;             // the original forgets it
+#endif
     return result;
 }
 

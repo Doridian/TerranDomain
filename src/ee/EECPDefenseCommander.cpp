@@ -573,7 +573,7 @@ void EECPDefenseCommander::FUN_00474e85()
     std::vector<EEPlayer *> allies(mPlayer->mAllies);
     EECPMilitaryAidPackage package(mPlayer);
 
-    FUN_0040cfc7(allies, URound(gPhysicsThread->mRandom.Generate()));
+    FUN_0040cfc7(allies, SHUFFLE_SEED());
     for (S32 i = allies.size() - 1; i >= 0; i--) {
         if (allies[i] != mPlayer) {
             EEPlayer *ally = allies[i];
@@ -1249,6 +1249,13 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
             onLand = false;
             break;
         }
+#ifdef PORT
+        {
+            chance = mAttackCommander->mPlayer->mCombatManager->mDefenseTasks.size() * 0.05f + 0.5f;
+            if (chance > 0.9f)
+                chance = 0.9f;
+        }
+#endif
         if (gPhysicsThread->FUN_004446a5() < chance)
             isDone = task.mUnknown30 =
                 mAttackCommander->mPlayer->mCombatManager->FUN_00470160(task, onLand, onWater, isAnywhere ? 0 : number);

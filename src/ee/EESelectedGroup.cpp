@@ -138,7 +138,19 @@ unsigned short EESelectedGroup::FUN_005f93f3()
     // compares the areas before the counts
     if (counts.size() == 1)
         return (*counts.begin()).first;
+#ifdef PORT
+    unsigned short area = 0;
+    U32 most = 0;
+
+    for (std::map<unsigned short, U32>::iterator at = counts.begin(); at != counts.end(); ++at)
+        if ((*at).second > most) {
+            most = (*at).second;
+            area = (*at).first;
+        }
+    return area;
+#else
     return (*std::max_element(counts.begin(), counts.end())).first;
+#endif
 }
 
 S32 EESelectedGroup::FUN_005f667d(U32 major, U32 minor, FSFile &file)

@@ -599,7 +599,7 @@ EEComplexUnit *FUN_00630e9c(EEUnit *resource)
     if (!UShutdownInProgress()) {
         FUN_00636734(resource, tiles);
         FUN_0063646b(tiles, units);
-        FUN_0040cfc7(units, URound(gPhysicsThread->mRandom.Generate()));
+        FUN_0040cfc7(units, SHUFFLE_SEED());
         for (U32 i = 0; i < units.size() && result == NULL; i++) {
             EEComplexUnit *unit = units[i]->mComplexUnit;
             if (unit != NULL && unit->GetState() == kStateWaitForOpenPosition) {

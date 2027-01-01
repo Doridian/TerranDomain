@@ -23,6 +23,7 @@
 #include "RTSRegionTable.h"
 #include "UnitClassRows.h"
 #include "UnitsInArea.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 #include <map>
@@ -307,6 +308,10 @@ bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goa
     if (count > 0) {
         EEPlayer *player = (EEPlayer *)unit->mPlayer;
         S32 kind = -1;
+#ifdef PORT
+        EEComplexUnit *nearest = NULL;
+        float least = 0.0f;
+#endif
 
         for (U32 i = 0; i < count; i++) {
             EEPlayer *owner = (EEPlayer *)units[i]->mPlayer;
@@ -334,10 +339,27 @@ bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goa
                 GE3DPoint own(unit->mModel.GetLocation().GetPosition());
                 GE3DPoint here(unit->mModel.GetLocation().GetPosition());
             }
+#ifdef PORT
+            if (IsFixed(kFixNextTargetsAreTheNearest)) {
+                float distance = unit->FUN_00406d5e(units[i]);
+
+                if (nearest == NULL || distance < least) {
+                    nearest = units[i];
+                    least = distance;
+                }
+                continue;
+            }
+#endif
             FUN_0062cd12(unit, attack, units[i]);
             result = true;
             break;
         }
+#ifdef PORT
+        if (nearest != NULL) {
+            FUN_0062cd12(unit, attack, nearest);
+            result = true;
+        }
+#endif
     }
     return result;
 }

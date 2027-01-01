@@ -2,6 +2,7 @@
 #ifndef EE_EESHUFFLE_H
 #define EE_EESHUFFLE_H
 
+#include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../common/Types.h"
 
@@ -44,5 +45,13 @@ void FUN_0040cfc7(std::vector<T> &items, S32 seed)
         }
     }
 }
+
+// The seed is meant to be any number, but the original's is 0 or 1: two orders in all
+#ifdef PORT
+#define SHUFFLE_SEED() ShuffleSeed(gPhysicsThread->mRandom.Generate())
+inline S32 ShuffleSeed(float part) { return IsFixed(kFixListsAreShuffled) ? (S32)(part * 32767.0f) : URound(part); }
+#else
+#define SHUFFLE_SEED() URound(gPhysicsThread->mRandom.Generate())
+#endif
 
 #endif

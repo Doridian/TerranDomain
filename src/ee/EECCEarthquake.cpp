@@ -287,6 +287,10 @@ S32 EECCEarthquake::Slot38(EECalamity *calamity, float milliseconds)
                         isSafe = true;
                     }
                     bool isPart = unit->GetIsPart();
+#ifdef PORT
+                    if (isSafe)
+                        continue;
+#endif
                     if (isSafe && !isPart)
                         continue;
                     // a wall is hurt once, and even if there's an effect against it

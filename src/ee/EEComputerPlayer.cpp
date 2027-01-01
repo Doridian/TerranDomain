@@ -497,6 +497,11 @@ void EEComputerPlayer::FUN_004305bd()
             delete (*at).second;
     }
     // the original's bug: not mFavoriteNaval, so no ship ever is a favourite in there
+#ifdef PORT
+    if (IsFixed(kFixFavoriteShipsAreRemembered))
+        mFavorites.push_back(std::make_pair(mFavoriteNaval, mTechTree->GetCurrentEpoch()));
+    else
+#endif
     mFavorites.push_back(std::make_pair(mFavoriteLand, mTechTree->GetCurrentEpoch()));
 }
 
@@ -703,6 +708,10 @@ U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
     // the original's bug: with no area around, counts is empty and this reads its head
     U32 most;
 
+#ifdef PORT
+    if (counts.empty())
+        return 0;
+#endif
     at = counts.begin();
     area = (*at).first;
     most = (*at).second;
@@ -3588,6 +3597,9 @@ void EEComputerPlayer::FUN_0043fb96()
                 for (place = mAreas.begin(); place != own; ++place)
                     (*place)->FUN_00488a50(true, false);
             // the original's bug: with one area alone this goes past the end
+#ifdef PORT
+            if (mAreas.size() > 1)
+#endif
             for (place = mAreas.begin() + 1; place != mAreas.end() - 1; ++place)
                 if (!(*place)->mIsOwn && (*(place - 1))->mIsOwn && (*(place + 1))->mIsOwn)
                     (*place)->FUN_00488a50(true, false);

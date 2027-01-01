@@ -27,6 +27,7 @@
 #include "EmpireEarth.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -103,6 +104,27 @@ bool EECPUnitManager::FUN_0048eb80(U32 unitClass, U32 count, S32 town, U16 conti
 
     U32 k;
 
+#ifdef PORT
+    // what wasn't begun is off what is still to train, and none is passed over
+    if (IsFixed(kFixOrdersTakenBackWereToTrain)) {
+        for (k = 0; k < kEpochCount; k++)
+            for (i = mToTrain[k].begin(); i != mToTrain[k].end() && left > 0;)
+                if ((*i).mUnitClass == unitClass && (*i).mContinent == continent && (*i).mTown == town) {
+                    U32 taken = (U32)(*i).mCount < left ? (U32)(*i).mCount : left;
+                    U32 &counted = mCounts[unitClass];
+
+                    left -= taken;
+                    (*i).mCount -= taken;
+                    mToTrainCount -= taken;
+                    counted -= taken < counted ? taken : counted;
+                    if ((*i).mCount == 0)
+                        i = mToTrain[k].erase(i);
+                    else
+                        ++i;
+                } else
+                    ++i;
+    } else
+#endif
     for (k = 0; k < kEpochCount && left > 0; k++)
         for (i = mToTrain[k].begin(); i != mToTrain[k].end() && left > 0; ++i)
             if ((*i).mUnitClass == unitClass && (*i).mContinent == continent && (*i).mTown == town) {
@@ -199,6 +221,14 @@ void EECPUnitManager::FUN_0048ee84(EEUnit *unit)
                     technologies.push_back(technology);
                 }
 
+#ifdef PORT
+            // they're paid already, and only those on this continent get any
+            if (IsFixed(kFixQueuesAreSharedWithoutPaying) && buildings.size() > 0) {
+                for (U32 k = 0; k < technologies.size(); k++)
+                    buildings[k % buildings.size()]->mBuildingQueue.push_back(technologies[k]);
+                technologies.clear();
+            }
+#endif
             U32 each = technologies.size() / same->size();
 
             for (j = buildings.begin(); j != buildings.end(); ++j)
@@ -527,6 +557,10 @@ void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 conti
                 if (made != NULL && made->FUN_005be746()) {
                     bool isFirst =
                         map != NULL && map->GetIsIslands() && building == mCivilization->FUN_0046d0ef();
+#ifdef PORT
+                    // the building is asked for first if what it trains is the transport
+                    isFirst = map != NULL && map->GetIsIslands() && unitClass == mCivilization->FUN_0046d0ef();
+#endif
 
                     mCivilization->mBuild->FUN_0046802d(building, false, isFirst);
                     canTrain = true;
@@ -545,7 +579,11 @@ void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 conti
 void EECPUnitManager::FUN_0048fe8d()
 {
     FUN_0048ee0d();
+#ifdef PORT
+    for (U32 epoch = 0; epoch < kEpochCount; epoch++)
+#else
     for (U32 epoch = 0; epoch < 7; epoch++)     // half of them
+#endif
         mToTrain[epoch].clear();
     mCounts.clear();
 }

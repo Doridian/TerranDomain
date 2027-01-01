@@ -30,6 +30,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "Nearer.h"
 #include "UnitAIWords.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -115,6 +116,10 @@ static void FUN_004ad368(EEUnitClass *unitClass, S32 x, S32 y)
                 unit->FUN_005e9770();
                 unit->FUN_005efcf0(kStateIdle);
                 unit->mClass->FUN_0061ad41(unit);
+#ifdef PORT
+                if (IsFixed(kFixUnitsMakeWayToTheNearestTile))
+                    break;
+#endif
             }
         }
     }

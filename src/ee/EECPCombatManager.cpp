@@ -1043,6 +1043,9 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         isMore = count < most;
     }
     if (continent != NULL && continent->mKind != kContinentOutside) {
+#ifdef PORT
+        if (!IsFixed(kFixFlaresAreAnsweredByEnough))
+#endif
         isMore = true;
         if (tile != NULL && tile->GetIsFlat()) {
             screen.mIsNearWater = true;
@@ -1108,6 +1111,10 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
             mPlayer->mInteraction->FUN_00484eb3(kMessageNobodyComes, kMessagePause);
     }
     // where one gets to, a new group as well, even if there should be none (canBeNew) and others are on their way
+#ifdef PORT
+    if (IsFixed(kFixFlaresAreAnsweredByEnough))
+        isMore = isMore && canBeNew;
+#endif
     if (isMore)
         mAttackCommander->FUN_00450f36(task, kStrategyAttack);
 }

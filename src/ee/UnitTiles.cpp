@@ -24,6 +24,7 @@
 #include "UnitClassRows.h"
 #include "UnitsByNumber.h"
 #include "UnitsInArea.h"
+#include "../common/Fixes.h"
 
 #include <float.h>
 
@@ -153,6 +154,13 @@ void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles)
 }
 
 // (The original's third corner tests a wrong tile: docs/BUGS.md.)
+// The row under a building; the original's is counted from the map's edge
+#ifdef PORT
+#define BELOW(y, height) (y) + (height)
+#else
+#define BELOW(y, height) height + 1
+#endif
+
 void FUN_00630c57(bool isPastWalls, S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles,
                   bool isAdding)
 {
@@ -173,7 +181,7 @@ void FUN_00630c57(bool isPastWalls, S32 x, S32 y, S32 width, S32 height, std::ve
     }
     if (isPastWalls || !FUN_006310f1(x - 1, y, x, y - 1))
         tiles.push_back(U2DPoint<S32>(x - 1, y - 1));
-    if (isPastWalls || !FUN_006310f1(x - 1, y + height - 1, x, height + 1))
+    if (isPastWalls || !FUN_006310f1(x - 1, y + height - 1, x, BELOW(y, height)))
         tiles.push_back(U2DPoint<S32>(x - 1, y + height));
     if (isPastWalls || !FUN_006310f1(x + width, y, x + width - 1, y - 1))
         tiles.push_back(U2DPoint<S32>(x + width, y - 1));
@@ -246,6 +254,9 @@ EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part)
     if (!part->mClass->FUN_00602d37(part)) {
         least = unit->mComplexUnit->FUN_00406d5e(part);
         nearest = part;
+#ifdef PORT
+        hasOne = IsFixed(kFixOpenGatesAreFound);
+#endif
     }
     while (part->GetNextPart() != NULL) {
         part = part->GetNextPart();
@@ -266,7 +277,7 @@ void FUN_00631236(bool isPastWalls, S32 x, S32 y, S32 width, S32 height, std::ve
     tiles.clear();
     if (isPastWalls || !FUN_006310f1(x - 1, y, x, y - 1))
         tiles.push_back(U2DPoint<S32>(x - 1, y - 1));
-    if (isPastWalls || !FUN_006310f1(x - 1, y + height - 1, x, height + 1))
+    if (isPastWalls || !FUN_006310f1(x - 1, y + height - 1, x, BELOW(y, height)))
         tiles.push_back(U2DPoint<S32>(x - 1, y + height));
     if (isPastWalls || !FUN_006310f1(x + width, y, x + width - 1, y - 1))
         tiles.push_back(U2DPoint<S32>(x + width, y - 1));
@@ -615,6 +626,10 @@ bool FUN_00637c09(S32 x, S32 y, float height, EEUnit **other, bool isRough)
                         U32 animation = found->mComplexUnit->mAnimation;
                         found->mComplexUnit->mModel.GetLocation().Apply(
                             found->FUN_006178fb()->mModels[animation]->GetBoundingBox(frame).GetTopRightBack(), top);
+#ifdef PORT
+                        if (IsFixed(kFixWallsHeightsAreAddedOnce))      // from the ground on, which is there already
+                            top.SetZ(top.GetZ() - found->mComplexUnit->mModel.GetLocation().GetZ());
+#endif
                     } else {
                         top.SetZ(1.2f);
                     }

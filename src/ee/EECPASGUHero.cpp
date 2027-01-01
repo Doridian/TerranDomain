@@ -6,6 +6,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
 #include "UnitAIWords.h"
+#include "../common/Fixes.h"
 
 EECPASGUHero::EECPASGUHero(EEComplexUnit *unit, EECPAttackSubGroup *group)
     : EECPASGUProphet(unit, group)
@@ -48,6 +49,14 @@ bool EECPASGUHero::FUN_00463b77()
 
 // It's nearly dead, and one that can hurt it is within seven tiles, or the square
 // of the distance within twice that one's range (docs/BUGS.md).
+// How near an enemy may come, by its range; for the square of a distance
+#ifdef PORT
+#define TWICE_THE_RANGE(range) \
+    (IsFixed(kFixProphetsAndHeroesFleeInTime) ? ((range) + (range)) * ((range) + (range)) : (range) + (range))
+#else
+#define TWICE_THE_RANGE(range) (range) + (range)
+#endif
+
 bool EECPASGUHero::Slot74()
 {
     bool isSo;
@@ -67,7 +76,7 @@ bool EECPASGUHero::Slot74()
             if (unitClass->FUN_00605664() && DAT_008d200c[family][ammoType] != 0.0f) {
                 KEPT distance = mUnit->FUN_00406d5e(enemy);
 
-                if (distance <= 49.0f || distance <= enemy->mUpgrade->mRange + enemy->mUpgrade->mRange)
+                if (distance <= 49.0f || distance <= TWICE_THE_RANGE(enemy->mUpgrade->mRange))
                     isSo = true;
             }
         }

@@ -27,6 +27,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitClassRows.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 #include <map>
@@ -93,6 +94,10 @@ bool EECPAttackGroup::FUN_00453cf1(EEComplexUnit *from, EEComplexUnit *unit)
         }
     if (reached.size() > 0) {
         EECPAttackSubGroup *group = (*reached.begin()).second;
+#ifdef PORT
+        if (IsFixed(kFixSoldiersJoinTheNearestGroup))
+            group = (*reached.rbegin()).second;
+#endif
 
         isTaken = true;
         group->FUN_0045973a(unit);
@@ -380,6 +385,13 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
                                ? 0.9f
                                : manager->mDefenseTasks.size() * 0.05f + 0.5f;
 
+#ifdef PORT
+            {
+                chance = manager->mDefenseTasks.size() * 0.05f + 0.5f;
+                if (chance > 0.9f)
+                    chance = 0.9f;
+            }
+#endif
             if (gPhysicsThread->FUN_004446a5() < chance) {
                 isFound = mCommander->mPlayer->mCombatManager->FUN_00470160(task, false, true, continent);
                 task.mUnknown30 = isFound;
@@ -1390,6 +1402,12 @@ void EECPAttackGroup::FUN_0045717d(U32 time)
     }
 }
 
+#ifdef PORT
+#define LISTED (IsFixed(kFixBetterUnitsAreListedOnce) ? classes : improvements)
+#else
+#define LISTED improvements
+#endif
+
 void EECPAttackGroup::FUN_0045720d(EECPUnitSelectionGroup &units)
 {
     std::vector<U32> classes;
@@ -1405,13 +1423,13 @@ void EECPAttackGroup::FUN_0045720d(EECPUnitSelectionGroup &units)
     most = player->mImprovementsPerUnit;
     // ee's mistake: it looks for them in the other list, so one can be there several times
     for (j = 0; j < units.mClasses.size(); j++)
-        if (std::find(improvements.begin(), improvements.end(), units.mClasses[j]) == improvements.end())
+        if (std::find(LISTED.begin(), LISTED.end(), units.mClasses[j]) == LISTED.end())
             classes.push_back(units.mClasses[j]);
     for (j = 0; j < units.mUnits.size(); j++) {
         EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[j]);
 
         if (unit != NULL
-            && std::find(improvements.begin(), improvements.end(), (U32)unit->mClass->GetIndex()) == improvements.end())
+            && std::find(LISTED.begin(), LISTED.end(), (U32)unit->mClass->GetIndex()) == LISTED.end())
             classes.push_back(unit->mClass->GetIndex());
     }
     FUN_00440311(classes.begin(), classes.end());

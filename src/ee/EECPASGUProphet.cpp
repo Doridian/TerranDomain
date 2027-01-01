@@ -20,6 +20,7 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #include <map>
 
@@ -165,6 +166,9 @@ bool EECPASGUProphet::FUN_0046286f()
             }
             for (it = best.begin(); it != best.end() && !isCast; ++it) {
                 EECPASGUProphetCalamityAnalyzerBase *analyzer = best.begin()->second;
+#ifdef PORT
+                analyzer = it->second;
+#endif
 
                 if (isCasting) {
                     if (analyzer->mTechnology == goal->GetCalamityType()) {
@@ -336,6 +340,14 @@ inline bool IsMadeAgainst(EEUnitClass *unitClass, U32 index) { return unitClass-
 // the square of the distance within twice the enemy's range (docs/BUGS.md). If it can't hurt that one, that's enough; or else it
 // has to be down to 40 % or to what its caution allows, and the last of the
 // enemies that attack it has to be the stronger one.
+// How near an enemy may come, by its range; for the square of a distance
+#ifdef PORT
+#define TWICE_THE_RANGE(range) \
+    (IsFixed(kFixProphetsAndHeroesFleeInTime) ? ((range) + (range)) * ((range) + (range)) : (range) + (range))
+#else
+#define TWICE_THE_RANGE(range) (range) + (range)
+#endif
+
 bool EECPASGUProphet::Slot74()
 {
     bool isSo = true;
@@ -362,7 +374,7 @@ bool EECPASGUProphet::Slot74()
             if (CAN_BE_HURT(unitClass, family, ammoType)) {
                 KEPT distance = mUnit->FUN_00406d5e(enemy);
 
-                if (distance <= 36.0f || distance <= enemy->mUpgrade->mRange + enemy->mUpgrade->mRange) {
+                if (distance <= 36.0f || distance <= TWICE_THE_RANGE(enemy->mUpgrade->mRange)) {
                     EEUnitClass *enemyClass = enemy->mClass;
                     S32 ownAmmoType = mUnit->mClass->mAmmoType;
                     S32 enemyFamily = enemyClass->mFamily;

@@ -66,6 +66,17 @@ U16 EEAIRectangleArea::FUN_0042ee4c()
     for (at = counts.begin(); at != counts.end(); ++at)
         if ((*at).second > 0)
             result = (*at).first;
+#ifdef PORT
+    {
+        S32 most = 0;
+
+        for (at = counts.begin(); at != counts.end(); ++at)
+            if ((*at).second > most) {
+                most = (*at).second;
+                result = (*at).first;
+            }
+    }
+#endif
     mContinent = result;
     return result;
 }

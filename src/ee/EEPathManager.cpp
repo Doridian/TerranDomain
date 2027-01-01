@@ -19,6 +19,7 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "../common/Fixes.h"
 
 const S32 kStepsPerTick = 32;                       // of all searches of a kind together (our names)
 const S32 kMostBoundedSteps = 200;
@@ -696,7 +697,12 @@ bool EEPathManager::FUN_004a2214(EEComplexUnit *unit, std::vector<GE3DPoint> &wa
     S32 y = UMFloor(unit->GetY());
     bool result = false;
     for (S32 i = way.size() - 1; i > least; i--) {
+#ifdef PORT
+        if (UMFloor(way[i].GetX()) == x
+            && (IsFixed(kFixNewWaysBeginWhereTheUnitIs) ? UMFloor(way[i].GetY()) == y : UMFloor(way[i].GetY() == y) != 0)) {
+#else
         if (UMFloor(way[i].GetX()) == x && UMFloor(way[i].GetY() == y)) {
+#endif
             result = true;
             way.erase(way.begin() + i, way.end());
             unit->FUN_005e9770();
@@ -823,6 +829,9 @@ bool EEPathManager::FUN_004a26e3(EEComplexUnit *unit, EEAutoPathRequest *request
             place = DAT_00917bc8.FUN_004a66e7(way[i])->mCenter;
             request->mWay.push_back(place);
             distance += UMAbs(place.GetX() - first.GetX()) + UMAbs(place.GetY() - first.GetY());
+#ifdef PORT
+            first = place;
+#endif
         }
         request->mUnknown48 = distance;
         request->mIsDone = true;
@@ -1122,6 +1131,11 @@ void EEPathManager::FUN_004a36f3(bool isPending, bool isUrgent)
         }
         mIsChangePending = isPending;
     }
+#ifdef PORT
+    // what is urgent doesn't wait for a building's 10 s
+    else if (IsFixed(kFixGatesAreOpenForPathsAtOnce) && isPending && isUrgent && mChangeTime > gPhysicsThread->GetTime() + 1)
+        mChangeTime = gPhysicsThread->GetTime() + 1;
+#endif
 }
 
 bool EEPathManager::FUN_004a3757(BoundedMachine *machine, EEComplexUnit *unit, const U2DPoint<S32> &from,

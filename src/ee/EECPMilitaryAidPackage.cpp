@@ -72,9 +72,13 @@ void EECPMilitaryAidPackage::FUN_0048098a()
         if (hasAsked) {
             S32 pause;
 
+#ifndef PORT
+            // mAllyAid* is how many troops, not a time
             if (mPlayer != NULL && mPlayer->mComputerPlayer == NULL) {
                 BY_DIFFICULTY(mComputer, pause, mAllyAidEasy, mAllyAidMedium, mAllyAidHard);
-            } else {
+            } else
+#endif
+            {
                 if (!mComputer->FUN_00431141()) {
                     BY_DIFFICULTY(mComputer, pause, mTownGuardUpdateEasy, mTownGuardUpdateMedium, mTownGuardUpdateHard);
                 } else {

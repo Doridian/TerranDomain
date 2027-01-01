@@ -31,6 +31,7 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -365,7 +366,9 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
             && gPhysicsThread->GetRandomPart() > kChanceOfNoTransport
             && (!isBoth || gPhysicsThread->GetRandomPart() > kChanceOfWallsAndWater) && weight != 0.0f) {
             KEPT each = weight / mUnits.size();
+#ifndef PORT
             weight = each;
+#endif
             costs[1] = 0.0f > 1.0f - each ? 0.0f : 1.0f - each;
         }
         // weight may have been divided already
@@ -664,6 +667,9 @@ bool IsLandTarget::FUN_00445c85(EEComplexUnit *unit) const
         if (isSo && mGroup->mTransport != NULL && mGroup->mUnknown240 == 1) {
             EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mGroup->mTransport);
 
+#ifdef PORT
+            if (!IsFixed(kFixGroupsShootWhileTheyWait))
+#endif
             if (transport->FUN_00459aad() && mGroup->FUN_0045b7bc(transport) < 100.0f)
                 isSo = !((KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints > 0.15f);
         }
@@ -1928,6 +1934,11 @@ bool EECPASGLand::FUN_0044b30d()
                     if (!FUN_0044a9c5(mMeeting.mTile)) {
                         // the same tile each time
                         for (i = 15; i >= 0 && !isFound; i--) {
+#ifdef PORT
+                            if (IsFixed(kFixLandingsTryOtherTiles))
+                                mMeeting.mTile = continent->FUN_004115b4();
+                            else
+#endif
                             mMeeting.mTile = continent->FUN_00411423(at);
                             isFound = FUN_0044a9c5(mMeeting.mTile);
                         }

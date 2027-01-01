@@ -1612,7 +1612,11 @@ bool EEComplexUnit::FUN_005ec9bb(EEUnit *unit, bool evenIfMoved)
         tile.SetXY(mTileX, mTileY);
         other.SetXY(unit->mTileX, unit->mTileY);
         if ((*found).mUntil <= gPhysicsThread->GetTime()) {
+#ifdef PORT
+            mUnknowna0.erase(found);
+#else
             mUnknowna0.erase(found, mUnknowna0.end());
+#endif
         } else if (evenIfMoved && (!((*found).mTile == tile) || !((*found).mOtherTile == other))) {
             mUnknowna0.erase(found);
         } else {
@@ -2329,8 +2333,17 @@ void EEComplexUnit::FUN_005ee5b3(std::vector<EEReplacedUnit> &units)
             buildings.push_back(building);
         for (j = 0; j < buildings.size(); j++) {
             building = buildings[j];
+#ifdef PORT
+            for (std::vector<EEReplacedUnit>::iterator unit = units.begin(); unit != units.end(); unit++)
+                if ((*unit).mFrom == building) {
+                    building = (*unit).mTo;
+                    break;
+                }
+            FUN_005e8b19(building);
+#else
             for (std::vector<EEReplacedUnit>::iterator unit = units.begin(); unit != units.end(); unit++)
                 FUN_005e8b19((*unit).mFrom == building ? (*unit).mTo : building);
+#endif
         }
     }
 }

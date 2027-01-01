@@ -27,6 +27,7 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 #include <map>
 #include <set>
 
@@ -636,6 +637,9 @@ void EECPAttackSubGroupUnit::FUN_00462981()
                 }
             }
             // how far the last one is, not the nearest (docs/BUGS.md)
+#ifdef PORT
+            distance = best;
+#endif
             if (best != 0.0f && !(distance > 256.0f) && nearest != NULL
                 && DAT_00917bc8.FUN_0042c49a(nearest) == DAT_00917bc8.FUN_0042c49a(mUnit)
                 && FUN_00630a21(3, nearest, area)) {
@@ -754,6 +758,11 @@ S32 EECPAttackSubGroupUnit::FUN_00463173(EECPASTargetUnit *target)
     float toHit = DAT_00917de0.FUN_004d5f2c(mUnit->GetClass()->GetAmmoType(), mUnit->GetClass(),
                                            mUnit->GetPlayer()->GetPlayerNumber(),
                                            enemy->GetPlayer()->GetPlayerNumber());
+#ifdef PORT
+    if (IsFixed(kFixUnitsChooseWhomTheyHurt))
+        toHit = DAT_00917de0.FUN_004d5f2c(mUnit->GetClass()->GetAmmoType(), enemy->GetClass(),
+                                          mUnit->GetPlayer()->GetPlayerNumber(), enemy->GetPlayer()->GetPlayerNumber());
+#endif
     S32 x = enemy->mTileX;
     S32 y = enemy->mTileY;
     S32 points = 5;

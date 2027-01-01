@@ -13,6 +13,7 @@
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 #include <math.h>
@@ -212,6 +213,18 @@ bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location)
                     from = at;
                 }
             }
+#ifdef PORT
+            if (IsFixed(kFixUnitsFleeThroughTheWidestGap)) {        // the one from the last to the first, too
+                float at = FUN_0062d5a4(unit, enemies.back());
+                float next = FUN_0062d5a4(unit, enemies[0]) + 6.2831853f - at;
+
+                if (next > gap) {
+                    gap = next;
+                    widest = enemies.size() - 1;
+                    from = at;
+                }
+            }
+#endif
             yaw = gap * 0.5f + from;
         } else {
             yaw = -FUN_0062d5a4(unit, enemies[0]);

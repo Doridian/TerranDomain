@@ -8,6 +8,7 @@
 #ifndef EE_EEAIASTARMACHINE_H
 #define EE_EEAIASTARMACHINE_H
 
+#include "../common/Fixes.h"
 #include "../lle/UMath.h"
 #include "EEAIAStarMachineBase.h"
 #include "EEAIAStarStorage.h"
@@ -288,7 +289,21 @@ EEAIAStarNode *EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a6339()
 
     if (open != NULL) {
         if (closed != NULL) {
+#ifdef PORT
+            bool isOpen = open->mTotal <= closed->mTotal;
+
+            if (IsFixed(kFixUnitsStopNearestToTheirGoal)) {
+                S32 x = open->mX - mTarget.GetX(), y = open->mY - mTarget.GetY();
+                S32 otherX = closed->mX - mTarget.GetX(), otherY = closed->mY - mTarget.GetY();
+                S32 one = x * x + y * y, other = otherX * otherX + otherY * otherY;
+
+                if (one != other)
+                    isOpen = one < other;
+            }
+            if (isOpen) {
+#else
             if (open->mTotal <= closed->mTotal) {
+#endif
                 TStorage::FUN_0041f80b(closed);
             } else {
                 TStorage::FUN_0041f876(open);

@@ -14,6 +14,7 @@
 #include "EEWorld.h"
 #include "RTSTile.h"
 #include "UnitClassRows.h"
+#include "../common/Fixes.h"
 
 const S32 kNearWater = 100;                     // squared, in tiles
 
@@ -235,6 +236,13 @@ bool EETown::FUN_004a6e54(EEUnit *unit)
     return result;
 }
 
+// the original stores the old number again
+#ifdef PORT
+#define LESS_ONE(count) (IsFixed(kFixTownsCountWhatTheyLose) ? (count) - 1 : (count))
+#else
+#define LESS_ONE(count) (count)--
+#endif
+
 bool EETown::FUN_004a6eef(EEUnit *unit)
 {
     U2DPoint<S32> tile;
@@ -248,26 +256,26 @@ bool EETown::FUN_004a6eef(EEUnit *unit)
         tile = unit->FUN_00616a49(true, 1);
         result = FUN_004a7111(tile);
         if (unitClass->mIsInSet9) {
-            mUnknown7c = mUnknown7c > 0 ? mUnknown7c-- : 0;
+            mUnknown7c = mUnknown7c > 0 ? LESS_ONE(mUnknown7c) : 0;
             count = 0;
             worth = worth * 0.1f;
         }
         switch (unitClass->mIndex) {
         case kDock:
         case kNavalYard:
-            mUnknown88 = mUnknown88 > 0 ? mUnknown88-- : 0;
+            mUnknown88 = mUnknown88 > 0 ? LESS_ONE(mUnknown88) : 0;
             break;
         case kAirport:
-            mUnknown8c = mUnknown8c > 0 ? mUnknown8c-- : 0;
+            mUnknown8c = mUnknown8c > 0 ? LESS_ONE(mUnknown8c) : 0;
             break;
         }
         if (technology != NULL && technology->mData->mKind == kTechWonder) {
-            mUnknown84 = mUnknown84 > 0 ? mUnknown84-- : 0;
+            mUnknown84 = mUnknown84 > 0 ? LESS_ONE(mUnknown84) : 0;
             count--;
         }
-        mUnknown90 = mUnknown90 > 0 ? mUnknown90-- : 0;
+        mUnknown90 = mUnknown90 > 0 ? LESS_ONE(mUnknown90) : 0;
         if (count > 0)
-            mUnknown80 = mUnknown80 > 0 ? mUnknown80-- : 0;
+            mUnknown80 = mUnknown80 > 0 ? LESS_ONE(mUnknown80) : 0;
         if (mUnknown78 > worth)
             mUnknown78 -= worth;
         else

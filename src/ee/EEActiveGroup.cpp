@@ -301,9 +301,17 @@ void EEActiveGroup::FUN_005db641()
             KEPT y = unitY - slotY;
             KEPT across0 = UMAbs(x);
             KEPT along0 = UMAbs(y);
+#ifdef PORT
+            KEPT length = along0 + across0;
+#endif
             x /= along0 + across0;
             across0 = UMAbs(x);
             along0 = UMAbs(y);
+#ifdef PORT
+            if (IsFixed(kFixFormationsAreSortedStraight))
+                y = (float)(y / length);
+            else
+#endif
             y = (float)(y / (across0 + along0));
             x = (float)x;
             float least = FLT_MAX;

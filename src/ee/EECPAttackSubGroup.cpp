@@ -328,7 +328,11 @@ void EECPAttackSubGroup::FUN_00459de3()
             if (mPlayer->GetAlly(i) != NULL && mPlayer->mAllies[i] != mPlayer) {
                 there.SetXY(0, 0);
                 // the computer player's own towns again, not the ally's
+#ifdef PORT
+                town = mPlayer->GetAlly(i)->FUN_0055691a(tile, there);
+#else
                 town = mPlayer->FUN_0055691a(tile, there);
+#endif
 
                 if (town != NULL && !town->FUN_0040dd2e(tile))
                     nearest.insert(std::make_pair(tile.DistanceToSquared(there), town));
@@ -1107,6 +1111,12 @@ struct SubGroupUnitByUnknown64 {
     bool operator()(EECPAttackSubGroupUnit *a, EECPAttackSubGroupUnit *b) { return a->GetUnknown64() > b->GetUnknown64(); }
 };
 
+#ifdef PORT
+#define PART_OF_TEN(tenths) (tenths) / 10.0f
+#else
+#define PART_OF_TEN(tenths) (tenths) / 10
+#endif
+
 void EECPAttackSubGroup::FUN_0045bfc9(std::vector<EEComplexUnit *> &units)
 {
     std::vector<EEGroupPart *> parts;
@@ -1125,11 +1135,11 @@ void EECPAttackSubGroup::FUN_0045bfc9(std::vector<EEComplexUnit *> &units)
 
             // a whole number: it's always 0
             if (gPhysicsThread->GetRandomPart() < 0.65f) {
-                part = gPhysicsThread->FUN_005531c2(3, 7) / 10;
+                part = PART_OF_TEN(gPhysicsThread->FUN_005531c2(3, 7));
                 if ((U32)GetUnitCount() * part <= 0.0f)
                     part = 0.5f;
             } else
-                part = gPhysicsThread->FUN_005531c2(3, 7) / 10;
+                part = PART_OF_TEN(gPhysicsThread->FUN_005531c2(3, 7));
             FUN_0045ca47(some, areFastest, part);
             if (some.size() >= (U32)GetUnitCount() && !some.empty())
                 some.pop_back();

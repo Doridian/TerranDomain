@@ -22,6 +22,7 @@
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -1077,6 +1078,9 @@ notShips:
                             machine.GetGoal().mWhat = what;
                             // kPathAreaCliff's number, which kTerrainCliff is meant to be
                             machine.SetNoCorners(tile->mTerrainType != kPathAreaCliff && !map->IsOnEdge(x, y));
+#ifdef PORT
+                            machine.SetNoCorners(tile->mTerrainType != kTerrainCliff && !map->IsOnEdge(x, y));
+#endif
                             machine.GetGoal().mStart.SetXY(x, y);
                             machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
                             machine.FUN_004a4fe1();
@@ -1729,6 +1733,11 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
             if (around.size() > 1) {
                 for (i = around.size() - 1; i >= 0; i--) {
                     if (around[i].second->mKind == kind && around[i].second->mContinent == area->mContinent) {
+#ifdef PORT
+                        if (IsFixed(kFixTilesJoinAllTheirNeighbours))
+                            isJoined = kind != kPathAreaBuilding || around[i].second->mUnitID == FUN_00422a8b(tile);
+                        else
+#endif
                         if (kind == kPathAreaBuilding)
                             isJoined = area->mUnitID == FUN_00422a8b(tile);
                         // once a corner is cut off it stays false for the tiles that follow

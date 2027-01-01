@@ -2,6 +2,10 @@
 
 #include "EEComplexUnit.h"
 #include "EEUnitClass.h"
+#include "../common/Fixes.h"
+#ifdef PORT
+#include "EECPILocation.h"
+#endif
 
 bool Class_0042dc21::operator()(const std::pair<EEComplexUnit *, S32> &a,
                                 const std::pair<EEComplexUnit *, S32> &b) const
@@ -42,5 +46,12 @@ EEAIFOBestInfluenceRegionToAirStrike::EEAIFOBestInfluenceRegionToAirStrike(EECPA
     }
 }
 
-KEPT EEAIFOBestInfluenceRegionToAttack::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }
-KEPT EEAIFOBestInfluenceRegionToAirStrike::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }
+// The original says 0 for each
+#ifdef PORT
+#define VALUE_OF(place) (IsFixed(kFixGroupsAttackNearby) ? -(float)(place).mTile.DistanceToSquared(mFrom) : 0.0f)
+#else
+#define VALUE_OF(place) 0.0f
+#endif
+
+KEPT EEAIFOBestInfluenceRegionToAttack::FUN_0042dd02(const EECPILocation &place) { return VALUE_OF(place); }
+KEPT EEAIFOBestInfluenceRegionToAirStrike::FUN_0042dd02(const EECPILocation &place) { return VALUE_OF(place); }

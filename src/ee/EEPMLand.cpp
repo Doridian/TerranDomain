@@ -20,6 +20,7 @@
 #include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
 static const float kOne = 1.0f;         // a factor somebody tried
 
@@ -291,6 +292,9 @@ bool EEPMLand::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE3DPoi
                     isFree = true;
                 else
                     isFree = false;
+#ifdef PORT
+                bool isOpen = isFree;       // for units of its kind
+#endif
                 for (RTSTileUnit *node = tile->mFirstUnit; isFree && node != NULL; node = node->mNext) {
                     blocker = (EEUnit *)node->mUnit;
                     if (blocker->FUN_006167c7(unit)
@@ -299,6 +303,10 @@ bool EEPMLand::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE3DPoi
                     else
                         isFree = false;
                 }
+#ifdef PORT
+                if (IsFixed(kFixTerrainIsNotTakenForAUnit) && (isFree || !isOpen))
+                    blocker = NULL;
+#endif
                 if (isFree && unit->GetTileX() - x != 0 && unit->GetTileY() - y != 0) {
                     // not between two that are blocked
                     U2DPoint<S32> beside;

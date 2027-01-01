@@ -793,7 +793,11 @@ EEUnit *EECPResourceManager::FUN_0048bba8(bool hasDropOff, bool isNear, EEUnit *
                         continue;
                 }
                 if (!food->mTile->FUN_00404a8a(player))
+#ifdef PORT
+                    continue;
+#else
                     break;
+#endif
                 if (EEWorld::DAT_00918300.FUN_0052e5f7(food) < most) {
                     tile.SetXY(food->GetTileX(), food->GetTileY());
                     if (food->mResourceAmount > 0 && food->mTile->mTerrainType != 1
@@ -1107,7 +1111,11 @@ void EECPResourceManager::FUN_0048c760(std::vector<EEReplacedUnit> &units)
         // the player of the one before, though that may be NULL
         if (to != NULL
             && (to->GetClass()->mClassType == kClassCitizen || to->GetClass()->mClassType == kClassFishingBoat)
+#ifdef PORT
+            && (from != NULL ? from : to)->mPlayer == player) {
+#else
             && from->mPlayer == player) {
+#endif
             EEUnitGoal *goal = to->mUnknown1ec;
             EEUGGather *gather = dynamic_cast<EEUGGather *>(goal);
 
@@ -1380,6 +1388,9 @@ bool EECPResourceManager::FUN_0048d0a2()
                 U32 wanted = URound(share);
 
                 if (i != kFood && i != kWood) {
+#ifdef PORT
+                    deposits = 0;
+#endif
                     for (U32 j = 0; j < player->FUN_0046bf56(); j++) {
                         resources = player->FUN_0043142d(j)->mResources;
                         for (U32 k = 0, count = resources.size(); k < count; k++)

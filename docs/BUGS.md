@@ -148,6 +148,19 @@ ends (ee:0060af6f; not shown by a recording).
 
 What makes them weaker, or odd, and what they get for nothing. All of it is in the simulation.
 
+The port has these fixed (2026-12-31), but for:
+
+- the cheats and ee:006048ab, which are settings and a design to come ([ROADMAP.md](ROADMAP.md))
+- ee:00473ce2: with decimals the share would be what it has by what it wants, so it would *grow* with what it has, and be next to
+  nothing with the first. What was meant isn't clear
+- ee:0047d258, whose order needs to know which of a building and a unit is to come first; ee:0045f234, as it isn't known which units were to be
+  counted; ee:00449c96, 00443271 and 00474e82, where what was meant is a guess; and ee:0044bdbf, for which no such shuffle is in that function
+- ee:00406e50, which does nothing: the kind is read from the saved game right after
+
+A fix has a switch in `src/common/Fixes.def` if one of the recordings goes another way with it (`CHANGED` in `tools/fixtest.py`). That shows that
+the bug is met in play, not that computer players are better for it: nobody has played against them yet. Those that no recording
+meets have no switch ([PORT.md](PORT.md)).
+
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
 | [COMPUTERPLAYER.md](COMPUTERPLAYER.md#cheats) | Computer players pay 1 % of every price and nothing for an epoch, research epochs in half the time, get unit upgrades free, and know every resource and every unit | **They cheat**, on every difficulty. Not mistakes but meant so, listed there with an address each | code and seen, as given there | the same rules as for people, and a better player to make up for it ([ROADMAP.md](ROADMAP.md)) | yes |
@@ -220,6 +233,15 @@ What makes them weaker, or odd, and what they get for nothing. All of it is in t
 ## Rules and units
 
 What units and buildings do, for people as well as for computer players.
+
+The port has these fixed (2026-12-31), with a switch where a recording shows it, but for:
+
+- what would change how every game plays, and is to be decided first: lle:10055099 (125 ticks a second in place of 44) and ee:005bf6b3 (some
+  technologies would cost other than they always have)
+- what needs a design: ee:0063969a (who shoots at whom), ee:0062d696 and 004a3641 ([PATHFINDING.md](PATHFINDING.md)), and the two in the units' scripts
+- ee:0055574d: with "all of them" a building that a scenario gives could no longer make what it makes now
+- ee:00620b3a: who asks takes "none" for "any", so a unit could choose more wrong places, not fewer
+- ee:0063379d, 0062028b, 005e979b, 005ea87e, 006286af, the plane's order at its airport, and ee:005f0fe9 and 004ac207, which need none
 
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |

@@ -9,6 +9,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
 // (our name) whether a plane can have a new order: it's in the air with fuel,
 // or in its airport, and does nothing yet
@@ -343,7 +344,15 @@ bool EECPASGUTransport::FUN_00463b77()
 {
     bool isSo = false;
 
+#ifdef PORT
+    KEPT health = mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints;
+
+    if (IsFixed(kFixTransportsEndureScratches))
+        health = (KEPT)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints;
+    if (health < 0.85f) {
+#else
     if ((KEPT)(mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints) < 0.85f) {
+#endif
         isSo = mUnit->mUnknown1dc != NULL;
         if (!isSo)
             for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && !isSo; i--) {

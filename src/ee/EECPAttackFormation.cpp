@@ -15,6 +15,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EmpireEarth.h"
 #include "UnitFamilies.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 
@@ -73,6 +74,11 @@ void EECPAttackFormation::FUN_00451db0(EECPAttackFormationUnitAnalysis &analysis
                            unitClass->mClassType == kClassHelicopterPriest || unitClass->mField_224 == kFamilyHero ||
                            unit->mUnknown80 &&
                                (KEPT)(unit->mUnit->mHitPoints / unit->mUnit->mUpgrade->mHitPoints) < kLeastHitPoints;
+#ifdef PORT
+        if (IsFixed(kFixHurtUnitsAreProtected) && isProtected && unit->mUnit->mHitPoints >= kLeastHitPoints * unit->mUnit->mUpgrade->mHitPoints)
+            isProtected = unitClass->mClassType == kClassLandPriest || unitClass->mClassType == kClassNavalPriest
+                || unitClass->mClassType == kClassHelicopterPriest || unitClass->mField_224 == kFamilyHero;
+#endif
 
         if (isProtected)
             analysis.mProtected.insert(std::make_pair(unitClass->GetIndex(), unit));
@@ -100,6 +106,12 @@ void EECPAttackFormation::FUN_00451db0(EECPAttackFormationUnitAnalysis &analysis
             EECPAttackSubGroupUnit *unit = at->second;
 
             analysis.mShooters.insert(UnitsByRange::value_type(unit->mUnit->mUpgrade->GetRange(), unit));
+#ifdef PORT
+            if (IsFixed(kFixHurtUnitsAreProtected)) {
+                analysis.mShooters6.clear();        // the only one
+                break;
+            }
+#endif
         }
 }
 
@@ -259,6 +271,10 @@ EECPAttackFormationNode *EECPAttackFormation::FUN_0045257a(UnitsByClass &units, 
     S32 index = 0;
     EECPAttackFormationNode *last = before;
 
+#ifdef PORT
+    if (IsFixed(kFixCirclesAreAroundEachOther) && distance > radius)
+        radius = distance;
+#endif
     if (units.size() > 0) {
         left.reserve(units.size());
         for (at = units.begin(); at != units.end(); ++at)
@@ -292,6 +308,11 @@ EECPAttackFormationNode *EECPAttackFormation::FUN_0045257a(UnitsByClass &units, 
 
                 KEPT around = node->mUnits.size() * size * 0.15915494f;        // by 2 * pi
 
+#ifdef PORT
+                // as wide as it gets, for the next one
+                if (IsFixed(kFixCirclesAreAroundEachOther) && around > node->mRadius)
+                    node->mRadius = around;
+#endif
                 radius = MAX(radius + size, around);
                 if (isHalf)
                     node->mFlags |= kNodeHalfCircle;

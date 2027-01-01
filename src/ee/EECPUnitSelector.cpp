@@ -26,6 +26,7 @@
 #include "UnitClassRows.h"
 #include "UnitFamilies.h"
 #include "UnitFunctions.h"
+#include "../common/Fixes.h"
 
 #include <algorithm>
 #include <set>
@@ -332,6 +333,10 @@ void EECPUnitSelector::FUN_00492faa(EECPUnitSelectionGroup *group)
             } else if (favorite != 0) {
                 for (i = strategy->mAirCount - 1; i >= 0; i--)
                     group->mClasses.push_back(favorite);
+#ifdef PORT
+                if (IsFixed(kFixFavoritesAreAskedForOnce))
+                    strategy->mAirCount = 0;
+#endif
             }
             // the original's bug: the favourites are asked for on land once more
             strategy->mLandCount += strategy->mAirCount;
@@ -365,6 +370,10 @@ void EECPUnitSelector::FUN_00492faa(EECPUnitSelectionGroup *group)
             } else if (favorite != 0) {
                 for (i = strategy->mNavalCount - 1; i >= 0; i--)
                     group->mClasses.push_back(favorite);
+#ifdef PORT
+                if (IsFixed(kFixFavoritesAreAskedForOnce))
+                    strategy->mNavalCount = 0;
+#endif
             }
             // the same
             strategy->mLandCount += strategy->mNavalCount;
@@ -957,6 +966,11 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                 KEPT enemyAir = group->mEnemyFile->GetAirPart();
 
                 if (enemyAir > 0.0f && airShare > 0.0f) {
+#ifdef PORT
+                    if (IsFixed(kFixAircraftAndShipsAreWeighedAsNamed))
+                        airShare = mPlayer->GetAirUnitWeight() * (enemyAir - airShare) + airShare;
+                    else
+#endif
                     airShare = mPlayer->GetNavalUnitWeight() * (enemyAir - airShare) + airShare;
                     airShare = LEAST_OF(airShare, 1.0f);
                     airShare = MOST_OF(0.0f, airShare);
@@ -1000,6 +1014,11 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                     }
                 }
                 if (enemyShare > 0.0f && share > 0.0f) {
+#ifdef PORT
+                    if (IsFixed(kFixAircraftAndShipsAreWeighedAsNamed))
+                        share = mPlayer->GetNavalUnitWeight() * (enemyShare - share) + share;
+                    else
+#endif
                     share = mPlayer->GetAirUnitWeight() * (enemyShare - share) + share;
                     share = LEAST_OF(share, 1.0f);
                     share = MOST_OF(0.0f, share);
