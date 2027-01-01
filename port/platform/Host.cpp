@@ -83,7 +83,12 @@ static void Tell(const struct stat &about, HostFileInfo &out)
     out.mIsDirectory = S_ISDIR(about.st_mode);
     out.mIsWritable = (about.st_mode & S_IWUSR) != 0;
     out.mSize = (unsigned long long)about.st_size;
-    out.mWritten = ((unsigned long long)about.st_mtim.tv_sec + 11644473600ull) * 10000000ull + about.st_mtim.tv_nsec / 100;
+#ifdef __APPLE__
+    const struct timespec &written = about.st_mtimespec;
+#else
+    const struct timespec &written = about.st_mtim;
+#endif
+    out.mWritten = ((unsigned long long)written.tv_sec + 11644473600ull) * 10000000ull + written.tv_nsec / 100;
 }
 
 int HostOpen(const char *path, int how)

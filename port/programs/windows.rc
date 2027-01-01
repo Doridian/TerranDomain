@@ -1,2 +1,5 @@
 // the manifest as resource 1 of kind 24, where Windows looks for it
 1 24 "windows.manifest"
+
+// the icon, which Windows shows for the program and its window
+1 ICON "../res/terrandomain.ico"

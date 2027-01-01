@@ -17,11 +17,21 @@ was only read. Whole games, campaigns and network games were played with both, a
 no difference was found that is a mistake of ours. The online lobby is left out
 on purpose, as its servers are gone.
 
-There is no native port yet, but the original game plays with our code in the
-place of its own functions, under Wine on Linux. docs/ROADMAP.md has the plan,
-and docs/PORT.md the way to the port.
+The port plays: skirmishes, campaigns, scenarios and games with others, over a
+network or the internet, with the picture as large and as wide as the window.
+docs/ROADMAP.md has the plan, and docs/PORT.md how the port is made.
 
 ## Playing it
+
+- **In a browser**: <https://doridian.github.io/TerranDomain/>, which copies the
+  game from your own folder into the browser.
+- **On Linux, Windows or macOS**: a package of the
+  [releases](https://github.com/Doridian/TerranDomain/releases). It asks for the
+  folder where the game is installed.
+
+docs/RUNNING.md, "The port", has the options and how to play with others.
+
+## The original with our code in it
 
 Once, on Linux, with Wine and [uv](https://docs.astral.sh/uv/) installed:
 

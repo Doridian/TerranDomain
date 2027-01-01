@@ -30,11 +30,17 @@ if(TD_SANITIZE)
 endif()
 
 if(WIN32)
-    # the compiler's own libraries within the program; the others are DLLs, which tools/port.py puts beside it
-    add_link_options(-static)
+    # The libraries are DLLs, which tools/port.py and tools/package.py put beside the program: within it they would call
+    # platform/'s functions, which have the names of Windows' own
     enable_language(RC)
     set(CMAKE_RC_FLAGS "--preprocessor=${CMAKE_C_COMPILER} --preprocessor-arg=-E --preprocessor-arg=-xc --preprocessor-arg=-DRC_INVOKED")
-    set(CMAKE_CXX_STANDARD_LIBRARIES "${CMAKE_CXX_STANDARD_LIBRARIES} -lmcfgthread -lntdll")
+    # with gcc's C++ library (flake.nix); clang's own is a DLL, too
+    find_library(MCFGTHREAD mcfgthread)
+    if(MCFGTHREAD)          # but for the compiler's
+        add_link_options(-static)
+        string(APPEND CMAKE_CXX_STANDARD_LIBRARIES " -lmcfgthread")
+    endif()
+    string(APPEND CMAKE_CXX_STANDARD_LIBRARIES " -lntdll")
 endif()
 
 if(EMSCRIPTEN)
@@ -134,6 +140,8 @@ endforeach()
 target_link_libraries(play PRIVATE silent network)
 target_link_libraries(packets PRIVATE silent)
 target_link_libraries(terrandomain PRIVATE silent network)
+set(TD_RELEASE "development" CACHE STRING "what --version says: a release's tag")
+target_compile_definitions(terrandomain PRIVATE "TD_RELEASE=\"${TD_RELEASE}\"")
 set_target_properties(terrandomain PROPERTIES WIN32_EXECUTABLE ON)      # no console on Windows
 if(SDL3_FOUND)
     if(NOT EMSCRIPTEN)          # Node has nothing to draw with
@@ -162,7 +170,7 @@ if(EMSCRIPTEN)
 endif()
 
 # they put functions of their own in the place of ours in memory, by POSIX' calls
-if(WIN32 OR EMSCRIPTEN)
+if(WIN32 OR EMSCRIPTEN OR APPLE)
     return()
 endif()
 

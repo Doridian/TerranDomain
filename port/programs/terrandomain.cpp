@@ -1,7 +1,7 @@
 // TerranDomain: Empire Earth, to play.
 //   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--join CODE] [--server ADDRESS]
 //                [--script FILE [--hidden]] [SWITCH...]
-// --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or where the program is started);
+// --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or what FindGameFolder finds or the player chooses);
 // --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME, or in %LOCALAPPDATA%); the game's own files are only read.
 // --join: the game with this code, or at this address; --server: another meeting server than the public one (docs/NETWORK.md);
 // --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
@@ -9,11 +9,13 @@
 #ifdef __EMSCRIPTEN__
 #include <emscripten/wasmfs.h>
 #endif
+#include <SDL3/SDL.h>
 #include <filesystem>
 #include <fstream>
 #include <random>
 #include <string>
 
+#include "../picture/GameFolder.h"
 #include "../picture/Window.h"
 #include "../platform/Host.h"
 #include "../platform/Platform.h"
@@ -66,10 +68,26 @@ static std::string Variable(const char *name, const std::string &otherwise)
     return value != NULL && value[0] != 0 ? value : otherwise;
 }
 
+#ifndef __EMSCRIPTEN__
+// A package has free fonts with it, for systems that have none
+static void UsePackagedFonts()
+{
+    const char *program = SDL_GetBasePath();        // on macOS the app's Resources
+    std::error_code error;
+    if (program == NULL)
+        return;
+    for (const char *place : { "fonts", "../share/terrandomain/fonts" }) {
+        std::string fonts = std::string(program) + place;
+        if (std::filesystem::is_directory(fonts, error))
+            SDL_setenv_unsafe("TD_FONTS", fonts.c_str(), 0);
+    }
+}
+#endif
+
 int main(int count, char **arguments)
 {
     std::error_code error;
-    std::string game = Variable("TD_GAME", std::filesystem::current_path(error).string());
+    std::string game = Variable("TD_GAME", "");
 #ifdef __EMSCRIPTEN__
     // what the page has put into the browser's storage (port/web/page.js)
     wasmfs_create_directory("/player", 0777, wasmfs_create_opfs_backend());
@@ -110,13 +128,25 @@ int main(int count, char **arguments)
             options.mIsShown = false;
         else if (argument == "--no-films")
             hasFilms = false;
-        else if (argument.compare(0, 2, "--") == 0) {
+        else if (argument == "--version") {
+            printf("TerranDomain %s\n", TD_RELEASE);
+            return 0;
+        } else if (argument.compare(0, 2, "--") == 0) {
             fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--no-films] [--join CODE] [--server ADDRESS] [SWITCH...]\n");
             return 2;
         } else
             switches += (switches.empty() ? "" : " ") + argument;
     }
     std::filesystem::create_directories(own, error);
+#ifndef __EMSCRIPTEN__
+    if (game.empty())
+        game = FindGameFolder(own + "/game-folder.txt", options.mIsShown);
+    UsePackagedFonts();
+#endif
+    if (game.empty()) {
+        fprintf(stderr, "terrandomain: give Empire Earth's directory with --game\n");
+        return 2;
+    }
     PlatformMount('C', own, true);
     PlatformMount('C', game, false);
     if (PlatformFindFile("C:\\Language.dll").empty()) {

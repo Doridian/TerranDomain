@@ -11,6 +11,8 @@
 -fno-strict-aliasing
 -fwrapv
 -fno-delete-null-pointer-checks
+# a char has a sign on ARM, too
+-fsigned-char
 # messages are deleted as their header alone, which is less than was allocated
 -fno-sized-deallocation
 # a product and a sum are rounded each

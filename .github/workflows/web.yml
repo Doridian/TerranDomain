@@ -1,0 +1,45 @@
+# The game's page (docs/PORT.md, "For browsers"), built and kept as this run's artifacts: `github-pages` for pages.yml,
+# and `terrandomain-web`, a zip for a release. pages.yml and build.yml call it. Nothing of the game is on the page.
+name: web
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # SDL, FFmpeg and the other libraries take most of the time to build, and only change with flake.nix
+      - uses: actions/cache@v6
+        id: libraries
+        with:
+          path: ~/web-libraries
+          key: web-libraries-${{ hashFiles('flake.nix', 'flake.lock') }}
+      - name: The page, by flake.nix's Emscripten
+        run: TD_JOBS=4 python3 -I tools/port.py build --web terrandomain
+        env:
+          NIX_CONFIG: extra-substituters = file:///home/runner/web-libraries?trusted=true
+      - name: Keep the libraries
+        if: steps.libraries.outputs.cache-hit != 'true'
+        continue-on-error: true         # the page is there without it
+        # Nix's daemon, which is root, has made the folder when it looked for something in it
+        run: |
+          sudo chown -R "$USER" ~/web-libraries
+          nix develop .#web --command printenv TD_WEB TD_WEB_FONTS TD_WEB_LICENSES | tr ';' '\n' | xargs nix copy --to file://$HOME/web-libraries
+      - name: The zip for a release
+        run: |
+          cp -r build/port/web/site terrandomain-web
+          cp NOTICES.md terrandomain-web/
+          zip -qr terrandomain-web.zip terrandomain-web
+      - uses: actions/upload-artifact@v7
+        with:
+          name: terrandomain-web
+          path: terrandomain-web.zip
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/port/web/site

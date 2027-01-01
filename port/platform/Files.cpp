@@ -286,11 +286,11 @@ public:
         return fflush(self->mFile) == 0 ? size : 0;
     }
 
-    static int Seek(void *cookie, off64_t *place, int from)
+    static int Seek(void *cookie, long long *place, int from)
     {
         TextFile *self = (TextFile *)cookie;
-        off64_t to = *place + (from == SEEK_CUR ? self->mPlace : from == SEEK_END ? self->mText.size() : 0);
-        if (to < 0 || to > (off64_t)self->mText.size())
+        long long to = *place + (from == SEEK_CUR ? self->mPlace : from == SEEK_END ? self->mText.size() : 0);
+        if (to < 0 || to > (long long)self->mText.size())
             return -1;
         *place = self->mPlace = to;
         return 0;
@@ -347,8 +347,26 @@ FILE *td_fopen(const char *path, const char *mode)
     TextFile *text = new TextFile(file, mode[0] == 'a');
     if (mode[0] == 'r' || (mode[0] == 'a' && strchr(mode, '+') != NULL))
         text->Load();
-    cookie_io_functions_t calls = { TextFile::Read, TextFile::Write, TextFile::Seek, TextFile::Close };
+#ifdef __APPLE__
+    return funopen(
+        text, [](void *cookie, char *data, int size) { return (int)TextFile::Read(cookie, data, size); },
+        [](void *cookie, const char *data, int size) { return (int)TextFile::Write(cookie, data, size); },
+        [](void *cookie, fpos_t place, int from) {
+            long long to = place;
+            return TextFile::Seek(cookie, &to, from) == 0 ? (fpos_t)to : (fpos_t)-1;
+        },
+        TextFile::Close);
+#else
+    cookie_io_functions_t calls = { TextFile::Read, TextFile::Write,
+                                    [](void *cookie, off64_t *place, int from) {
+                                        long long to = *place;
+                                        int result = TextFile::Seek(cookie, &to, from);
+                                        *place = to;
+                                        return result;
+                                    },
+                                    TextFile::Close };
     return fopencookie(text, mode, calls);
+#endif
 #endif
 }
 

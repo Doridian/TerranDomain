@@ -22,6 +22,10 @@ when it comes in.
 | Emscripten's runtime, musl, LLVM's libc++, libc++abi, libunwind and compiler-rt (the page only) | within the page's program, from `flake.nix` | MIT and University of Illinois licenses; MIT; Apache 2.0 with LLVM's exceptions |
 | Liberation Sans and Serif, DejaVu Sans (the page only) | `terrandomain.data` beside the page, from `flake.nix` | SIL Open Font License 1.1; Bitstream Vera's license |
 | TypeScript and Node's types | not here: `npm ci` fetches them to check and compile `port/web/` and `tools/*.mts`; nothing of them is in the page | Apache 2.0; MIT |
+| LLVM's libc++, libunwind and compiler-rt, and MinGW-w64's runtime (the packages for Windows) | within the program and DLLs beside it, from llvm-mingw | Apache 2.0 with LLVM's exceptions; Zope Public License 2.1 and others |
+| Liberation Sans, Serif and Mono, DejaVu Sans (the packages for Linux and macOS) | files in the package | SIL Open Font License 1.1; Bitstream Vera's license |
+| Khronos' headers of OpenGL ES 3 | not here: `tools/package.py` fetches them | MIT |
 
-The page has SDL 3, FreeType, FFmpeg (Bink alone), mpg123 and libjpeg-turbo within its program. `flake.nix` puts the licenses of
+The packages (`tools/package.py`) have SDL 3, FreeType, FFmpeg (Bink alone), mpg123 and libjpeg-turbo in them, with their licenses in
+`licenses.txt`. The page has SDL 3, FreeType, FFmpeg (Bink alone), mpg123 and libjpeg-turbo within its program. `flake.nix` puts the licenses of
 all of it into `licenses.txt` beside the page.

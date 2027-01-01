@@ -76,9 +76,12 @@ map; the arrow keys and the minimap still work.
 
 ## The port
 
+The [releases](https://github.com/Doridian/TerranDomain/releases) have packages for Linux, Windows and macOS; the README in them says how to
+start them ([PORT.md](PORT.md#packages)). From the sources:
+
 ```
 make terrandomain                          # build it and start it with orig/ee
-build/port/make/terrandomain --game DIR    # by hand; without --game, the current folder or $TD_GAME
+build/port/make/terrandomain --game DIR    # by hand; without --game, $TD_GAME, or it looks for the game and asks
 ```
 
 | | |

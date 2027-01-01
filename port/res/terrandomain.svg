@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- TerranDomain's own: a globe in a golden ring. terrandomain.png and .ico are made from it -->
+  <defs>
+    <radialGradient id="sea" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#6fb7d8"/><stop offset="0.55" stop-color="#1f5f8f"/><stop offset="1" stop-color="#0a2340"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="0.5" stop-color="#c9922e"/><stop offset="1" stop-color="#7a4d12"/></linearGradient>
+    <clipPath id="globe"><circle cx="128" cy="128" r="92"/></clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="#2a1a0c"/>
+  <circle cx="128" cy="128" r="108" fill="none" stroke="url(#gold)" stroke-width="20"/>
+  <circle cx="128" cy="128" r="94" fill="url(#sea)"/>
+  <g clip-path="url(#globe)">
+    <path fill="#7fa04a" d="M40 92 62 62 96 44 118 52 110 74 126 88 104 104 96 130 74 122 58 132 44 118Z"/>
+    <path fill="#5f8a3c" d="M88 142 116 138 134 156 128 184 108 214 96 196 92 170Z"/>
+    <path fill="#8fae55" d="M150 62 176 54 206 78 222 108 210 124 190 112 176 126 184 150 170 176 154 158 152 130 140 110 146 88Z"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.5">
+      <ellipse cx="128" cy="128" rx="38" ry="94"/><ellipse cx="128" cy="128" rx="74" ry="94"/>
+      <path d="M128 34V222M34 128H222M46 82H210M46 174H210"/>
+    </g>
+  </g>
+</svg>

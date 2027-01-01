@@ -1,0 +1,176 @@
+# The packages for players (docs/PORT.md, "Packages"): AppImages for Linux, a zip for Windows, an app for macOS, by
+# tools/package.py, for every push to main and every pull request. A tag v* also has the page's zip made and the Windows program signed,
+# and publishes all of them as the tag's release. Nothing of the game is needed, or in any of them.
+name: build
+
+on:
+  push:
+    branches: ['main']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  LLVM_VERSION: 23
+  RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'development' }}
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest Ubuntu that is supported, as an AppImage needs the C library that it was built with, or a newer one
+        include:
+          - runner: ubuntu-22.04
+            arch: x86_64
+          - runner: ubuntu-22.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      # SDL loads the libraries by itself when it runs, from the player's system; D-Bus is for the dialog that chooses a folder
+      - name: clang, CMake, and the headers that SDL is built with
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build pkg-config nasm libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \
+            libxss-dev libxtst-dev libxfixes-dev libxkbcommon-dev libwayland-dev wayland-protocols libegl-dev libgles-dev libasound2-dev \
+            libpulse-dev libpipewire-0.3-dev libdecor-0-dev libdbus-1-dev libudev-dev libdrm-dev libgbm-dev
+          curl -sSLfo llvm.sh https://apt.llvm.org/llvm.sh
+          sudo bash llvm.sh $LLVM_VERSION
+          python3 -m pip install --user cmake
+          echo /usr/lib/llvm-$LLVM_VERSION/bin >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v6
+        with:
+          path: build/package/sources
+          key: sources-linux-${{ matrix.arch }}-${{ hashFiles('tools/package.py') }}
+      - name: The package
+        timeout-minutes: 40
+        run: python3 -I tools/package.py linux --release "$RELEASE"
+      - name: It starts, and its packets are checked
+        run: |
+          APPIMAGE_EXTRACT_AND_RUN=1 build/package/terrandomain-linux-${{ matrix.arch }}.AppImage --version | grep -Fx "TerranDomain $RELEASE"
+          build/package/linux/port/packets
+      - uses: actions/upload-artifact@v7
+        with:
+          name: terrandomain-linux-${{ matrix.arch }}
+          path: build/package/terrandomain-linux-${{ matrix.arch }}.AppImage
+
+  windows:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: CMake and what the libraries are built with
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build pkg-config nasm
+          python3 -m pip install --user cmake
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v6
+        with:
+          path: build/package/sources
+          key: sources-windows-${{ hashFiles('tools/package.py') }}
+      - name: The package
+        timeout-minutes: 40
+        run: |
+          python3 -I tools/package.py windows --release "$RELEASE"
+          cp build/package/windows/port/packets.exe build/package/windows/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: terrandomain-windows-x86_64
+          path: build/package/terrandomain-windows-x86_64.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-windows
+          path: build/package/windows/packets.exe
+          retention-days: 1
+
+  # on a real Windows, as the package is made on Linux
+  windows-test:
+    needs: windows
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: terrandomain-windows-x86_64
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-windows
+      - name: It starts, and its packets are checked
+        run: |
+          Expand-Archive terrandomain-windows-x86_64.zip .
+          $start = Start-Process TerranDomain\terrandomain.exe --version -Wait -PassThru -RedirectStandardOutput version.txt
+          Get-Content version.txt
+          if ($start.ExitCode -ne 0 -or (Get-Content version.txt) -ne "TerranDomain $env:RELEASE") { throw "it doesn't start: $($start.ExitCode)" }
+          Copy-Item packets.exe TerranDomain
+          TerranDomain\packets.exe
+          if ($LASTEXITCODE -ne 0) { throw "packets: $LASTEXITCODE" }
+
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      # Apple's own clang hasn't all that port/CMakeLists.txt asks for
+      - run: brew install llvm lld ninja pkgconf nasm
+      - uses: actions/cache@v6
+        with:
+          path: build/package/sources
+          key: sources-macos-${{ hashFiles('tools/package.py') }}
+      - name: The package
+        timeout-minutes: 40
+        run: |
+          export CC="$(brew --prefix llvm)/bin/clang" CXX="$(brew --prefix llvm)/bin/clang++"
+          python3 -I tools/package.py macos --release "$RELEASE"
+          build/package/macos/port/packets
+      - uses: actions/upload-artifact@v7
+        with:
+          name: terrandomain-macos-arm64
+          path: build/package/terrandomain-macos-arm64.dmg
+
+  # main's is made by pages.yml
+  web:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/web.yml
+
+  # terrandomain.exe signed: the zip with it replaces the other. Waits for an approval, which the environment "signing" asks for
+  sign:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, windows-test]
+    permissions:
+      contents: read
+      id-token: write
+    uses: Doridian/codesigning/.github/workflows/windows.yml@b5c05a2e4f79651b09f2e8f7228bfe3181fe6944
+    with:
+      artifact: terrandomain-windows-x86_64
+
+  release:
+    if: ${{ !cancelled() && !failure() && needs.sign.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [linux, windows, windows-test, macos, web, sign]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: terrandomain-*
+          merge-multiple: true
+      - name: Publish on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ls -l dist
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
+          gh release upload "$TAG" dist/* --clobber

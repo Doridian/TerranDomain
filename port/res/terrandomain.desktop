@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TerranDomain
+Comment=A port of Empire Earth (needs your own copy of the game)
+Exec=terrandomain
+Icon=terrandomain
+Categories=Game;StrategyGame;
+Terminal=false

@@ -103,6 +103,29 @@ Node: `porttest` and `portplay` take `WEB=1`. The game is a page, `build/port/we
   2026-12-31, in Chromium: a random map at 60 pictures a second, sound, a saved game after a new start of the browser.
 - Not tried yet: Firefox and Safari.
 
+### Packages
+
+`tools/package.py linux|windows|macos` makes what players download, into `build/package/`. It fetches the libraries' sources, each
+checked by its hash, builds them, and then the port with them. `.github/workflows/build.yml` does so for every push to `main`.
+
+| | made on | what it is |
+| --- | --- | --- |
+| `terrandomain-linux-x86_64.AppImage`, `-aarch64` | Ubuntu 22.04, clang of apt.llvm.org | the libraries linked in, free fonts beside the program; the system has to have glibc 2.35 or newer, and OpenGL |
+| `terrandomain-windows-x86_64.zip` | Ubuntu 22.04, llvm-mingw | the program and its DLLs; CI starts it on a real Windows |
+| `terrandomain-macos-arm64.dmg` | macOS 26, Homebrew's clang | an app for macOS 11 and later, signed ad hoc, not notarized |
+| `terrandomain-web.zip` | `flake.nix`'s Emscripten | the page |
+
+- **A release** is a tag: `git tag v0.1.0 && git push origin v0.1.0`. The workflow makes everything from it, has `terrandomain.exe` signed, and
+  publishes all as the tag's release. `--version` says the tag.
+- **Signing** is that of `Doridian/codesigning`: Azure's, without secrets here. It waits for an approval in the repository's `signing`
+  environment, which only `v*` tags can use. A ruleset lets only admins make such tags.
+- **On Windows the libraries stay DLLs.** The port defines functions with the names of Windows' own, which a library within the program
+  would call instead of the system's.
+- **Started from its icon**, the program looks for the game where it is, where it was last time and where GOG's installer puts it, and
+  then asks for the folder (`port/picture/GameFolder.cpp`).
+- Seen (December 2026): the AppImage's program in a bare Ubuntu 22.04 up to the menus; the 28 recordings on every tick with the
+  Windows package's build, under Wine. Not tried with the game: ARM and macOS, where CI only starts the program.
+
 A test that is to run natively, too:
 
 - `Put`s nothing that depends on 32 bits or on VC6 (`PutOwn` is for that): `BYTES_TO` for a part of a struct, not `sizeof`,
