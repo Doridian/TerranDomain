@@ -176,7 +176,7 @@ bool EEPMSpaceship::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE
             isFree = true;
             continue;
         }
-        isFree = unit->GetClass()->mCanEnter[tile->mTerrainType] && !map->IsOnEdge(to.GetX(), to.GetY());
+        isFree = CAN_ENTER(unit, tile->mTerrainType) && !map->IsOnEdge(to.GetX(), to.GetY());
         if (isFree && unit->GetTileX() != to.GetX() && unit->GetTileY() != to.GetY())
             isFree = FUN_0062c7c8(U2DPoint<S32>(to.GetX(), unit->GetTileY()), unit)
                 || FUN_0062c7c8(U2DPoint<S32>(unit->GetTileX(), to.GetY()), unit);

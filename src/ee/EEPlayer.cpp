@@ -50,6 +50,9 @@
 #include "../common/Edition.h"
 #include "../common/Spend.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <stdio.h>
@@ -434,7 +437,11 @@ void EEPlayer::FUN_0055f8fb(RTSUnit *added, bool keepID)
         if (mUnknownb18 == 1 && !UShutdownInProgress()) {
             gUserInterfaceThread->FUN_00661fd4();
             mTechTree->FUN_004019a1(1053)->mUnknown1d = false;
+#ifdef PORT
+            GetSmallCenter()->mUnknown1d = true;
+#else
             mTechTree->FUN_004019a1(1028)->mUnknown1d = true;
+#endif
         }
     }
     if (unit->GetComplexUnit() != NULL && gPhysicsThread->FUN_00546478(unit->GetComplexUnit()) != 3) {
@@ -667,6 +674,9 @@ void EEPlayer::FUN_005554fb()
 {
     S32 population = 0;
     S32 units = 0;
+#ifdef PORT
+    S32 buildings = 0;
+#endif
 
     for (EEComplexUnit *unit = NULL; (unit = FUN_00558f13(unit)) != NULL;)
         if (unit->mHitPoints > 0) {
@@ -675,9 +685,16 @@ void EEPlayer::FUN_005554fb()
             if (unit->mClass->mField_246 && unit->mUnknown1cc == NULL
                 && (!unit->mClass->Slot54() || unit->mUnknown340 == true))
                 units++;
+#ifdef PORT
+            if (unit->mClass->mField_246 && unit->mClass->Slot54())
+                buildings++;
+#endif
         }
     mUnknownb10 = population;
     mUnknownb14 = units;
+#ifdef PORT
+    mConquestb78 = buildings;
+#endif
 }
 
 bool EEPlayer::FUN_00555575(U32 unitClass, S32 improvement, UWideString *text)
@@ -929,6 +946,11 @@ void EEPlayer::FUN_00555ce7(EEUnit *built)
     }
     if (unit->mClass->Slot54() && unit->mUnknown1cc == NULL && unit->mClass->mField_246)
         mUnknownb14++;
+#ifdef PORT
+    if (unit->mClass->Slot54() && unit->mClass->mField_246 && ++mConquestb78 == 1)
+        StartCamouflage(this);
+    Explore(this, unit);
+#endif
     FUN_0055b4ad(unit);
     if (unit->mClass->mIndex == 37)
         FUN_0055c00e();
@@ -1432,6 +1454,8 @@ bool EEPlayer::FUN_00556ed1(EETechTreeNode *technology, S32 unitClass, S32 count
 #ifdef PORT
             if (FUN_004a0229(technology->FUN_005be8b4(i, unitClass, 1.0f)) <= 0)
                 result = false;             // what costs nothing of it isn't the one that pays
+            if (!result && IsMetal(i) && CanPayWithMetals(technology, unitClass, 1.0f, count))
+                result = true;
 #endif
         }
         if (result == true) {
@@ -1453,6 +1477,10 @@ bool EEPlayer::FUN_00556faa(EETechTreeNode *technology, S32 unitClass, float sha
 
         result = amount
                  >= FUN_004a0229((S32)(technology->FUN_005be8b4(i, unitClass, 1.0f) * share + 0.0001f)) * count;
+#ifdef PORT
+        if (!result && IsMetal(i))
+            result = CanPayWithMetals(technology, unitClass, share, count);
+#endif
     }
     return result;
 }
@@ -1582,7 +1610,9 @@ void EEPlayer::FUN_00557182()
     for (U32 c = 0; c < 5; c++)
         mConquestb50[c] = mConquestb64[c] = 0;
     mConquestb78 = 0;
-    mConquestaec = 0;
+    mConquestaec = 1;
+    mIsInHurry = false;
+    mMostGatherers = DAT_00917bb0.GetField_10(22);
 #endif
     mUnknownb42 = false;
     mUnknown9c8 = NULL;
@@ -2367,15 +2397,68 @@ void EEPlayer::FUN_0055be2c(EETechTreeNode *technology, S32 unitClass, float sha
             }
         } else {
             amount = FUN_004a0229((S32)(technology->FUN_005be8b4(resource, unitClass, 1.0f) * share));
+#ifdef PORT
+            if (amount > mResources[resource] && IsMetal(resource) && HasPower(this, kPowerMetallurgy))
+                PayWithMetals(amount);
+            else
+#endif
             FUN_0055be18(technology->mData->mField_c0, amount);
         }
         mStatistics.FUN_0055db8e(technology->mData->mField_c4, technology->mData->mField_c8);
     } else
         for (i = kFood; i < kCostCount; i++) {
             amount = FUN_004a0229((S32)(technology->FUN_005be8b4(i, unitClass, 1.0f) * share));
+#ifdef PORT
+            if (i == kGold && HasPower(this, kPowerMetallurgy)) {
+                S32 iron = FUN_004a0229((S32)(technology->FUN_005be8b4(kIron, unitClass, 1.0f) * share));
+
+                if (amount > mResources[kGold] || iron > mResources[kIron]) {
+                    PayWithMetals(amount + iron);
+                    i = kIron;              // that is paid, too
+                    continue;
+                }
+            }
+#endif
             FUN_0055be18(i, amount);
         }
 }
+
+#ifdef PORT
+// What citizens build where there's no capitol yet to belong to: a settlement, but with Expansionism it's obsolete
+EETechTreeNode *EEPlayer::GetSmallCenter()
+{
+    EETechTreeNode *settlement = mTechTree->FUN_004019a1(1028);
+
+    return IsConquest() && settlement->FUN_005be74a() ? mTechTree->FUN_004019a1(1025) : settlement;
+}
+
+bool EEPlayer::IsMetal(S32 resource)
+{
+    return resource == kGold || resource == kIron;
+}
+
+bool EEPlayer::CanPayWithMetals(EETechTreeNode *technology, S32 unitClass, float share, S32 count)
+{
+    if (!HasPower(this, kPowerMetallurgy))
+        return false;
+
+    S32 gold = FUN_004a0229((S32)(technology->FUN_005be8b4(kGold, unitClass, 1.0f) * share + 0.0001f));
+    S32 iron = FUN_004a0229((S32)(technology->FUN_005be8b4(kIron, unitClass, 1.0f) * share + 0.0001f));
+
+    return (gold + iron) * count <= mResources[kGold] + mResources[kIron];
+}
+
+// All of what there is less of, and the rest of the other
+void EEPlayer::PayWithMetals(S32 amount)
+{
+    S32 least = mResources[kGold] < mResources[kIron] ? kGold : kIron;
+    S32 most = least == kGold ? kIron : kGold;
+    S32 ofLeast = amount < mResources[least] ? amount : mResources[least];
+
+    FUN_0055be18(most, amount - ofLeast);
+    FUN_0055be18(least, ofLeast);
+}
+#endif
 
 void EEPlayer::FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement)
 {
@@ -2514,6 +2597,9 @@ void EEPlayer::FUN_0055c315(EEUnit *unit)
             if (!unit->FUN_005f3487())
                 FUN_00554f11(unit->mComplexUnit);
             FUN_00554bfd(unit->mComplexUnit);
+#ifdef PORT
+            Explore(this, unit);
+#endif
         }
         if (!unit->FUN_005f3487() && (unit->mClass->mField_37c || unit->mClass->mClassType == 25))
             DAT_00917bc8.FUN_004288a7(unit, false);
@@ -2535,6 +2621,10 @@ void EEPlayer::FUN_0055c397(EEUnit *unit, bool)
 
         if (technology != NULL && technology->mData->mKind == 4)
             FUN_00559fb9(unit->mComplexUnit);
+#ifdef PORT
+        if (unit->mClass->Slot54() && unit->mClass->mField_246 && --mConquestb78 == 0)
+            EndCamouflage(this);
+#endif
     }
     if (unit->mComplexUnit != NULL && !EEWorld::DAT_00918300.mUnknownb99)
         FUN_00559eca(unit->mComplexUnit);
@@ -2551,7 +2641,11 @@ void EEPlayer::FUN_0055c397(EEUnit *unit, bool)
         if (gUserInterfaceThread != NULL)
             gUserInterfaceThread->FUN_00661fd4();
         mTechTree->FUN_004019a1(1053)->mUnknown1d = true;
+#ifdef PORT
+        GetSmallCenter()->mUnknown1d = false;
+#else
         mTechTree->FUN_004019a1(1028)->mUnknown1d = false;
+#endif
     }
     if (unit->mClass->GetIndex() == 37)
         FUN_0055c00e();
@@ -3356,7 +3450,11 @@ S32 EEPlayer::FUN_0055fd9b(U32 major, U32 minor)
     }
     mPredictedSelection->FUN_005f92ff(mSelection);
     mTechTree->FUN_004019a1(1053)->mUnknown1d = mUnknownb18 == 0;
+#ifdef PORT
+    GetSmallCenter()->mUnknown1d = mUnknownb18 > 0;
+#else
     mTechTree->FUN_004019a1(1028)->mUnknown1d = mUnknownb18 > 0;
+#endif
     for (j = mTowns.size() - 1; j >= 0; j--)
         if (mTowns[j] != NULL && mTowns[j]->GetPatrolGroup() == NULL)
             mTowns[j]->FUN_004a7054();

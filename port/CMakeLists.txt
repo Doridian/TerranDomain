@@ -117,7 +117,7 @@ endif()
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp" "${root}/src/aoc/*.cpp")
 list(REMOVE_ITEM game "${root}/src/aoc/GETerrainMeshSpace.cpp")
 # orders at random are the harness's
-add_library(game STATIC ${game} Comforts.cpp FairComputer.cpp Inlines.cpp OrderChecks.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
+add_library(game STATIC ${game} Comforts.cpp FairComputer.cpp Inlines.cpp OrderChecks.cpp PowerChecks.cpp Replay.cpp Smooth.cpp StateHash.cpp "${root}/hook/ee/orders.cpp")
 target_link_libraries(game PUBLIC engine network)
 
 # the sockets see the system's headers, not include/'s

@@ -105,7 +105,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x49 | `AddUnitToSelectedGroup` | P | u32 unit ID | Into the selection, or out of it if it's in |  |
 | 0x4a | `RemoveUnitFromSelectedGroup` | P | u32 unit ID | Out of the selection |  |
 | 0x4b | `UnselectAllUnits` | P |  | Selects nothing |  |
-| 0x4c | `AttackUnit` | P | u32 unit ID, bool is queued | The selected units attack one |  |
+| 0x4c | `AttackUnit` | P | u32 unit ID, bool is queued | The selected units attack one. In The Art of Conquest also a bool: crusaders convert it |  |
 | 0x4d | `PathTo` | P | f32 yaw to face, f32 x, f32 y, bool is forced move, bool should face, bool is queued, bool use group movement | The selected units go somewhere |  |
 | 0x4e | `SelectUnits` | P | u8 size, packed units (below) | Selects units | The size |
 | 0x4f | `AddUnitsToSelectedGroup` | P | u8 size, packed units (below) | Into the selection | The size |
@@ -654,7 +654,8 @@ Done for the game's messages, in `port/OrderChecks.cpp`, as the fix `OrdersAreCh
 and nobody hears of it.
 
 - Only types of **P** and **L** pass, and of the engine's `XferStatus` and `ClientRequestPause`, besides those that the engine answers itself
-  (joining, ticks, pauses, checksums). `EndDialog`, the port's own, passes as well. `AddPatrolPoint`, which nothing sends, passes, too.
+  (joining, ticks, pauses, checksums). `EndDialog`, the port's own, passes as well, and so do `GoFanatic`, `JITManufacturing` and `ExchangeResources` of The Art of Conquest
+  (bool sale, u32 resource, bool five times), whose numbers are the port's (from 0xac). `AddPatrolPoint`, which nothing sends, passes, too.
 - `HackANewUnit`, `LoadUnitData`, `AddRemoveResources` and `MakeWorldVisible` pass only in a game with cheats. The original sends
   `LoadUnitData` at the start of every game, for the developers' list of units; without cheats it's dropped, and nothing is missing.
 - In the lobby a guest changes only his own place: `PlayerInformation`'s type (person or observer), color, team, civilization and whether he's

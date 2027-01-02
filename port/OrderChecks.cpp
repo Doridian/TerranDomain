@@ -22,6 +22,7 @@
 #include "../src/ee/EEUCBuilding.h"
 #include "../src/ee/EEUCGate.h"
 #include "../src/ee/EEUCUpgradeTable.h"
+#include "../src/aoc/PowerMessages.h"
 #include "../src/ee/EEUnitClass.h"
 #include "../src/ee/EEUnitClassUpgrade.h"
 #include "../src/ee/EEWorld.h"
@@ -110,6 +111,9 @@ static Sender GetSenderOf(unsigned char type)
     case kEEMSendFlare:
     case kEEMEndCinematic:                  // Escape, for anybody
     case kEEMEndDialog:
+    case kEEMGoFanatic:                     // these three do nothing without the power
+    case kEEMJITManufacturing:
+    case kEEMExchangeResources:
     case kEEMSetUnitBehavior:
     case kEEMAttackGround:
     case kEEMScrambleAircraft:
@@ -180,6 +184,10 @@ static bool AreNumbersValid(const NEMessage &message)
     }
     case kEEMAddRemoveResources: {
         S32 resource = As<EEMAddRemoveResources>(message).mResource;
+        return resource >= kFirstResource && resource <= kLastResource;
+    }
+    case kEEMExchangeResources: {
+        S32 resource = As<EEMExchangeResources>(message).mResource;
         return resource >= kFirstResource && resource <= kLastResource;
     }
     case kEEMPayTribute: {

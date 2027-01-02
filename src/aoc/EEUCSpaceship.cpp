@@ -85,6 +85,7 @@ void EEUCSpaceship::FUN_00604e69(EEComplexUnit *unit)
     FUN_00625842(unit);
     S32 passed = FUN_0062462b(unit);
     FUN_00625904(unit);
+    unit->RechargePower();
     switch (unit->GetState()) {
     case kStateAttackEnemyUnit:
     case kStateAttackLocation:
@@ -97,7 +98,7 @@ void EEUCSpaceship::FUN_00604e69(EEComplexUnit *unit)
         break;
     }
     }
-    if (mField_1e4 != 0)
+    if (REGENERATION(unit, this) != 0)
         FUN_00625b47(unit);
     FUN_006048ab(unit);
 }

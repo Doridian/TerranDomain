@@ -18,6 +18,10 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../lle/UResourceFile.h"
+#include "EEUnitSet.h"
+#endif
 
 EEEvent EEEvent::DAT_0093b1b8[kEventCount];
 DbEffectRow DAT_00919e70[kEffectCount];
@@ -317,6 +321,23 @@ S32 FUN_005ba59d(DbEffectRow *effect, U32 number, S32 technology)
     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
     U32 from = effect->object;
     U32 to = effect->newObject;
+#ifdef PORT
+    if (effect->object == -1) {                 // the researching unit itself, and no other
+        EEUnit *unit = player->mTechTree->mResearcher;
+        const EEUnitSet *set = DAT_00917570.GetSet(effect->unitSet);
+        if (unit == NULL || unit->mHitPoints <= 0 || set == NULL || !DAT_00917570.FUN_004a7618(unit->mClass->mIndex, effect->unitSet))
+            return kErrorNotFound;
+        EEUnitClass *other = EEUnitClass::FUN_005e7c16(to);
+        player->GetUpgrade(unit->mClass->mIndex)->FUN_00627855(player->GetUpgrade(to));
+        EETechTreeNode *node = player->mTechTree->FUN_004019a1(other->mTech);
+        if (node != NULL)
+            node->mTimesSkipped++;
+        player->mTechTree->mResearcher = NULL;
+        unit = FUN_0062f192((EEComplexUnit *)unit, number, other);
+        unit->mComplexUnit->SetBehavior(unit->mClass->mBehavior);
+        return keseOK;
+    }
+#endif
     EEUnitClassUpgrade *old = player->GetUpgrade(from);
     EEUnitClassUpgrade *upgrade = player->GetUpgrade(to);
 
@@ -516,6 +537,24 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
             case kAttribute41:
                 upgrade->mField_38c = FUN_005b9ee6(unitClass->GetField_38c(), upgrade->GetField_38c(), effect);
                 break;
+#ifdef PORT
+            case kAttributeTerrain:
+                if (effect->field_3c >= 0 && effect->field_3c < 17)
+                    upgrade->SetCanEnter(effect->field_3c, effect->set != 0.0f);
+                break;
+            case kAttributeRegeneration:
+                upgrade->mRegeneration = FUN_005b9ee6(unitClass->mField_1e4, upgrade->mRegeneration, effect);
+                break;
+            case kAttributePower:
+                upgrade->mPower = FUN_005b9ee6(unitClass->mPower, upgrade->mPower, effect);
+                break;
+            case kAttributeName: {
+                UWideString name;
+                gResource->GetString((U32)effect->set, name);
+                upgrade->FUN_005b4775(name);
+                break;
+            }
+#endif
             case 22:
             case 24:
             case 25:

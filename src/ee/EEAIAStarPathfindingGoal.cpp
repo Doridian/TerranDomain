@@ -5,6 +5,7 @@
 #include "EEComplexUnit.h"
 #include "EEUnitAction.h"
 #include "EEUnitClass.h"
+#include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
@@ -13,13 +14,13 @@
 #ifdef PORT
 #define IS_NARROW(tile, x, y) \
     (tile != NULL \
-     && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
+     && (tile->mUnknown14 != 0 || !CAN_ENTER(mUnit, tile->mTerrainType) \
          || mArea != (IsFixed(kFixBigUnitsLookAroundThem) ? DAT_00917bc8.FUN_00412f4c(other.GetX(), other.GetY()) \
                                                         : DAT_00917bc8.FUN_00412f4c(x, y))))
 #else
 #define IS_NARROW(tile, x, y) \
     (tile != NULL \
-     && (tile->mUnknown14 != 0 || !mUnit->mClass->mCanEnter[tile->mTerrainType] \
+     && (tile->mUnknown14 != 0 || !CAN_ENTER(mUnit, tile->mTerrainType) \
          || mArea != DAT_00917bc8.FUN_00412f4c(x, y)))
 #endif
 
@@ -171,7 +172,7 @@ U32 EEAIAStarPathfindingGoal::FUN_0041cfff(U32 fromX, U32 fromY, U32 x, U32 y)
     }
     if (mUnit->mClass->mInnerCollisionSphere >= 1.0f) {
         S32 distance = mUnit->mUnknown2dc;
-        if (distance != 0 && !mUnit->mClass->mField_3ac) {
+        if (distance != 0 && !GOES_THROUGH_WOODS(mUnit)) {
             EEMap *map = EEWorld::DAT_00918300.GetMap();
             U2DPoint<S32> other;
             FUN_00632e7c(x, y, &other.X(), &other.Y(), 4, distance);
@@ -204,7 +205,7 @@ U32 EEAIAStarPathfindingGoal::FUN_0041cfff(U32 fromX, U32 fromY, U32 x, U32 y)
 bool EEAIAStarPathfindingGoal::FUN_0041d36a(RTSTile *tile, S32 x, S32 y, bool isEnd)
 {
     bool result;
-    if (!mMap->IsOnEdge(x, y) && mUnit->mClass->mCanEnter[tile->mTerrainType]) {
+    if (!mMap->IsOnEdge(x, y) && CAN_ENTER(mUnit, tile->mTerrainType)) {
         result = true;
         for (RTSTileUnit *at = tile->mFirstUnit; at != NULL; at = at->mNext) {
             if (!((EEUnit *)at->mUnit)->FUN_006167c7(mUnit)) {

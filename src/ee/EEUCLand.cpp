@@ -30,6 +30,11 @@ void EEUCLand::FUN_00604e69(EEComplexUnit *unit)
 {
     U32 frame = unit->mModel.GetFrame();
 
+#ifdef PORT
+    if (IsConquest())
+        unit->RechargePower();
+#endif
+
     if (unit->mUnknown200 != NULL || unit->GetPlayer()->mPlayerNumber == 0 || EEHerd::FUN_0049e237(unit)) {
         FUN_006256fb(unit);
         return;
@@ -67,7 +72,7 @@ void EEUCLand::FUN_00604e69(EEComplexUnit *unit)
         if (goal != NULL && goal->mKind == kGoalHealUnit)
             goal->FUN_0060d7a5(unit);
     }
-    if (mField_1e4 != 0)
+    if (REGENERATION(unit, this) != 0)
         FUN_00625b47(unit);
     FUN_006048ab(unit);
 }

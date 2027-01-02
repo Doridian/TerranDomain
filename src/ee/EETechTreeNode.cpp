@@ -19,6 +19,9 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <stdlib.h>
@@ -109,6 +112,8 @@ S32 EETechTreeNode::Load(FSFileSpec &file, EETechTree *tree)
     mData->mField_f5 = row.field_f5;
     mData->mField_f4 = row.field_f4;
 #ifdef PORT
+    mData->mComesWithEpoch = !IsConquest() || row.field_aoc_f6;
+    mData->mComesWithStart = !IsConquest() || row.field_aoc_f7;
     mData->mFactors[0] = 1.0f;
     mData->mFactors[1] = row.field_e4;
     mData->mFactors[2] = row.field_e8;
@@ -191,6 +196,11 @@ S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
     } else {
         amount = (S32)(amount * factor + 0.0001f);
     }
+#ifdef PORT
+    if (player->mIsInHurry && mData->mMakesObject && (S32)object < kUnitClassCount && EEUnitClass::DAT_009418a0[object] != NULL
+        && CanHurry(EEUnitClass::DAT_009418a0[object]))
+        amount = (S32)(amount * GetHurryPrice());
+#endif
     return amount;
     SPEND(3, mData->mObjects.size());
 }
@@ -246,7 +256,11 @@ void EETechTreeNode::FUN_005be9f9(UWideString &text, S32 object, float factor)
 bool EETechTreeNode::FUN_005be746()
 {
     return mUnknown06 && !FUN_005be74a() && !mIsObsoleteInEditor && mEpoch <= mTree->mCurrentEpoch
+#ifdef PORT
+        && (mData->mMakesObject || !mIsResearched || IsRepeated())
+#else
         && (mData->mMakesObject || !mIsResearched)
+#endif
         && (mData->mKind != kTechWonder || mTree->mCurrentEpoch == mTree->mEndEpoch
             || mTree->mCurrentEpoch - mTree->mStartEpoch >= mTree->mUnknown4f0);
 }
@@ -392,7 +406,18 @@ S32 EETechTreeNode::FUN_005bf335()
 {
     S32 result;
 
-    if (mData->mKind == 5 || mData->mKind == 3 || mData->mId < kTechsPerEpoch
+#ifdef PORT
+    if (mTimesSkipped > 0) {
+        mTimesSkipped--;
+        return kErrorFailed;
+    }
+    if (IsConquest() && IsRepeated() && mUnknown06 && !mIsObsoleteInEditor)
+        mIsResearched = false;
+    if (mData->mKind == 5 || (mData->mKind == 3 && !IsConquest()) ||
+#else
+    if (mData->mKind == 5 || mData->mKind == 3 ||
+#endif
+        mData->mId < kTechsPerEpoch
         || mData->mId >= (kEpochCount + 1) * kTechsPerEpoch || mIsObsoleteInEditor) {
         result = kErrorFailed;
     } else if (mIsResearched) {

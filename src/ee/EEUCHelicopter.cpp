@@ -191,7 +191,7 @@ void EEUCHelicopter::FUN_00604e69(EEComplexUnit *unit)
         break;
     }
     }
-    if (mField_1e4 != 0)
+    if (REGENERATION(unit, this) != 0)
         FUN_00625b47(unit);
     FUN_006048ab(unit);
 #ifdef PORT

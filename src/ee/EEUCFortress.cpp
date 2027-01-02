@@ -6,6 +6,9 @@
 #include "EEPlayer.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "UnitClassRows.h"
+#endif
 
 #define SQUARE(value) ((value) * (value))
 
@@ -84,6 +87,10 @@ S32 EEUCFortress::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
 
 void EEUCFortress::FUN_00604e69(EEComplexUnit *unit)
 {
+#ifdef PORT
+    if (IsConquest() && mIndex == kTeleporter)
+        unit->RechargePower();
+#endif
     EEUCTransport::FUN_00604e69(unit);
 }
 

@@ -93,6 +93,9 @@
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <float.h>
@@ -868,6 +871,11 @@ void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
         float damage = share * attack - target->mUpgrade->GetArmor(unitClass->mField_bc);
         float factor = FUN_0061e500(unit, target->mComplexUnit);
         SCALE_DAMAGE(damage, factor);
+#ifdef PORT
+        if (IsFanatic(unit))
+            damage = (damage + target->mUpgrade->GetArmor(unitClass->mField_bc) * factor) * GetFanaticDamage()
+                     - target->mUpgrade->GetArmor(unitClass->mField_bc) * factor;
+#endif
         S32 points = URound(damage);
         if (points < 1)
             points = 1;
@@ -1047,33 +1055,41 @@ KEPT EEUnitClass::FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target)
     return 1;
 }
 
-void EEUnitClass::FUN_0061e60c(EEUnit *, Passable_0061e60c &passable)
+// The class may be asked for no unit
+#ifdef PORT
+#define CAN_GO(terrain) (unit != NULL ? CAN_ENTER(unit, terrain) : mCanEnter[terrain])
+#define GOES_THROUGH (unit != NULL ? GOES_THROUGH_WOODS(unit) : mField_3ac)
+#else
+#define CAN_GO(terrain) mCanEnter[terrain]
+#define GOES_THROUGH mField_3ac
+#endif
+void EEUnitClass::FUN_0061e60c(EEUnit *unit, Passable_0061e60c &passable)
 {
     EEUnitSet *set = DAT_00917570.GetSet(98);
 
     SPEND(22, kNoItems.size());
     memset(passable.mIsPassable, false, sizeof passable.mIsPassable);
     if (!(mTerrain & kUnitInAir)) {
-        passable.mIsPassable[1] = mCanEnter[0];
-        passable.mIsPassable[8] = mCanEnter[10];
-        passable.mIsPassable[9] = mCanEnter[10];
-        passable.mIsPassable[7] = mCanEnter[10];
-        passable.mIsPassable[3] = mCanEnter[9];
-        passable.mIsPassable[2] = mCanEnter[1];
-        if (mCanEnter[1]) {
+        passable.mIsPassable[1] = CAN_GO(0);
+        passable.mIsPassable[8] = CAN_GO(10);
+        passable.mIsPassable[9] = CAN_GO(10);
+        passable.mIsPassable[7] = CAN_GO(10);
+        passable.mIsPassable[3] = CAN_GO(9);
+        passable.mIsPassable[2] = CAN_GO(1);
+        if (CAN_GO(1)) {
             passable.mIsPassable[10] = mField_7c != 1 && mField_7c != 2;
-            passable.mIsPassable[8] = mCanEnter[10] && mField_7c != 1 && mField_7c != 2;
+            passable.mIsPassable[8] = CAN_GO(10) && mField_7c != 1 && mField_7c != 2;
             passable.mIsPassable[11] = mField_7c != 2;
-            passable.mIsPassable[9] = mCanEnter[10] && mField_7c != 2;
+            passable.mIsPassable[9] = CAN_GO(10) && mField_7c != 2;
         }
-        if (mField_3ac)
+        if (GOES_THROUGH)
             passable.mIsPassable[4] = true;
         if (set->FUN_0052bfa4(mIndex))
             passable.mIsPassable[14] = true;
     } else
         memset(passable.mIsPassable, true, sizeof passable.mIsPassable);
 #ifdef PORT
-    passable.mIsPassable[kPathAreaSpace] = mCanEnter[kTerrainSpace];
+    passable.mIsPassable[kPathAreaSpace] = CAN_GO(kTerrainSpace);
 #endif
 }
 
@@ -3278,7 +3294,13 @@ void EEUnitClass::FUN_006240d8(EEComplexUnit *unit)
             radius = value > mField_330 ? value : mField_330;
         } else
             radius = mField_330;
+#ifdef PORT
+        if (unit->mConquest32c != 0 && !unit->FUN_005ec271(8))      // camouflage, while it lasts
+            radius = URound(unit->mUpgrade->GetRange() * DAT_00917bb0.GetField_0(85));
+        if ((!IsConquest() || radius > 0) && (S32)FUN_00635f39(location, radius + 0.5f, units) > 0) {
+#else
         if ((S32)FUN_00635f39(location, radius + 0.5f, units) > 0) {
+#endif
             std::vector<EEComplexUnit *>::iterator i = units.begin();
             std::vector<EEComplexUnit *>::iterator end = units.end();
             for (; i != end; ++i) {
@@ -3638,172 +3660,19 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
             if (technology->mData->mMakesObject) {
                 EEUnitClass *unitClass = DAT_009418a0[technology->mData->mObject];
                 if (!unitClass->Slot54()) {
-                    S32 most = player->FUN_004a0230(technology->mData->mObject) + player->FUN_00556ebc(0);
-                    S32 count = player->FUN_00556e11(true, false) + unitClass->FUN_00605692();
-                    if (count > most)
-                        left = 5000;
-                    else {
-                        if (!IsPlaneClass(unitClass->mClassType)) {
-                            if (unitClass->mFamily == 16 && unit->mClass->mIndex != 65)
-                                queue = 2;
-                            else
-                                queue = 1;
-                            S32 distance = 1;
-                            if (!player->Slot74())
-                                distance = 5;
-                            // it comes out on the side it has to go to
-                            if (unit->FUN_005e154f(queue) != NULL) {
-                                if (mIndex != kUnitAirport) {
-                                    unit->FUN_005e154f(queue)->FUN_0060aaf0(to);
-                                    hasGoal = true;
-                                } else {
-                                    EEUnitGoal *goal = unit->FUN_005e154f(queue);
-                                    if (goal->mKind != kGoalAttackUnit) {
-                                        goal->FUN_0060aaf0(to);     // the original's: hasGoal stays false
-#ifdef PORT
-                                        hasGoal = true;
-#endif
-                                    } else {
-                                        EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
-                                        if (attack->mTargetUnit != NULL) {
-                                            attack->mTargetUnit->FUN_00616b0c(to);
-                                            hasGoal = true;
-                                        } else
-                                            hasGoal = false;
-                                    }
-                                }
-                            }
-                            bool isFound;
-#ifdef PORT
-                            if (unitClass->mTerrain & kUnitInSpace)
-                                isFound = FUN_0062d91e(to, unitClass, unit, hasGoal, place);
-                            else
-#endif
-                            if (!(unitClass->mTerrain & kUnitOnWater))
-                                isFound = FUN_0062e1cf(to, unitClass, unit->mTileX, unit->mTileY, mField_194, distance,
-                                                       !player->Slot74(), hasGoal, false, place, unit);
-                            else
-                                isFound = FUN_0062d91e(to, unitClass, unit, hasGoal, place);
-                            if (isFound) {
-                                made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
-                                           ->mComplexUnit;
-                                if (unitClass->mTerrain & kUnitOnWater) {
-                                    turned = made->mModel.GetLocation();
-                                    place.ConvertToOrientation(orientation);
-                                    turned.SetOrientationYPR(orientation.GetYaw(), 0.0f, 0.0f);
-                                    made->FUN_005f043b(turned, true);
-                                }
-                                if (unitClass->FUN_006264ed()) {
-                                    turned = made->mModel.GetLocation();
-                                    place.ConvertToOrientation(orientation);
-                                    turned.SetOrientationYPR(orientation.GetYaw(), 0.0f, 0.0f);
-                                    made->FUN_005f043b(turned, true);
-                                }
-                            } else
-                                left = 5000;
-                        } else {
-                            EEAirTrafficControl *control = player->GetAirTrafficControl(unitClass->GetField_344());
-#ifdef PORT
-                            if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18
-                                && (!IsConquest() || unitClass->mField_1ac <= control->CountPlaces(unit))) {
-#else
-                            if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18) {
-#endif
-                                place.SetX(DAT_0082c730);
-                                place.SetY(DAT_0082c730);
-                                made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
-                                           ->mComplexUnit;
-                                unit->FUN_005e8715(made, true);
-                                isInside = true;
-                            } else
-                                left = 1000;
-                        }
-                        if (made != NULL) {
-                            if (!isInside && unit->FUN_005e154f(queue) != NULL) {
-                                // the building's orders for what it makes
-                                made->FUN_005e9664(0);
-                                std::deque<EEUnitGoal *> &goals = unit->FUN_005f3473(queue);
-                                for (i = goals.begin(); i != goals.end(); ++i) {
-                                    EEUnitGoal *goal;
-                                    if ((*i)->FUN_004c209f(made)) {
-                                        if ((*i)->mKind == kGoalBuildRepair) {
-                                            made->FUN_005e8b19(
-                                                (EEComplexUnit *)dynamic_cast<EEUGBuildRepair *>(*i)->mTargetUnit);
-                                            continue;
-                                        }
-                                        if ((*i)->mKind == kGoalLoadGarrison) {
-                                            EEUGLoadGarrison *garrison = dynamic_cast<EEUGLoadGarrison *>(*i);
-                                            if (made->mClass->mField_381) {
-                                                goal = garrison->FUN_0060a9cf();
-                                                if (goal->Slot24())
-                                                    goal->FUN_00614060(made);
-                                                if (garrison->mContainer->mUnknown1ec != NULL)
-                                                    dynamic_cast<EEUGLoadGarrison *>(garrison->mContainer->mUnknown1ec)
-                                                        ->FUN_0061321d(made);
-                                            } else {
-                                                if (garrison->mContainer == NULL)
-                                                    continue;
-                                                garrison->mContainer->FUN_00616b0c(location);
-                                                goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
-                                            }
-                                        } else {
-                                            goal = (*i)->FUN_0060a9cf();
-                                            if (goal->Slot24())
-                                                goal->FUN_00614060(made);
-                                        }
-                                    } else {
-                                        (*i)->FUN_0060aaf0(location);
-                                        goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
-                                    }
-                                    if (goal != NULL) {
-                                        if (goal->mKind == kGoalLocation) {
-                                            goal->FUN_0060aaf0(location);
-                                            FUN_0063379d(made->mTileX, made->mTileY, UMFloor(location.GetX()),
-                                                         UMFloor(location.GetY()), way, true, true);
-                                            for (S32 j = way.size() - 1; j >= 0; j--) {
-                                                if (FUN_0062c7c8(At(way, j), unit)) {
-                                                    const U2DPoint<S32> &tile = At(way, j);
-                                                    S32 distance = URound(made->mClass->mOuterCollisionSphere * 10.0f);
-                                                    if (FUN_0062e201(unit->mModel.GetLocation().GetPosition(), made, NULL,
-                                                                     tile.GetX(), tile.GetY(), 1, distance, true, true,
-                                                                     true, false, turned, NULL))
-                                                        ((EEUGLocation *)goal)->mLocation = turned.GetPosition();
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        if (goal->mKind == kGoalAttackUnit
-                                            && (made->mClass->mClassType == kClassLandCitizen
-                                                || made->mClass->mClassType == kClassNavalCitizen)) {
-                                            EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
-                                            EEUnit *target = attack->mTargetUnit;
-                                            if (made->FUN_00616255(target, target->mTileX, target->mTileY, false, true)) {
-                                                EEUGGather *gather = new EEUGGather(attack->mTargetUnit, NULL, true);
-                                                delete goal;
-                                                goal = gather;
-                                                made->SetBehavior(EEComplexUnit::FUN_005e7c01(5));
-                                            }
-                                        }
-                                        made->FUN_004412d4(goal, 0);
-                                    }
-                                }
-                                if (made->mCurrentGoal != NULL) {
-                                    made->FUN_005efcf0(made->mCurrentGoal->FUN_004c2099());
-                                    made->mClass->FUN_0061ad41(made);
-                                }
-                            }
-                            if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {
-                                EESoundObject *sound = made->mUpgrade->mField_150;
-                                if (sound != NULL)
-                                    gSoundManager->Play(sound->GetSound(), sound->mField_7c, 0.0f, 1.0f, false, NULL);
-                            }
-                            unit->FUN_005f077c(100000);
-                        }
-                    }
+#include "EEUnitClassMake.def"
                 }
             } else {
+#ifdef PORT
+                S32 researched = unit->mUnknown25c;
+                player->mTechTree->ResearchBy(researched, unit);
+                if (IsConquest() && unit->mHitPoints <= 0)
+                    return;                     // it's another unit now
+                unit->FUN_005f077c(100000);
+#else
                 player->mTechTree->FUN_005bc4b6(unit->mUnknown25c);
                 unit->FUN_005f077c(100000);
+#endif
             }
         }
         unit->SetUnknown27c(left);
@@ -3829,6 +3698,34 @@ void EEUnitClass::FUN_00624df8(EEComplexUnit *unit)
     unit->FUN_006055bb();
     FUN_00625a31(unit);
 }
+
+#ifdef PORT
+// The Art of Conquest's: without a technology that is paid for, and whether there was room for it (aoc:00631b55)
+bool EEUnitClass::MakeForFree(EEComplexUnit *unit, EEUnitClass *unitClass)
+{
+    GETransformation place;
+    GETransformation turned;
+    GEOrientation orientation;
+    GE3DPoint location;
+    GE3DPoint to;
+    std::vector<U2DPoint<S32> > way;
+    std::deque<EEUnitGoal *>::iterator i;
+    EEComplexUnit *made = NULL;
+    U32 queue = 1;
+    bool isInside = false;
+    bool hasGoal = false;
+    S32 left = 0;
+    EEPlayer *player = unit->GetPlayer();
+    EETechTreeNode *technology = player->mTechTree->FUN_004019a1(unitClass->mTech);
+
+    if (technology == NULL)
+        return false;
+#define kMakesForFree
+#include "EEUnitClassMake.def"
+#undef kMakesForFree
+    return made != NULL && left == 0;
+}
+#endif
 
 void EEUnitClass::FUN_006256fb(EEComplexUnit *unit)
 {
@@ -3973,7 +3870,7 @@ void EEUnitClass::FUN_00625b47(EEComplexUnit *unit)
     if (!EEWorld::DAT_00918300.mUnknownba0) {
         S32 left = unit->mUnknown290 - gPhysicsThread->mTickMilliseconds;
         if (left <= 0) {
-            S32 hitPoints = unit->mHitPoints + mField_1e4;
+            S32 hitPoints = unit->mHitPoints + REGENERATION(unit, this);
             if (hitPoints > upgrade->mHitPoints)
                 hitPoints = upgrade->mHitPoints;
             if (unit->mHitPoints > 0 && hitPoints > 0) {

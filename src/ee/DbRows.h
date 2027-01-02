@@ -1325,4 +1325,27 @@ struct DbWorldRow {
 
 ASSERT_SIZE(DbWorldRow, 0x1c);
 
+#ifdef PORT
+// The Art of Conquest's
+struct DbCivPowerRow {
+    char name[100];
+    S32 value;
+    S32 number;
+    float cost;
+    S32 unitSet;                        // dbunitset.index
+    S32 tech;
+    S32 field_aoc_78;
+    S32 field_aoc_7c;
+    S32 field_aoc_80;
+    float field_aoc_84;
+    S32 field_aoc_88;
+    S32 field_aoc_8c;
+    S32 field_aoc_90;
+    S32 field_aoc_94;
+
+    void Read(DbRowReader &from);
+    static U32 GetFileSize() { return 152; }
+};
+#endif
+
 #endif

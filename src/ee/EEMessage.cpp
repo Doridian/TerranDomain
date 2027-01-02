@@ -84,6 +84,10 @@
 #include <string.h>
 #ifdef PORT
 #include "../../port/OrderChecks.h"
+#ifdef PORT
+#include "../aoc/PowerMessages.h"
+#include "../aoc/Powers.h"
+#endif
 #endif
 
 const S32 kTechnology1074 = 1074;       // the heroes
@@ -279,6 +283,13 @@ void EEMessage::FUN_004b18c5()
             static_cast<EEClient *>(DAT_0091984c)->SetSelectionSerial(player->mPlayerNumber, mSelectionSerial);
             static_cast<EEClient *>(DAT_0091984c)->mFastSelectionLock->Leave();
         }
+#ifdef PORT
+        if (player->mIsInHurry) {               // it's for one selection only
+            player->mIsInHurry = false;
+            if (player == EEWorld::DAT_00918300.GetOwnPlayer())
+                gUserInterfaceThread->FUN_00661fd4();
+        }
+#endif
     }
 }
 
@@ -508,6 +519,15 @@ NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
         message = new EEMPlayerInformation(inMemory);
         break;
 #ifdef PORT
+    case kEEMGoFanatic:
+        message = new EEMGoFanatic(inMemory);
+        break;
+    case kEEMJITManufacturing:
+        message = new EEMJITManufacturing(inMemory);
+        break;
+    case kEEMExchangeResources:
+        message = new EEMExchangeResources(inMemory);
+        break;
     case kEEMEndDialog:
         message = new EEMEndDialog(inMemory);
         break;
@@ -976,7 +996,13 @@ void EEMAttackUnit::Execute()
                     ? group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)) : NULL;
                 if (unit != NULL) {
                     group->FUN_004c00c2();
+#ifdef PORT
+                    EEUGAttackUnit *attack = new EEUGAttackUnit(selection->FUN_004039d7(), target, true);
+                    attack->mConquest40 = mIsConversion;
+                    group->FUN_005dd436(attack, mIsQueued);
+#else
                     group->FUN_005dd436(new EEUGAttackUnit(selection->FUN_004039d7(), target, true), mIsQueued);
+#endif
                     group->mUnknown6c = kStateAttackEnemyUnit;
                     group->FUN_005dd463();
                     FUN_004b12a2(group, target, number, kEffectAttack, 0);
@@ -998,6 +1024,11 @@ void EEMAttackUnit::ExportMessage(unsigned char **payload, U32 &size)
         EXPORT(mSelectionSerial);
         EXPORT(mUnitID);
         EXPORT(mIsQueued);
+#ifdef PORT
+        if (IsConquest()) {
+            EXPORT(mIsConversion);
+        }
+#endif
         VERIFY(2204, theLocation == theMessageSize);
         size = theMessageSize;
     }
@@ -1005,7 +1036,12 @@ void EEMAttackUnit::ExportMessage(unsigned char **payload, U32 &size)
 
 U32 EEMAttackUnit::ExportSize()
 {
+#ifdef PORT
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued)
+           + (IsConquest() ? sizeof(mIsConversion) : 0);
+#else
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued);
+#endif
 }
 
 char *EEMAttackUnit::GetMessageLabel() const
@@ -1020,6 +1056,11 @@ void EEMAttackUnit::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mSelectionSerial);
     IMPORT(mUnitID);
     IMPORT(mIsQueued);
+#ifdef PORT
+    if (IsConquest()) {
+        IMPORT(mIsConversion);
+    }
+#endif
 }
 
 bool EEMAttackUnit::IsResponse(NEMessage *message)
@@ -1317,6 +1358,11 @@ void EEMCastCalamity::Execute()
     U32 id = mUnitID;
     EEComplexUnit *source = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(id));
 
+#ifdef PORT
+    node = player->GetTechTree()->FUN_004019a1(mTechnology);        // one that isn't there can't be cast
+    if (node == NULL || EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc()) == NULL)
+        return;
+#endif
     if (source != NULL && source->mHitPoints > 0) {
         EEActiveGroup *group = new EEActiveGroup(source->GetPlayer());
         if (mTargetID != kNoUnit)

@@ -550,6 +550,8 @@ ROWS = {
 CPP_CLEARS = {"dbcpbehavior": "in_editor"}
 # the records with other fields in The Art of Conquest: the port reads either
 CPP_GROWN = ("dbcivilization", "dbeffects", "dbobjects", "dbtechtree")
+# the records that only The Art of Conquest has
+CPP_CONQUEST = {"dbcivpowers": "DbCivPowerRow"}
 CPP_TYPES = {"i32": "S32", "u32": "U32", "f32": "float", "u8": "unsigned char", "bool": "bool", "char": "char",
              "pad": "unsigned char"}
 CPP_HEADER = """\
@@ -604,6 +606,17 @@ def cpp_rows(schema: Schema) -> dict[str, str]:
         source += [f"    memset({name}, 0, sizeof({name}));" if f.count is not None else f"    {name} = 0;"
                    for f in others if f not in fields and f.type != "pad" for name in [cpp_name(f)]]
         source += ["}", ""]
+    header += ["#ifdef PORT", "// The Art of Conquest's"]
+    for record, name in CPP_CONQUEST.items():
+        fields = schema.row(record, "aoc")
+        header += [f"struct {name} {{"]
+        for f in fields:
+            line = f"    {CPP_TYPES[f.type]} {cpp_name(f)}{f'[{f.count}]' if f.count is not None else ''};"
+            header.append(f"{line:<40}// {f.ref}" if f.ref else line)
+        header += ["", "    void Read(DbRowReader &from);",
+                   f"    static U32 GetFileSize() {{ return {sum(f.size for f in fields)}; }}", "};"]
+        source += [f"void {name}::Read(DbRowReader &from)", "{", *(f"    from.Get({cpp_name(f)});" for f in fields), "}", ""]
+    header += ["#endif", ""]
     return {"DbRows.h": "\n".join([*header, "#endif", ""]), "DbRows.cpp": "\n".join([*source, "#endif", ""])}
 
 

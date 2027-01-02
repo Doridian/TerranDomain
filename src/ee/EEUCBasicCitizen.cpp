@@ -19,6 +19,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 
@@ -486,6 +489,9 @@ void EEUCBasicCitizen::FUN_00604e69(EEComplexUnit *unit)
             break;
         }
     }
+#ifdef PORT
+    ResearchTicks(unit);
+#endif
 }
 
 bool EEUCBasicCitizen::FUN_005ffe43(EEComplexUnit *unit, EEUnit *resource)

@@ -98,7 +98,11 @@ enum EEEffectAttribute {
     kAttributePlayer38,                 // these two the player's
     kAttributePlayer39,
     kAttributeAreaEffects,              // the area effects it has
-    kAttribute41                        // field_38c
+    kAttribute41,                       // field_38c
+    kAttributeTerrain,                  // The Art of Conquest's: whether it can be on the terrain field_3c
+    kAttributeRegeneration,
+    kAttributePower,
+    kAttributeName                      // a string of Language.dll
 };
 
 extern bool DAT_008af394;               // false while a tree goes to an epoch at once

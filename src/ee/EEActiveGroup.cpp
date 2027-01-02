@@ -29,6 +29,9 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <float.h>
@@ -479,6 +482,15 @@ void EEActiveGroup::FUN_005db641()
                     unit->GetClass()->FUN_0061ad41(unit);
                 }
             }
+#ifdef PORT
+        } else if (IsConquest() && unit->GetClass()->GetIndex() == kUnitClass42) {
+            SetAirportGoal(unit, goal, GetUnknownb5());
+            if (!GetUnknownb5()) {
+                unit->FUN_005efcf0(kStateAirportOpen);
+                unit->GetClass()->FUN_0061ad41(unit);
+            }
+            airports.push_back(unit);
+#endif
         } else if (unit->GetClass()->GetIndex() == kUnitClass42) {
             if (GetUnknownb5()) {
                 if (unit->FUN_005e154f(3) != NULL)
@@ -847,6 +859,13 @@ void EEActiveGroup::FUN_005dd463()
                 bool isPriest = unit->GetClass()->GetIsPriest();
                 bool isCarrier = unit->GetClass()->GetField_224() == 15;
                 bool isInAirport = unit->GetUnknown1d8() != NULL;
+#ifdef PORT
+                if (isAirport && IsConquest()) {
+                    SetAirportGoal(unit, goal->FUN_0060a9cf(), GetUnknownb5());
+                    if (!GetUnknownb5())
+                        unit->EnterState(kStateAirportOpen);
+                } else
+#endif
                 if (isAirport) {
                     if (GetUnknownb5()) {
                         if (unit->FUN_005e154f(3) != NULL)
@@ -898,7 +917,8 @@ void EEActiveGroup::FUN_005dd463()
                     EEUnit *complexTarget = target->GetComplexUnit();
                     EEUCBasicPriest *priest = dynamic_cast<EEUCBasicPriest *>(unit->GetClass());
 #ifdef PORT
-                    if (complexTarget != NULL && unit->GetClass()->CanConvert(unit, complexTarget, &unknown)) {
+                    if (complexTarget != NULL && IsToConvert(unit, goal)
+                        && unit->GetClass()->CanConvert(unit, complexTarget, &unknown)) {
 #else
                     if (complexTarget != NULL && priest->FUN_00600381(unit, complexTarget, &unknown)) {
 #endif

@@ -115,6 +115,9 @@ enum EEMessageType {
     kEEMPlayerInformation,
 #ifdef PORT
     kEEMEndDialog,              // the port's own
+    kEEMGoFanatic,              // The Art of Conquest's: aoc/PowerMessages.h
+    kEEMJITManufacturing,
+    kEEMExchangeResources,
 #endif
 };
 

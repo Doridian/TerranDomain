@@ -593,6 +593,10 @@ void EEUCTransport::FUN_00604e69(EEComplexUnit *unit)
             left = 0;
         unit->SetRottingAwayTime(left);
     }
+#ifdef PORT
+    if (IsConquest() && REGENERATION(unit, this) > 0)
+        FUN_00625b47(unit);
+#endif
 }
 
 void EEUCTransport::FUN_00606844(EEComplexUnit *unit)

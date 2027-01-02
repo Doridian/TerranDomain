@@ -88,6 +88,7 @@ struct EEQueuedTechnology {
     S32 mTechnology;
     U32 mMark;
 };
+const U32 kQueuedInHurry = 1;           // made at once: Just In Time Manufacturing
 #else
 typedef S32 EEQueuedTechnology;
 #endif
@@ -673,6 +674,9 @@ public:
     void FUN_005fe930();                                            // these run its times down: mReloadTime
     void FUN_005fe95c();
     void FUN_005fe985();
+#ifdef PORT
+    void RechargePower();
+#endif
     void FUN_006054ad();                                            // its wheels turn
     void FUN_006055bb();
     void FUN_005ed24b(EEUnitClass *unitClass, const GETransformation &location, EEPlayer *player, U32 queues);

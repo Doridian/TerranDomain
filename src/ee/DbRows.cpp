@@ -1483,4 +1483,22 @@ void DbWorldRow::Read(DbRowReader &from)
     from.Get(field_18);
 }
 
+void DbCivPowerRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(number);
+    from.Get(cost);
+    from.Get(unitSet);
+    from.Get(tech);
+    from.Get(field_aoc_78);
+    from.Get(field_aoc_7c);
+    from.Get(field_aoc_80);
+    from.Get(field_aoc_84);
+    from.Get(field_aoc_88);
+    from.Get(field_aoc_8c);
+    from.Get(field_aoc_90);
+    from.Get(field_aoc_94);
+}
+
 #endif

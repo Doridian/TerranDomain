@@ -198,7 +198,7 @@ bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit)
 
     if (!(unit->mClass->mTerrain & kUnitInAir) || unit->mClass->FUN_006264ed()) {
         if (there != NULL && !EEWorld::DAT_00918300.GetMap()->FUN_00492878(tile.GetX(), tile.GetY())
-            && unit->mClass->mCanEnter[there->mTerrainType]) {
+            && CAN_ENTER(unit, there->mTerrainType)) {
             result = true;
             if (!unit->mClass->FUN_006264ed()) {
                 if (unit->mClass->mTerrain & kUnitOnWater) {

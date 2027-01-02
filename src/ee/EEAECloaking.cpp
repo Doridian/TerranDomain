@@ -5,6 +5,9 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 EEAECloaking::EEAECloaking(EEAreaEffectTemplate *areaEffect) : EEAreaEffect(areaEffect)
 {
@@ -32,6 +35,10 @@ bool EEAECloaking::FUN_0066354c(S32 kind, S32 before, S32 *value)
 
 void EEAECloaking::FUN_00663565(EEComplexUnit *unit)
 {
+#ifdef PORT
+    if (IsCamouflaged(unit))
+        return;
+#endif
     bool wasHidden = FUN_00631a70(unit, EEWorld::DAT_00918300.GetOwnPlayer());
 
     unit->FUN_006635b6(unit->GetClass()->mField_37d);

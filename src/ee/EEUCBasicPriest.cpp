@@ -21,6 +21,11 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#include "EETechTree.h"
+#include "UnitClassRows.h"
+#endif
 
 const U32 kEffectConversion = 94;
 const S32 kPowerTime = 5000;                    // how long it takes to get more power
@@ -57,7 +62,14 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
                 U32 time = unit->mUnknown2b8 - passed;
                 if (time >= 1000) {
                     // each second it may work
+#ifdef PORT
+                    float kept = target->GetUpgrade()->GetField_240();
+                    if (kept == 1.0f && target->mClass->mIndex == kTownCenter && CanAdapt(unit, target))
+                        kept = 0.99f;
+                    if (IsLucky(target->GetPlayer()->GetUnknowna34(), kept,
+#else
                     if (IsLucky(target->GetPlayer()->GetUnknowna34(), target->GetUpgrade()->GetField_240(),
+#endif
                                 unit->GetUpgrade()->GetConversionPercent())
                         && (target->mLink == NULL || !target->mComplexUnit->mUnknown33b))
                         FUN_006000c6(unit, target);
@@ -149,7 +161,12 @@ bool EEUCBasicPriest::FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *is
         && !((EEComplexUnit *)target)->mUnknown33b) {
         S32 ammo;
         S32 family;
+#ifdef PORT
+        if ((targetUpgrade->mField_240 < 1.0f || (targetClass->mIndex == kTownCenter && CanAdapt(unit, target)))
+            && target->mHitPoints > 0
+#else
         if (targetUpgrade->mField_240 < 1.0f && target->mHitPoints > 0
+#endif
             && (ammo = mAmmoType, family = targetClass->mFamily, targetClass->FUN_00605664())
             && DAT_008d200c[family][ammo] != 0.0f
 #ifdef PORT
@@ -160,7 +177,12 @@ bool EEUCBasicPriest::FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *is
 #else
             && (targetClass->mClassType != mClassType || upgrade->mConvertPriest) && unit->mPower >= needed
 #endif
+#ifdef PORT
+            && (!targetClass->Slot54() || upgrade->mConvertBuilding
+                || (CanAdapt(unit, target) && unit->GetPlayer()->mTechTree->GetCurrentEpoch() >= 2))) {
+#else
             && (!targetClass->Slot54() || upgrade->mConvertBuilding)) {
+#endif
             result = true;
             if (!unit->mClass->mIsInSet38 && !target->mClass->mIsInSet38) {
                 *isProtected = ((EEComplexUnit *)target)->FUN_005ec271(4);
@@ -202,10 +224,22 @@ S32 EEUCBasicPriest::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
     case kTriggerGoalIsConversion:
         if (unit->GetCurrentGoal() != NULL) {
             goal = dynamic_cast<EEUGAttackUnit *>(unit->GetCurrentGoal());
+#ifdef PORT
+            if (goal != NULL && IsToConvert(unit, goal))
+#else
             if (goal != NULL)
+#endif
                 result = 1;
         }
         break;
+#ifdef PORT
+    case kTriggerGoalIsNotConversion:
+        if (!IsConquest())
+            return EEUnitClass::FUN_0061b677(unit, trigger);
+        goal = dynamic_cast<EEUGAttackUnit *>(unit->GetCurrentGoal());
+        result = goal == NULL || !IsToConvert(unit, goal);
+        break;
+#endif
     case kTriggerConvertGoalStillValid:
         if (unit->GetCurrentGoal() != NULL) {
             goal = dynamic_cast<EEUGAttackUnit *>(unit->GetCurrentGoal());
@@ -265,7 +299,7 @@ void EEUCBasicPriest::FUN_00604e69(EEComplexUnit *unit)
         if (goal != NULL && goal->mKind == kGoalHealUnit)
             goal->FUN_0060d7a5(unit);
     }
-    if (mField_1e4 != 0)
+    if (REGENERATION(unit, this) != 0)
         FUN_00625b47(unit);
     FUN_006048ab(unit);
     if (mField_38c > 0 && !EEWorld::DAT_00918300.mUnknownba0) {

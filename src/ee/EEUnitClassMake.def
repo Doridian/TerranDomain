@@ -1,0 +1,167 @@
+// How a building makes a unit: a piece of EEUnitClass::FUN_00624df8, which takes the class from what's being researched, and
+// for the port of MakeForFree too. It uses their variables, and sets left to how long until it should be tried again.
+
+S32 most = player->FUN_004a0230(technology->mData->mObject) + player->FUN_00556ebc(0);
+S32 count = player->FUN_00556e11(true, false) + unitClass->FUN_00605692();
+if (count > most)
+    left = 5000;
+else {
+    if (!IsPlaneClass(unitClass->mClassType)) {
+        if (unitClass->mFamily == 16 && unit->mClass->mIndex != 65)
+            queue = 2;
+        else
+            queue = 1;
+        S32 distance = 1;
+        if (!player->Slot74())
+            distance = 5;
+        // it comes out on the side it has to go to
+        if (unit->FUN_005e154f(queue) != NULL) {
+            if (mIndex != kUnitAirport) {
+                unit->FUN_005e154f(queue)->FUN_0060aaf0(to);
+                hasGoal = true;
+            } else {
+                EEUnitGoal *goal = unit->FUN_005e154f(queue);
+                if (goal->mKind != kGoalAttackUnit) {
+                    goal->FUN_0060aaf0(to);     // the original's: hasGoal stays false
+#ifdef PORT
+                    hasGoal = true;
+#endif
+                } else {
+                    EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
+                    if (attack->mTargetUnit != NULL) {
+                        attack->mTargetUnit->FUN_00616b0c(to);
+                        hasGoal = true;
+                    } else
+                        hasGoal = false;
+                }
+            }
+        }
+        bool isFound;
+#ifdef PORT
+        if (unitClass->mTerrain & kUnitInSpace)
+            isFound = FUN_0062d91e(to, unitClass, unit, hasGoal, place);
+        else
+#endif
+        if (!(unitClass->mTerrain & kUnitOnWater))
+            isFound = FUN_0062e1cf(to, unitClass, unit->mTileX, unit->mTileY, mField_194, distance,
+                                   !player->Slot74(), hasGoal, false, place, unit);
+        else
+            isFound = FUN_0062d91e(to, unitClass, unit, hasGoal, place);
+        if (isFound) {
+            made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
+                       ->mComplexUnit;
+            if (unitClass->mTerrain & kUnitOnWater) {
+                turned = made->mModel.GetLocation();
+                place.ConvertToOrientation(orientation);
+                turned.SetOrientationYPR(orientation.GetYaw(), 0.0f, 0.0f);
+                made->FUN_005f043b(turned, true);
+            }
+            if (unitClass->FUN_006264ed()) {
+                turned = made->mModel.GetLocation();
+                place.ConvertToOrientation(orientation);
+                turned.SetOrientationYPR(orientation.GetYaw(), 0.0f, 0.0f);
+                made->FUN_005f043b(turned, true);
+            }
+        } else
+            left = 5000;
+    } else {
+        EEAirTrafficControl *control = player->GetAirTrafficControl(unitClass->GetField_344());
+#ifdef PORT
+        if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18
+            && (!IsConquest() || unitClass->mField_1ac <= control->CountPlaces(unit))) {
+#else
+        if (control->mUnknown1c + unitClass->mField_1ac <= control->mUnknown18) {
+#endif
+            place.SetX(DAT_0082c730);
+            place.SetY(DAT_0082c730);
+            made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
+                       ->mComplexUnit;
+            unit->FUN_005e8715(made, true);
+            isInside = true;
+        } else
+            left = 1000;
+    }
+    if (made != NULL) {
+        if (!isInside && unit->FUN_005e154f(queue) != NULL) {
+            // the building's orders for what it makes
+            made->FUN_005e9664(0);
+            std::deque<EEUnitGoal *> &goals = unit->FUN_005f3473(queue);
+            for (i = goals.begin(); i != goals.end(); ++i) {
+                EEUnitGoal *goal;
+                if ((*i)->FUN_004c209f(made)) {
+                    if ((*i)->mKind == kGoalBuildRepair) {
+                        made->FUN_005e8b19(
+                            (EEComplexUnit *)dynamic_cast<EEUGBuildRepair *>(*i)->mTargetUnit);
+                        continue;
+                    }
+                    if ((*i)->mKind == kGoalLoadGarrison) {
+                        EEUGLoadGarrison *garrison = dynamic_cast<EEUGLoadGarrison *>(*i);
+                        if (made->mClass->mField_381) {
+                            goal = garrison->FUN_0060a9cf();
+                            if (goal->Slot24())
+                                goal->FUN_00614060(made);
+                            if (garrison->mContainer->mUnknown1ec != NULL)
+                                dynamic_cast<EEUGLoadGarrison *>(garrison->mContainer->mUnknown1ec)
+                                    ->FUN_0061321d(made);
+                        } else {
+                            if (garrison->mContainer == NULL)
+                                continue;
+                            garrison->mContainer->FUN_00616b0c(location);
+                            goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+                        }
+                    } else {
+                        goal = (*i)->FUN_0060a9cf();
+                        if (goal->Slot24())
+                            goal->FUN_00614060(made);
+                    }
+                } else {
+                    (*i)->FUN_0060aaf0(location);
+                    goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+                }
+                if (goal != NULL) {
+                    if (goal->mKind == kGoalLocation) {
+                        goal->FUN_0060aaf0(location);
+                        FUN_0063379d(made->mTileX, made->mTileY, UMFloor(location.GetX()),
+                                     UMFloor(location.GetY()), way, true, true);
+                        for (S32 j = way.size() - 1; j >= 0; j--) {
+                            if (FUN_0062c7c8(At(way, j), unit)) {
+                                const U2DPoint<S32> &tile = At(way, j);
+                                S32 distance = URound(made->mClass->mOuterCollisionSphere * 10.0f);
+                                if (FUN_0062e201(unit->mModel.GetLocation().GetPosition(), made, NULL,
+                                                 tile.GetX(), tile.GetY(), 1, distance, true, true,
+                                                 true, false, turned, NULL))
+                                    ((EEUGLocation *)goal)->mLocation = turned.GetPosition();
+                                break;
+                            }
+                        }
+                    }
+                    if (goal->mKind == kGoalAttackUnit
+                        && (made->mClass->mClassType == kClassLandCitizen
+                            || made->mClass->mClassType == kClassNavalCitizen)) {
+                        EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
+                        EEUnit *target = attack->mTargetUnit;
+                        if (made->FUN_00616255(target, target->mTileX, target->mTileY, false, true)) {
+                            EEUGGather *gather = new EEUGGather(attack->mTargetUnit, NULL, true);
+                            delete goal;
+                            goal = gather;
+                            made->SetBehavior(EEComplexUnit::FUN_005e7c01(5));
+                        }
+                    }
+                    made->FUN_004412d4(goal, 0);
+                }
+            }
+            if (made->mCurrentGoal != NULL) {
+                made->FUN_005efcf0(made->mCurrentGoal->FUN_004c2099());
+                made->mClass->FUN_0061ad41(made);
+            }
+        }
+        if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {
+            EESoundObject *sound = made->mUpgrade->mField_150;
+            if (sound != NULL)
+                gSoundManager->Play(sound->GetSound(), sound->mField_7c, 0.0f, 1.0f, false, NULL);
+        }
+#ifndef kMakesForFree
+        unit->FUN_005f077c(100000);
+#endif
+    }
+}

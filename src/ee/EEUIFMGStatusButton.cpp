@@ -198,6 +198,10 @@ research:
             EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
             EESelectedGroup *selection = EEWorld::DAT_00918300.GetOwnPlayer()->mPredictedSelection;
 
+#ifdef PORT
+            if (calamity == NULL)               // it isn't there: nobody can
+                selection = NULL;
+#endif
             if (selection != NULL) {
                 U32 count = selection->FUN_0055d82a();
 
@@ -255,6 +259,10 @@ S32 EEUIFMGStatusButton::CopyData()
             EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
             EESelectedGroup *selection = EEWorld::DAT_00918300.GetOwnPlayer()->mPredictedSelection;
 
+#ifdef PORT
+            if (calamity == NULL)               // it isn't there: nobody can
+                selection = NULL;
+#endif
             if (selection != NULL) {
                 U32 count = selection->FUN_0055d82a();
 
@@ -365,7 +373,11 @@ bool EEUIFMGStatusButton::GetHelpString(UWideString &text) const
                 gResource->GetString(kStringPower, format);
                 other = format;
                 other += ": ";
+#ifdef PORT
+                sprintf(format, "%d", calamity != NULL ? calamity->FUN_004a8a22() : 0);
+#else
                 sprintf(format, "%d", calamity->FUN_004a8a22());
+#endif
                 other += format;
             }
             text += other;

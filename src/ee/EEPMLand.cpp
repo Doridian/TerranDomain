@@ -288,7 +288,7 @@ bool EEPMLand::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE3DPoi
             if (tile == unit->mTile) {
                 tile = NULL;
             } else {
-                if (unit->GetClass()->mCanEnter[tile->mTerrainType] && !map->IsOnEdge(x, y))
+                if (CAN_ENTER(unit, tile->mTerrainType) && !map->IsOnEdge(x, y))
                     isFree = true;
                 else
                     isFree = false;

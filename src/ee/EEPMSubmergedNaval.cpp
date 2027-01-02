@@ -375,7 +375,7 @@ bool EEPMSubmergedNaval::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offse
             if (tile == unit->mTile) {
                 tile = NULL;
             } else {
-                if (unit->GetClass()->mCanEnter[tile->mTerrainType] && !map->IsOnEdge(x, y)) {
+                if (CAN_ENTER(unit, tile->mTerrainType) && !map->IsOnEdge(x, y)) {
                     // submarines and what isn't one, by the depth
                     S32 depth = tile->mUnknown14;
                     isFree = true;

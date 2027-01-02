@@ -64,6 +64,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <math.h>
@@ -279,6 +282,11 @@ bool EEComplexUnit::FUN_005e88c6(S32 size, S32 unknown288)
     return isIn;
 }
 
+#ifdef PORT
+#define QUEUED(technology) EEQueuedTechnology(technology, GetPlayer()->mIsInHurry ? kQueuedInHurry : 0)
+#else
+#define QUEUED(technology) technology
+#endif
 void EEComplexUnit::FUN_005e8908(S32 technology, bool isFirst)
 {
     EETechTreeNode *node = GetPlayer()->GetTechTree()->FUN_004019a1(technology);
@@ -290,15 +298,19 @@ void EEComplexUnit::FUN_005e8908(S32 technology, bool isFirst)
                 can = GetPlayer()->FUN_00555e93(true, true) < (S32)GetPlayer()->GetUnknownae8();
             if (can) {
                 if (isFirst)
-                    mBuildingQueue.insert(mBuildingQueue.begin(), technology);
+                    mBuildingQueue.insert(mBuildingQueue.begin(), QUEUED(technology));
                 else
-                    mBuildingQueue.push_back(technology);
+                    mBuildingQueue.push_back(QUEUED(technology));
                 object = node->mData->mObject;
                 if (object > 0 && IS_HERO(object))
                     GetPlayer()->mUnknownb28++;
                 GetPlayer()->FUN_0055be2c(node, mClass->GetIndex(), 1.0f);
                 object = node->mData->mObject;
+#ifdef PORT
+                if ((object < 0 || EEUnitClass::DAT_009418a0[object] == NULL) && !node->IsRepeated()) {
+#else
                 if (object < 0 || EEUnitClass::DAT_009418a0[object] == NULL) {
+#endif
                     node->mUnknown1d = false;
                     gUserInterfaceThread->FUN_00661fd4();
                 }
@@ -714,6 +726,10 @@ void EEComplexUnit::FUN_006163f3(RTSUnit *other)
     mClearanceGranted = from->mClearanceGranted;
     mUnknown340 = from->mUnknown340;
     mUnknown33a = from->mUnknown33a;
+#ifdef PORT
+    mConquest355 = from->mConquest355;
+    TakeCamouflage(this, from);
+#endif
     mUnknown300 = from->mUnknown300;
     mUnknown31c = from->mUnknown31c;
     mUnknown224 = from->mUnknown224;
@@ -848,6 +864,12 @@ void EEComplexUnit::FUN_005ea17a(bool isOnTile)
     }
 }
 
+#ifdef PORT
+#define kSight (mUpgrade->mLineOfSight + mConquest250)     // that is 0 but for Exploration
+#else
+#define kSight mUpgrade->mLineOfSight
+#endif
+
 void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
 {
     bool isOwn;
@@ -856,13 +878,13 @@ void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
     S32 j;
     EEPlayer *player = GetPlayer();
     GETerrainMesh *mesh = &EEWorld::DAT_00918300.GetMap()->mTerrainMesh;
-    if (mUpgrade->mLineOfSight > 0.0f && player != NULL && player->mUnknown466 && x != kOffTheMap && DAT_008b0fa8) {
+    if (kSight > 0.0f && player != NULL && player->mUnknown466 && x != kOffTheMap && DAT_008b0fa8) {
         float middleX = (KEPT)x;
         float middleY = (KEPT)y;
         FUN_005ec443(middleX, middleY);
         if (!mClass->Slot54() || !FUN_005f3487()) {
             if (mHitPoints > 0 && mUnknown340) {
-                FUN_005f8554(middleX, middleY, mUpgrade->mLineOfSight, player);
+                FUN_005f8554(middleX, middleY, kSight, player);
                 if (mClass->Slot54() == true) {
                     for (i = 0; i < player->mUnknown824.size(); i++) {
                         isOwn = EEWorld::DAT_00918300.GetOwnPlayer() == player->mUnknown824[i]
@@ -1959,6 +1981,10 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
     bool isSilent = isLeaving || isQuiet;
     if (mHitPoints != 0) {
         GetPlayer()->FUN_0055c397(this, isSilent);
+#ifdef PORT
+        if (isSeen)
+            CountForSlavery(this);
+#endif
         if (mClass->mField_36c)
             EEWorld::DAT_00918300.FUN_00530896(this);
         if (isSeen && mUnknown1cc == NULL && !UShutdownInProgress() && gPhysicsThread->FUN_00546478(this) != 1) {
@@ -1974,6 +2000,10 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
             if (statistic != 0)
                 GetPlayer()->mStatistics.FUN_0055db8e(statistic, 1);
         }
+#ifdef PORT
+        if (isSeen && !isSilent)
+            PayInsurance(this);
+#endif
         FUN_005e7c44();
         FUN_005e7c5b();
         FUN_005e94c1();
@@ -2638,13 +2668,13 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
     S32 j;
     EEPlayer *player = GetPlayer();
     GETerrainMesh *mesh = &EEWorld::DAT_00918300.GetMap()->mTerrainMesh;
-    if (mUpgrade->mLineOfSight > 0.0f && player != NULL && x != kOffTheMap && player->mUnknown466 && DAT_008b0fa8) {
+    if (kSight > 0.0f && player != NULL && x != kOffTheMap && player->mUnknown466 && DAT_008b0fa8) {
         float middleX = (KEPT)x;
         float middleY = (KEPT)y;
         FUN_005ec443(middleX, middleY);
         if (!mClass->Slot54() || !FUN_005f3487()) {
             if (mHitPoints > 0 && mUnknown340) {
-                FUN_005f896f(middleX, middleY, mUpgrade->mLineOfSight, player);
+                FUN_005f896f(middleX, middleY, kSight, player);
                 if (mClass->Slot54() == true) {
                     for (U32 i = 0; i < player->mUnknown824.size(); i++) {
                         isOwn = EEWorld::DAT_00918300.GetOwnPlayer() == player->mUnknown824[i]
@@ -2866,6 +2896,10 @@ void EEComplexUnit::FUN_005ef9ff()
                 mUnknown27c = URound(node->FUN_005be76b() * factor);
             else
                 mUnknown27c = 1;
+#ifdef PORT
+            if ((mBuildingQueue.front().mMark & kQueuedInHurry) && node->mData->mMakesObject)
+                mUnknown27c = GetPlayer()->mUnknownb41 ? 1 : 2;
+#endif
             if (node->mData->mObject <= 0)
                 gUserInterfaceThread->FUN_00661fd4();
             mBuildingQueue.erase(mBuildingQueue.begin());
@@ -2882,6 +2916,25 @@ void EEComplexUnit::FUN_005ef9ff()
         }
     } while (mBuildingQueue.size() > 0);
 }
+
+#ifdef PORT
+// The Art of Conquest's: others than priests have power, too. aoc:00639ac7
+void EEComplexUnit::RechargePower()
+{
+    const S32 kPowerTime = 5000;
+
+    if (mUpgrade->GetField_38c() <= 0 || EEWorld::DAT_00918300.mUnknownba0 || (mClass->Slot54() && !mUnknown340))
+        return;
+    S32 left = mUnknown2cc - gPhysicsThread->mTickMilliseconds;
+    if (left <= 0) {
+        S32 power = mPower + mUpgrade->GetField_38c();
+        S32 most = mUpgrade->GetPower();
+        SetPower(power < most ? power : most);
+        left = kPowerTime;
+    }
+    SetUnknown2cc(left);
+}
+#endif
 
 EEUnitGoal *EEComplexUnit::FUN_005efc7c()
 {
@@ -2914,6 +2967,9 @@ void EEComplexUnit::FUN_005efcf0(S32 state)
             return;
         }
     }
+#ifdef PORT
+    CamouflageChanges(this, state);
+#endif
     mAction = mClass->FUN_00622017(state);
 }
 
@@ -3364,6 +3420,11 @@ bool EEComplexUnit::FUN_005f0ce8(EEUnit *target)
     float range = mUpgrade->mRange;
     bool is = false;
     if (range != 0.0f && target->mHitPoints > 0) {
+#ifdef PORT
+        EEUGAttackUnit *goal = IsCrusader(mClass) ? dynamic_cast<EEUGAttackUnit *>(mCurrentGoal) : NULL;
+        if (goal != NULL && goal->mConquest40)
+            return FUN_00631444(this, target);
+#endif
         if (mClass->mField_3b0) {
             is = FUN_00631935(this, target, FUN_00633541(this, target));
         } else if (mClass->mField_dc != NULL
@@ -3555,6 +3616,9 @@ void EEComplexUnit::Decide()
                 }
             }
             if (result == 1) {
+#ifdef PORT
+                CamouflageChanges(this, action->mState);
+#endif
                 mAction = action;
                 mClass->FUN_0061ad41(this);
             }

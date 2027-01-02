@@ -30,6 +30,11 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "EEGameVariant.h"
+#include "EETechTreeUpgrades.h"
+#include "UnitClassRows.h"
+#endif
 
 #define EE_VERIFY(line, condition) \
     ES_VERIFY_AT("C:\\sssi development\\Empire Earth\\Units\\EEUCBuilding.cpp", line, condition)
@@ -606,9 +611,31 @@ void EEUCBuilding::FUN_00604e69(EEComplexUnit *unit)
         if (unit->mCurrentPhysicsAction == 2 && mPhysicsModel != NULL && unit->mTileX != kOffTheMap)
             mPhysicsModel->FUN_00549f82(unit);
         FUN_00624df8(unit);
+#ifdef PORT
+        if (IsConquest() && mIndex == kCapitol && unit->mUpgrade->mPower > 0)
+            unit->RechargePower();
+#endif
     } else
         FUN_00601c74(unit);
+#ifdef PORT
+    if (IsConquest())
+        FarmByItself(unit);
+#endif
 }
+
+#ifdef PORT
+// The Art of Conquest's robotic farm needs no citizen. aoc:0060fd9d
+void EEUCBuilding::FarmByItself(EEComplexUnit *unit)
+{
+    U32 now = gPhysicsThread->mTime;
+
+    if (mIndex != kRoboticFarm || unit->mUnknown310 > now || !unit->mUnknown340 || unit->mHitPoints <= 0)
+        return;
+    unit->GetPlayer()->FUN_0042f783(kFood, 1);
+    unit->GetPlayer()->mStatistics.FUN_0055dbcf(kStatisticFood, 1);
+    unit->SetUnknown310(now + URound(EEWorld::DAT_00918300.FUN_005be772()->GetField_c4() * unit->mUpgrade->mTimes[6]));
+}
+#endif
 
 void EEUCBuilding::FUN_00601c74(EEComplexUnit *unit)
 {

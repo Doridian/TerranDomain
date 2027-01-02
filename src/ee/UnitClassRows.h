@@ -52,6 +52,8 @@ enum {
     kTransportHelicopter = 376,
     kNavalMine = 386,
     kFemaleCitizen = 480,
+    kTeleporter = 787,                  // The Art of Conquest's
+    kRoboticFarm = 826,
     kCyberLaboratory = 586,
     kAntiMatterStorm = 660,
     kSpaceDock = 728,                   // these are The Art of Conquest's

@@ -13,6 +13,9 @@ public:
     EEUnit *FUN_00600f60(EEUnit *unit);                 // a building near it that can be aimed at
     void FUN_0060147b(EEComplexUnit *unit);             // lets the plane out that waits for it
     void FUN_00601c74(EEComplexUnit *unit);             // a tick of one that attacks
+#ifdef PORT
+    void FarmByItself(EEComplexUnit *unit);
+#endif
     virtual ~EEUCBuilding() {}
     virtual void FUN_00608392(GE3DPoint &point);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after);

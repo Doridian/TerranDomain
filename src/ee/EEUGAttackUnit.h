@@ -57,7 +57,7 @@ public:
     S32 mLastKnownTargetY;              // 38
     S32 mUnknown3c;                     // 3c
 #ifdef PORT
-    bool mConquest40;                   // The Art of Conquest's
+    bool mConquest40 = false;           // The Art of Conquest's: its crusaders convert the target, and don't fight it
 #endif
 };
 

@@ -220,14 +220,16 @@ renderer. 49 classes are new. In an order where each step is something to see:
 
 - [x] Its data loads: the second folder, the tables' longer records, the fifteenth epoch, scenarios of versions 248 to 250 (`terrandomain --conquest`; [PORT.md](PORT.md), "The Art of Conquest")
 - [x] Space: the ground, and the random maps Earth, Mars, Large Planets, Small Planets and Tournament Planets
-- [x] Who may go where, and the ways: space is a continent and a path area of its own. By the unit's class so far; the
-  expansion asks a mask of bits that techs can change (aoc:00634ad8), which comes with the powers
+- [x] Who may go where, and the ways: space is a continent and a path area of its own. By the class as its
+  player has it: technologies can change that (aoc:00634ad8)
 - [x] Our own maps with water and space together, and planets as large as a Large or Gigantic map ([RANDOMMAP.md](RANDOMMAP.md#planets-with-seas))
 - [x] Spaceships, carriers, aircraft that land, and the tower that converts ([PORT.md](PORT.md), "The Art of Conquest")
-- [ ] The civilizations' powers
+- [x] The civilizations' powers, by their rules ([PORT.md](PORT.md), "The Art of Conquest")
 - [ ] Calamities and their looks
-- [ ] Unit scripts, triggers, interface, campaigns
-- [ ] The computer player, the largest piece: until then it doesn't know what to do with space
+- [ ] Unit scripts, triggers, campaigns, and the interface: also the buttons of Fanaticism, the market, Just In Time
+  Manufacturing and the crusaders' conversion
+- [ ] The computer player, the largest piece: until then it doesn't know what to do with space,
+  and has its powers without using those that take an order
 - [ ] The small differences, function by function
 
 Space has a kind of its own, in the data and in the engine: 12 in `dbterrain`'s `field_78`

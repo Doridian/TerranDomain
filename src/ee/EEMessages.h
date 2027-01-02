@@ -143,6 +143,9 @@ public:
         mUnitID = unitID;
         mIsQueued = isQueued;
     }
+#ifdef PORT
+    bool mIsConversion = false;                 // The Art of Conquest's crusaders convert it, and don't fight
+#endif
     EEMAttackUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);

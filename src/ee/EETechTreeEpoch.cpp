@@ -259,6 +259,11 @@ void EETechTreeEpoch::FUN_005bdcaa()
     mUnknown06 = true;
     mTree->FUN_005bc95a(false);
     for (U32 i = 0; i < mTechs.size(); i++) {
+#ifdef PORT
+        if (!mTechs[i].FUN_005be74a() && !mTechs[i].mData->mComesWithEpoch)
+            mTechs[i].FUN_005bf283(mData->mId);
+        else
+#endif
         if (!mTechs[i].FUN_005be74a())
             mTechs[i].FUN_005bf31e();
     }
@@ -286,13 +291,20 @@ void EETechTreeEpoch::FUN_005bdd8a()
 {
     FUN_005bddf9();
     for (U32 i = 0; i < mTechs.size(); i++)
+#ifdef PORT
+        if (mTechs[i].mData->mComesWithStart)
+#endif
         mTechs[i].FUN_005bf335();
 }
 
 void EETechTreeEpoch::FUN_005bddbd(S32 kind)
 {
     for (U32 i = 0; i < mTechs.size(); i++) {
+#ifdef PORT
+        if (mTechs[i].mData->mKind == kind && mTechs[i].mData->mComesWithStart)
+#else
         if (mTechs[i].mData->mKind == kind)
+#endif
             mTechs[i].FUN_005bf335();
     }
 }

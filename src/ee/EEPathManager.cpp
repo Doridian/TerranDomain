@@ -17,6 +17,7 @@
 #include "EEUGAttackUnit.h"
 #include "EEUGLocation.h"
 #include "EEUnitClass.h"
+#include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "../common/Fixes.h"
@@ -183,7 +184,7 @@ void EEPathManager::FUN_004a0e2f(EEAIAStarMachineBase *machine, EEComplexUnit *u
     EEAIContinent *continent = DAT_00917bc8.FUN_0042c4c2(from);
     EEAIContinent *goalContinent = DAT_00917bc8.FUN_0041c537(to.GetX(), to.GetY());
     S32 distance = from.FUN_00489d4c(to);
-    bool isAmphibious = unit->GetClass()->mCanEnter[0] && unit->GetClass()->mCanEnter[1];
+    bool isAmphibious = CAN_ENTER(unit, 0) && CAN_ENTER(unit, 1);
     S32 steps;
     if (distance <= 15)
         steps = 375;
@@ -641,7 +642,7 @@ bool EEPathManager::FindWayAtOnce(EEComplexUnit *unit, const U2DPoint<S32> &from
     FUN_004a668a(map, start);
     FUN_004a668a(map, end);
 
-    TileMachine *machine = FUN_004a13ee(unit->GetClass()->mCanEnter[1] ? kSearchWater : kSearchLand, map);
+    TileMachine *machine = FUN_004a13ee(CAN_ENTER(unit, 1) ? kSearchWater : kSearchLand, map);
     EEAIAStarPathfindingGoal &goal = machine->GetGoal();
     machine->FUN_00421527();
     machine->FUN_004a43b7(-1);
@@ -717,7 +718,7 @@ void EEPathManager::FUN_004a1aff(EEComplexUnit *unit, const U2DPoint<S32> &from,
         return;
     }
 #endif
-    U32 id = unit->GetClass()->mCanEnter[1] ? kSearchWater : kSearchLand;
+    U32 id = CAN_ENTER(unit, 1) ? kSearchWater : kSearchLand;
     unit->SetUnknown2d4(unit->mUnknown2d4 + 1);
     if ((!unit->GetPlayer()->Slot74() || unit->GetPlayer()->GetPlayerNumber() == 0) && !unit->mUnknown341 && unit->mUnknown1cc == NULL)
         FUN_004a0b53(unit, to);

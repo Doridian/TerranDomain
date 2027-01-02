@@ -542,10 +542,16 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Planets** are the continents that touch each other without space between them (`EEAIContinentManager::FindPlanets`), worked out from the map, so they aren't in saved games.
 - **The priest tower** is a building that does what priests do. Their functions are compiled a second time for it (`src/aoc/EEUCBuildingAsPriest.cpp`), as the expansion calls them with a
   class that isn't a priest's.
+- **The civilizations' powers** (`src/aoc/Powers.h`) are bonuses in a category of their own, from `db\dbcivpowers.dat`. What several of them do is a technology, which has to stay out of what
+  a later start researches: two new columns of `dbtechtree` say so. Three have orders of their own (`src/aoc/PowerMessages.h`): Fanaticism, the market, and Just In Time Manufacturing. Crusaders
+  fight unless the order to attack says to convert.
+- **Terrain is asked of the player's class** (`EEUnitClassUpgrade::CanEnter`), not of the class: Pathfinding lets units through woods and over cliffs.
+- **Without a button yet**: Fanaticism, the market, Just In Time Manufacturing, and a crusader's conversion. The rules are there, the panel comes with the interface. The cloaking capitol's calamity
+  comes with the calamities; a button for one that isn't there can't be used.
 - **Not done of these**: capital ships don't rock, and paratroopers' planes and the missile base don't make what they carry.
-- **What isn't there yet**: the powers, its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
+- **What isn't there yet**: its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
 
-`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
+`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), a game in which a player uses each power (`port/PowerChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 
 ## Fixes that can be switched

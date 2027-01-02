@@ -123,6 +123,13 @@ public:
     virtual void FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement); // pays for it
     virtual void FUN_0055be2c(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0055be18(S32 resource, S32 amount);            // subtracts
+#ifdef PORT
+    // With The Art of Conquest's Metallurgy, gold and iron pay for each other
+    static bool IsMetal(S32 resource);
+    bool CanPayWithMetals(EETechTreeNode *technology, S32 unitClass, float share, S32 count);
+    void PayWithMetals(S32 amount);
+    EETechTreeNode *GetSmallCenter();
+#endif
     virtual void FUN_0055c00e();
     virtual void FUN_0055c315(EEUnit *unit);                        // it has a unit more
     virtual void FUN_0055c397(EEUnit *unit, bool);                  // and one less
@@ -405,6 +412,8 @@ public:
     S32 mConquestb64[5];
     S32 mConquestb78;
     U32 mConquestaec;
+    bool mIsInHurry;                                                // what's ordered is made at once: EEMJITManufacturing
+    U32 mMostGatherers;                                             // at one mine or herd; not saved
 #endif
     S32 mResources[7];                                              // af0 by the kind of resource, from 2
     S32 mUnknownb0c;                                                // b0c

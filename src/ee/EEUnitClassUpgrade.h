@@ -101,6 +101,18 @@ public:
     S32 GetRepairRate() const { return mRepairRate; }
     S32 GetCarryAmount() const { return mCarryAmount; }
     const UWideString &GetName() const { return mName; }           // (our name)
+#ifdef PORT
+    // The Art of Conquest's technologies change where a class can go, and how fast it mends
+    bool CanEnter(U32 terrain) const { return (mCanEnter >> terrain & 1) != 0; }
+    void SetCanEnter(U32 terrain, bool can)
+    {
+        mCanEnter = can ? mCanEnter | 1u << terrain : mCanEnter & ~(1u << terrain);
+    }
+    enum { kThroughWoods = 14 };                // as a terrain: the class's mField_3ac
+
+    U32 mCanEnter;
+    S32 mRegeneration;                          // hit points each second: the class's mField_1e4
+#endif
     void FUN_005b4775(UWideString name) { mName = name; }
 
 private:

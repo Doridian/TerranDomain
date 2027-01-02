@@ -14,7 +14,9 @@
 #include <vector>
 
 class EEButtonObject;
+class EEComplexUnit;
 class EEPlayer;
+class EEUnit;
 class EETechTree;
 class ESChecksum;
 class FSFile;
@@ -84,6 +86,9 @@ struct TechData_005bd8cf {
     bool mField_f4;
     bool mField_f5;
 #ifdef PORT
+    // false for what The Art of Conquest's powers bring, which comes neither with its epoch nor with a later start
+    bool mComesWithEpoch;
+    bool mComesWithStart;
     float mFactors[5];                              // of the costs, for the first of mObjects (kRulePricesByPlace)
 #endif
 };
@@ -163,6 +168,12 @@ public:
     bool mUnknown1d;
     bool mIsObsoleteInEditor;                       // from the table's field_f5
     bool mUnknown1f;                                // the media of mObject are referenced
+#ifdef PORT
+    U32 mTimesSkipped = 0;                          // a unit changed into its class isn't a new one: that often it has no effect
+
+    // The Art of Conquest's that change who researches them, as often as they are
+    bool IsRepeated() const { return mData->mKind == 3; }
+#endif
 };
 
 ASSERT_SIZE(EETechTreeNode, 0x20);
@@ -342,6 +353,15 @@ private:
     S32 mUnknown4f4;
     S32 mUnknown4f8;                                // the string of the epoch's name
     bool mUnknown4fc;
+
+#ifdef PORT
+public:
+    void ResearchBy(S32 id, EEComplexUnit *unit);   // FUN_005bc4b6 by a unit, which its effects may change
+
+    EEUnit *mResearcher = NULL;
+
+private:
+#endif
 
     // the names of what is saved
     static const UString DAT_00941000;

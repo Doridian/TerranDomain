@@ -31,6 +31,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <math.h>
 
@@ -1424,6 +1427,9 @@ void EEComplexUnit::FUN_005fe985()
             time = 0;
         SetUnknown2ac(time);
     }
+#ifdef PORT
+    PowerTicks(this);
+#endif
 }
 // The linker keeps one of all the functions with the same code: these are others' too
 bool EEUCAirplane::Slot10()

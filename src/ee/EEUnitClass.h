@@ -309,6 +309,7 @@ public:
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetFlightTime() const { return mFlightTime; }
 #ifdef PORT
+    bool MakeForFree(EEComplexUnit *unit, EEUnitClass *unitClass);      // one more for its player, out of a building
     static void FadeInSpace(EEComplexUnit *unit);       // what fell off a planet, as The Art of Conquest shows it
 #endif
     U32 GetAmmunition() const { return mAmmunition; }          // (our name)
@@ -589,5 +590,16 @@ public:
 };
 
 ASSERT_SIZE(EEUnitClass, 0x628);
+
+// Whether a unit can be on a terrain, and go through woods (our names)
+#ifdef PORT
+#define CAN_ENTER(unit, terrain) ((unit)->mUpgrade->CanEnter(terrain))
+#define GOES_THROUGH_WOODS(unit) ((unit)->mUpgrade->CanEnter(EEUnitClassUpgrade::kThroughWoods))
+#define REGENERATION(unit, unitClass) ((unit)->mUpgrade->mRegeneration)
+#else
+#define CAN_ENTER(unit, terrain) ((unit)->mClass->mCanEnter[terrain])
+#define GOES_THROUGH_WOODS(unit) ((unit)->mClass->mField_3ac)
+#define REGENERATION(unit, unitClass) ((unitClass)->mField_1e4)
+#endif
 
 #endif

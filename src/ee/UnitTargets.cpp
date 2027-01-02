@@ -30,6 +30,9 @@
 #include "ModelPoints.h"
 #include "Points.h"
 #include "UnitClassRows.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <math.h>
 
@@ -245,6 +248,10 @@ bool FUN_00631444(EEComplexUnit *unit, EEUnit *target)
     S32 y = 0;
     float distance = FUN_00633541(unit, target);
 
+#ifdef PORT
+    if (IsCrusader(unit->mClass))               // it converts from there, and fights hand to hand
+        range = SQUARE(unit->mClass->mField_39c);
+#endif
     if (!target->mClass->Slot54()) {
         if (distance > range)
             return false;

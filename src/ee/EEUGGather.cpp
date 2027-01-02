@@ -689,8 +689,13 @@ bool EEUGGather::FUN_00610e56(EEComplexUnit *unit, EEUnit *resource)
                 }
             }
         }
+#ifdef PORT
+        if (count >= unit->GetPlayer()->mMostGatherers)
+            count = unit->GetPlayer()->mMostGatherers;
+#else
         if (count >= (U32)DAT_00917bb0.GetField_10(22))
             count = DAT_00917bb0.GetField_10(22);
+#endif
     }
     return EEWorld::DAT_00918300.FUN_0052e5f7(resource) < count;
 }

@@ -163,6 +163,14 @@ void EEUnitClassUpgrade::FUN_00627942()
     mField_350 = mUnitClass->mField_350;
     mUnknown160 = true;
     mUnknownf8 = 0.5f;
+#ifdef PORT
+    mCanEnter = 0;
+    for (U32 terrain = 0; terrain < sizeof(mUnitClass->mCanEnter); terrain++)
+        SetCanEnter(terrain, mUnitClass->mCanEnter[terrain]);
+    if (mUnitClass->mField_3ac)
+        SetCanEnter(kThroughWoods, true);
+    mRegeneration = mUnitClass->mField_1e4;
+#endif
 }
 
 S32 EEUnitClassUpgrade::FUN_00627c45(U32 major, U32 minor, FSFile &file)

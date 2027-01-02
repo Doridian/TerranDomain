@@ -196,9 +196,9 @@ dbcivilization	-	0x1a0	f32[46]	power_bonuses		23 pairs, one for each dbcivpowers
 dbcivpowers	-	0x0	char[100]	name		the converter's log prints it
 dbcivpowers	-	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbcivpowers	-	0x68	i32	number		which of dbcivilization's pairs it is, from 38: aoc:683235
-dbcivpowers	-	0x6c	f32	field_aoc_6c		aoc:681514 puts it in the pair's second half
-dbcivpowers	-	0x70	i32	field_aoc_70		
-dbcivpowers	-	0x74	i32	field_aoc_74		
+dbcivpowers	-	0x6c	f32	cost		in hundreds of points: aoc:681514 makes it the cost of the bonus
+dbcivpowers	-	0x70	i32	unit_set	dbunitset.index	aoc:56c548 and aoc:67ab53 ask whether a class is in it
+dbcivpowers	-	0x74	i32	tech		the technology that whoever has the power gets: aoc:6832a3 passes it to aoc:5ccec2
 dbcivpowers	-	0x78	i32	field_aoc_78		
 dbcivpowers	-	0x7c	i32	field_aoc_7c		
 dbcivpowers	-	0x80	i32	field_aoc_80		

@@ -28,6 +28,9 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 // Not 0: of a number asked twice (our name)
 #define AT_LEAST_ONE(number) ((number) > 1 ? (number) : 1)
@@ -336,7 +339,11 @@ EEComplexUnit *FUN_00638670(EEUnit *unit, U32 number, bool isCounted)
             unit->GetPlayer()->mSavedGroups[i]->FUN_005f6e9e(unit->mComplexUnit);
     }
     player->FUN_00558cb6(unit->mClass->mIndex, 0x7f);
+#ifdef PORT
+    EEUnit *made = FUN_0062f2e5(unit, number, ConvertedClass(unit, player));
+#else
     EEUnit *made = FUN_0062f2e5(unit, number, NULL);
+#endif
     player->FUN_0055c0a2(unit->mClass->mIndex);
 
     EEComplexUnit *other = made->mComplexUnit;

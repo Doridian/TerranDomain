@@ -775,7 +775,7 @@ bool EECPASGLand::FUN_0045c8ba(const EECPILocation &place)
                     if (isSo == true && continent->mKind == kContinentWater) {
                         isSo = false;
                         for (i = mUnits.size() - 1; i >= 0 && !isSo; i--)
-                            isSo = mUnits[i]->mUnit->mClass->mCanEnter[1];
+                            isSo = CAN_ENTER(mUnits[i]->mUnit, 1);
                     }
                 }
             }

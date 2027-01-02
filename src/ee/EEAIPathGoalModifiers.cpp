@@ -121,7 +121,7 @@ bool EEAIPathGoalModifierSea::FUN_00414b7d(RTSTile *tile, S32 x, S32 y, bool isE
     EEComplexUnit *unit = mGoal->mUnit;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     bool result;
-    if (!map->IsOnEdge(x, y) && unit->mClass->mCanEnter[tile->mTerrainType]) {
+    if (!map->IsOnEdge(x, y) && CAN_ENTER(unit, tile->mTerrainType)) {
         result = true;
         RTSTileUnit *at;
     for (at = tile->mFirstUnit; at != NULL; at = at->mNext) {
@@ -262,7 +262,7 @@ bool EEAIBPGModifierSea::FUN_00414b7d(RTSTile *tile, S32 x, S32 y, bool isEnd)
     EEComplexUnit *unit = mBoundedGoal->mUnit;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     bool result;
-    if (!map->IsOnEdge(x, y) && unit->mClass->mCanEnter[tile->mTerrainType]) {
+    if (!map->IsOnEdge(x, y) && CAN_ENTER(unit, tile->mTerrainType)) {
         result = true;
         RTSTileUnit *at;
     for (at = tile->mFirstUnit; at != NULL; at = at->mNext) {
@@ -328,7 +328,7 @@ bool EEAIBPGModifierEnemyIsAttackableByUnit::FUN_00414b7d(RTSTile *tile, S32 x, 
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     bool result;
-    if (!map->IsOnEdge(x, y) && mUnit->mClass->mCanEnter[tile->mTerrainType]) {
+    if (!map->IsOnEdge(x, y) && CAN_ENTER(mUnit, tile->mTerrainType)) {
         result = true;
         RTSTileUnit *at;
     for (at = tile->mFirstUnit; at != NULL; at = at->mNext) {
@@ -367,7 +367,7 @@ U32 EEAIBPGModifierWallsDoNotBlock::FUN_00414b77(S32 fromX, S32 fromY, S32 x, S3
 bool EEAIBPGModifierWallsDoNotBlock::FUN_00414b7d(RTSTile *tile, S32 x, S32 y, bool isEnd)
 {
     bool result;
-    if (!EEWorld::DAT_00918300.GetMap()->IsOnEdge(x, y) && (mBoundedGoal->mUnit->mClass->mCanEnter[tile->mTerrainType])) {
+    if (!EEWorld::DAT_00918300.GetMap()->IsOnEdge(x, y) && (CAN_ENTER(mBoundedGoal->mUnit, tile->mTerrainType))) {
         result = true;
         RTSTileUnit *at;
     for (at = tile->mFirstUnit; at != NULL; at = at->mNext) {
@@ -391,7 +391,7 @@ U32 EEAIGPGModifierComputerPlayerWallPather::FUN_00414b77(S32 fromX, S32 fromY, 
 bool EEAIGPGModifierComputerPlayerWallPather::FUN_00414b7d(RTSTile *tile, S32 x, S32 y, bool isEnd)
 {
     bool result;
-    if (!EEWorld::DAT_00918300.GetMap()->IsOnEdge(x, y) && (tile->mTerrainType == 10 || mBoundedGoal->mUnit->mClass->mCanEnter[tile->mTerrainType])) {
+    if (!EEWorld::DAT_00918300.GetMap()->IsOnEdge(x, y) && (tile->mTerrainType == 10 || CAN_ENTER(mBoundedGoal->mUnit, tile->mTerrainType))) {
         result = true;
         RTSTileUnit *at;
     for (at = tile->mFirstUnit; at != NULL; at = at->mNext) {

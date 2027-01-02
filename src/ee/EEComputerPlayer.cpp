@@ -3064,7 +3064,7 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
         if (unit->mTileX != kOffTheMap && unit->mComplexUnit != NULL && unit->mTile != NULL
             && unit->mTile->mTerrainType == 9 && unit->mClass->mIndex != 223
             && (unit->mClass->mTerrain & (kUnitInAir | kUnitOnWater)) == 0 && !unit->mClass->mIsProjectile
-            && !unit->mClass->mCanEnter[9])
+            && !CAN_ENTER(unit, 9))
             FUN_00554e1c(unit);
     if (major == 0 && minor < 229) {
         mExpansionSecondsMedium = mExpansionSecondsEasy;

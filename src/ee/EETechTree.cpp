@@ -475,6 +475,15 @@ void EETechTree::FUN_005bc4b6(S32 id)
     }
 }
 
+#ifdef PORT
+void EETechTree::ResearchBy(S32 id, EEComplexUnit *unit)
+{
+    mResearcher = unit;
+    FUN_005bc4b6(id);
+    mResearcher = NULL;
+}
+#endif
+
 void EETechTree::FUN_005bc54d(S32 epoch)
 {
     DAT_008af394 = false;

@@ -17,6 +17,7 @@ const U32 kStatisticCount = 31;
 
 // What the statistics count, as far as it's known.
 enum {
+    kStatisticFood = 7,                 // what The Art of Conquest's robotic farm adds to
     kStatisticEpoch = 12,
     kStatisticMilitary = 13,            // units that move, by FUN_0055dd66
     kStatisticCitizens = 14,

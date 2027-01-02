@@ -17,7 +17,12 @@ class FSFileSpec;
 class UWideString;
 
 const U32 kBonusCategoryCount = 35;             // rows of dbcivilization.dat (our name)
+#ifdef PORT
+const S32 kFirstPower = 38;                     // the kinds from here on are powers (aoc/Powers.h)
+#define kBonusKindCount (IsConquest() ? 61 : 38)        // as below
+#else
 const S32 kBonusKindCount = 38;                 // from 1 on, so 37 (our name)
+#endif
 
 // What a bonus changes, from what EECivilizationManager::FUN_00669b64 does. The other kinds do nothing. The names are ours.
 enum {
@@ -122,6 +127,9 @@ public:
     std::vector<DbPremadeCivRow> mCivilizations;        // 38e4
     std::vector<U32> mEpochStrings;                     // 38f4 the different ones of them
     U32 mCategoryCount;                                 // 3904
+#ifdef PORT
+    U32 mPowerCategory = 0;                             // the last: its bonuses are powers, for all units
+#endif
 };
 
 ASSERT_SIZE(EECivilizationManager, 0x3908);

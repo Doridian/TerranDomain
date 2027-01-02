@@ -105,7 +105,13 @@ void EEUGAttackUnit::DumpOOSInformation(FILE *file)
 
 EEUnitGoal *EEUGAttackUnit::FUN_0060a9cf()
 {
+#ifdef PORT
+    EEUGAttackUnit *copy = new EEUGAttackUnit(mAttackingUnit, mTargetUnit, GetUnknown1c());
+    copy->mConquest40 = mConquest40;
+    return copy;
+#else
     return new EEUGAttackUnit(mAttackingUnit, mTargetUnit, GetUnknown1c());
+#endif
 }
 
 S32 EEUGAttackUnit::FUN_0060aa2a()

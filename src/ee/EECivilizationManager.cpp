@@ -18,6 +18,9 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#endif
 
 #include <algorithm>
 #include <mbstring.h>
@@ -59,6 +62,10 @@ S32 EECivilizationManager::FUN_00669292(FSFileSpec &file)
         }
     }
     file.Close();
+#ifdef PORT
+    if (IsConquest() && result == keseOK)
+        AddPowerCategory(*this);
+#endif
     return result;
 }
 
@@ -244,6 +251,17 @@ bool EECivilizationManager::FUN_006699f0(U32 category, U32 kind, float *amount, 
     if (isThere) {
         U32 at = (kind - 1) * 2;
 
+#ifdef PORT
+        if (kind >= (U32)kFirstPower) {
+            at = (kind - kFirstPower) * 2;
+            if (amount != NULL)
+                *amount = row->powerBonuses[at];
+            if (cost != NULL)
+                *cost = row->powerBonuses[at + 1];
+            return true;
+        }
+#endif
+        // kind 0 isn't one, but is there all the same: a saved game's bonuses end at the first that isn't
         if (amount != NULL)
             *amount = row->bonuses[(S32)at];
         if (cost != NULL)
@@ -297,6 +315,10 @@ bool EECivilizationManager::FUN_00669ade(unsigned short bonus, U32 player)
 #ifdef PORT
     if (category >= kBonusCategoryCount)
         return false;
+#endif
+#ifdef PORT
+    if (kind >= (U32)kFirstPower)
+        return GrantPower((EEPlayer *)EEWorld::DAT_00918300.GetPlayer(player), kind);
 #endif
     U32 set = mCategories[category].unitSet;
 
