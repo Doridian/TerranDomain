@@ -183,6 +183,21 @@ GETexture *EETerrainTable::FUN_004d586f(UString &name)
     return texture;
 }
 
+#ifdef PORT
+// One of its textures: the number comes before the extension, which some have in The Art of Conquest (our name)
+static UString GetTextureName(const UString &texture, U32 number)
+{
+    UString name;
+    const char *ending = strrchr((const char *)texture, '.');
+
+    if (ending != NULL)
+        sprintf(name, "%.*s_%d%s", (int)(ending - (const char *)texture), (const char *)texture, number, ending);
+    else
+        sprintf(name, "%s_%d", (const char *)texture, number);
+    return name;
+}
+#endif
+
 void EETerrainTable::FUN_004d5934()
 {
     UString name;
@@ -193,12 +208,10 @@ void EETerrainTable::FUN_004d5934()
     for (U32 number = count; number > 0; number--) {
         name = "";
 #ifdef PORT
-        const char *ending = strrchr((const char *)mTextureName, '.');          // some have one in The Art of Conquest
-        if (ending != NULL)
-            sprintf(name, "%.*s_%d%s", (int)(ending - (const char *)mTextureName), (const char *)mTextureName, number, ending);
-        else
-#endif
+        name = GetTextureName(mTextureName, number);
+#else
         sprintf(name, "%s_%d", (const char *)mTextureName, number);
+#endif
         mTextures[i++] = FUN_004d586f(name);
     }
 }
@@ -225,7 +238,11 @@ void EETerrainTable::FUN_004d59af()
         EETerrainTable *table = FUN_004d5d21(i);
         if (table != NULL) {
             name = "";
+#ifdef PORT
+            name = GetTextureName(table->mTextureName, 1);
+#else
             sprintf(name, "%s_1", (const char *)table->mTextureName);
+#endif
             table->mListTexture = table->FUN_004d586f(name);
             if (table->mObjects.size() > 0) {
                 EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[table->mObjects[0]];

@@ -69,7 +69,10 @@
 #include "UnitFunctions.h"
 #ifdef PORT
 #include "../../port/Comforts.h"
+#include "../common/Edition.h"
+#include "../aoc/Powers.h"
 #include "../common/Look.h"
+#include "UnitClassRows.h"
 #endif
 
 #include <algorithm>
@@ -104,6 +107,9 @@ const U32 kDialogPicture = 223;             // and who says it
 const S32 kFirstPlayerPicture = 252;        // these go down
 const S32 kLastPlayerPicture = 245;
 const U32 kPanelBackground = 100;
+#ifdef PORT
+const S32 kCarbonPanel = 0x377;               // dbgraphics: the panel's look on Mars, whatever the epoch
+#endif
 const S32 kStringEpochs = 0x75c1;
 const S32 kStringPaused = 0x76c1;
 const S32 kStringNotPaused = 0x76c2;
@@ -118,6 +124,9 @@ const S32 kStringWonderTime = 0x7a32;
 // The keys of the hot keys, by their places on the keyboard: DirectInput's codes (these names and those
 // below: ours)
 enum {
+#ifdef PORT
+    kKeyW = 0x11, kKeyU = 0x16, kKeyBackslash = 0x2b, kKeyM = 0x32, kKeySlash = 0x35,
+#endif
     kKeyEscape = 0x01, kKey1 = 0x02, kKeyTab = 0x0f, kKeyQ = 0x10, kKeyR = 0x13, kKeyY = 0x15, kKeyI = 0x17,
     kKeyLeftBracket = 0x1a, kKeyRightBracket = 0x1b, kKeyReturn = 0x1c, kKeyA = 0x1e, kKeyS = 0x1f, kKeyD = 0x20,
     kKeyF = 0x21, kKeyG = 0x22, kKeyH = 0x23, kKeyGrave = 0x29, kKeyZ = 0x2c, kKeyX = 0x2d, kKeyC = 0x2e,
@@ -357,6 +366,12 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     mKeyboardHandlers[kModeCinematic] = FUN_00659a3b;
     mKeyboardHandlers[kModeFlare] = FUN_00651420;
     mKeyboardHandlers[kModeAttackGround] = FUN_00651420;
+#ifdef PORT
+    mMouseHandlers[kModeParatroopers] = ParatroopersMouse;
+    mMouseHandlers[kModeConvert] = ConvertMouse;
+    mKeyboardHandlers[kModeParatroopers] = FUN_00651420;
+    mKeyboardHandlers[kModeConvert] = FUN_00651420;
+#endif
     mWheelZoom = new EEUIEWheelZoom;
     SetMouseWheelMoveEvent(mWheelZoom);
     mGrabScroll = new EEUIEGrabScroll;
@@ -496,11 +511,28 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     AddHotKey(kKeyF11, kNoKey, kNoKey, kNoKey,
               new EEUIEMGToggleGameClock, NULL, NULL, NULL, 0, false);
 #ifdef PORT
-    if (gLook.mHasComforts) {
+    if (IsConquest()) {                         // aoc:00662e73
+        static const struct { S32 mKey; U32 mUnitClass; } kBuildings[] = {
+            { kKeyBackslash, kMissileBaseOfPower }, { kKeySlash, kPriestTower }, { kKeyM, kMarket }, { kKeyU, kUniversity },
+            { kKeyZ, kHospital }
+        };
+
+        for (const auto &building : kBuildings)
+            AddHotKey(building.mKey, kKeyControl, kNoKey, kNoKey,
+                      new EEUIEHKUnitSelection(building.mUnitClass, false, false), NULL, NULL, NULL, 0, false);
+        for (S32 modifier : { kNoKey, kKeyShift }) {
+            AddHotKey(kKeyS, modifier, kNoKey, kNoKey,
+                      new EEUIESelectClosestAircraft(kAircraftSpaceFighter), NULL, NULL, NULL, 0, false);
+            AddHotKey(kKeyW, modifier, kNoKey, kNoKey,
+                      new EEUIESelectClosestAircraft(kAircraftPlanetaryFighter), NULL, NULL, NULL, 0, false);
+        }
+    }
+    if (gLook.mHasComforts || IsConquest()) {   // the expansion has these two itself
         AddHotKey(kKeyTab, kKeyControl, kNoKey, kNoKey, new ComfortSelectIdle(true), NULL, NULL, NULL, 0, false);
         AddHotKey(kKeyComma, kKeyControl, kNoKey, kNoKey, new ComfortSelectIdle(false), NULL, NULL, NULL, 0, false);
-        AddHotKey(kKeyF6, kNoKey, kNoKey, kNoKey, new ComfortNextBars, NULL, NULL, NULL, 0, false);
     }
+    if (gLook.mHasComforts)
+        AddHotKey(kKeyF6, kNoKey, kNoKey, kNoKey, new ComfortNextBars, NULL, NULL, NULL, 0, false);
 #endif
     FUN_0064fbb3(0);
     mUnknown5e0 = false;
@@ -612,6 +644,10 @@ void EEUIFMainGame::FUN_0064df36(bool isShown)
 
     if (player != NULL && player->mTechTree != NULL && (!isShown || GetManager()->IsFormVisible(this))) {
         mUnknown5c4 = EEWorld::DAT_00918300.GetOwnPlayer()->mTechTree->GetUnknown4f4();
+#ifdef PORT
+        if (EEWorld::DAT_00918300.mUsesCarbon)
+            mUnknown5c4 = kCarbonPanel;
+#endif
 
         EEGraphicObject *graphic = EEGraphicObject::FUN_00406a4f(mUnknown5c4);
 
@@ -965,8 +1001,14 @@ S32 EEUIFMainGame::FUN_0064ec5f(EEUnit *unit, U32 flags, U32 selected, bool isHi
         if (carrier->FUN_00616255(unit, unit->GetTileX(), unit->GetTileY(), false, false))
             pointer = kPointerLoad;
         else if (owner == player) {
+#ifdef PORT
+            if (((IsConquest() ? (flags & 0x10) != 0 : flags == 0x10) || unit->mClass->mIndex == kMissileBase
+                 || unit->mClass->mIndex == kUnitAirport || unit->mClass->mUnknown61e
+                 || (IsConquest() && (unit->mClass->mIndex == kMissileBaseOfPower || unit->mClass->mIndex == kTeleporter)))
+#else
             if ((flags == 0x10 || unit->mClass->mIndex == 67 || unit->mClass->mIndex == kUnitAirport
                  || unit->mClass->mUnknown61e)
+#endif
                 && (isHidden || (unit->mHitPoints > 0 && unit->mHitPoints < unit->mUpgrade->GetHitPoints())))
                 pointer = kPointerRepair;
             else if (FUN_0062a7b6(selected, flags) && unit->mLink != NULL && unit->mComplexUnit->mUnknown340) {
@@ -1021,7 +1063,13 @@ static S32 FUN_0064ee0f(EEUnit *unit, U32 flags, bool isHidden)
     for (U32 i = 0; i < count && !(canAttack && isFarEnough); i++) {
         EEUnit *attacker = selection->FUN_0055d81b(i);
 
+#ifdef PORT
+        bool isOfPower = IsConquest() && attacker->mClass->mIndex == kMissileBaseOfPower;   // it has its own missile
+
+        if (attacker->mLink == NULL || (attacker->mComplexUnit->FUN_0042e347() != 0 && !isOfPower)) {
+#else
         if (attacker->mLink == NULL || attacker->mComplexUnit->FUN_0042e347() != 0) {
+#endif
 #ifdef PORT
             if (attacker->mClass->HoldsPlanes()) {
 #else
@@ -1044,7 +1092,11 @@ static S32 FUN_0064ee0f(EEUnit *unit, U32 flags, bool isHidden)
                     }
                 }
             }
+#ifdef PORT
+        } else if (attacker->mComplexUnit->FUN_004c02a3(unit->mClass) || isOfPower) {
+#else
         } else if (attacker->mComplexUnit->FUN_004c02a3(unit->mClass)) {
+#endif
             canAttack = true;
             if (attacker->mUpgrade->mAttack > 0.0f)
                 isArmed = true;
@@ -1125,6 +1177,10 @@ S32 EEUIFMainGame::FUN_0064f232(EEUnit *unit, U32 flags, U32 selected, bool isHi
                 if (canConvert || isPossible)
                     break;
                 priest = player->mPredictedSelection->FUN_0055d81b(i);
+#ifdef PORT
+                if (IsCrusader(priest->mClass))         // only their button converts
+                    continue;
+#endif
                 priestClass = dynamic_cast<EEUCBasicPriest *>(priest->GetClass());
 #ifdef PORT
                 if (priest->GetClass()->CanConvert(priest, target, &isPossible))

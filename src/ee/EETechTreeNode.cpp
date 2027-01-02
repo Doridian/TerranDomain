@@ -244,7 +244,11 @@ void EETechTreeNode::FUN_005be9f9(UWideString &text, S32 object, float factor)
         text += " ";
     }
     if (FUN_005be8b4(kWood, object, 1.0f) > 0) {
+#ifdef PORT
+        gResource->GetString(EEWorld::DAT_00918300.mUsesCarbon ? kCarbonName : kFoodName + kWood - kFood, name);
+#else
         gResource->GetString(kFoodName + kWood - kFood, name);
+#endif
         text += name;
         text += ": ";
         _itoa(FUN_005be8b4(kWood, object, factor), number, 10);

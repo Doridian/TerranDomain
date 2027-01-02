@@ -23,6 +23,8 @@
 #include "MinMax.h"
 #ifdef PORT
 #include "../aoc/Paratroopers.h"
+#include "../common/Edition.h"
+#include "UnitClassRows.h"
 #endif
 
 #include <algorithm>
@@ -279,7 +281,11 @@ S32 EEUICUnitIconBar::MouseLButtonUp()
             } else if (IsAirfield(first->GetClass()->GetIndex())) {
                 bool isBusy = false;
 
+#ifdef PORT
+                if (unit->GetClass()->mFamily == 5 || (IsConquest() && unit->GetClass()->mFamily == kFamilySpaceFighter)) {
+#else
                 if (unit->GetClass()->mFamily == 5) {
+#endif
                     if (first->FUN_005e154f(1) != NULL)
                         isBusy = true;
 #ifdef PORT

@@ -41,6 +41,7 @@ public:
         return mUILocation > 0 && mUILocation < (S32)UIHotKey::GetHotKeyCount() ? UIHotKey::GetHotKey(mUILocation)
                                                                                : NULL;
     }
+    S32 GetIndex() const { return mIndex; }         // (our name)
     S32 GetPlace() const { return mField_d8; }      // which button of the panel it's for (our name)
     GETexture *GetTexture() const { return mTexture; }      // while something references it (our name)
     KEPT GetLeft() const { return mLeft; }         // (our names)

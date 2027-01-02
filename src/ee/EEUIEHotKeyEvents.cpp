@@ -29,6 +29,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Edition.h"
 #include "../common/Look.h"
 #endif
 
@@ -186,6 +187,10 @@ static bool FUN_005d9298(EEUnit *unit, U32 kind)
     EEComplexUnit *plane = unit != NULL ? unit->mComplexUnit : NULL;
     bool result = false;
 
+#ifdef PORT
+    if (IsConquest() && plane != NULL && plane->mTileX == -10000 && plane->mUnknown1d8 == NULL)
+        return false;                           // it's nowhere
+#endif
     if (plane != NULL && IsPlaneClass(plane->mClass->mClassType) && plane->mHitPoints > 0 && plane->mUnknown335
         && !plane->mUnknown33b && plane->mUnknown1cc == NULL
         && (plane->mCurrentGoal == NULL || plane->mCurrentGoal->mKind == kGoalLocation)) {
@@ -207,6 +212,14 @@ static bool FUN_005d9298(EEUnit *unit, U32 kind)
         case 3:
             isOfKind = family == 5 && (ammoType == 40 || ammoType == 30 || ammoType == 41);
             break;
+#ifdef PORT
+        case kAircraftSpaceFighter:
+            isOfKind = plane->mClass->mIndex == kSpaceFighter;
+            break;
+        case kAircraftPlanetaryFighter:
+            isOfKind = plane->mClass->mIndex == kPlanetaryFighter;
+            break;
+#endif
         }
         result = isOfKind
             && (plane->mUnknown1d8 == NULL || plane->mHitPoints == plane->mUpgrade->mHitPoints);

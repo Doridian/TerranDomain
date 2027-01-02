@@ -4,7 +4,8 @@
   conquesttest.py [NAME...] [--ticks N] [--jobs N] [--sanitize]
         random games in several epochs and every scenario of its campaigns, or those with NAME in theirs. Each has to
         run without an error, and is saved half way: the file's every byte has to be what tools/scn.py knows, and the
-        game loaded from it has to go on, twice the same. Nothing compares them with the original.
+        game loaded from it has to go on, twice the same. Nothing compares them with the original. Then the menus:
+        a hidden window drawn by the processor goes through them, and every step has to lead somewhere else.
 """
 from __future__ import annotations
 
@@ -36,6 +37,30 @@ RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14,
           ("Medium", "Mars", 3, 13, 14), ("Large", "Large Planets", 4, 14, 14), ("Medium", "Small Planets", 3, 10, 14),
           ("Small", "Tournament Planets", 2, 14, 14), ("Large", "Ocean Planets", 4, 6, 14), ("Tiny", "Ocean Planets", 7, 4, 14),
           ("Medium", "Twin Planets", 3, 10, 14)]
+
+
+# the ways from the main menu, in a window of MENU_SIZE: the name of each place, and what opens it from the one before
+MENU_SIZE = (1024, 768)
+SINGLE, TOOLS = ("single player", "click 512 266"), ("tools", "click 512 472")
+CAMPAIGNS = ("campaigns", "click 750 245")
+MENUS = {
+    "roman": [SINGLE, CAMPAIGNS, ("scenarios", "click 750 145"), ("briefing", "click 300 718")],
+    "pacific": [SINGLE, CAMPAIGNS, ("scenarios", "click 750 245"), ("briefing", "click 300 718")],
+    "asian": [SINGLE, CAMPAIGNS, ("scenarios", "click 750 350"), ("briefing", "click 300 718")],
+    "custom": [SINGLE, CAMPAIGNS, ("custom", "click 750 512")],
+    "learning": [SINGLE, ("scenarios", "click 750 555"), ("briefing", "click 300 718")],
+    "saved": [SINGLE, ("saved games", "click 750 452")],
+    "scenario": [SINGLE, ("scenarios", "click 750 350")],
+    "random": [SINGLE, ("setup", "click 750 143"), ("game", "click 645 730"), ("options", "key F10"), ("question", "click 512 95"),
+               ("summary", "click 430 470"), ("epochs", "click 470 47")],
+    "civilization": [TOOLS, ("builder", "click 512 266")],
+    # its window is 800 x 600
+    "editor": [TOOLS, ("editor", "click 512 369"), ("terrain", "click 103 581"), ("units", "click 148 581"), ("triggers", "click 193 581"), ("players", "click 236 581"),
+               ("options", "click 675 12"), ("story", "click 279 581")],
+    "campaign editor": [TOOLS, ("editor", "click 512 472")],
+    "settings": [("video", "click 512 575"), ("audio", "click 430 32"), ("interface", "click 618 32")],
+    "multiplayer": [("multiplayer", "click 512 369")],
+}
 
 
 class Game(NamedTuple):
@@ -180,6 +205,36 @@ def check(game: Game, sanitize: bool) -> list[str]:
     return space(units(name), units(f"{name}-loaded0")) if game.isSpace else []
 
 
+def menu(name: str, sanitize: bool) -> list[str]:
+    """Goes where MENUS says, with a picture of each place in OUT/menus."""
+    own = OUT / "menus" / name.replace(" ", "-")
+    shutil.rmtree(own, ignore_errors=True)
+    own.mkdir(parents=True)
+    places = ["main", *(place for place, _ in MENUS[name])]
+    pictures = [own / f"{i}-{place.replace(' ', '-')}.ppm" for i, place in enumerate(places)]
+    script = ["wait 7000", f"picture {pictures[0]}"]
+    for (place, step), picture in zip(MENUS[name], pictures[1:]):
+        script += [step, f"wait {12000 if place in ('game', 'briefing', 'editor') else 3000}", f"picture {picture}"]
+    (own / "script").write_text("\n".join([*script, "quit", ""]))
+    start, env = port.command("terrandomain", sanitize)
+    done = subprocess.run([*start, "--game", port.GAME, "--conquest", "--own", own / "own", "--hidden", "--no-films", "--size",
+                           "x".join(map(str, MENU_SIZE)), "--script", own / "script"], capture_output=True, timeout=300,
+                          env={**(env or os.environ), "LIBGL_ALWAYS_SOFTWARE": "1", "LP_NUM_THREADS": "2"})
+    (own / "log").write_bytes(done.stdout + done.stderr)
+    if done.returncode:
+        last = [p.stem for p in pictures if p.exists()]
+        return [f"ended with {done.returncode} after {last[-1] if last else 'nothing'}"]
+    missing = [f"no picture of {p.stem}" for p in pictures if not p.exists()]
+    if missing:
+        return missing
+    lines = []
+    seen = [p.read_bytes()[-3 * MENU_SIZE[0] * MENU_SIZE[1]::97] for p in pictures]
+    for before, after, picture in zip(seen, seen[1:], pictures[1:]):
+        if sum(a != b for a, b in zip(before, after)) < len(after) // 50:         # a pointer that moved is far less
+            lines.append(f"{picture.stem}: nothing opened")
+    return lines
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*")
@@ -198,7 +253,14 @@ def main() -> None:
             failed += bool(lines)
             for line in lines:
                 print(f"{game.name}: {line}", flush=True)
-    print(f"conquesttest: {len(those) - failed} of {len(those)} fine")
+        # the sanitizers don't get along with Mesa's drawing by the processor
+        menus = [] if args.sanitize else [m for m in MENUS if not args.names or any(n.lower() in f"menu {m}" for n in args.names)]
+        for name, lines in zip(menus, pool.map(lambda m: menu(m, args.sanitize), menus)):
+            failed += bool(lines)
+            for line in lines:
+                print(f"menu {name}: {line}", flush=True)
+    count = len(those) + len(menus)
+    print(f"conquesttest: {count - failed} of {count} fine")
     sys.exit(1 if failed else 0)
 
 

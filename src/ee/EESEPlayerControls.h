@@ -66,6 +66,9 @@ enum {
     kPlayersComputerLabelFirst = 0x171,         // nine of them
     kPlayersDiplomacyLabel = 0x17a,
     kPlayersOptionsLabel = 0x17b,
+#ifdef PORT
+    kPlayersCarbon = 0x17c,                    // The Art of Conquest's
+#endif
     kPlayersRowFirst = 0x190,                   // the players' own
     kPlayersDiplomacyFirst = 0x4b0
 };

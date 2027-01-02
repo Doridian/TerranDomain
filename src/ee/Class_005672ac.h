@@ -44,6 +44,9 @@ private:
     UICheckBox *mLockTeams;                     // e0
     UICheckBox *mCheatCodes;                    // e4
     UICheckBox *mUnitImprovements;              // e8
+#ifdef PORT
+    UICheckBox *mCarbon;                       // The Art of Conquest's, or NULL
+#endif
     EESEUIBDiplomacy **mButtons;                // ec
 };
 

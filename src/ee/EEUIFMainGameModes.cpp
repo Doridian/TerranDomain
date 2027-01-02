@@ -28,6 +28,10 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitPicker.h"
 #include "EEUnitSet.h"
+#ifdef PORT
+#include "EESelectedGroup.h"
+#include "UnitClassRows.h"
+#endif
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
@@ -163,6 +167,66 @@ S32 FUN_00658a2c(const GE2DPoint &mouse, EEUIFMainGame *form)
     return FUN_006587bc(mouse, form, kModeAirport15, 12);
 }
 
+#ifdef PORT
+// aoc:0066fe79
+S32 ParatroopersMouse(const GE2DPoint &mouse, EEUIFMainGame *form)
+{
+    return FUN_006587bc(mouse, form, kModeParatroopers, 0);
+}
+
+// Whom the selected priests, or crusaders, convert. With shift others, too. aoc:006709ee
+S32 ConvertMouse(const GE2DPoint &mouse, EEUIFMainGame *form)
+{
+    EESelectedGroup *selection = EEWorld::DAT_00918300.GetOwnPlayer()->mPredictedSelection;
+    bool canConvert = false;
+    bool isProtected = false;
+    bool isDone = false;
+    ISEntity *shift;
+
+    form->mUnknown5de = true;
+    gMouse->mPointer = kPointerConvert;
+    if (form->GetIsMouseCaptured() || !DAT_00919470.GetViewRectangle().Contains(mouse))
+        return 0;
+    if (selection->FUN_004039d7() == NULL) {
+        form->FUN_0064fc01(kModeUsual);
+        form->mUnknown5de = false;
+        return 0;
+    }
+
+    EEUnit *unit = EEUnitPicker::DAT_009125d8.FUN_0050ec37(mouse, false);
+
+    if (unit != NULL && unit->mComplexUnit != NULL) {
+        for (U32 i = 0; i < selection->FUN_0055d82a() && !canConvert && !isProtected; i++) {
+            EEComplexUnit *priest = selection->FUN_0055d81b(i);
+            canConvert = priest->GetClass()->CanConvert(priest, unit->mComplexUnit, &isProtected);
+        }
+        if (canConvert) {
+            if (UIManager::GetLMouseButton()->JustUnpressed() || UIManager::GetRMouseButton()->JustUnpressed()) {
+                gISKeyboard->GetEntity(ISKeyboard::kShiftKey, shift);
+
+                bool isQueued = shift->GetValue() > 0;
+                EEMAttackUnit *message = new EEMAttackUnit(unit->mUnitID, isQueued);
+
+                message->mIsConversion = true;
+                DAT_0091984c->ProcessLocalUserInput(message, kNESlotAll);
+                isDone = !isQueued;
+            }
+        } else
+            gMouse->mPointer = isProtected ? kPointerConvertNot : kPointerHealNot;
+    } else if (UIManager::GetRMouseButton()->JustUnpressed())
+        isDone = true;
+    else
+        gMouse->mPointer = kPointerHealNot;
+    if (isDone) {
+        form->FUN_0064fc01(kModeUsual);
+        form->mUnknown5de = false;
+    }
+    if (unit != NULL)
+        unit->FUN_004fcad3();
+    return 0;
+}
+#endif
+
 static inline KEPT GetMinRange(EEUnitClass *unitClass)
 {
     return unitClass->GetMinRange();
@@ -236,8 +300,14 @@ S32 FUN_00658c60(const GE2DPoint &, EEUIFMainGame *form)
 
                     // of a farm and its granary's others, those that can't be there are left out
                     if (!ghost->mCanBeThere) {
+#ifdef PORT
+                        bool isFarm = ghost->GetClass()->mIndex == kFarmClass || ghost->GetClass()->mIndex == kRoboticFarm;
+
+                        if (!isFarm || EEWorld::DAT_00918300.FUN_004dd727() == 1) {
+#else
                         if ((ghost->GetClass()->mIndex == kFarmClass && EEWorld::DAT_00918300.FUN_004dd727() == 1)
                             || ghost->GetClass()->mIndex != kFarmClass) {
+#endif
                             EEWorld::DAT_00918300.mUnknownb18->Leave();
                             return 0;
                         }

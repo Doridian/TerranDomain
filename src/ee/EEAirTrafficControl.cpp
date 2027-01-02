@@ -6,6 +6,10 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "UnitAIWords.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "UnitClassRows.h"
+#endif
 #include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UString.h"
@@ -160,7 +164,12 @@ bool EEAirTrafficControl::FUN_00542bc2(EEComplexUnit *unit, S32 queue)
                     isIt = true;
                     break;
                 case 1:
+#ifdef PORT
+                    isIt = (*at).mPlane->GetClass()->mFamily == 5
+                        || (IsConquest() && (*at).mPlane->GetClass()->mFamily == kFamilySpaceFighter);
+#else
                     isIt = (*at).mPlane->GetClass()->mFamily == 5;
+#endif
                     break;
                 case 2:
                     isIt = (*at).mPlane->GetClass()->mFamily == 20;

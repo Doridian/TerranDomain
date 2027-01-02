@@ -44,8 +44,20 @@ enum {
     kOrderDisband = 31,
     kOrderHeal = 34,
     kOrderAssimilate = 35,
+#ifdef PORT                         // The Art of Conquest's
+    kOrderParatroopersRally = 38,
+    kOrderFanaticism = 40,
+    kOrderHurryOn = 41,             // Just In Time Manufacturing: what shows is how it is
+    kOrderHurryOff = 42,
+#endif
     kNumOrders = 50
 };
+
+#ifdef PORT
+// The market's: buys food, wood, stone or iron, then sells them
+const U32 kOrderTrades = 1500;
+const U32 kTradeCount = 8;
+#endif
 
 class EEUIFMGStatusButton : public UIButton {
 public:
@@ -79,6 +91,11 @@ public:
     void FUN_00658176();                        // gives the order
     void FUN_00658587(U32 order);               // it's for an order now
     void FUN_006585bf(S32 technology, U32 unitClass, U32 unitID);    // or for a technology, of the unit
+
+#ifdef PORT
+    bool CanBeOrdered() const;                  // now, by those selected
+    bool GiveConquestOrder();                   // false if it isn't one of The Art of Conquest's
+#endif
 
     void AddCount(U32 count) { mCount += count; }           // our names, from here
     void ClearCount() { mCount = 0; }

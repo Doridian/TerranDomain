@@ -206,7 +206,7 @@ static GE3DPoint Scattered(const GE3DPoint &location, float spread)
 
 void LeaveMarks(EEComplexUnit *unit, const GE3DPoint &location)
 {
-    EEGraphicEffect *marks = IsConquest() ? unit->mClass->mConquestMarks : NULL;
+    EEGraphicEffect *marks = IsConquest() && DAT_00918ea8.mValues.mBattlefieldMarks ? unit->mClass->mConquestMarks : NULL;
 
     if (marks == NULL)
         return;
@@ -238,7 +238,8 @@ void LeaveMarks(EEComplexUnit *unit, const GE3DPoint &location)
 
 void LeaveBlood(EEComplexUnit *unit)
 {
-    EEGraphicEffect *blood = IsConquest() ? unit->mClass->mConquestBlood : NULL;
+    bool isShown = DAT_00918ea8.mValues.mBattlefieldMarks && DAT_00918ea8.mValues.mShowBlood;
+    EEGraphicEffect *blood = IsConquest() && isShown ? unit->mClass->mConquestBlood : NULL;
 
     if (blood == NULL)
         return;

@@ -7,6 +7,9 @@
 #include "Class_0052aa81.h"
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 const U32 kFormCampaignScenarios = 33;                      // (our name)
 
@@ -47,7 +50,11 @@ U32 EECampaignFormManager::FUN_00675bfd(const UWideString &campaign)
         checksum = DAT_008aa070;
     if (campaign.EqualsIgnoreCase(DAT_00913b18))
         checksum = DAT_008aa074;
+#ifdef PORT
+    if (!IsConquest() && campaign.EqualsIgnoreCase(DAT_00913b00))
+#else
     if (campaign.EqualsIgnoreCase(DAT_00913b00))
+#endif
         checksum = DAT_008aa078;
     if (campaign.EqualsIgnoreCase(DAT_00913ae8))
         checksum = DAT_008aa07c;

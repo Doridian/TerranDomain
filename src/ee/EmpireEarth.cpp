@@ -73,6 +73,9 @@
 #include "RTSMousePointer.h"
 #ifdef PORT
 #include "../common/Look.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 #endif
 
 #define VERIFY(line, condition) \
@@ -435,6 +438,14 @@ void FUN_00534a18()
     UWideString text;
     char *end;
 
+#ifdef PORT
+    if (IsConquest()) {                         // The Art of Conquest has three of its own (aoc:0053ef02)
+        DAT_00913b48 = "AOCRoman";
+        DAT_00913b30 = "AOCPacific";
+        DAT_00913b18 = "AOCAsian";
+        DAT_00913b00 = "";
+    }
+#endif
     if (gResource->GetString(50, text) == keseOK)
         DAT_008aa06c = strtoul(text, &end, 10);
     if (gResource->GetString(51, text) == keseOK)

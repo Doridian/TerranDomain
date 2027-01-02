@@ -49,7 +49,6 @@ enum {
     kSlaverySound = 1058,
     kShortSwordCrusader = 742,          // dbobjects
     kKnightCrusader = 745,
-    kMissileBaseOfPower = 749,
     kTechTownCenter = 1025,             // dbtechtree
     kTechSettlement = 1028
 };
@@ -595,6 +594,11 @@ bool CanHurry(const EEUnitClass *building)
 float GetHurryPrice()
 {
     return DAT_00917bb0.GetField_0(EEWorld::DAT_00918300.mOptions.mGameVariant == 4 ? 93 : 90);
+}
+
+S32 GetHurryTime()
+{
+    return DAT_00917bb0.GetField_10(94) * 1000;
 }
 
 // It rises with what has been bought so far, and falls with what was sold. aoc:0063cc42

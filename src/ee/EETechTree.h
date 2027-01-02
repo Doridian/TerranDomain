@@ -43,6 +43,7 @@ enum {
 
 // TechData_005bd8cf::mKind (our names)
 enum {
+    kTechOrder = 3,                     // in The Art of Conquest: that there is an order
     kTechWonder = 4,
     kTechCalamity = 5,                  // mField_cc is which
     kTechWall = 6,
@@ -57,6 +58,9 @@ const S32 kEventTechReady = 2001;       // a technology can be researched: there
 const S32 kEventEpochReady = 2002;
 
 const S32 kFoodName = 30116;            // strings of Language.dll: the resources, from food on
+#ifdef PORT
+const S32 kCarbonName = 30121;          // what The Art of Conquest's Mars has for wood
+#endif
 const S32 kEpochNames = 30145;          // and the epochs
 
 // A row of the table.

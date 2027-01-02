@@ -25,6 +25,14 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../aoc/Powers.h"
+#include "../common/Edition.h"
+#include "EEEffect.h"
+#include "EEEffectManager.h"
+#include "EEGraphicEffect.h"
+#include "UnitClassRows.h"
+#endif
 
 // The form's controls (our names)
 const U32 kAttributeLabels = 32;                // nine
@@ -114,6 +122,19 @@ void EEUIFMGMainGroup::FUN_00651818(EEUnit *unit)
             mUnknownc = kButtonsAll;
     } else
         mUnknownc = kButtonsNone;
+#ifdef PORT
+    EndTicker();                                // aoc:00668070
+    if (IsConquest() && mUnknownc == kButtonsAll && unit->mClass->mIndex == kMarket) {
+        const U32 kTickerEffect = 284;          // dbgfxeffects
+        EEGraphicEffect *effect = EEGraphicEffect::FUN_00404c83(kTickerEffect);
+
+        mUnknownc = kButtonsMarket;
+        if (effect == NULL || EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, effect, &mTicker, 0, 0, 0) != keseOK)
+            mTicker = 0;
+        else if (EEEffect *made = EEWorld::DAT_00918300.GetEffects()->FUN_004fbe3e(mTicker))
+            made->mIsSaved = false;
+    }
+#endif
     if (unit != NULL) {
         mHitPoints = unit->mHitPoints;
         mUnknown1c = unit->mClass->mField_32c;
@@ -162,6 +183,12 @@ void EEUIFMGMainGroup::FUN_0065191b(EEUIFMainGame *form)
     mUnknown8->mHitPoints = (EEUIFMGStatusBar *)form->GetControl(30);
     mUnknown8->mPower = (EEUIFMGStatusBar *)form->GetControl(31);
     mUnknown8->mUnknown98 = (UITextLabel *)form->GetControl(41);
+#ifdef PORT
+    if (IsConquest()) {
+        mUnknown8->mSmallPower = (EEUIFMGStatusBar *)form->GetControl(50);
+        mUnknown8->mMiddlePower = (EEUIFMGStatusBar *)form->GetControl(51);
+    }
+#endif
     for (i = kAttributes; i < kAttributes + 5; i++)
         mUnknown8->SetAttribute(i - kAttributes, form->GetControl(i), form->GetControl(i - kAttributes + kAttributeLabels));
     for (i = kAttributes + 5; i < kAttributes + kMaxAttributes; i++)
@@ -169,6 +196,70 @@ void EEUIFMGMainGroup::FUN_0065191b(EEUIFMainGame *form)
     mForm->RemoveAllHotKeysForAGroup(kButtonHotKeys);
     mHasUnit = false;
 }
+
+#ifdef PORT
+static void SetEvents(UIHotKey &key, EEUIFMGStatusButton *button)
+{
+    UIEvent *event = new EEUIEMGHotKeyStatusButton(button, true);
+
+    key.SetJustPressedEvent(event);
+    event->Dereference();
+    event = new EEUIEMGHotKeyStatusButton(button, false);
+    key.SetJustUnpressedEvent(event);
+    event->Dereference();
+}
+
+void EEUIFMGMainGroup::ShowOrder(U32 order, U32 control)
+{
+    EEButtonObject *object = EEButtonObject::FUN_005bb037(order);
+    EEUIFMGStatusButton *button = (EEUIFMGStatusButton *)mForm->GetControl(control);
+
+    if (object == NULL)
+        return;
+    button->FUN_00658587(order);
+    button->SetDisplayMode(kDisplayShown);
+    if (object->FUN_00652643() == NULL)
+        return;
+    object->FUN_00652643()->SetAlwaysFire(true);
+    SetEvents(*object->FUN_00652643(), button);
+    mForm->AddHotKey(*object->FUN_00652643(), kButtonHotKeys);
+    if (mUnknownc == kButtonsMarket) {          // and with shift, for five times as much
+        UIHotKey five(mForm, *object->FUN_00652643());
+
+        five.SetModifier(0xe1, 0);
+        SetEvents(five, button);
+        mForm->AddHotKey(five, kButtonHotKeys);
+    }
+}
+
+void EEUIFMGMainGroup::ShowConquestOrders(EEUnit *unit)
+{
+    EEPlayer *player = unit->GetPlayer();
+    U32 order;
+
+    if (mUnknownc == kButtonsMarket) {
+        for (order = kOrderTrades; order < kOrderTrades + kTradeCount; order++)
+            if (EEButtonObject::FUN_005bb037(order) != NULL)
+                ShowOrder(order, kBuildButtons + EEButtonObject::FUN_005bb037(order)->GetPlace());
+    } else if (mUnknownc == kButtonsOrders || mUnknownc == kButtonsAll) {
+        if (CanBeFanatic(unit->mComplexUnit) && EEButtonObject::FUN_005bb037(kOrderFanaticism) != NULL)
+            ShowOrder(kOrderFanaticism, kBuildButtons + EEButtonObject::FUN_005bb037(kOrderFanaticism)->GetPlace());
+        if (HasPower(player, kPowerJustInTimeManufacturing) && CanHurry(unit->GetClass())) {
+            order = player->mIsInHurry ? kOrderHurryOn : kOrderHurryOff;
+            if (EEButtonObject::FUN_005bb037(order) != NULL)
+                ShowOrder(order, kBuildButtons + EEButtonObject::FUN_005bb037(order)->GetPlace());
+        }
+    }
+}
+
+// aoc:0063d5c3
+void EEUIFMGMainGroup::EndTicker()
+{
+    if (mTicker != 0)
+        EEWorld::DAT_00918300.GetEffects()->FUN_004fbeb2(mTicker);
+    mTicker = 0;
+}
+#endif
 
 void EEUIFMGMainGroup::FUN_00651a19(EEUnit *unit)
 {
@@ -199,6 +290,10 @@ void EEUIFMGMainGroup::FUN_00651a19(EEUnit *unit)
     EETechTree *tree = player->mTechTree;
     EEUnitClass *unitClass = unit->GetClass();
 
+#ifdef PORT
+    if (IsConquest())
+        ShowConquestOrders(unit);
+#endif
     if (mUnknownc == kButtonsOrders || mUnknownc == kButtonsAll) {
         for (i = 0; i < kOrderButtonCount; i++) {
             U32 order = unitClass->mField_16c[i];
@@ -274,6 +369,19 @@ void EEUIFMGMainGroup::FUN_00651a19(EEUnit *unit)
 
             if (object->GetPlace() >= 0 && object->GetPlace() < 10000 && node->FUN_005be746()
                 && (node->mUnknown1d || complexUnit->FUN_004928b7(node->GetId()))) {
+#ifdef PORT
+                // a technology that is only there for an order, which comes after the class's own: the paratroopers' rally point
+                if (IsConquest() && object->GetIndex() < (S32)kNumOrders && node->mData->mKind == kTechOrder) {
+                    U32 at = 0;
+
+                    while (at < kOrderButtonCount
+                           && mForm->GetControl(kOrderButtons + at)->GetDisplayMode() != kDisplayHidden)
+                        at++;
+                    if (at < kOrderButtonCount)
+                        ShowOrder(object->GetIndex(), kOrderButtons + at);
+                    continue;
+                }
+#endif
                 S32 place = object->GetPlace() >= 0 && object->GetPlace() <= 95 ? object->GetPlace() : 95;
                 EEUIFMGStatusButton *button = (EEUIFMGStatusButton *)mForm->GetControl(kBuildButtons + place);
 

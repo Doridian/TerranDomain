@@ -37,6 +37,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Edition.h"
 #include "../common/Look.h"
 #endif
 
@@ -58,6 +59,9 @@ const U32 kRasterizer = 8;
 const U32 kResolutionLabel = 9;
 const U32 kResolution = 10;
 const U32 kBlood = 13;
+#ifdef PORT
+const U32 kBattlefieldMarks = 110;              // The Art of Conquest's
+#endif
 const U32 kQuality1 = 67;
 const U32 kQuality2 = 68;
 const U32 kQuality3 = 69;
@@ -678,6 +682,10 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
     view.SetBottom(DAT_00830ad8);
     FUN_005351e8(view);
     DAT_00918ea8.mValues.mShowBlood = blood->GetIsChecked();
+#ifdef PORT
+    if (IsConquest())
+        DAT_00918ea8.mValues.mBattlefieldMarks = ((UICheckBox *)form->GetControl(kBattlefieldMarks))->GetIsChecked();
+#endif
     DAT_00918ea8.mValues.mUnknown5a1 = true;
     DAT_00918ea8.mValues.mTrilinearFilter = filter->GetIsChecked();
     if (filter->GetIsChecked())
@@ -795,6 +803,10 @@ static void FUN_005c7e4a(UIForm *form, Class_0052779d settings)
     FUN_005c8216(form, settings);
     FUN_005c82ac(form, settings);
     blood->SetChecked(settings.mShowBlood);
+#ifdef PORT
+    if (IsConquest())
+        ((UICheckBox *)form->GetControl(kBattlefieldMarks))->SetChecked(settings.mBattlefieldMarks);
+#endif
     blood->SetDisplayMode(DAT_00918ea8.FUN_00527ac5() ? kDisplayShown : kDisplayHidden);
     FUN_005c84cc(form, settings);
 }

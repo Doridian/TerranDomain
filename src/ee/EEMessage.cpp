@@ -55,6 +55,9 @@
 #include "EEUGLoadGarrison.h"
 #include "EEUGLoadTransport.h"
 #include "EEUGLocation.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 #include "EEUGPatrol.h"
 #include "EEUCTransport.h"
 #include "EEUGUnloadTransport.h"
@@ -4307,11 +4310,11 @@ void EEMPayTribute::Execute()
 {
     char number[8];
     UWideString format;
+    UWideString stone;
     UWideString gold;
     UWideString wood;
-    UWideString iron;
     UWideString food;
-    UWideString stone;
+    UWideString iron;
     UWideString text(1024);
     UWideString space(" ");
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
@@ -4358,11 +4361,15 @@ void EEMPayTribute::Execute()
         other->FUN_0042f783(3, amount);
         other->FUN_004c00d8(1, 3, amount);
     }
-    gResource->GetString(0x75a6, gold);
-    gResource->GetString(0x75a7, wood);
-    gResource->GetString(0x75a5, iron);
+    gResource->GetString(0x75a6, stone);
+    gResource->GetString(0x75a7, gold);
+#ifdef PORT
+    gResource->GetString(EEWorld::DAT_00918300.mUsesCarbon ? kCarbonName : 0x75a5, wood);
+#else
+    gResource->GetString(0x75a5, wood);
+#endif
     gResource->GetString(0x75a4, food);
-    gResource->GetString(0x75a8, stone);
+    gResource->GetString(0x75a8, iron);
     own = EEWorld::DAT_00918300.GetOwnPlayer();
     if (own == player) {
         gResource->GetString(0x7b72, format);
@@ -4385,7 +4392,7 @@ void EEMPayTribute::Execute()
         itoa(amount, number, 10);
         text += number;
         text += space;
-        text += (const char *)iron;
+        text += (const char *)wood;
         text += space;
     }
     amount = mResource4;
@@ -4393,7 +4400,7 @@ void EEMPayTribute::Execute()
         itoa(amount, number, 10);
         text += number;
         text += space;
-        text += (const char *)gold;
+        text += (const char *)stone;
         text += space;
     }
     amount = mResource5;
@@ -4401,7 +4408,7 @@ void EEMPayTribute::Execute()
         itoa(amount, number, 10);
         text += number;
         text += space;
-        text += (const char *)wood;
+        text += (const char *)gold;
         text += space;
     }
     amount = mResource6;
@@ -4409,7 +4416,7 @@ void EEMPayTribute::Execute()
         itoa(amount, number, 10);
         text += number;
         text += space;
-        text += (const char *)stone;
+        text += (const char *)iron;
         text += space;
     }
     gUserInterfaceThread->FUN_00661e91(player->mColor, player->mName, text, DAT_00917bb0.GetField_10(25), 0);
@@ -6008,6 +6015,10 @@ bool EEMSendFlare::IsResponse(NEMessage *message)
     return false;
 }
 
+#ifdef PORT
+const U32 kParatroopersQueue = 4;              // an airport's goals for them, after those of three kinds of planes
+#endif
+
 void EEMSetAirportCommand::Execute()
 {
     EEComplexUnit *first = NULL;
@@ -6100,6 +6111,15 @@ void EEMSetAirportCommand::Execute()
                         unit->FUN_005e9664(1);
                     }
                     unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 3);
+#ifdef PORT
+                    if (IsConquest() && unit->FUN_004446d3() > kParatroopersQueue) {
+                        if (!mIsQueued)
+                            unit->FUN_005e9664(kParatroopersQueue);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), kParatroopersQueue);
+                        unit->GetGoalQueue(kParatroopersQueue).FUN_005f5dcf();
+                        unit->GetGoalQueue(kParatroopersQueue).FUN_005f5b43(60000);
+                    }
+#endif
 #ifdef PORT                                     // the original puts the same one into all three, and each deletes it
                     if (IsFixed(kFixAirportsAttackWithAllPlanes)) {
                         unit->FUN_004412d4(goal->FUN_0060a9cf(), 2);
@@ -6117,6 +6137,15 @@ void EEMSetAirportCommand::Execute()
                     unit->GetGoalQueue(1).FUN_005f5dcf();
                     unit->GetGoalQueue(1).FUN_005f5b43(60000);
                     break;
+#ifdef PORT
+                case 20:                        // the paratroopers', always a place
+                    if (!IsConquest() || unit->FUN_004446d3() <= kParatroopersQueue)
+                        break;
+                    if (!mIsQueued)
+                        unit->FUN_005e9664(kParatroopersQueue);
+                    unit->FUN_004412d4(new EEUGLocation(mPoint, true, true, false, 0.0f, false, 0), kParatroopersQueue);
+                    break;
+#endif
                 }
             }
         }

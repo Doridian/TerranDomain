@@ -54,7 +54,11 @@ const U32 kSocietyTab = 39;
 const U32 kMiscellaneousTab = 40;
 const U32 kTitle = 43;
 const U32 kValue = 50;                           // to 757: a table's, as numbers and bars,
+#ifdef PORT
+#define kGoldStar (IsConquest() ? 790U : 758U)     // and what the best has: The Art of Conquest has an epoch more
+#else
 const U32 kGoldStar = 758;                      // and what the best has
+#endif
 const U32 kMilitaryValue = 50;                  // 16 bars for each
 const U32 kUnitsLost = 66;
 const U32 kBuildingsLost = 98;
@@ -62,9 +66,16 @@ const U32 kEconomyValue = 153;
 const U32 kSocietyValue = 271;
 const U32 kMiscellaneousValue = 371;
 const U32 kSummaryValue = 440;
-const U32 kEpochTitle = 520;                    // to 533
+const U32 kEpochTitle = 520;
+#ifdef PORT
+#define kLastEpochTitle (IsConquest() ? 534U : 533U)
+#define kEpochValue (kLastEpochTitle + 1 + (IsConquest() ? 15 : 0))
+#define kLastValue (kGoldStar - 1)
+#else
+const U32 kLastEpochTitle = 533;
 const U32 kEpochValue = 534;
 const U32 kLastValue = 757;
+#endif
 const U32 kFormCampaignScenarios = 33;
 const U32 kEventPlayerChecked = 152;            // the events' numbers in the database, for the first player
 const U32 kEventPlayerUnChecked = 168;
@@ -700,7 +711,7 @@ static void FUN_005d3c95(UIForm *form)
         if (star != NULL)
             star->SetDisplayMode(kDisplayHidden);
     }
-    for (i = kEpochTitle; i <= 533; i++) {
+    for (i = kEpochTitle; i <= kLastEpochTitle; i++) {
         if (form->GetControl(i) != NULL)
             form->GetControl(i)->SetDisplayMode(kDisplayHidden);
     }

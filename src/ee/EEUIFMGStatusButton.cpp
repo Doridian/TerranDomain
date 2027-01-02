@@ -39,6 +39,13 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/PowerMessages.h"
+#include "../aoc/Powers.h"
+#include "../common/Edition.h"
+#include "EEPhysics.h"
+#include "UnitClassRows.h"
+#endif
 
 const U32 kSoundPlacing = 0x207;                // (our names)
 const U32 kSoundCannot = 0x208;
@@ -239,6 +246,125 @@ void EEUIFMGStatusButton::FUN_0065787c()
     }
 }
 
+#ifdef PORT
+const S32 kStringTrade = 0x15a2;                // buy; the next is to sell, and then what is between the two of them
+const S32 kStringResources = 0x75a2;            // by their numbers
+const S32 kStringNoHurryYet = 0x7c94;
+const S32 kTradeAmount = 100;
+const S32 kUnloadPower = 100;                   // the teleporter's
+
+// What the market's button of an order trades. False if it isn't one
+static bool GetTrade(U32 order, S32 &resource, bool &isSale)
+{
+    static const S32 kResources[] = { kFood, kWood, kStone, kIron };
+
+    if (order < kOrderTrades || order >= kOrderTrades + kTradeCount)
+        return false;
+    resource = kResources[(order - kOrderTrades) % (kTradeCount / 2)];
+    isSale = order >= kOrderTrades + kTradeCount / 2;
+    return true;
+}
+
+// One of those selected can unload: a teleporter needs power for it
+static bool CanUnload(EESelectedGroup *selection)
+{
+    for (U32 i = 0; selection != NULL && i < selection->FUN_0055d82a(); i++) {
+        EEComplexUnit *unit = selection->FUN_0055d81b(i);
+        if (unit != NULL && (unit->mClass->mIndex != kTeleporter || unit->GetPower() >= kUnloadPower))
+            return true;
+    }
+    return false;
+}
+
+// A tournament has Just In Time Manufacturing only after a while
+static bool IsTooEarlyToHurry()
+{
+    return EEWorld::DAT_00918300.mOptions.mGameVariant == 4 && gPhysicsThread->GetUnknown94() < GetHurryTime();
+}
+
+// aoc:0066e734
+bool EEUIFMGStatusButton::CanBeOrdered() const
+{
+    EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
+    EESelectedGroup *selection = player->mPredictedSelection;
+    S32 resource;
+    bool isSale;
+
+    if (!IsConquest())
+        return true;
+    if (GetTrade(mOrder, resource, isSale))
+        return isSale ? player->mResources[resource] >= kTradeAmount
+                      : player->mResources[kGold] >= GetMarketPrice(player, resource, false);
+    switch (mOrder) {
+    case kOrderUnload:
+        return CanUnload(selection);
+    case kOrderFanaticism:
+        for (U32 i = 0; selection != NULL && i < selection->FUN_0055d82a(); i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            if (unit != NULL && CanBeFanatic(unit) && !IsFanatic(unit))
+                return true;
+        }
+        return false;
+    case kOrderHurryOn:
+    case kOrderHurryOff:
+        return !IsTooEarlyToHurry();
+    }
+    return true;
+}
+
+// aoc:0066f2f2
+bool EEUIFMGStatusButton::GiveConquestOrder()
+{
+    EEUIFMainGame *form = (EEUIFMainGame *)mForm;
+    EEComplexUnit *unit;
+    S32 resource;
+    bool isSale;
+
+    if (!IsConquest())
+        return false;
+    if (GetTrade(mOrder, resource, isSale)) {
+        if (CanBeOrdered())
+            DAT_0091984c->ProcessLocalUserInput(new EEMExchangeResources(isSale, resource, ShiftKeyPressed()), 0xff);
+        return true;
+    }
+    switch (mOrder) {
+    case kOrderUnload:
+        if (!CanBeOrdered())
+            return true;
+        if (!FUN_006631f5(unit) || unit->mClass->mIndex != kTeleporter)
+            return false;
+        form->mUnknown5de = true;               // not at once as of a fortress: it says where
+        gMouse->mPointer = 12;
+        StartMode(form, kModeUnload);
+        return true;
+    case kOrderConvert:
+    case kOrderAssimilate:
+        if (EEWorld::DAT_00918300.GetOwnPlayer()->mPredictedSelection->FUN_0055d82a() > 0) {
+            form->mUnknown5de = true;
+            StartMode(form, kModeConvert);
+        }
+        return true;
+    case kOrderParatroopersRally:
+        StartMode(form, kModeParatroopers);
+        return true;
+    case kOrderFanaticism:
+        DAT_0091984c->ProcessLocalUserInput(new EEMGoFanatic, 0xff);
+        return true;
+    case kOrderHurryOn:
+    case kOrderHurryOff:
+        if (IsTooEarlyToHurry()) {
+            UWideString text;
+
+            gResource->GetString(kStringNoHurryYet, text);
+            gUserInterfaceThread->FUN_00661f79(text, 0);
+        } else
+            DAT_0091984c->ProcessLocalUserInput(new EEMJITManufacturing, 0xff);
+        return true;
+    }
+    return false;
+}
+#endif
+
 S32 EEUIFMGStatusButton::CopyData()
 {
     UWideString text;
@@ -246,7 +372,11 @@ S32 EEUIFMGStatusButton::CopyData()
 
     mShowsCount = false;
     if (mIsOrder)
+#ifdef PORT
+        mCanBeHad = CanBeOrdered();
+#else
         mCanBeHad = true;
+#endif
     else {
         EETechTreeNode *node = EEWorld::DAT_00918300.GetOwnPlayer()->GetTechTree()->FUN_004019a1(mTechnology);
 
@@ -322,6 +452,22 @@ bool EEUIFMGStatusButton::GetHelpString(UWideString &text) const
     U32 time = 0;
 
     if (mIsOrder) {
+#ifdef PORT
+        S32 resource;
+        bool isSale;
+
+        if (IsConquest() && GetTrade(mOrder, resource, isSale)) {      // aoc:0066ebdf
+            gResource->GetString(kStringTrade + isSale, format);
+            gResource->GetString(kStringResources + resource, other);
+            sprintf(text, "%s %d %s", (const char *)format, kTradeAmount, (const char *)other);
+            gResource->GetString(kStringTrade + 2, other);
+            text += " ";
+            text += other;
+            gResource->GetString(kStringResources + kGold, other);
+            sprintf(format, " %d %s", GetMarketPrice(player, resource, isSale), (const char *)other);
+            text += format;
+        } else
+#endif
         gResource->GetString(mOrder + kStringOrders, text);
         if ((mOrder == kOrderConvert || mOrder == kOrderAssimilate) && player->mPredictedSelection->FUN_0055d82a() > 0) {
             EEComplexUnit *unit = player->mPredictedSelection->FUN_0055d81b(0);
@@ -454,6 +600,12 @@ S32 EEUIFMGStatusButton::MouseRButtonUp()
 
 void EEUIFMGStatusButton::FUN_00658176()
 {
+#ifdef PORT
+    if (GiveConquestOrder()) {
+        PLAY(kSoundPlacing);
+        return;
+    }
+#endif
     switch (mOrder) {
     case kOrderBuild:
         gUIManager->FUN_0065876d();

@@ -15,7 +15,8 @@ enum {
     kButtonsNone = 0,
     kButtonsOrders = 1,             // only the nine orders
     kButtonsBuild = 2,              // only what it can build, and the way back
-    kButtonsAll = 3                 // both
+    kButtonsAll = 3,                // both
+    kButtonsMarket = 4              // The Art of Conquest's: what it trades
 };
 
 class EEUIFMGMainGroup : public EEUIFMGGroup {
@@ -32,6 +33,11 @@ public:
     EEUnit *FUN_006518bb();                     // the one to show: the first of the selected that lives
     void FUN_0065191b(EEUIFMainGame *form);     // the form is open: finds its controls
     void FUN_00651a19(EEUnit *unit);            // the buttons of a unit
+#ifdef PORT
+    void ShowOrder(U32 order, U32 control);     // a button for it. aoc:006682ea
+    void ShowConquestOrders(EEUnit *unit);      // The Art of Conquest's, that no class has of its own
+    void EndTicker();
+#endif
     void FUN_006522c6(EEUnit *unit);            // the orders of a temple or town center that wait: how long yet
     void FUN_0065241c(EEUnit *unit);            // its numbers, and how many of each it's building
 
@@ -43,9 +49,14 @@ public:
     U32 mUnknown1c;                             // 1c the class's mUnknown598
     bool mHasUnit;                              // 20 (our name)
     bool mUnknown21;                            // 21 the buttons have changed
+#ifdef PORT
+    U32 mTicker = 0;                            // the effect of the market that is shown
+#endif
 };
 
+#ifndef PORT
 ASSERT_SIZE(EEUIFMGMainGroup, 0x24);
+#endif
 
 // a button's hot key goes down, or up
 class EEUIEMGHotKeyStatusButton : public UIEvent {

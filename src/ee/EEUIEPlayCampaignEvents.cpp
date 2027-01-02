@@ -9,6 +9,9 @@
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 // The forms, their controls, and the texts (our names)
 const U32 kFormPlayCampaign = 8;
@@ -128,6 +131,9 @@ S32 EEUIEPCEFormOpen::ProcessEvent(UIForm *, UIEntity *)
     FUN_005d1e10(DAT_00913b48, DAT_00941318, DAT_00941288);
     FUN_005d1e10(DAT_00913b30, DAT_00941300, DAT_00941270);
     FUN_005d1e10(DAT_00913b18, DAT_009412e8, DAT_00941258);
+#ifdef PORT
+    if (!IsConquest())                          // The Art of Conquest has three
+#endif
     FUN_005d1e10(DAT_00913b00, DAT_009412d0, DAT_00941240);
 
     UIForm *form = gUIManager->GetFormByID(kFormPlayCampaign);
@@ -141,6 +147,10 @@ S32 EEUIEPCEFormOpen::ProcessEvent(UIForm *, UIEntity *)
     event = new EEUIEPCEMouseOver;
     form->GetControl(kCampaign3Button)->SetTriggerEvent(kTriggerMouseOver, event);
     event->Dereference();
+#ifdef PORT
+    if (IsConquest())
+        return 0;
+#endif
     event = new EEUIEPCEMouseOver;
     form->GetControl(kCampaign4Button)->SetTriggerEvent(kTriggerMouseOver, event);
     event->Dereference();

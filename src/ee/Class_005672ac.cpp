@@ -12,6 +12,9 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
@@ -189,6 +192,21 @@ Class_005672ac::Class_005672ac(U32 &index, U32 &id, UIForm *form)
     label->SetIsTransparent(true);
     form->AddControl(mUnitImprovements, kPlayersDiplomacyGroup);
     index++;
+#ifdef PORT
+    mCarbon = NULL;
+    if (IsConquest()) {
+        location.SetX(mUnitImprovements->GetRectangle().GetLeft());
+        location.SetY(mUnitImprovements->GetRectangle().GetBottom() + 5.0f);
+        gResource->GetString(0x771d, text);
+        mCarbon = new UICheckBox(kPlayersCarbon, text, gFontArial12, GERectangle(location, 175, 20), form, index, 0, false);
+        mCarbon->SetBgOpacity(0.4f);
+        label = mCarbon->GetTextLabel()->GetGEText();
+        label->SetFgColor(TEXT_COLOR);
+        label->SetIsTransparent(true);
+        form->AddControl(mCarbon, kPlayersDiplomacyGroup);
+        index++;
+    }
+#endif
 }
 
 Class_005672ac::~Class_005672ac()
@@ -215,6 +233,9 @@ Class_005672ac::~Class_005672ac()
     delete mLockTeams;
     delete mCheatCodes;
     delete mUnitImprovements;
+#ifdef PORT
+    delete mCarbon;
+#endif
     delete mOptionsLabel;
     delete mLabel;
 }
@@ -293,6 +314,10 @@ void Class_005672ac::FUN_0056842d()
     mLockTeams->SetChecked(EEWorld::DAT_00918300.mUnknownb9f);
     mCheatCodes->SetChecked(EEWorld::DAT_00918300.mUnknownb9a);
     mUnitImprovements->SetChecked(EEWorld::DAT_00918300.mUnknownb9b);
+#ifdef PORT
+    if (mCarbon != NULL)
+        mCarbon->SetChecked(EEWorld::DAT_00918300.mUsesCarbon);
+#endif
 }
 
 void Class_005672ac::FUN_005685a3(U32 &index, U32 &id, UIForm *form)
@@ -369,6 +394,10 @@ void Class_005672ac::FUN_005688b9()
         EEWorld::DAT_00918300.mUnknownb9a = mCheatCodes->GetIsChecked();
         EEWorld::DAT_00918300.mOptions.mCheatCodes = mCheatCodes->GetIsChecked();
         EEWorld::DAT_00918300.mUnknownb9b = mUnitImprovements->GetIsChecked();
+#ifdef PORT
+        if (mCarbon != NULL)
+            EEWorld::DAT_00918300.mUsesCarbon = mCarbon->GetIsChecked();
+#endif
     }
 }
 

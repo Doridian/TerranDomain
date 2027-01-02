@@ -103,6 +103,9 @@ public:
     bool mUnknown5bc;                           // 5bc the interface is drawn anew in each frame
     bool mTakeEndGameScreenshots;               // 5bd the statistics after a game have a picture of the day behind them
     bool mShowAutoWaypoints;                    // 5be
+#ifdef PORT
+    bool mBattlefieldMarks;                     // what fighting leaves on the ground. Only The Art of Conquest has any
+#endif
 
     static Class_0052779d DAT_009133e8;         // the defaults
 };

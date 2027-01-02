@@ -105,6 +105,9 @@ Class_0052779d::Class_0052779d()
     mUnknown5bc = false;
     mTakeEndGameScreenshots = false;
     mShowAutoWaypoints = false;
+#ifdef PORT
+    mBattlefieldMarks = true;
+#endif
     mUnknown52c = 0;
     mUnknown530 = 0;
     mUnknown534 = 0;
@@ -525,6 +528,10 @@ S32 Class_0052aa81::FUN_00527b5a()
         value = mValues.mShowBlood ? 1 : 0;
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Show Blood"), value);
     }
+#ifdef PORT
+    result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Display Battlefield Ambients"), value);
+    mValues.mBattlefieldMarks = result == keseOK ? value == 1 : Class_0052779d::DAT_009133e8.mBattlefieldMarks;
+#endif
     if (!FUN_00527ac5())
         mValues.mShowBlood = false;
     mValues.mUnknown5a1 = true;
@@ -975,6 +982,10 @@ S32 Class_0052aa81::FUN_0052aa81()
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Min PTs per Second"), value);
     value = mValues.mPTRateTuningThreshold;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("PT Rate Tuning Threshold (percent)"), value);
+#ifdef PORT
+    value = mValues.mBattlefieldMarks ? 1 : 0;
+    mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Display Battlefield Ambients"), value);
+#endif
     value = mValues.mShowBlood ? 1 : 0;
     mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Show Blood"), value);
     value = mValues.mRightHandMouseOrientation ? 1 : 0;

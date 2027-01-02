@@ -61,7 +61,10 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Edition.h"
+#include "EECampaignFormManager.h"
 #include "../common/Look.h"
+#include "../common/RandomMap.h"
 #include "../../port/Smooth.h"
 #endif
 
@@ -126,7 +129,7 @@ EEWorld::EEWorld()
     mLastTown = 0;
     mLastHerd = 0;
 #ifdef PORT
-    mConquestba4 = false;
+    mUsesCarbon = false;
 #endif
     mUnknownb99 = false;
     mUnknownb90 = 0;
@@ -821,7 +824,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     mLastTown = state->mUnknown4f4;
     mLastHerd = state->mUnknown4f8;
 #ifdef PORT
-    mConquestba4 = state->mConquest500;
+    mUsesCarbon = state->mConquest500 || (IsConquest() && (GetMap()->mUnknown181730 & kMarsMap) != 0);
 #endif
     DAT_008cf760 = 0;
     FUN_0052f26a(mMap);
@@ -974,6 +977,10 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
             mOptions.mPlayers[i - 1] = options;
         }
     }
+#ifdef PORT
+    // a saved game of The Art of Conquest's own campaigns doesn't open their scenarios (aoc:0068f56d)
+    if (!(IsConquest() && EECampaignFormManager::FUN_00675bfd(state->mOptions.mField_380) != 0))
+#endif
     if (EEWorld::DAT_00918300.mUnknown51c.mField_380.GetLength() > 0 && EEWorld::DAT_00918300.mUnknown51c.mField_3fc > 0)
         campaigns.FUN_00675f8a(UWideString(DAT_009139a8), state->mOptions.mField_380, state->mOptions.mField_394,
                                state->mOptions.mField_3fc);

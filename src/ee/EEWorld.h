@@ -314,7 +314,7 @@ public:
     bool mField_b9e;                                    // b9e while a client executes its own order
     bool mUnknownb9f;                                   // b9f
 #ifdef PORT
-    bool mConquestba4;                                  // The Art of Conquest's (saved only so far)
+    bool mUsesCarbon;                                   // The Art of Conquest's (our name), for Mars: wood is carbon
 #endif
     bool mUnknownba0;                                   // ba0 units can't be hurt, and nobody wins
     bool mUnknownba1;                                   // ba1 the media that all use are loaded

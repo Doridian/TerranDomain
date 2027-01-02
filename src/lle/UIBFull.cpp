@@ -106,6 +106,13 @@ S32 UIBFull::LoadBackground()
             _itoa(column + 1, digits, 10);
             columnName = digits;
             name = mTextureFileName + "_" + rowName + "_" + columnName;
+#ifdef PORT
+            // The Art of Conquest's names can have an extension: it stays at the end
+            const char *extension = strrchr(mTextureFileName, '.');
+            if (extension != NULL)
+                name = mTextureFileName.GetIndexedSubstring(0, extension - (const char *)mTextureFileName - 1) + "_" + rowName + "_"
+                    + columnName + extension;
+#endif
             GETexture *texture = manager->LoadTexture(name, description);
             texture->SetStageAlphaMode(2, -1);
             texture->SetStageColorMode(2, -1);

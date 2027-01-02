@@ -42,6 +42,11 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../aoc/Powers.h"
+#include "../lle/UResourceFile.h"
+#include "EEUserInterface.h"
+#endif
+#ifdef PORT
 #include "../common/Look.h"
 #include "../../port/Smooth.h"
 #include "../../port/OrderChecks.h"
@@ -559,6 +564,21 @@ void EEPhysics::FUN_00546c63()
             EEWorld::DAT_00918300.FUN_0053066a();
             if (mUnknowne3)
                 FUN_0054778a();
+#ifdef PORT
+            if (IsConquest() && mConqueste8 && mUnknown94 >= GetHurryTime()) {
+                const S32 kStringHurryNow = 0x7c93;
+
+                mConqueste8 = false;
+                if (EEWorld::DAT_00918300.mOptions.mGameVariant == 4
+                    && HasPower(EEWorld::DAT_00918300.GetOwnPlayer(), kPowerJustInTimeManufacturing)
+                    && gUserInterfaceThread != NULL) {
+                    UWideString text;
+
+                    gResource->GetString(kStringHurryNow, text);
+                    gUserInterfaceThread->FUN_00661f79(text, 0);
+                }
+            }
+#endif
             FUN_00547b6b();
             DAT_00917d00.FUN_004a396b();
             FUN_00547742();

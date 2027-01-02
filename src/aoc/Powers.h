@@ -71,6 +71,7 @@ EEUnitClass *ConvertedClass(EEUnit *unit, EEPlayer *player);
 
 // Just In Time Manufacturing
 bool CanHurry(const EEUnitClass *building);
+S32 GetHurryTime();                             // of a tournament, in ms: not before
 float GetHurryPrice();                          // times what it costs otherwise
 
 S32 GetMarketPrice(EEPlayer *player, S32 resource, bool isSale);        // of a hundred, in gold

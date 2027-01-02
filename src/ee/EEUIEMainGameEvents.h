@@ -361,6 +361,9 @@ public:
 ASSERT_SIZE(EEUIERevolveCamera, 0xc);
 
 // the next plane of a kind, the nearest to the middle of the view
+#ifdef PORT
+enum { kAircraftSpaceFighter = 4, kAircraftPlanetaryFighter = 5 };     // The Art of Conquest's (our names)
+#endif
 class EEUIESelectClosestAircraft : public UIEvent {
 public:
     EEUIESelectClosestAircraft(U32 kind) { mKind = kind; }

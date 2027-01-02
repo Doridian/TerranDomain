@@ -42,7 +42,11 @@ enum EEStatusAttribute {
     kStatusCount = 14
 };
 
+#ifdef PORT
+const U32 kPictureCount = 50;                   // two more of The Art of Conquest
+#else
 const U32 kPictureCount = 48;                   // (our name)
+#endif
 
 struct Picture_00942eb8 {
     GERectangle mRectangle;                     // on the texture
@@ -65,6 +69,9 @@ public:
     void FUN_00655e96(EEUnit *unit);            // all numbers
     void FUN_00656cf2(EEComplexUnit *unit, U32 improvement);  // how many improvements of each are queued
     static S32 FUN_00656e5a();                  // reads the pictures again
+#ifdef PORT
+    EEUIFMGStatusBar *GetPowerBar(EEUnit *unit);  // where its power is shown (our name)
+#endif
     // a number as "base+more": what is less than the base is part of it
     void FUN_00656f38(float base, float more, UWideString &text);
 
@@ -93,6 +100,10 @@ public:
     U32 mAttributeCount;                        // 9c  the name is the original's
     U32 mArmorAttributeCount;                   // a0  so is this: with those before them
     bool mUnknowna4;                            // a4
+#ifdef PORT
+    EEUIFMGStatusBar *mSmallPower;              // The Art of Conquest's (our names), or NULL: the power of who
+    EEUIFMGStatusBar *mMiddlePower;             // has mPower for passengers; and of its archers with fire
+#endif
 
     static Picture_00942eb8 DAT_00942eb8[kPictureCount];
 };

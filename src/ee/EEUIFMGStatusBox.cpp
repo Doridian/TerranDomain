@@ -22,6 +22,10 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "UnitClassRows.h"
+#endif
 
 const S32 kStringGate33c = 0x7c7c;              // (our names)
 const S32 kStringGateNot33c = 0x7c7d;
@@ -56,6 +60,9 @@ enum {
     kPicturePower = 42,
     kPicture338 = 44,
     kPicture1b0 = 46
+#ifdef PORT
+    , kPictureCarbon = 48                     // The Art of Conquest's Mars has it for wood
+#endif
 };
 
 Picture_00942eb8 EEUIFMGStatusBox::DAT_00942eb8[kPictureCount];
@@ -129,6 +136,11 @@ static PictureSource DAT_009428b0[kPictureCount] = {
     PictureSource(45, GE2DPoint(0.0f, 0.0f), GE2DPoint(79.0f, 80.0f), 80, 80, true),
     PictureSource(46, GE2DPoint(1.0f, 1.0f), GE2DPoint(80.0f, 81.0f), 80, 80, true),
     PictureSource(47, GE2DPoint(0.0f, 0.0f), GE2DPoint(79.0f, 80.0f), 80, 80, true)
+#ifdef PORT
+    // the original's are at (160, 80) of "unit upgrades_03", where nothing is: this is the panel's
+    , PictureSource(48, GE2DPoint(202.0f, 0.0f), GE2DPoint(238.0f, 34.0f), 36, 34, true),
+    PictureSource(49, GE2DPoint(202.0f, 0.0f), GE2DPoint(238.0f, 34.0f), 36, 34, true)
+#endif
 };
 
 bool DAT_009432a4;                              // the pictures are there
@@ -190,6 +202,10 @@ EEUIFMGStatusBox::EEUIFMGStatusBox(UIForm *form)
     mPortrait = NULL;
     mOwner = NULL;
     mName = NULL;
+#ifdef PORT
+    mSmallPower = NULL;
+    mMiddlePower = NULL;
+#endif
     for (i = 0; i < kStatusCount; i++)
         mPlaces[i] = -1;
 }
@@ -243,6 +259,16 @@ void EEUIFMGStatusBox::FUN_006549c1(EEUnit *unit)
     mHitPoints->SetCount(0);
     mPower->SetDisplayMode(kDisplayHidden);
     mPower->SetCount(0);
+#ifdef PORT
+    if (mSmallPower != NULL) {
+        mSmallPower->SetDisplayMode(kDisplayHidden);
+        mSmallPower->SetCount(0);
+    }
+    if (mMiddlePower != NULL) {
+        mMiddlePower->SetDisplayMode(kDisplayHidden);
+        mMiddlePower->SetCount(0);
+    }
+#endif
     mPortrait->SetDisplayMode(kDisplayHidden);
     mName->SetDisplayMode(kDisplayHidden);
     if (mOwner != NULL)
@@ -330,6 +356,23 @@ void EEUIFMGStatusBox::FUN_006549c1(EEUnit *unit)
                 mPower->SetDisplayMode(kDisplayShown);
                 mPower->SetCanImprove(false);
                 mPower->SetStringTableID(kStringTransport);
+#ifdef PORT
+            }
+            // its power has a bar of its own, where mPower may be for the passengers (aoc:0066b593)
+            if (IsConquest() ? upgrade->mPower > 0 && (unitClass->mFlightTime <= 0 || unitClass->mClassType == kClassAirAnimal)
+                             : unitClass->mPower > 0 && mPower->GetDisplayMode() == kDisplayHidden) {
+                EEUIFMGStatusBar *bar = GetPowerBar(unit);
+
+                bar->FUN_00656fb3(DAT_00942eb8[kPicturePower].mBitmap, DAT_00942eb8[kPicturePower].mRectangle);
+                bar->GetBar()->SetStatusBarColor(DAT_00943298);
+                bar->GetBar()->SetRange(0, upgrade->mPower);
+                bar->GetBar()->SetCurrentRangeValue(complexUnit->mPower);
+                bar->SetImprovement(kUpgradeFlightTime);
+                bar->SetDisplayMode(kDisplayShown);
+                bar->SetCanImprove(true);
+                bar->SetStringTableID(kStringTransport);
+            }
+#else
             } else if (unitClass->mPower > 0) {
                 mPower->FUN_00656fb3(DAT_00942eb8[kPicturePower].mBitmap, DAT_00942eb8[kPicturePower].mRectangle);
                 mPower->GetBar()->SetStatusBarColor(DAT_00943298);
@@ -340,6 +383,7 @@ void EEUIFMGStatusBox::FUN_006549c1(EEUnit *unit)
                 mPower->SetCanImprove(true);
                 mPower->SetStringTableID(kStringTransport);
             }
+#endif
         }
         if (!(mAttributeCount <= kMaxAttributes))
             ESVerify("C:\\sssi development\\Empire Earth\\User Interface Thread\\EEUIFMGStatusBox.cpp", 639,
@@ -399,6 +443,9 @@ void EEUIFMGStatusBox::FUN_00655830()
     GETexture *improvements1;
     GETexture *improvements2;
     GETexture *upgrades3;
+#ifdef PORT
+    GETexture *carbon;
+#endif
     S32 i;
 
     description.mPixelDepth = 16;
@@ -421,6 +468,13 @@ void EEUIFMGStatusBox::FUN_00655830()
     SETUP_TEXTURE(improvements2);
     upgrades3 = gTextureManager->LoadTexture(UString("textures\\unit upgrades_03"), description);
     SETUP_TEXTURE(upgrades3);
+#ifdef PORT
+    carbon = upgrades3;
+    if (IsConquest()) {
+        carbon = gTextureManager->LoadTexture(UString("textures\\ingamebackground_05a-carbon"), description);
+        SETUP_TEXTURE(carbon);
+    }
+#endif
     for (i = 0; i < (S32)kPictureCount; i++) {
         U32 index = DAT_009428b0[i].mIndex;
         GEBitmap *bitmap = DAT_00942eb8[index].mBitmap;
@@ -462,6 +516,12 @@ void EEUIFMGStatusBox::FUN_00655830()
             case 37:
                 texture = upgrades3;
                 break;
+#ifdef PORT
+            case kPictureCarbon:
+            case kPictureCarbon + 1:
+                texture = carbon;
+                break;
+#endif
             }
         } else
             texture = improvements1;
@@ -518,6 +578,24 @@ void EEUIFMGStatusBox::FUN_00655c2f(EEUnit *unit)
     SHOW_ARMOR(kStatusMissile, kArmorMissile)
     SHOW_ARMOR(kStatusLaser, kArmorLaser)
 }
+
+#ifdef PORT
+EEUIFMGStatusBar *EEUIFMGStatusBox::GetPowerBar(EEUnit *unit)
+{
+    if (mSmallPower == NULL || mMiddlePower == NULL)
+        return mPower;
+    switch (unit->mClass->mIndex) {
+    case kFlamingSimpleBowman:
+    case kFlamingCompositeBow:
+    case kFlamingLongBow:
+    case kRoyalCuirassier:
+        return mMiddlePower;
+    }
+    if (unit->mClass->mField_338 > 0 && !unit->GetPlayer()->IsEnemy(EEWorld::DAT_00918300.GetOwnPlayer()))
+        return mSmallPower;
+    return mPower;
+}
+#endif
 
 void EEUIFMGStatusBox::FUN_00655e96(EEUnit *unit)
 {
@@ -631,6 +709,25 @@ void EEUIFMGStatusBox::FUN_00655e96(EEUnit *unit)
                 mPower->GetBar()->SetCurrentRangeValue(complexUnit->mUnknown284);
             }
             mPower->FUN_00640aa3(text);
+#ifdef PORT
+        }
+        if (unitClass->mFlightTime <= 0 && upgrade->mPower > 0 && (IsConquest() || unitClass->mField_338 <= 0)) {
+            EEUIFMGStatusBar *bar = GetPowerBar(unit);
+
+            sprintf(text, "%d/%d", (S32)(complexUnit->mPower + 0.5f), (S32)(upgrade->mPower + 0.5f));
+            if (text != bar->FUN_00656f95()) {
+                bar->GetValue()->SetText(text);
+                bar->GetBar()->SetCurrentRangeValue(complexUnit->mPower);
+            }
+            sprintf(text, "+ %d", ROUNDED(upgrade->mPower - upgrade->GetUnitClass()->mPower));
+            if (text != bar->FUN_00656fa4()) {
+                bar->GetUnknown138()->SetText(text);
+                bar->GetBar()->SetRange(0, upgrade->mPower);
+                bar->GetBar()->SetCurrentRangeValue(complexUnit->mPower);
+            }
+            bar->FUN_00640aa3(text);
+        }
+#else
         } else if (upgrade->mPower > 0) {
             sprintf(text, "%d/%d", (S32)(complexUnit->mPower + 0.5f), (S32)(upgrade->mPower + 0.5f));
             if (text != mPower->FUN_00656f95()) {
@@ -645,6 +742,7 @@ void EEUIFMGStatusBox::FUN_00655e96(EEUnit *unit)
             }
             mPower->FUN_00640aa3(text);
         }
+#endif
     }
     if (unit->mResource != 0 && unit->mResource != 1 && unit->mResourceAmount > 0) {
         if (!mUnknowna4) {
@@ -665,6 +763,12 @@ void EEUIFMGStatusBox::FUN_00655e96(EEUnit *unit)
             SHOW_RESOURCE(kPictureResource4);
             break;
         case 3:
+#ifdef PORT
+            if (EEWorld::DAT_00918300.mUsesCarbon) {
+                SHOW_RESOURCE(kPictureCarbon);
+                break;
+            }
+#endif
             SHOW_RESOURCE(kPictureResource3);
             break;
         case 2:
@@ -692,6 +796,12 @@ void EEUIFMGStatusBox::FUN_00656cf2(EEComplexUnit *unit, U32)
         mHitPoints->SetCount(unit->GetPlayer()->FUN_00556bb4(unitClass, mHitPoints->GetImprovement()));
     if (mPower->GetDisplayMode() != kDisplayHidden)
         mPower->SetCount(unit->GetPlayer()->FUN_00556bb4(unitClass, mPower->GetImprovement()));
+#ifdef PORT
+    if (mSmallPower != NULL && mSmallPower->GetDisplayMode() != kDisplayHidden)
+        mSmallPower->SetCount(unit->GetPlayer()->FUN_00556bb4(unitClass, mSmallPower->GetImprovement()));
+    if (mMiddlePower != NULL && mMiddlePower->GetDisplayMode() != kDisplayHidden)
+        mMiddlePower->SetCount(unit->GetPlayer()->FUN_00556bb4(unitClass, mMiddlePower->GetImprovement()));
+#endif
     for (i = 0; i < mAttributeCount; i++) {
         if (mAttributes[i]->GetDisplayMode() != kDisplayHidden)
             mAttributes[i]->SetCount(unit->GetPlayer()->FUN_00556bb4(unitClass, mAttributes[i]->GetImprovement()));
@@ -721,6 +831,10 @@ S32 EEUIFMGStatusBox::FUN_00656e5a()
         result = gTextureManager->ReloadTexture(UString("textures\\unit improvements_02"), description);
         if (result == 0)
             result = gTextureManager->ReloadTexture(UString("textures\\unit upgrades_03"), description);
+#ifdef PORT
+        if (result == 0 && IsConquest())
+            result = gTextureManager->ReloadTexture(UString("textures\\ingamebackground_05a-carbon"), description);
+#endif
     }
     return result;
 }

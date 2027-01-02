@@ -53,6 +53,15 @@ enum {
     kNavalMine = 386,
     kFemaleCitizen = 480,
     kTeleporter = 787,                  // The Art of Conquest's
+    kRoyalCuirassier = 236,
+    kFlamingSimpleBowman = 726,
+    kFlamingCompositeBow = 729,
+    kFlamingLongBow = 733,
+    kMissileBaseOfPower = 749,
+    kPriestTower = 752,
+    kSpaceFighter = 758,
+    kMarket = 801,
+    kPlanetaryFighter = 816,
     kRoboticFarm = 826,
     kCyberLaboratory = 586,
     kAntiMatterStorm = 660,
@@ -62,5 +71,9 @@ enum {
     kSpaceGate = 767,
     kMissileTower = 768
 };
+
+#ifdef PORT
+enum { kFamilySpaceFighter = 57 };      // dbfamily, The Art of Conquest's (our name)
+#endif
 
 #endif

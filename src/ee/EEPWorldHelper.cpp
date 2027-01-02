@@ -68,7 +68,7 @@ EEPWorldHelper::EEPWorldHelper(const EEWorld &world) : FSPersistent(7)
     mLastTown = world.mLastTown;
     mLastHerd = world.mLastHerd;
 #ifdef PORT
-    mConquest3b = world.mConquestba4;
+    mConquest3b = world.mUsesCarbon;
 #endif
 }
 

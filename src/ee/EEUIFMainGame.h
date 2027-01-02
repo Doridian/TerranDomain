@@ -54,6 +54,10 @@ enum {
     kModeCinematic = 17,
     kModeFlare = 18,
     kModeAttackGround = 19,
+#ifdef PORT                         // The Art of Conquest's
+    kModeParatroopers = 20,
+    kModeConvert = 21,              // whom
+#endif
     kNumModes
 };
 
@@ -235,6 +239,10 @@ S32 FUN_006594e7(const GE2DPoint &mouse, EEUIFMainGame *form);
 S32 FUN_00659656(const GE2DPoint &mouse, EEUIFMainGame *form);
 S32 FUN_006597ff(const GE2DPoint &mouse, EEUIFMainGame *form);
 S32 FUN_006599af(const GE2DPoint &mouse, EEUIFMainGame *form);
+#ifdef PORT
+S32 ParatroopersMouse(const GE2DPoint &mouse, EEUIFMainGame *form);
+S32 ConvertMouse(const GE2DPoint &mouse, EEUIFMainGame *form);
+#endif
 bool FUN_00651420(EEUIFMainGame *form);         // always false
 bool CameraKeyboard(EEUIFMainGame *form);       // the same for kModeCamera (our name): the linker folds them
 bool FUN_00659a3b(EEUIFMainGame *form);         // of a cinematic: the only keys then

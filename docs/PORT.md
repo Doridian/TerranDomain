@@ -546,7 +546,15 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
   a later start researches: two new columns of `dbtechtree` say so. Three have orders of their own (`src/aoc/PowerMessages.h`): Fanaticism, the market, and Just In Time Manufacturing. Crusaders
   fight unless the order to attack says to convert.
 - **Terrain is asked of the player's class** (`EEUnitClassUpgrade::CanEnter`), not of the class: Pathfinding lets units through woods and over cliffs.
-- **Without a button yet**: Fanaticism, the market, Just In Time Manufacturing, and a crusader's conversion. The rules are there, the panel comes with the interface.
+- **The panel** has its orders (`EEUIFMGStatusButton::GiveConquestOrder`): Fanaticism, Just In Time Manufacturing on and off, where paratroopers gather, and the market, which buys in its
+  first row and sells in its second, five lots at once with Shift. A crusader converts only by the button; a click on an enemy is an attack. What comes through a teleporter needs its
+  power. The data also has orders to pack and unpack, but no button for them, so they are left out.
+- **Carbon** (`EEWorld::mUsesCarbon`) is what Mars has for wood: another name, another picture and a look of the panel. Maps of Mars have it, and scenarios for which the editor says so.
+  What a citizen carries would have no picture, as the original's points at an empty corner of its texture: ours is the panel's.
+- **Keys**: S and W select space fighters and planetary fighters as A, B, D and F do other planes; Ctrl with M, U, Z, `/` and `\` markets, universities, hospitals, priest towers and missile
+  bases. Ctrl+Tab and Ctrl+`,` are the expansion's own, too.
+- **Three campaigns**, Roman, Pacific and Asian. A saved game of them doesn't open their scenarios for the player who loads it.
+- **Names of textures** can have an extension in its data. Where a number is added, it goes before that.
 - **Calamities** (`src/aoc/Calamities.h`) are nine kinds more. Several are orders rather than calamities: a special attack only makes the unit's next shot another one (flaming arrows,
   a pilum, a capital ship's weapon). Of those selected, the units that can do it do, and the others attack as usual. A unit halted by mind control or a logic bomb can still be attacked,
   which is why the reason is kept with it.
@@ -554,14 +562,16 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
   map's edge. The airport's orders for these planes are a queue of their own, the fourth.
 - **Its effects** are six kinds more (`src/aoc/EEE*.h`): energy walls, the cloaking capitol's rings, a flash, mining beams from the Nano Age on, air that leaks from ships, and what fighting
   leaves on the ground. The ends of leaking air are points of the models with a name that Empire Earth doesn't know (`kEffectPointNames`). A wall's energy, a building's fire and
-  a citizen's beam are kept with the unit and end with it. The options to turn off marks and blood come with the interface, and so does the market's own effect.
+  a citizen's beam are kept with the unit and end with it. The video settings' "Battlefield ambients" turns off marks, and blood with them. The market's ticker
+  is shown while it is selected, and is the interface's: it isn't saved.
 - **Texts of triggers** can name numbers (`EESMEffect::GetFilledText`): `/#OA` and the four digits of an object's ID is its property, `/#PA` and a condition's what its player has,
   `/#OC` and an object's how many units it means. No scenario that comes with the expansion uses them. What a player has includes how many may gather at one place (61).
 - **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
 - **What isn't there yet**: the rest of what its unit scripts say, and a computer player that knows of them.
 
 `make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), two games in which a player uses each power and casts each calamity (`port/PowerChecks.cpp`, `port/CalamityChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
-game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.
+game loaded from it has to go on, twice the same. Then it goes through the menus in a hidden window that the processor draws, to each campaign, the editor's pages and the summary after
+a game: every step has to lead somewhere else, and `build/replay/native/conquest/menus` has the pictures. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 
 ## Fixes that can be switched
 

@@ -229,11 +229,11 @@ renderer. 49 classes are new. In an order where each step is something to see:
   the radio man's paratroopers ([PORT.md](PORT.md), "The Art of Conquest")
 - [x] Their looks, and the other effects that only the expansion has: the cloaking capitol, mining beams, air that leaks
   from ships, flashes, and what fighting leaves on the ground ([PORT.md](PORT.md), "The Art of Conquest")
-- [ ] Unit scripts, triggers, campaigns, and the interface: also the buttons of Fanaticism, the market, Just In Time
-  Manufacturing and the crusaders' conversion
+- [x] Triggers, campaigns, and the interface: the buttons of Fanaticism, the market, Just In Time Manufacturing and the
+  crusaders' conversion, its keys, the editor and the summary ([PORT.md](PORT.md), "The Art of Conquest")
 - [ ] The computer player, the largest piece: until then it doesn't know what to do with space,
   and has its powers without using those that take an order
-- [ ] The small differences, function by function
+- [ ] The small differences, function by function, those of the units' scripts among them
 
 Space has a kind of its own, in the data and in the engine: 12 in `dbterrain`'s `field_78`
 (the ground under water has 0, Mars's water 2), which sets bit 7 of the tile's byte
