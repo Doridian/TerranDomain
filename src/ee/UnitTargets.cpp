@@ -169,7 +169,7 @@ bool FUN_0062d696(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &til
         EEUnitClass *unitClass = unit->mClass;
         S32 x;
         S32 y;
-        float range = SQUARE(unit->mUpgrade->mRange);
+        float range = SQUARE(RANGE_NOW(unit));
 
         if (target->mClass->mField_194 > 1) {
             x = to.GetX();
@@ -243,7 +243,7 @@ bool FUN_00630a9e(EEComplexUnit *unit, GE3DPoint &location)
 // Whether one that shoots straight has a target in range and nothing between
 bool FUN_00631444(EEComplexUnit *unit, EEUnit *target)
 {
-    float range = SQUARE(unit->mUpgrade->mRange);
+    float range = SQUARE(RANGE_NOW(unit));
     S32 x = 0;
     S32 y = 0;
     float distance = FUN_00633541(unit, target);

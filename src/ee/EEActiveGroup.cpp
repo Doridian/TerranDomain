@@ -30,6 +30,7 @@
 #include "EEWorldTable.h"
 #include "../common/Spend.h"
 #ifdef PORT
+#include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
 #endif
 
@@ -414,7 +415,12 @@ void EEActiveGroup::FUN_005db641()
 
         switch (mGoal->mKind) {
         case kGoalUnloadTransport:
+#ifdef PORT
+            if ((unit->GetClass()->FUN_00404b37() || IsParatrooperPlane(unit->GetClass()))
+                && unit->GetComplexUnit()->FUN_0042e347() > 0) {
+#else
             if (unit->GetClass()->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0) {
+#endif
                 goal = new EEUGUnloadTransport(unit, UMFloor(location.GetX()), UMFloor(location.GetY()), true);
                 if (dynamic_cast<EEUGUnloadTransport *>(goal)->FUN_00615cbc()) {
                     isUnloading = true;
@@ -1319,7 +1325,11 @@ void EEActiveGroup::FUN_005dee6a(S32 x, S32 y)
 
     while (i < FUN_0055d82a()) {
         EEComplexUnit *unit = FUN_0055d81b(i);
+#ifdef PORT
+        if (unit->mUnknown335 && unit->mHitPoints > 0 && (unit->mClass->FUN_00404b37() || IsParatrooperPlane(unit->mClass))) {
+#else
         if (unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->FUN_00404b37()) {
+#endif
             i++;
         } else {
             FUN_005f6e9e(unit);

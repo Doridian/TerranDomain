@@ -228,6 +228,12 @@ void EEUnitTrigger::FUN_00617cfc()
     FUN_00617c34("InitalObstacleDetected", kTriggerInitalObstacleDetected);
     FUN_00617c34("Invalid", kTriggerInvalid);
 #ifdef PORT
+    FUN_00617c34("AmmoExhausted", kTriggerAmmoExhausted);
+    FUN_00617c34("AttackerInWeaponRange", kTriggerAttackerInWeaponRange);
+    FUN_00617c34("CargoIsEmpty", kTriggerCargoIsEmpty);
+    FUN_00617c34("EnemyUnitUndetectable", kTriggerEnemyUnitUndetectable);
+    FUN_00617c34("FlyOffMapAfterAttack", kTriggerFlyOffMapAfterAttack);
+    FUN_00617c34("GoalIsNotCalamity", kTriggerGoalIsNotCalamity);
     FUN_00617c34("LocationInSpace", kTriggerLocationInSpace);
     FUN_00617c34("UnitHitSpace", kTriggerUnitHitSpace);
     FUN_00617c34("ReachedBottomOfSpace", kTriggerReachedBottomOfSpace);
@@ -572,6 +578,8 @@ void EEUnitAction::FUN_00619030()
     FUN_00618e11("InsufficientResources", kStateInsufficientResources);
     FUN_00618e11("Invalid", kStateInvalid);
 #ifdef PORT
+    FUN_00618e11("SendParatrooperPlaneOffMap", kStateSendParatrooperPlaneOffMap);
+    FUN_00618e11("SpecialLocation", kStateSpecialLocation);
     FUN_00618e11("SwitchToAttackGround", kStateSwitchToAttackGround);
     FUN_00618e11("HitTarget", kStateHitTarget);
     FUN_00618e11("KillSilently", kStateKillSilently);

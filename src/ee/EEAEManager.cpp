@@ -105,6 +105,10 @@ void EEAEManager::FUN_006637b3(float reach, const GE2DPoint &at, U32 player, EEU
     FUN_00488b73(area, units, IsAlive(), true);
     for (std::vector<EEAreaEffect *>::iterator item = effects.begin(); item != effects.end(); ++item) {
         EEAreaEffect *effect = *item;
+#ifdef PORT
+        if (effect->mUnit != NULL && IsHacked(effect->mUnit))
+            continue;
+#endif
         U32 count = units.size();
         for (U32 i = 0; i < count; i++) {
             EEComplexUnit *other = units[i]->mComplexUnit;
@@ -212,6 +216,10 @@ bool EEAEManager::FUN_00663bc8(S32 kind, float x, float y, U32 player, bool isAg
     for (std::vector<EEAreaEffect *>::iterator item = mActive.begin(); item != mActive.end(); ++item) {
         EEAreaEffect *effect = *item;
 
+#ifdef PORT
+        if (effect->mUnit != NULL && IsHacked(effect->mUnit))
+            continue;
+#endif
         if (but != NULL) {
             std::vector<EEAreaEffect *>::iterator last = but->mItems.end();
             std::vector<EEAreaEffect *>::iterator listed = but->mItems.begin();

@@ -9,6 +9,7 @@ area	tower	x=41	y=43	left=41	top=43	right=42	bottom=44	is_rect=1	is_point=1
 area	field	x=37	y=58	left=36	top=57	right=39	bottom=60	is_rect=1	is_point=1
 area	dock	x=54	y=54	left=53	top=53	right=56	bottom=56	is_rect=1	is_point=1
 area	other	x=83	y=64	left=79	top=60	right=87	bottom=68	is_rect=1	is_point=1
+area	landing	x=86	y=68	left=86	top=68	right=87	bottom=69	is_rect=1	is_point=1
 object	capital	players=7	dbobject=730	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
 object	corvette	players=7	dbobject=757	count_from=2	count_to=2	field_81=1	in_area=1	area=space	field_58=7	field_60=7
 object	transport	players=7	dbobject=756	count_from=1	count_to=1	field_81=1	in_area=1	area=space	field_58=7	field_60=7
@@ -45,5 +46,5 @@ effect	6	kind=1	object_action=5	object=marines	field_160=3	object_168=transport
 effect	5	kind=1	object_action=5	object=corvettes	object_168=enemies
 effect	5	kind=1	object_action=5	object=fighters	object_168=enemies
 effect	5	kind=1	object_action=6	object=planes	area_164=other
-effect	45	kind=1	object_action=6	object=transport	field_160=4	area_164=other
+effect	45	kind=1	object_action=6	object=transport	field_160=4	area_164=landing
 effect	30	kind=1	object_action=5	object=capital	object_168=enemies

@@ -71,7 +71,7 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
                     if (IsLucky(target->GetPlayer()->GetUnknowna34(), target->GetUpgrade()->GetField_240(),
 #endif
                                 unit->GetUpgrade()->GetConversionPercent())
-                        && (target->mLink == NULL || !target->mComplexUnit->mUnknown33b))
+                        && (target->mLink == NULL || !IS_UNTOUCHABLE(target->mComplexUnit)))
                         FUN_006000c6(unit, target);
                     else
                         unit->SetUnknown2b8(time - 1000);
@@ -158,7 +158,7 @@ bool EEUCBasicPriest::FUN_00600381(EEComplexUnit *unit, EEUnit *target, bool *is
 
     if (target->GetPlayer() != unit->GetPlayer()
         && unit->GetPlayer()->mIsEnemy[target->GetPlayer()->mPlayerNumber] && upgrade->mConversionPercent > 0.0f
-        && !((EEComplexUnit *)target)->mUnknown33b) {
+        && !IS_UNTOUCHABLE((EEComplexUnit *)target)) {
         S32 ammo;
         S32 family;
 #ifdef PORT
@@ -246,7 +246,7 @@ S32 EEUCBasicPriest::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
             if (goal != NULL) {
                 EEUnit *target = goal->mTargetUnit;
                 if (target != NULL) {
-                    if (target->mLink == NULL || !goal->mTargetUnit->mComplexUnit->mUnknown33b)
+                    if (target->mLink == NULL || !IS_UNTOUCHABLE(goal->mTargetUnit->mComplexUnit))
                         result = 1;
                 }
             }

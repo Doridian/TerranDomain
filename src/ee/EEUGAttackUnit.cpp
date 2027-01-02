@@ -13,6 +13,9 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Calamities.h"
+#endif
 
 #define VERIFY_AT(line, condition) \
     ES_VERIFY_AT("C:\\sssi development\\Empire Earth\\Units\\EEUGAttackUnit.cpp", line, condition)
@@ -201,7 +204,7 @@ void EEUGAttackUnit::FUN_0060ab08(EEComplexUnit *unit)
     case kStateAttackEnemyUnit: {
         if (unit->mCurrentPhysicsAction != 1)
             unit->mCurrentPhysicsAction = 1;
-        U32 animation = unit->mUpgrade->mField_219 && unit->mUnknown342 ? 8 : 0;
+        U32 animation = SHOT_ANIMATION(unit);
         U32 frame = unit->FUN_006178fb()->mField_90[animation];
         unit->FUN_005efd6d(animation, -1, false);
         if (frame == unit->mModel.GetFrame())
@@ -384,7 +387,16 @@ bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
             result = true;
         else
             result = false;
+#ifdef PORT
+        if (!result && IsConquest())
+            result = IsHiddenFrom(unit, mTargetUnit);
+#endif
         break;
+#ifdef PORT
+    case kTriggerEnemyUnitUndetectable:
+        result = IsHiddenFrom(unit, mTargetUnit);
+        break;
+#endif
     case kTriggerUnitNotOnMap:
         result = mTargetUnit->mTileX == kOffTheMap;
         break;

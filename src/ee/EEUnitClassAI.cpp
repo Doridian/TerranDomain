@@ -146,6 +146,7 @@ void EEUnitClass::FUN_0061ad41(EEComplexUnit *unit)
     case kStateWaitForReload:
 #ifdef PORT
         if (!(unit->mClass->mTerrain & kUnitInAir) && mClassType != kClassSpaceFighter && unit->mAnimation != 0
+            && unit->mAnimation != SHOT_ANIMATION(unit)
 #else
         if (!(unit->mClass->mTerrain & kUnitInAir) && unit->mAnimation != 0
 #endif
@@ -633,6 +634,18 @@ S32 EEUnitClass::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
             is = unit->mUnknown200 != NULL && unit->mUnknown200->mUnknowna4->mField_bc;
             break;
 #ifdef PORT
+        case kTriggerGoalIsNotCalamity:
+            is = goal != NULL && goal->mKind != kGoalCastCalamity;
+            break;
+        case kTriggerAmmoExhausted:
+            is = unit->mAmmunition == 0 && mField_218;
+            break;
+        case kTriggerCargoIsEmpty:
+            is = unit->GetCargo().empty();
+            break;
+        case kTriggerAttackerInWeaponRange:
+            is = unit->mUnknown1dc != NULL && unit->FUN_005f0ce8(unit->mUnknown1dc) && unit->mUnknown340;
+            break;
         case kTriggerLocationInSpace: {
             const RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(unit->GetX()), UMFloor(unit->GetY()));
             is = tile != NULL && tile->mTerrainType == kTerrainSpace;

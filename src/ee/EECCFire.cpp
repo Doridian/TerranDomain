@@ -96,6 +96,9 @@ bool EECCFire::Slot04(EECalamity *calamity)
     EEComplexUnit *unit = NULL;
 
     if (calamity->FUN_004a8058(unit)) {
+#ifdef PORT
+        if (mBeginEffect != NULL)
+#endif
         EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, mBeginEffect, NULL, 0, 0, 0);
         if (mSoundObject != NULL) {
             calamity->FUN_004a8543(gSoundManager->PlayAndReturnReferencedNode(

@@ -587,6 +587,9 @@ public:
     bool mIsInSet86;                            // 625  EEUnitSetManager's
     bool mIsInSet8a;                            // 626  EEUnitSetManager's
     volatile bool mUnknown627;                  // 627  set while something's loaded
+#ifdef PORT
+    bool mConquest327;                          // The Art of Conquest's: it has a special shot
+#endif
 };
 
 ASSERT_SIZE(EEUnitClass, 0x628);

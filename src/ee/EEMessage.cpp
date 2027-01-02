@@ -86,6 +86,8 @@
 #include "../../port/OrderChecks.h"
 #ifdef PORT
 #include "../aoc/PowerMessages.h"
+#include "../aoc/Calamities.h"
+#include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
 #endif
 #endif
@@ -1346,6 +1348,11 @@ bool EEMCameraLocationInfo::IsResponse(NEMessage *message)
     return false;
 }
 
+#ifdef PORT
+#define CAST_TARGET (IsConquest() ? target : NULL)
+#else
+#define CAST_TARGET NULL
+#endif
 void EEMCastCalamity::Execute()
 {
     EEUnit *target = NULL;
@@ -1367,14 +1374,26 @@ void EEMCastCalamity::Execute()
         EEActiveGroup *group = new EEActiveGroup(source->GetPlayer());
         if (mTargetID != kNoUnit)
             target = EEWorld::DAT_00918300.GetUnit(mTargetID);
+#ifdef PORT
+        if (calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc()),
+            calamity->mClassEnum == kCalamitySpecialAttack) {
+            CastSpecialAttack(player, source, target, mX, mY, mTechnology);
+            group->Dereference();
+            return;
+        }
+        // all do it where there are protected places, not only the first that can
+        if (mTechnology == kTechnology1916 || (IsConquest() && calamity->mField_d1)) {
+            node = player->GetTechTree()->FUN_004019a1(mTechnology);
+#else
         if (mTechnology == kTechnology1916) {
             node = player->GetTechTree()->FUN_004019a1(kTechnology1916);
+#endif
             if (node != NULL) {
                 calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
                 for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
                     EEComplexUnit *unit = selection->FUN_0055d81b(i);
                     if (unit->mHitPoints > 0 && node->FUN_005befcb(unit->mClass->mIndex)
-                        && calamity->FUN_004a8952(unit, location, mX, mY, true, NULL) == 0) {
+                        && calamity->FUN_004a8952(unit, location, mX, mY, true, CAST_TARGET) == 0) {
                         unit->FUN_005f05bd(new EEUGCastCalamity(unit, target, mX, mY, mTechnology, true), false, 0);
                         unit->EnterState(kStatePrepareToMove);
                         group->FUN_005db455(unit, true);
@@ -1392,7 +1411,12 @@ void EEMCastCalamity::Execute()
                     if (unit->mHitPoints > 0 && error == 0 && node->FUN_005befcb(unit->mClass->mIndex)
                         && unit->GetPower() >= calamity->FUN_004a8a22()) {
                         unit->FUN_005f05bd(new EEUGCastCalamity(unit, target, mX, mY, mTechnology, true), false, 0);
+#ifdef PORT
+                        // a capitol doesn't go anywhere
+                        unit->EnterState(CastsAtOnce(unit, mTechnology) ? kStateCalamityPreCast : kStatePrepareToMove);
+#else
                         unit->EnterState(kStatePrepareToMove);
+#endif
                         group->FUN_005db455(unit, true);
                         isCast = true;
                     }
@@ -6900,6 +6924,11 @@ bool EEMToggleDayNight::IsResponse(NEMessage *message)
     return false;
 }
 
+#ifdef PORT
+#define CARRIES_OTHERS(unit) ((unit)->mClass->FUN_00404b37() || IsParatrooperPlane((unit)->mClass))
+#else
+#define CARRIES_OTHERS(unit) (unit)->mClass->FUN_00404b37()
+#endif
 void EEMUnloadTransport::Execute()
 {
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
@@ -6919,7 +6948,7 @@ void EEMUnloadTransport::Execute()
                     U32 count = group->FUN_0055d82a();
                     for (U32 i = 0; i < count && !hasCargo; i++) {
                         unit = group->FUN_0055d81b(i);
-                        if (unit->mClass->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0)
+                        if (CARRIES_OTHERS(unit) && unit->GetComplexUnit()->FUN_0042e347() > 0)
                             hasCargo = true;
                         else
                             hasCargo = false;
@@ -6933,7 +6962,7 @@ void EEMUnloadTransport::Execute()
                         group->FUN_005dd463();
                     } else {
                         delete unload;
-                        if (unit->mClass->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0)
+                        if (CARRIES_OTHERS(unit) && unit->GetComplexUnit()->FUN_0042e347() > 0)
 {
                             U2DPoint<S32> to;
                             to.SetX(mX);

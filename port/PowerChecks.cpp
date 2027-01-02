@@ -1,6 +1,8 @@
 // What The Art of Conquest's powers do, played through in a game.
 #include "PowerChecks.h"
 
+#include "GameChecks.h"
+
 #include "../src/aoc/PowerMessages.h"
 #include "../src/aoc/Powers.h"
 #include "../src/ee/Class_0052198c.h"
@@ -22,10 +24,6 @@
 #include "../src/ee/UnitClassRows.h"
 #include "../src/ee/UnitFunctions.h"
 
-#include <map>
-#include <stdio.h>
-#include <string>
-
 namespace {
 
 const U32 kBegin = 40;
@@ -37,126 +35,19 @@ const S32 kTechSoldier = 9094;                  // dbtechtree
 const S32 kTechDamageControl = 15025;
 const S32 kDockShip = 730;
 
-class Checks {
+class Checks : public GameChecks {
 public:
+    Checks() : GameChecks("power") {}
     void Tick(U32 tick);
 
 private:
-    void Say(const char *what, bool isSo) { printf("power\t%s\t%s\n", what, isSo ? "yes" : "no"); fflush(stdout); }
-    EEComplexUnit *At(const char *name);
-    void Make(const char *name, S32 unitClass, EEPlayer *player, S32 x, S32 y, bool isBuilt = false);
-    void Select(const char *name);
-    template <class Message> void Order(Message message);
-    void Attack(const char *who, const char *whom, bool isConversion);
-    bool FindPlace();
-    void Give(EEPlayer *player, U32 power);
-    EEUnit *Find(EEPlayer *player, S32 unitClass);
     S32 CountCitizens();
 
-    std::map<std::string, EEUnit *> mNew;       // their ids come with the next tick
-    std::map<std::string, U32> mMade;
-    EEPlayer *mOwn;
-    EEPlayer *mOther;
-    S32 mX;
-    S32 mY;
     S32 mBefore;
     bool mHasConverted = false;
 };
 
-EEComplexUnit *Checks::At(const char *name)
-{
-    std::map<std::string, U32>::iterator at = mMade.find(name);
-    EEUnit *unit = at == mMade.end() ? NULL : EEWorld::DAT_00918300.GetUnit(at->second);
-    return unit == NULL || unit->mHitPoints <= 0 ? NULL : unit->GetComplexUnit();
-}
-
-void Checks::Make(const char *name, S32 unitClass, EEPlayer *player, S32 x, S32 y, bool isBuilt)
-{
-    EEUnit *unit = EEUnitClass::FUN_005e7c16(unitClass)->FUN_0061ed60(x, y, player->mPlayerNumber, false, NULL);
-    if (unit == NULL) {
-        printf("power: no %s\n", name);
-        return;
-    }
-    if (isBuilt) {
-        unit->mComplexUnit->FUN_005eff65(false, false, true);
-        unit->mComplexUnit->FUN_005eff65(true, false, true);
-    }
-    mNew[name] = unit;
-}
-
-void Checks::Select(const char *name)
-{
-    mOwn->mSelection->FUN_005f6dfc();
-    if (At(name) != NULL)
-        mOwn->mSelection->FUN_005f9329(At(name), false);
-}
-
-template <class Message>
-void Checks::Order(Message message)
-{
-    message.SetOriginatingSlot(mOwn->mUnknown464);
-    message.Execute();
-}
-
-void Checks::Attack(const char *who, const char *whom, bool isConversion)
-{
-    if (At(who) == NULL || At(whom) == NULL)
-        return;
-    Select(who);
-    EEMAttackUnit message(At(whom)->GetUnitID(), false);
-    message.mIsConversion = isConversion;
-    Order(message);
-}
-
 // Free land for all of it, next to the player's capitol
-bool Checks::FindPlace()
-{
-    const S32 kAround = 9;
-    EEMap *map = EEWorld::DAT_00918300.GetMap();
-    EEUnit *capitol = Find(mOwn, kCapitol);
-    S32 nearest = 1 << 30;
-
-    for (S32 x = kAround; x < map->mSize - kAround; x++) {
-        for (S32 y = kAround; y < map->mSize - kAround; y++) {
-            S32 distance = (x - capitol->mTileX) * (x - capitol->mTileX) + (y - capitol->mTileY) * (y - capitol->mTileY);
-            bool isFree = distance < nearest;
-            for (S32 i = -kAround; i <= kAround && isFree; i++) {
-                for (S32 j = -kAround; j <= kAround && isFree; j++) {
-                    if (i * i + j * j > 82)
-                        continue;
-                    RTSTile *tile = map->GetTile(x + i, y + j);
-                    isFree = tile != NULL && !map->IsOnEdge(x + i, y + j) && tile->mFirstUnit == NULL
-                             && EEUnitClass::DAT_009418a0[kCitizen]->mCanEnter[tile->mTerrainType];
-                }
-            }
-            if (isFree) {
-                nearest = distance;
-                mX = x;
-                mY = y;
-            }
-        }
-    }
-    return nearest != 1 << 30;
-}
-
-void Checks::Give(EEPlayer *player, U32 power)
-{
-    S32 bonus = DAT_00913bd8.FUN_00669a55(DAT_00913bd8.mPowerCategory, power);
-    U32 cost = 0;
-
-    player->mUnknown468.FUN_005219f8(bonus, &cost, NULL);
-    player->mUnknown468.FUN_00521ea7(player->mUnknown468.FUN_004a9a9e() + cost);
-    player->mUnknown468.FUN_00521c4b(bonus, player->mPlayerNumber, true);
-}
-
-EEUnit *Checks::Find(EEPlayer *player, S32 unitClass)
-{
-    for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
-        if (unit->mClass->mIndex == unitClass && unit->mHitPoints > 0)
-            return unit;
-    return NULL;
-}
-
 S32 Checks::CountCitizens()
 {
     S32 count = 0;
@@ -167,19 +58,11 @@ S32 Checks::CountCitizens()
 
 void Checks::Tick(U32 tick)
 {
-    for (std::map<std::string, EEUnit *>::iterator at = mNew.begin(); at != mNew.end(); ++at)
-        mMade[at->first] = at->second->GetUnitID();
-    mNew.clear();
+    FindMade();
 
     if (tick == kBegin) {
-        mOwn = EEWorld::DAT_00918300.GetOwnPlayer();
-        mOther = NULL;
-        for (U32 i = 1; i < sizeof(EEWorld::DAT_00918300.mPlayers) / sizeof(EEWorld::DAT_00918300.mPlayers[0]); i++) {
-            EEPlayer *player = (EEPlayer *)EEWorld::DAT_00918300.mPlayers[i];
-            if (player != NULL && player != mOwn && player->mPlayerNumber != 0)
-                mOther = player;
-        }
-        Say("place", FindPlace());
+        FindPlayers();
+        Say("place", FindPlace(9));
         bool hasAll = true;
         for (U32 power = kPowerFlamingArrows; power < kPowersEnd; power++) {
             if (power == kPowerSlavery) {       // he learns that one

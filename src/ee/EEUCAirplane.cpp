@@ -32,6 +32,7 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #ifdef PORT
+#include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
 #endif
 
@@ -328,10 +329,15 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
 #ifdef PORT
     S32 side;
     if (IsConquest() && (unit->GetState() == kStateFly || unit->GetState() == kStateContinueToFly)
-        && !unit->mWaypoints.empty())
+        && !unit->mWaypoints.empty() && (!IsParatrooperPlane(unit->mClass) || unit->FUN_0042e347() > 0))
         DAT_00917bc8.KeepOnPlanet(unit, unit->mWaypoints.front().mLocation);
 #endif
     switch (unit->GetState()) {
+#ifdef PORT
+    case kStateSendParatrooperPlaneOffMap:
+        LeaveMap(unit);
+        break;
+#endif
     case kStateBrake:
 #ifdef PORT
         if (IsCarrierKind(kind) && unit->mUnknown1d4 == NULL) {
@@ -537,6 +543,9 @@ void EEUCAirplane::FUN_0061ad41(EEComplexUnit *unit)
             FUN_005fcec6(unit);
         if (unit->mUnknown1d4 != NULL) {
             unit->SetFlightTime(unit->mUpgrade->mFlightTime);
+#ifdef PORT
+            if (!IsParatrooperPlane(this))
+#endif
             unit->SetAmmunition(mAmmunition);
             unit->FUN_005efd6d(13, -1, false);
             if (unit->FUN_005ec69d(from) == 0)

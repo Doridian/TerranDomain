@@ -94,6 +94,8 @@
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
 #ifdef PORT
+#include "../aoc/Calamities.h"
+#include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
 #endif
 
@@ -241,6 +243,7 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mCanEnter[11] = row.field_2ea;
 #ifdef PORT
     mCanEnter[kTerrainSpace] = row.field_aoc_2eb;
+    mConquest327 = row.field_aoc_7a4;
 #endif
     mField_3ac = row.field_3ac;
     mField_249 = row.field_249;
@@ -852,6 +855,10 @@ void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
     }
 
     EEUnitClass *unitClass = unit->mUnknown1c0 != NULL ? unit->mUnknown1c0 : this;
+#ifdef PORT
+    if (unit->mConquest355 && unit->mClass->mClassType == kClassCapitalShip)
+        unitClass = FUN_005e7c16(kSpecialShipWeapon);
+#endif
     EEUnitClassUpgrade *upgrade = unit->GetPlayer()->GetUpgrade(unitClass->GetIndex());
     float attack = upgrade->GetAttack();
 
@@ -914,6 +921,14 @@ void EEUnitClass::FUN_0061e11c(EEComplexUnit *unit)
     if (unit->mUpgrade->mField_219 && unit->mUnknown342)
         unit->SetReloadTime(URound(unit->mReloadTime * 1.5f));
     FUN_00633413(unit, target, location, NULL);
+#ifdef PORT
+    bool isSpecial = HasSpecialShot(unit->mClass) && unit->mConquest355;
+    if (isSpecial)
+        FireSpecialShot(this, unit, target, location);
+    else if (HasSpecialShot(unit->mClass))
+        FUN_0061de61(unit, target);             // what it shoots otherwise isn't seen
+    else
+#endif
     if (mField_dc == NULL) {
         if (unit->mUpgrade->GetRange() <= 1.0f)
             FUN_0061de61(unit, target);
@@ -941,7 +956,11 @@ void EEUnitClass::FUN_0061e11c(EEComplexUnit *unit)
     if (mountCount != 0) {
         if (mField_254 != NULL)
             EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, mField_254, 0, 0, 0, 0);
+#ifdef PORT
+        if (mField_29c != NULL && !isSpecial) {
+#else
         if (mField_29c != NULL) {
+#endif
             if (target != NULL)
                 EEWorld::DAT_00918300.mEffects->FUN_004fb4df(unit, target, mField_29c, NULL);
             else
@@ -959,6 +978,10 @@ void EEUnitClass::FUN_0061e11c(EEComplexUnit *unit)
     }
     if (mountCount != 0)
         next = (unit->mUnknown2e8 + 1) % mountCount;
+#ifdef PORT
+    if (IsCapitalShip(unit->mClass) && next + 1 == mountCount)
+        next = 0;                               // the last is for the special weapon
+#endif
     if (unit->mUnknown2e8 != next)
         unit->mUnknown2e8 = next;
 }
@@ -1580,6 +1603,11 @@ EEComplexUnit *EEUnitClass::FUN_0061f6a4(EEComplexUnit *projectile)
                 if (!EEUUGetIsUnitClassTargetable(unit->mClass) || unit == projectile->mUnknown1e0
                     || unit->mModel.GetModel() == NULL)
                     continue;
+#ifdef PORT
+                if (IsParatrooperPlane(unit->mClass) && projectile->mUnknown1e0 != NULL
+                    && IsParatrooperPlane(projectile->mUnknown1e0->mClass))
+                    continue;
+#endif
                 detail = 1;
                 if (unit->mUpgrade->mField_e8 >= 1.5f)
                     detail = 2;
@@ -1650,8 +1678,15 @@ bool EEUnitClass::FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, boo
 
     if (unit->FUN_006178fb()->FUN_0040dd91() > 0)
         return FUN_0061fee0(unit, to, isAnywhere);
+#ifdef PORT
+    const float arc = unit->mConquest355 && IsCapitalShip(unit->mClass) ? kSpecialArc : mField_b4;
+    if (to.GetX() == location.GetX() && location.GetY() == to.GetY() || arc == kTwoPi)
+        return true;
+#else
+#define arc mField_b4
     if (to.GetX() == location.GetX() && location.GetY() == to.GetY() || mField_b4 == kTwoPi)
         return true;
+#endif
 
     GETransformation turn;
     way.SetX(to.GetX() - location.GetX());
@@ -1665,20 +1700,23 @@ bool EEUnitClass::FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, boo
     KEPT angle = UMAbs(UMArcCos(ToCosine(facing.DotProduct(way))));
     if (!mField_b8) {
         if (isAnywhere) {
-            if (angle <= mField_b4 * 0.5f)
+            if (angle <= arc * 0.5f)
                 return true;
         } else if (angle <= kAimed)
             return true;
     } else {
         float back = UMAbs(angle - kPi);
         if (isAnywhere) {
-            if (angle <= mField_b4 * 0.5f || back <= mField_b4 * 0.5f)
+            if (angle <= arc * 0.5f || back <= arc * 0.5f)
                 return true;
         } else if (angle <= kAimed || back <= kAimed)
             return true;
     }
     return false;
 }
+#ifndef PORT
+#undef arc
+#endif
 
 bool EEUnitClass::FUN_0061fee0(EEComplexUnit *unit, const GE3DPoint &target, bool isAnywhere)
 {
@@ -1812,7 +1850,16 @@ void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPo
         start.SetZ(transformation.GetZ());
         EEWorld::DAT_00918300.GetMap()->FUN_005185ca(start, x, y);
     }
+#ifdef PORT
+    EEUnitClass *projectileClass = TakeSpecialShot(this, unit, target);
+    EEUnit *projectile = projectileClass->FUN_0061ed60(x, y, unit->GetPlayer()->GetPlayerNumber(), false, unit);
+#else
     EEUnit *projectile = mField_dc->FUN_0061ed60(x, y, unit->GetPlayer()->GetPlayerNumber(), false, unit);
+#endif
+#ifdef PORT
+    if (IsParatrooperPlane(unit->mClass))
+        FUN_00638b72(projectile->GetComplexUnit(), unit, false);
+#endif
     projectile->GetComplexUnit()->mModel.SetLocation(transformation);
     if (mField_27c != NULL)
         EEWorld::DAT_00918300.mEffects->FUN_004fae07(projectile, mField_27c, 0, 0, 0, 0);
@@ -1826,7 +1873,11 @@ void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPo
     projectile->GetComplexUnit()->FUN_005f05bd(goal, false, 0);
     projectile->GetComplexUnit()->FUN_0054a55b(unit->mVelocity);
     projectile->GetComplexUnit()->SetCruiseAltitude(unit->mModel.GetLocation().GetZ());
+#ifdef PORT
+    projectileClass->FUN_00606109(projectile->GetComplexUnit(), location);
+#else
     mField_dc->FUN_00606109(projectile->GetComplexUnit(), location);
+#endif
     if (unit->mClass->mClassType == 366)
         unit->FUN_005efcf0(kStateIdle);
 }
@@ -3264,7 +3315,7 @@ void EEUnitClass::FUN_00623dff(EEPlayer *player)
 
 void EEUnitClass::FUN_0062405b(EEComplexUnit *unit, S32 passed, U32 frame)
 {
-    U32 animation = unit->mUpgrade->mField_219 && unit->mUnknown342 ? 8 : 0;
+    U32 animation = SHOT_ANIMATION(unit);
     U32 shot = unit->FUN_006178fb()->mField_90[animation];
     U32 now = unit->mModel.GetFrame();
 

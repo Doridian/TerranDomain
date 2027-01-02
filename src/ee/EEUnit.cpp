@@ -555,7 +555,7 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
         complex->mUnknown1cc->FUN_006172bc(attacker, damage, player, kind);
         return;
     }
-    if (!EEWorld::DAT_00918300.mUnknownba0 && (complex == NULL || !complex->mUnknown33b)) {
+    if (!EEWorld::DAT_00918300.mUnknownba0 && (complex == NULL || !IS_UNTOUCHABLE(complex))) {
         S32 hitPoints = mHitPoints;
         if (hitPoints <= 0)
             return;

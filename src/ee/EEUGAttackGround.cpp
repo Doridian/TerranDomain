@@ -6,6 +6,9 @@
 #include "EEActiveGroup.h"
 #include "EEGraphicObject.h"
 #include "EEUnitClassUpgrade.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 
 const UString EEUGAttackGround::sDataStringID("EEUGAttackGround-Data");
 
@@ -76,7 +79,7 @@ void EEUGAttackGround::FUN_0060ab08(EEComplexUnit *unit)
     case kStateAttackLocation: {
         if (unit->mCurrentPhysicsAction != 1)
             unit->mCurrentPhysicsAction = 1;
-        U32 animation = unit->mUpgrade->mField_219 && unit->mUnknown342 ? 8 : 0;
+        U32 animation = SHOT_ANIMATION(unit);
         U32 frame = unit->FUN_006178fb()->mField_90[animation];
         unit->FUN_005efd6d(animation, -1, false);
         if (frame == unit->mModel.GetFrame())
@@ -136,6 +139,11 @@ bool EEUGAttackGround::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     case kTriggerLocationInWeaponRange:
         result = unit->FUN_005f0e42(UMFloor(mLocation.GetX()), UMFloor(mLocation.GetY()));
         break;
+#ifdef PORT
+    case kTriggerFlyOffMapAfterAttack:
+        result = IsParatrooperPlane(unit->mClass);
+        break;
+#endif
     default:
         result = EEUnitGoal::FUN_0062871e(unit, trigger);
         break;

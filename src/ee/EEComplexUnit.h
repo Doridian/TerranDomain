@@ -699,7 +699,11 @@ public:
         if (mUnknowndc != place)
             mUnknowndc = place;
     }
+#ifdef PORT
+    void FUN_005f01cf(bool value, U32 reason = 0);                  // mUnknown33b, mConquest358
+#else
     void FUN_005f01cf(bool value);                                  // mUnknown33b
+#endif
     void FUN_005f0252(float x, float y, bool isInWorld);            // to another place
     void FUN_005f033a(const GE3DPoint &location, bool isInWorld);
     void FUN_005f0533(EEComplexUnit *unit);                         // the part before it: mUnknown1cc and 1d0
@@ -933,6 +937,40 @@ public:
     U32 mPassesUntil;
 #endif
 };
+
+#ifdef PORT
+bool IsHacked(const EEComplexUnit *unit);                   // aoc/Calamities.h
+bool IsPilum(const EEComplexUnit *unit);
+bool HasSpecialShot(const EEUnitClass *unitClass);
+#endif
+
+// Whether nothing can be done to a unit: not so in The Art of Conquest when it's only hacked (our names)
+#ifdef PORT
+#define IS_UNTOUCHABLE(unit) ((unit)->mUnknown33b && !IsHacked(unit))
+#else
+#define IS_UNTOUCHABLE(unit) (unit)->mUnknown33b
+#endif
+
+// Whether the next shot is a pilum, which flies farther than a sword reaches (our names)
+#ifdef PORT
+#define IS_PILUM(unit) IsPilum(unit)
+#define RANGE_NOW(unit) (IsPilum(unit) ? (unit)->mClass->mField_39c : (unit)->mUpgrade->mRange)
+#else
+#define IS_PILUM(unit) false
+#define RANGE_NOW(unit) (unit)->mUpgrade->mRange
+#endif
+
+// The animation of a unit that shoots: a special shot has its own in The Art of Conquest (our names)
+#ifdef PORT
+inline U32 SHOT_ANIMATION(const EEComplexUnit *unit)
+{
+    if (unit->mConquest355 && HasSpecialShot(unit->mClass))
+        return 11;
+    return unit->mUpgrade->mField_219 && unit->mUnknown342 ? 8 : 0;
+}
+#else
+#define SHOT_ANIMATION(unit) ((unit)->mUpgrade->mField_219 && (unit)->mUnknown342 ? 8 : 0)
+#endif
 
 ASSERT_SIZE(EEComplexUnit, 0x348);
 

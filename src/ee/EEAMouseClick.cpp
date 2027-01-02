@@ -236,7 +236,7 @@ unitKnown:
                         unit = NULL;
                     }
                 }
-                if (unit != NULL && (unit->mLink == NULL || !unit->GetComplexUnit()->mUnknown33b)) {
+                if (unit != NULL && (unit->mLink == NULL || !IS_UNTOUCHABLE(unit->GetComplexUnit()))) {
                     if (EEUUGetIsUnitClassTargetable(unit->mClass)) {
                         EEPlayer *owner = unit->GetPlayer();
                         EEUnitClass *unitClass = unit->GetClass();

@@ -1,6 +1,9 @@
 #include "EEUCProjectile.h"
 
 #include "../common/Edition.h"
+#ifdef PORT
+#include "../aoc/Calamities.h"
+#endif
 #include "../lle/GE3DPoint.h"
 #include "../lle/GETransformation.h"
 #include "../lle/SESoundManager.h"
@@ -22,6 +25,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 
 const S32 kLeastFlight = 1000;               // ms before it hits the ground it's shot from
 
@@ -117,8 +123,12 @@ void EEUCProjectile::FUN_0061ad41(EEComplexUnit *unit)
             EEUnitClass::FUN_0061ad41(unit);
             return;
         }
-        if (state == kStateHitTarget)
+        if (state == kStateHitTarget) {
+            EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(unit->mCurrentGoal);
+            if (mIndex == kFlamingArrow && attack != NULL && attack->mTargetUnit != NULL)
+                Ignite(unit, attack->mTargetUnit);
             state = kStateDying;
+        }
     }
     switch (state) {
 #else
@@ -163,6 +173,13 @@ void EEUCProjectile::FUN_0061ad41(EEComplexUnit *unit)
         unit->SetPhysicsAction(2);
         unit->FUN_005efd6d(4, -1, false);
         unit->FUN_005e9770();
+#ifdef PORT
+        if (mIndex == kParachuteBomb && IsConquest()) {
+            unit->FUN_005eeae8(UMFloor(unit->GetX()), UMFloor(unit->GetY()), false);
+            if (unit->FUN_0042e347() != 0)
+                unit->FUN_005eb000();           // no room
+        } else
+#endif
         FUN_0061e11c(unit);
         unit->FUN_00616f30(0);
         if (unit->mCurrentGoal->mKind == kGoalAttackUnit) {

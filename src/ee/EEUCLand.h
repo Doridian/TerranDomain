@@ -12,6 +12,9 @@ public:
     virtual bool Slot10();
     virtual void FUN_0062113b(EEComplexUnit *unit);
     virtual void FUN_00604e69(EEComplexUnit *unit);
+#ifdef PORT
+    virtual void FUN_0061ad41(EEComplexUnit *unit);
+#endif
     virtual void FUN_00606844(EEComplexUnit *unit);
 };
 

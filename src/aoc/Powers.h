@@ -81,6 +81,8 @@ void SetAirportGoal(EEComplexUnit *airport, EEUnitGoal *goal, bool isQueued);   
 // Bundeswehr: a citizen researches what makes him a soldier
 void ResearchTicks(EEComplexUnit *citizen);
 
+void BecomeSoldier(EEComplexUnit *citizen, S32 technology);      // at once, from what he does
+
 // Camouflage: some units can't be seen once they have stood still for a while, as long as their player has buildings
 bool IsCamouflaged(EEComplexUnit *unit);        // or in between, when cloaking by other units has no say
 void StartCamouflage(EEPlayer *player);

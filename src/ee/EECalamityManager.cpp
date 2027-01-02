@@ -22,6 +22,9 @@
 #include "EEPlayer.h"
 #include "EEWorld.h"
 #include "RTSTile.h"
+#ifdef PORT
+#include "../aoc/Calamities.h"
+#endif
 
 #define EE_VERIFY(line, condition) \
     if (!(condition)) \
@@ -295,6 +298,12 @@ S32 EECalamityManager::FUN_004a8b09(FSFile &file)
                     theCalamity = new EECCAEExtraDamage;
                     EE_VERIFY(167, theCalamity);
                     break;
+#ifdef PORT
+                default:
+                    if (IsConquest())
+                        theCalamity = MakeConquestCalamity(row.classType);
+                    break;
+#endif
                 }
                 if (theCalamity != NULL)
                     theCalamity->Slot20(row);

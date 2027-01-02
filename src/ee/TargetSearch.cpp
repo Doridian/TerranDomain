@@ -86,7 +86,7 @@ EEUnit *FUN_0062e99d(EEComplexUnit *unit, const U2DRectangle<S32> &area, S32 x, 
 
 bool Class_0062ea64::FUN_00639993(EEComplexUnit *other) const
 {
-    return mPlayer->IsEnemy((EEPlayer *)other->mPlayer) && other->mHitPoints > 0 && !other->mUnknown33b;
+    return mPlayer->IsEnemy((EEPlayer *)other->mPlayer) && other->mHitPoints > 0 && !IS_UNTOUCHABLE(other);
 }
 
 bool Class_0062ea64::FUN_006399ca(EEComplexUnit *other)
@@ -319,7 +319,7 @@ bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goa
             if (!withWalls)
                 kind = owner->mTechTree->GetKindOf(units[i]->mClass->mTech);
             SPEND(1, units[i]);
-            if (owner == player || !player->IsEnemy(owner) || units[i]->mUnknown33b)
+            if (owner == player || !player->IsEnemy(owner) || IS_UNTOUCHABLE(units[i]))
                 continue;
             if (owner->mPlayerNumber == 0 && !FUN_0062d611(unit, units[i]))
                 continue;

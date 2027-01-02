@@ -649,7 +649,7 @@ void SetAirportGoal(EEComplexUnit *airport, EEUnitGoal *goal, bool isQueued)
 }
 
 // aoc:0060ccb8
-static void BecomeSoldier(EEComplexUnit *citizen, S32 technology)
+void BecomeSoldier(EEComplexUnit *citizen, S32 technology)
 {
     EEPlayer *player = citizen->GetPlayer();
     GE3DPoint location;

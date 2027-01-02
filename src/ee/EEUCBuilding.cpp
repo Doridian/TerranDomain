@@ -23,6 +23,7 @@
 #include "EEUGAttackUnit.h"
 #include "EEUGExplore.h"
 #include "EEUGLocation.h"
+#include "EEUGUnloadTransport.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
@@ -34,6 +35,9 @@
 #include "EEGameVariant.h"
 #include "EETechTreeUpgrades.h"
 #include "UnitClassRows.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 #endif
 
 #define EE_VERIFY(line, condition) \
@@ -76,6 +80,11 @@ bool EEUCBuilding::FUN_00600a5c(EEComplexUnit *unit)
 #endif
                 if (!unit->GetGoalQueue(1).FUN_005f5b1c() && unit->FUN_005e154f(1) != NULL)
                     isWanted = true;
+#ifdef PORT
+            } else if (IsParatrooperPlane(plane->mClass)) {
+                if (!unit->GetGoalQueue(kParatrooperQueue).FUN_005f5b1c() && unit->FUN_005e154f(kParatrooperQueue) != NULL)
+                    isWanted = true;
+#endif
             } else if (family == 20) {
                 if (!unit->GetGoalQueue(2).FUN_005f5b1c() && unit->FUN_005e154f(2) != NULL)
                     isWanted = true;
@@ -358,6 +367,19 @@ const U32 kNavyYard = 65;                   // The Art of Conquest's seaplanes s
 const S32 kLandsAtNavyYard = 3;             // EEUnitClass::mField_344
 #endif
 
+#ifdef PORT
+// A plane with paratroopers flies to where the airport's orders lead, and drops them at the last
+static EEUnitGoal *DropAt(EEComplexUnit *plane, EEUnitGoal *goal, bool isLast)
+{
+    GE3DPoint location;
+
+    goal->FUN_0060aaf0(location);
+    if (isLast && CanDropParatroopers(UMFloor(location.GetX()), UMFloor(location.GetY())))
+        return new EEUGUnloadTransport(plane, UMFloor(location.GetX()), UMFloor(location.GetY()), false);
+    return new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+}
+#endif
+
 void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
 {
     GEOrientation orientation(0.0f, 0.0f, 0.0f);
@@ -467,6 +489,11 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
 #endif
                     queue = 1;
                     goal = unit->FUN_005e154f(1);
+#ifdef PORT
+                } else if (IsParatrooperPlane(plane->mClass)) {
+                    queue = kParatrooperQueue;
+                    goal = unit->FUN_005e154f(queue);
+#endif
                 } else if (family == 20) {
                     queue = 2;
                     goal = unit->FUN_005e154f(2);
@@ -482,11 +509,23 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
         }
         if (goal == NULL)
             goto isWithoutGoal;
+#ifdef PORT
+        if (!plane->GetPlayer()->Slot74() && IsParatrooperPlane(plane->mClass) && plane->mCurrentGoal != NULL
+            && plane->mCurrentGoal->mKind != kGoalUnloadTransport)
+            plane->FUN_004412d4(DropAt(plane, plane->mCurrentGoal, true), 0);
+#endif
         if (!plane->mUnknown341 && (plane->GetPlayer()->Slot74() || plane->mCurrentGoal == NULL)) {
             // those of the building
             plane->FUN_005e9664(0);
             for (i = At(unit->mGoalQueues, queue).mGoals.begin(); i != At(unit->mGoalQueues, queue).mGoals.end(); ++i) {
                 EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(*i);
+#ifdef PORT
+                if (queue == kParatrooperQueue) {
+                    std::deque<EEUnitGoal *>::iterator next = i;
+                    plane->FUN_004412d4(DropAt(plane, *i, ++next == At(unit->mGoalQueues, queue).mGoals.end()), 0);
+                    continue;
+                }
+#endif
                 if (attack != NULL) {
                     if (attack->FUN_004c209f(plane) && attack->mTargetUnit != NULL && attack->mTargetUnit->mHitPoints > 0)
                         goal = attack->FUN_0060a9cf();

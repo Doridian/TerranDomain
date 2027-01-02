@@ -10,6 +10,9 @@
 #include "EEUCTransport.h"
 #include "EEWorld.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 
 const UString EEUGUnloadTransport::sDataStringID("EEUGUnloadTransport-Data");
 
@@ -92,6 +95,10 @@ bool EEUGUnloadTransport::FUN_00615c87()
 bool EEUGUnloadTransport::FUN_00615cbc()
 {
     EEUCTransport *transport = dynamic_cast<EEUCTransport *>(mTransport->GetClass());
+#ifdef PORT
+    if (transport == NULL)                      // a plane with paratroopers
+        return CanDropParatroopers(mUnloadTile.GetX(), mUnloadTile.GetY());
+#endif
     return transport->FUN_0060a15b(mTransport, mUnloadTile.GetX(), mUnloadTile.GetY());
 }
 
@@ -100,6 +107,13 @@ void EEUGUnloadTransport::FUN_00615cf5()
     U2DPoint<S32> place(0, 0);
     if (FUN_00615cbc()) {
         EEUCTransport *transport = dynamic_cast<EEUCTransport *>(mTransport->GetClass());
+#ifdef PORT
+        if (transport == NULL) {
+            mTransportDestination = mUnloadTile;
+            mFirstCargoTile = mUnloadTile;
+            return;
+        }
+#endif
         transport->FUN_00608e52(mTransport, &mUnloadTile, &mTransportDestination,
                                 &mFirstCargoTile, &place);
         mUnloadTile = place;
@@ -213,8 +227,13 @@ bool EEUGUnloadTransport::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
         break;
     case kTriggerContainerInRange:
         if (FUN_00615c87() && mTransport->FUN_0042e347() > 0 &&
+#ifdef PORT
+            (transport == NULL || transport->FUN_006092f3(mTransport, mTransport->GetPassenger(0), &mTransportDestination,
+                                                          &mFirstCargoTile, &mUnloadTile)))
+#else
             transport->FUN_006092f3(mTransport, mTransport->GetPassenger(0), &mTransportDestination,
                                     &mFirstCargoTile, &mUnloadTile))
+#endif
             result = true;
         else
             result = false;
@@ -249,6 +268,11 @@ void EEUGUnloadTransport::FUN_006160b2()
 {
     U32 count = mTransport->FUN_0042e347();
     EEUCTransport *transport = dynamic_cast<EEUCTransport *>(mTransport->GetClass());
+#ifdef PORT
+    if (transport == NULL)
+        mTransport->mClass->FUN_0061e11c(mTransport);
+    else
+#endif
     transport->FUN_0060a2ed(mTransport, mUnloadTile.GetX(), mUnloadTile.GetY());
     if (count != mTransport->FUN_0042e347()) {
         EESoundObject *sound = EESoundObject::FUN_00405a58(388);

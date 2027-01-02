@@ -11,7 +11,13 @@
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitSet.h"
+#ifdef PORT
+#include "UnitFunctions.h"
+#endif
 #include "EEWorld.h"
+#ifdef PORT
+#include "../aoc/Calamities.h"
+#endif
 
 const UString EEUGCastCalamity::sDataStringID("EEUGCastCalamity-Data");
 
@@ -302,10 +308,21 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
                 EEUnitSet *set = DAT_00917570.FUN_0040dd73(145);
                 if (set != NULL && set->FUN_0052bfa4(unit->mClass->mIndex))
                     range = calamity->mRange + URound(unit->mUpgrade->mRange);
+#ifdef PORT
+                else if (IsConquest() && node->GetField_cc() == kFlamingArrowsCalamity)
+                    range = URound(unit->mUpgrade->mRange);
+#endif
                 else
                     range = calamity->mRange;
             }
         }
+#ifdef PORT
+        if (IsConquest() && mTargetUnit != NULL && range == 0) {        // it goes up to it
+            mTargetUnit->FUN_00616b0c(location);
+            unit->FUN_00616b0c(from);
+            return FUN_00631935(unit, mTargetUnit, location.DistanceToSquared(from));
+        }
+#endif
         if (mTargetUnit != NULL) {
             if (unit->FUN_00489d06(mTargetUnit) <= (KEPT)(range * range))
                 result = true;
@@ -332,6 +349,11 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     case kTriggerUnitFacingNotRequired:
         result = true;
         break;
+#ifdef PORT
+    case kTriggerEnemyUnitUndetectable:
+        result = IsHiddenFrom(unit, mTargetUnit);
+        break;
+#endif
     case kTriggerCalamityTargetStillValid:
         result = FUN_0060e793(unit);
         break;

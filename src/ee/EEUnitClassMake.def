@@ -77,6 +77,10 @@ else {
             made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)
                        ->mComplexUnit;
             unit->FUN_005e8715(made, true);
+#ifdef PORT
+            if (IsParatrooperPlane(unitClass))
+                FillWithParatroopers(made, -1);
+#endif
             isInside = true;
         } else
             left = 1000;

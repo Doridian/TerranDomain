@@ -2,6 +2,7 @@
 // as many as there are to the next order, nothing from the clock or the server's own ticks, and a hash after each tick.
 #include "platform/Host.h"
 #include "Replay.h"
+#include "CalamityChecks.h"
 #include "PowerChecks.h"
 #include "StateHash.h"
 
@@ -115,6 +116,7 @@ private:
     U32 mTriggersTick;
     Bytes mTriggers;
     size_t mNext;                                   // of the orders
+    bool mHasCalamities = false;                    // CalamityChecks.h
     bool mHasPowers = false;                        // PowerChecks.h
     volatile U32 mTicks;                            // played
     U32 mBegun;
@@ -198,6 +200,8 @@ bool Recording::Read(const Line &line)
         mPrices.push_back(std::make_pair(NumberOf(line[1]), NumberOf(line[2])));
     } else if (kind == "report") {                  // every so many ticks
         mReportEvery = NumberOf(line[1]);
+    } else if (kind == "calamities") {
+        mHasCalamities = true;
     } else if (kind == "powers") {
         mHasPowers = true;
     } else if (kind == "units") {
@@ -595,6 +599,8 @@ void Recording::Tick(EEPhysics &physics)
                 ReportUnits();
             if (mTicks == 1)
                 ReportPrices();
+            if (mHasCalamities)
+                CheckCalamities(mTicks, mGameType == kGameTypeSavedGame);
             if (mHasPowers)
                 CheckPowers(mTicks);
             if (mReportEvery != 0 && mTicks % mReportEvery == 0)

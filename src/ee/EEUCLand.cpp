@@ -11,6 +11,10 @@
 #include "EEWheel.h"
 #include "EmpireEarth.h"
 #include "UnitAIWords.h"
+#ifdef PORT
+#include "../aoc/Calamities.h"
+#include "../aoc/Paratroopers.h"
+#endif
 
 void EEUCLand::FUN_0062113b(EEComplexUnit *unit)
 {
@@ -90,3 +94,16 @@ bool EEUCLand::Slot10()
 {
     return true;
 }
+
+#ifdef PORT
+// aoc:006138c0
+void EEUCLand::FUN_0061ad41(EEComplexUnit *unit)
+{
+    if (unit->GetState() == kStateSpecialLocation && mIndex == kRadioMan) {
+        unit->SetPhysicsAction(1);
+        unit->FUN_005efd6d(11, -1, false);
+        CallParatroopers(unit);
+    }
+    EEUnitClass::FUN_0061ad41(unit);
+}
+#endif

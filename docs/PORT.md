@@ -546,12 +546,16 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
   a later start researches: two new columns of `dbtechtree` say so. Three have orders of their own (`src/aoc/PowerMessages.h`): Fanaticism, the market, and Just In Time Manufacturing. Crusaders
   fight unless the order to attack says to convert.
 - **Terrain is asked of the player's class** (`EEUnitClassUpgrade::CanEnter`), not of the class: Pathfinding lets units through woods and over cliffs.
-- **Without a button yet**: Fanaticism, the market, Just In Time Manufacturing, and a crusader's conversion. The rules are there, the panel comes with the interface. The cloaking capitol's calamity
-  comes with the calamities; a button for one that isn't there can't be used.
-- **Not done of these**: capital ships don't rock, and paratroopers' planes and the missile base don't make what they carry.
-- **What isn't there yet**: its calamities, the rest of what its unit scripts say, and a computer player that knows of them.
+- **Without a button yet**: Fanaticism, the market, Just In Time Manufacturing, and a crusader's conversion. The rules are there, the panel comes with the interface.
+- **Calamities** (`src/aoc/Calamities.h`) are nine kinds more. Several are orders rather than calamities: a special attack only makes the unit's next shot another one (flaming arrows,
+  a pilum, a capital ship's weapon). Of those selected, the units that can do it do, and the others attack as usual. A unit halted by mind control or a logic bomb can still be attacked,
+  which is why the reason is kept with it.
+- **Paratroopers** (`src/aoc/Paratroopers.h`): an airport's plane is filled where it's made, drops all with one parachute, and leaves the map as nobody's. The radio man's comes from the
+  map's edge. The airport's orders for these planes are a queue of their own, the fourth.
+- **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
+- **What isn't there yet**: the looks of some effects, the rest of what its unit scripts say, and a computer player that knows of them.
 
-`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), a game in which a player uses each power (`port/PowerChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
+`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), two games in which a player uses each power and casts each calamity (`port/PowerChecks.cpp`, `port/CalamityChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 
 ## Fixes that can be switched

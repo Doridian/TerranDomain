@@ -21,6 +21,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "MinMax.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 
 #include <algorithm>
 
@@ -279,6 +282,10 @@ S32 EEUICUnitIconBar::MouseLButtonUp()
                 if (unit->GetClass()->mFamily == 5) {
                     if (first->FUN_005e154f(1) != NULL)
                         isBusy = true;
+#ifdef PORT
+                } else if (IsParatrooperPlane(unit->GetClass())) {
+                    isBusy = first->FUN_005e154f(kParatrooperQueue) != NULL;
+#endif
                 } else if (unit->GetClass()->mFamily == 20) {
                     if (first->FUN_005e154f(2) != NULL)
                         isBusy = true;

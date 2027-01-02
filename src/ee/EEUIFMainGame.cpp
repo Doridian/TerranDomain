@@ -1553,7 +1553,7 @@ void EEUIFMainGame::FUN_0065029e()
             U32 flags = unit->mClass->mUnknown4dc;
             S32 other;
 
-            if (unit->mLink != NULL && unit->mComplexUnit->mUnknown33b)
+            if (unit->mLink != NULL && IS_UNTOUCHABLE(unit->mComplexUnit))
                 pointer = kPointerCantAttack;
             else if (flags != 0) {
                 if ((selected & 0x10) == 0x10 && (other = FUN_0064eb64(unit, flags, isHidden)) != 0)

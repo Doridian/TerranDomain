@@ -65,6 +65,7 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #ifdef PORT
+#include "../aoc/Calamities.h"
 #include "../aoc/Powers.h"
 #endif
 
@@ -1467,7 +1468,7 @@ bool EEComplexUnit::FUN_006167c7(EEUnit *other)
 {
     if (mClass->mClassType == kClassGate && mHitPoints > 0) {
         EEComplexUnit *first = GetFirstPart();
-        if (first != NULL && first->mUnknown33b)
+        if (first != NULL && IS_UNTOUCHABLE(first))
             return false;
         if (dynamic_cast<EEUCGate *>(mClass)->FUN_00414bea(this))
             return false;
@@ -3113,11 +3114,23 @@ void EEComplexUnit::FUN_005f0133(float growth)
     }
 }
 
+#ifdef PORT
+void EEComplexUnit::FUN_005f01cf(bool value, U32 reason)
+#else
 void EEComplexUnit::FUN_005f01cf(bool value)
+#endif
 {
     if (mUnknown33b != value) {
         S32 traffic = mClass->mField_344;
         mUnknown33b = value;
+#ifdef PORT
+        mConquest358 = reason;
+        if (IsHacked(this)) {
+            SetUnknown33d(true);                // it's tinted
+            FUN_004ad296(GEColor(0.2f, 0.2f, 1.0f));
+        } else if (!value && !IsFanatic(this))
+            SetUnknown33d(false);
+#endif
         if (traffic != 0 && HasPlanes(mClass)) {
             if (value)
                 GetPlayer()->mAirTrafficControls[traffic - 1]->FUN_00543a92(this);
@@ -3417,7 +3430,11 @@ void EEComplexUnit::FUN_005f0c73()
 
 bool EEComplexUnit::FUN_005f0ce8(EEUnit *target)
 {
+#ifdef PORT
+    float range = IsPilum(this) ? mClass->mField_39c : mUpgrade->mRange;
+#else
     float range = mUpgrade->mRange;
+#endif
     bool is = false;
     if (range != 0.0f && target->mHitPoints > 0) {
 #ifdef PORT
@@ -3425,7 +3442,7 @@ bool EEComplexUnit::FUN_005f0ce8(EEUnit *target)
         if (goal != NULL && goal->mConquest40)
             return FUN_00631444(this, target);
 #endif
-        if (mClass->mField_3b0) {
+        if (mClass->mField_3b0 && !IS_PILUM(this)) {
             is = FUN_00631935(this, target, FUN_00633541(this, target));
         } else if (mClass->mField_dc != NULL
                    && (mClass->mField_dc->mClassType == kClassProjectile

@@ -225,7 +225,10 @@ renderer. 49 classes are new. In an order where each step is something to see:
 - [x] Our own maps with water and space together, and planets as large as a Large or Gigantic map ([RANDOMMAP.md](RANDOMMAP.md#planets-with-seas))
 - [x] Spaceships, carriers, aircraft that land, and the tower that converts ([PORT.md](PORT.md), "The Art of Conquest")
 - [x] The civilizations' powers, by their rules ([PORT.md](PORT.md), "The Art of Conquest")
-- [ ] Calamities and their looks
+- [x] Calamities: special shots, mind control, logic bombs, explosives, conscription, cloaking, meteors, farther sight, and
+  the radio man's paratroopers ([PORT.md](PORT.md), "The Art of Conquest")
+- [ ] Their looks, and the other effects that only the expansion has: the cloaking capitol, mining beams, air that leaks
+  from ships, flashes, and what fighting leaves on the ground
 - [ ] Unit scripts, triggers, campaigns, and the interface: also the buttons of Fanaticism, the market, Just In Time
   Manufacturing and the crusaders' conversion
 - [ ] The computer player, the largest piece: until then it doesn't know what to do with space,

@@ -228,12 +228,12 @@ void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
     std::vector<U2DPoint<S32> > unused;
     EEComplexUnit *complexUnit = target->mComplexUnit;
 
-    if (!unit->mClass->mField_3b0) {
+    if (!unit->mClass->mField_3b0 || IS_PILUM(unit)) {
         EEUnitClass *projectile = unit->mClass->mField_dc;
         bool isNear = false;
 
         if (projectile != NULL && (projectile->mClassType == kClassProjectile || projectile->mClassType == kClassBomb)) {
-            if ((float)SQUARE(unit->mUpgrade->mRange + unit->mClass->mInnerCollisionSphere) >= FUN_00633541(unit, target))
+            if ((float)SQUARE(RANGE_NOW(unit) + unit->mClass->mInnerCollisionSphere) >= FUN_00633541(unit, target))
                 isNear = FUN_0063189c(unit, target);
         } else {
             isNear = FUN_00631444(unit, target);
@@ -241,7 +241,7 @@ void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
         if (isNear) {
             location = unit->mModel.GetLocation().GetPosition();
         } else {
-            S32 distance = (S32)unit->mUpgrade->mRange - target->mClass->mField_194;
+            S32 distance = (S32)RANGE_NOW(unit) - target->mClass->mField_194;
 
             if (distance < 0)
                 distance = 0;

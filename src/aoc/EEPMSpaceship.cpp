@@ -1,5 +1,7 @@
 #include "EEPMSpaceship.h"
 
+#include "Calamities.h"
+
 #include "../ee/EEActiveGroup.h"
 #include "../ee/EEComplexUnit.h"
 #include "../ee/EEGraphicObject.h"
@@ -96,6 +98,8 @@ void EEPMSpaceship::FUN_0054da82(EEComplexUnit *unit)
         unit->GetCurrentGoal()->FUN_0060aaf0(target);
     target.SetZ(position.GetZ());
     bool isFighter = attack != NULL && other != NULL && other->GetClass()->mClassType == kClassSpaceFighter;
+    if (unit->mConquest355 && IsCapitalShip(unit->mClass))
+        isFighter = false;                          // the special weapon is the ship's own, without a turret
     if (unit->FUN_006178fb()->FUN_0040dd91() == 0 && !isFighter)
         FUN_005484d9(unit, position, target, left, yawVelocity, yaw, true);
     else

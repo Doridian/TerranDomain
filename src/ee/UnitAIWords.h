@@ -104,6 +104,8 @@ enum {
     kStateKill = 6005,
 #ifdef PORT
     // The Art of Conquest's (docs/UNITAI.md)
+    kStateSendParatrooperPlaneOffMap = 1023,
+    kStateSpecialLocation = 2032,
     kStateSwitchToAttackGround = 2033,
     kStateHitTarget = 6007,
     kStateKillSilently = 6008,
@@ -315,7 +317,13 @@ enum {
     kTriggerLocationWayOffMap = 5028,
     kTriggerOneAndAHalfSecondsElapsed = 5029,
 #ifdef PORT
+    kTriggerFlyOffMapAfterAttack = 1009,
+    kTriggerAmmoExhausted = 2058,
+    kTriggerEnemyUnitUndetectable = 2059,
+    kTriggerAttackerInWeaponRange = 2060,
+    kTriggerGoalIsNotCalamity = 5030,
     kTriggerLocationInSpace = 5031,
+    kTriggerCargoIsEmpty = 5032,
     kTriggerUnitHitSpace = 5033,
     kTriggerReachedBottomOfSpace = 5034,
 #endif
