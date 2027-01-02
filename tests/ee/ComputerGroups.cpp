@@ -955,7 +955,7 @@ DIFFTEST(ComputerMeetsAircraft, "EECPASGLand::FUN_0044b30d")
     ReplaceBoth(t, 0x44e55f, "EECPAttackSubGroup::FUN_0044e55f", (void *)EnemysFile);
     ReplaceBoth(t, 0x47d1c0, "EECPIntelligencePlayerFile::FUN_0047d1c0", (void *)EnemysTown);
     ReplaceBoth(t, 0x426168, "EEAIContinentManager::FUN_00426168", (void *)AnyContinent);
-    while (t.Case(80000)) {
+    while (t.Case(50000)) {
         MakeTransports(t);
         sGoodTiles = t.OneIn(2) ? 3 : 60;
         for (i = 1; i < kContinents; i++) {

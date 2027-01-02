@@ -206,6 +206,9 @@ public:
         if (mReloadTime != time)
             mReloadTime = time;
     }
+#ifdef PORT
+    void StartReload(S32 time);                     // it varies in The Art of Conquest. aoc:005fea22 (our name)
+#endif
 
     void SetUnknown298(S32 index)
     {

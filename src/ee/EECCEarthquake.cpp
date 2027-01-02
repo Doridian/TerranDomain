@@ -32,6 +32,10 @@
 #include "EEPlayer.h"
 
 #include <algorithm>
+#ifdef PORT
+#include "EEAIContinentManager.h"
+#include "../common/Edition.h"
+#endif
 
 
 EECCEarthquake::EECCEarthquake()
@@ -280,6 +284,12 @@ S32 EECCEarthquake::Slot38(EECalamity *calamity, float milliseconds)
                     EEComplexUnit *unit = units[i];
                     if (!unit->mClass->Slot54() || unit->mHitPoints <= 0)
                         continue;
+#ifdef PORT
+                    if (IsConquest() && source != NULL && DAT_00917bc8.HasSpace()
+                        && DAT_00917bc8.GetPlanetAt(unit->mTileX, unit->mTileY)
+                               != DAT_00917bc8.GetPlanetAt(source->mTileX, source->mTileY))
+                        continue;
+#endif
                     bool isSafe = false;
                     if (mField_d1 && unit->FUN_005ec289(3, effect)) {
                         if (effect != NULL)
@@ -316,5 +326,11 @@ S32 EECCEarthquake::Slot38(EECalamity *calamity, float milliseconds)
 
 bool EECCEarthquake::Slot4c(EEComplexUnit *unit, S32 x, S32 y)
 {
+#ifdef PORT
+    // it stays on one planet. aoc:004b0da5
+    if (IsConquest() && DAT_00917bc8.HasSpace() && EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y)
+        && DAT_00917bc8.GetPlanetAt(unit->mTileX, unit->mTileY) != DAT_00917bc8.GetPlanetAt(x, y))
+        return false;
+#endif
     return EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y);
 }

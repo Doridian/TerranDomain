@@ -32,6 +32,7 @@
 #ifdef PORT
 #include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
+#include "UnitClassRows.h"
 #endif
 
 #include <algorithm>
@@ -1135,7 +1136,11 @@ void EEActiveGroup::FUN_005de545(EEComplexUnit *target, S32 x, S32 y)
             isShortSighted = false;
         if (unit->mHitPoints <= 0) {
             FUN_005f6e9e(unit);
-        } else if ((unit->mClass->mIndex == kUnitClass42 || unit->mClass->mField_224 == 15 || unit->FUN_004c02a3(targetClass)
+        } else if ((
+#ifdef PORT
+                    (IsConquest() && (unit->mClass->mIndex == kMissileBaseOfPower || unit->mClass->mField_224 == 39)) ||
+#endif
+                    unit->mClass->mIndex == kUnitClass42 || unit->mClass->mField_224 == 15 || unit->FUN_004c02a3(targetClass)
                     || (unit->mClass->GetIsPriest() && FUN_0062d65d(unit, target->mComplexUnit)))
                    && (!isShortSighted || FUN_00631b64(target, unit->GetPlayer(), true))) {
             i++;

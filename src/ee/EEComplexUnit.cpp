@@ -2637,6 +2637,17 @@ EEComplexUnit *EEComplexUnit::FUN_005eed30(U32 index, const GETransformation &lo
     return left;
 }
 
+#ifdef PORT
+void EEComplexUnit::StartReload(S32 time)
+{
+    const U32 kReloadRow = 87;                      // dbworld: the least and the most of it
+
+    if (IsConquest())
+        time = Round(gPhysicsThread->FUN_005531a8(DAT_00917bb0.GetField_0(kReloadRow), DAT_00917bb0.GetField_4(kReloadRow)) * time);
+    SetReloadTime(time);
+}
+#endif
+
 bool EEComplexUnit::FUN_005eeeb8(EEComplexUnit *unit)
 {
     GETransformation location;

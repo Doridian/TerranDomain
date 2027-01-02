@@ -400,7 +400,11 @@ bool FUN_0060c634(EEComplexUnit *unit, EEComplexUnit *storage)
         resource = citizen->FUN_005fef27(unit, storage, NULL, 6, 1, tried, false);
     while (!result && resource != NULL) {
         if (!resource->mClass->mUnknown619 && resource->mClass->mAnimal == 1000 &&
+#ifdef PORT
+            EEWorld::DAT_00918300.FUN_0052e5f7(resource) >= unit->GetPlayer()->mMostGatherers) {
+#else
             EEWorld::DAT_00918300.FUN_0052e5f7(resource) >= (U32)DAT_00917bb0.GetField_10(22)) {
+#endif
             tried.push_back(resource);
             resource = citizen->FUN_005fef27(unit, storage, NULL, 6, 1, tried, false);
         } else {

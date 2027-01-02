@@ -35,6 +35,10 @@
 #endif
 
 #include <math.h>
+#ifdef PORT
+#include "EEAIContinentManager.h"
+#include "../common/Edition.h"
+#endif
 
 #define GREATER(first, second) ((first) > (second) ? (first) : (second))
 #define LESSER(first, second) ((first) < (second) ? (first) : (second))
@@ -161,6 +165,10 @@ bool FUN_0062d696(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &til
 {
     bool result = false;
 
+#ifdef PORT
+    if (IsConquest() && target->mTileX != kOffTheMap && DAT_00917bc8.IsOnOtherPlanet(unit, target))
+        return false;
+#endif
     if (target->mTileX != kOffTheMap) {
         std::vector<U2DPoint<S32> > way;
         U2DRectangle<S32> bounds;
@@ -261,6 +269,10 @@ bool FUN_00631444(EEComplexUnit *unit, EEUnit *target)
         if (less + distance > range)
             return false;
     }
+#ifdef PORT
+    if (IsConquest() && DAT_00917bc8.IsOnOtherPlanet(unit, target))
+        return false;
+#endif
     EEUnit *between;
     bool result = true;
     if (!unit->mClass->mShootsHigh && !unit->mUpgrade->mField_219)
@@ -377,6 +389,10 @@ bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target)
     S32 x;
     S32 y;
 
+#ifdef PORT
+    if (IsConquest() && DAT_00917bc8.IsOnOtherPlanet(unit, target))
+        return false;
+#endif
     FUN_00630a9e(unit, from);
     FUN_00633413(unit, other, at, target);
     EEUnitClassUpgrade *upgrade = unit->mUpgrade;

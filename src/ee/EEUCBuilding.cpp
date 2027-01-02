@@ -35,6 +35,8 @@
 #include "EEGameVariant.h"
 #include "EETechTreeUpgrades.h"
 #include "UnitClassRows.h"
+#include "EEAIContinent.h"
+#include "EEAIContinentManager.h"
 #ifdef PORT
 #include "../common/Edition.h"
 #include "../aoc/Calamities.h"
@@ -175,10 +177,25 @@ S32 EEUCBuilding::FUN_00600e64(S32 x, S32 y)
     S32 size = EEWorld::DAT_00918300.GetMap()->mSize;
     S32 middle = size / 2;
     float half = size * 0.5f;
+#ifdef PORT
+    S32 middleY = middle;
+    float halfY = half;
+    EEAIContinent *continent = IsConquest() && DAT_00917bc8.HasSpace() ? DAT_00917bc8.FUN_0041c537(x, y) : NULL;
 
-    if (x != middle || y != middle) {
+    if (continent != NULL) {                    // its planet's. aoc:0060ebda
+        middle = continent->mHull.GetCenter().GetX();
+        middleY = continent->mHull.GetCenter().GetY();
+        half = (float)middle;
+        halfY = (float)middleY;
+    }
+#else
+#define middleY middle
+#define halfY half
+#endif
+
+    if (x != middle || y != middleY) {
         direction.SetX(half - fromX);
-        direction.SetY(half - fromY);
+        direction.SetY(halfY - fromY);
         direction.SetZ(0.0f);
         direction.Normalize();
         KEPT angle = UMArcTan2(-direction.GetX(), direction.GetY());
@@ -658,7 +675,11 @@ void EEUCBuilding::FUN_00606844(EEComplexUnit *unit)
 
 void EEUCBuilding::FUN_00604e69(EEComplexUnit *unit)
 {
+#ifdef PORT
+    if (mAttack == 0.0f || (IsConquest() && mIndex == kMissileBaseOfPower)) {
+#else
     if (mAttack == 0.0f) {
+#endif
         if (unit->mCurrentPhysicsAction == 2 && mPhysicsModel != NULL && unit->mTileX != kOffTheMap)
             mPhysicsModel->FUN_00549f82(unit);
         FUN_00624df8(unit);

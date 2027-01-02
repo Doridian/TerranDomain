@@ -6,6 +6,7 @@
 #include "../src/aoc/EEPMSpaceship.h"
 #include "../src/aoc/Paratroopers.h"
 #include "../src/ee/EEAirTrafficControl.h"
+#include "../src/ee/EEAIContinentManager.h"
 #include "../src/ee/EEComplexUnit.h"
 #include "../src/ee/EEMap.h"
 #include "../src/ee/EEMessages.h"
@@ -42,6 +43,7 @@ const S32 kTechConquistadors = 7020;
 const S32 kTechExplosives = 10106;
 const S32 kTechParatroopers = 10107;
 const S32 kTechMindControl = 13207;
+const S32 kTechSpaceDock = 15000;
 const S32 kTechLogicBomb = 15016;
 const S32 kTechShipWeapon = 15017;
 
@@ -152,6 +154,20 @@ void Checks::Tick(U32 tick)
         FindPlayers();
         Say("place", FindPlace(7));
         Say("space", FindSpace());
+        EEComplexUnit *center = Find(mOwn, kCapitol)->mComplexUnit;
+        const EEAIContinentManager &continents = DAT_00917bc8;
+        U16 home = continents.GetPlanetAt(center->mTileX, center->mTileY);
+        bool isApart = false;
+        bool isTogether = true;
+        for (S32 x = 0; x < EEWorld::DAT_00918300.GetMap()->mSize; x++)
+            for (S32 y = 0; y < EEWorld::DAT_00918300.GetMap()->mSize; y++)
+                if (continents.GetPlanetAt(x, y) != 0) {
+                    bool isOther = continents.IsOnOtherPlanet(center, x, y);
+                    isApart |= isOther;
+                    isTogether &= isOther == (continents.GetPlanetAt(x, y) != home);
+                }
+        Say("a planet's weapons don't reach another", home != 0 && isApart && isTogether);
+        Say("space docks can be built", mOwn->mTechTree->FUN_004019a1(kTechSpaceDock)->mUnknown1d);
         for (S32 resource = kFood; resource <= kIron; resource++)
             mOwn->FUN_0042f783(resource, 20000);
         Make("bowman", kBowman, mOwn, mX - 7, mY);

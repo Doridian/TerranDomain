@@ -23,6 +23,9 @@
 #include "UnitFunctions.h"
 
 #include <math.h>
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 const UString EEUGExplore::sDataStringID("EEUGExplore-Data");
 
@@ -105,6 +108,14 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
     std::vector<U2DPoint<S32> > tiles;
     bool isFound = false;
     U2DPoint<S32> from;
+#ifdef PORT
+    // in the air, over the whole map: but planes don't leave their planet
+    bool isFree = (unit->mClass->mTerrain & kUnitInAir)
+                  && !(IsConquest() && DAT_00917bc8.HasSpace() && !unit->mUpgrade->CanEnter(kTerrainSpace));
+#define GOES_ANYWHERE(unit) isFree
+#else
+#define GOES_ANYWHERE(unit) ((unit)->mClass->mTerrain & kUnitInAir)
+#endif
 
     if (!unit->GetPlayer()->Slot74())
         mNoUnexploredAreas = true;
@@ -140,7 +151,7 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
                 RTSTile *tile = map->FUN_004039ac(mTileLocation);
                 if (tile != NULL && !map->FUN_00492878(mTileLocation)
                     && (!mNoUnexploredAreas ? !tile->FUN_00404a8a(player) : !tile->FUN_0044e46e(player))
-                    && !(unit->mClass->mTerrain & kUnitInAir)) {
+                    && !GOES_ANYWHERE(unit)) {
                     KEPT half = 0.5f;
                     GE3DPoint middle;
                     middle.SetX(mTileLocation.GetX() + half);
@@ -184,7 +195,7 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
         const U32 &tileY = unit->mTileY;
         if (DAT_00917bc8.IsOnMap(tileX, tileY)) {
             EEAIContinent *continent;
-            if (unit->mClass->mTerrain & kUnitInAir)
+            if (GOES_ANYWHERE(unit))
                 continent = dynamic_cast<EEAIContinent *>(DAT_00917bc8.FUN_00426168(0, gPhysicsThread->mRandom));
             else
                 continent = DAT_00917bc8.FUN_0042c49a(unit);

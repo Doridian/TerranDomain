@@ -36,7 +36,8 @@ const S32 kCapitalShip = 730;
 const S32 kYamato = 828;
 const S32 kRadioMan = 751;
 const S32 kDroppedBomb = 773;
-const S32 kFlamingArrow = 725;
+const S32 kFlamingArrow = 725;              // this and a pilum hit only what they're shot at
+const S32 kPilum = 740;
 const S32 kSpecialShipWeapon = 777;
 
 EECalamityClass *MakeConquestCalamity(S32 classType);       // NULL if it isn't one of them

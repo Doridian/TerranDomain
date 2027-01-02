@@ -28,6 +28,10 @@
 #include <algorithm>
 #include <map>
 #include <vector>
+#ifdef PORT
+#include "EEAIContinentManager.h"
+#include "../common/Edition.h"
+#endif
 
 #define GREATER(first, second) ((first) > (second) ? (first) : (second))
 #define SQUARE(value) ((value) * (value))
@@ -115,6 +119,10 @@ bool Class_0062ea64::FUN_006399ca(EEComplexUnit *other)
     if (!FUN_006319bc(mUnit, unitClass) || other->FUN_005f3487() || !FUN_00631b64(other, mUnit->GetPlayer(), true)
         || unitClass->FUN_00602d37(other))
         return false;
+#ifdef PORT
+    if (IsConquest() && DAT_00917bc8.IsOnOtherPlanet(mUnit, other))
+        return false;
+#endif
     if (unitClass->GetIsPriest() && !FUN_0062d65d(mUnit, other) && !mUnit->FUN_004c02a3(unitClass))
         return false;
     if (mUnit->mUnknowna0.size() != 0 && mUnit->FUN_005ec9bb(other, true))

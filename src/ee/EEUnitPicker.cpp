@@ -16,7 +16,15 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #ifdef PORT
+#include "../common/Edition.h"
 #include "../common/Look.h"
+#include "UnitClassRows.h"
+// The Art of Conquest's missile of a base is one of the player's units
+#define IS_UNPICKED_MISSILE(c) ((c)->mClassType == kClassMissile && !(IsConquest() && (c)->mIndex == kBaseMissile))
+#define IS_UNPICKED(c) ((c)->mIsProjectile && !(IsConquest() && (c)->mIndex == kBaseMissile))
+#else
+#define IS_UNPICKED_MISSILE(c) ((c)->mClassType == kClassMissile)
+#define IS_UNPICKED(c) ((c)->mIsProjectile)
 #endif
 
 const S32 kFamily46 = 46;                           // anti-aircraft guns and missile towers
@@ -105,7 +113,7 @@ void EEUnitPicker::FUN_0050e5ba(const GERectangle &rectangle, EEPlayer *player, 
                 EEUnitClass *itsClass = unit->GetClass();
 
                 if (itsClass->mClassType != kClassProjectile && itsClass->mClassType != kClassBomb
-                    && itsClass->mClassType != kClassMissile && itsClass->mClassType != kClassTorpedo
+                    && !IS_UNPICKED_MISSILE(itsClass) && itsClass->mClassType != kClassTorpedo
                     && (player == NULL || unit->GetPlayer() == player)
                     && (unitClass == 0 || itsClass->mIndex == unitClass)
                     && FUN_0050e813(mEntries[entry].mModel, planes)) {
@@ -443,7 +451,7 @@ void EEUnitPicker::FUN_0050f45a(const GERectangle &rectangle, U32 unitClass, std
                 EEUnitClass *itsClass = unit->GetClass();
 
                 if (itsClass->mClassType != kClassProjectile && itsClass->mClassType != kClassBomb
-                    && itsClass->mClassType != kClassMissile
+                    && !IS_UNPICKED_MISSILE(itsClass)
                     && (unitClass == 0 || itsClass->mIndex == unitClass
                         || (unitClass == kUnitCitizen && itsClass->mIndex == kUnitFemaleCitizen)
                         || (unitClass == kUnitFemaleCitizen && itsClass->mIndex == kUnitCitizen))
@@ -521,7 +529,7 @@ void EEUnitPicker::FUN_0050f6e2(EEUnit *unit, const GETransformation &place, flo
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
 
     if (mCount < mSize && opacity >= kLeastOpacity && unitClass->mIndex != kUnitPathPoint
-        && (DAT_0091986c || (unitClass->mClassType != kClassAmbient && !unitClass->mIsProjectile))) {
+        && (DAT_0091986c || (unitClass->mClassType != kClassAmbient && !IS_UNPICKED(unitClass)))) {
         unit->Reference();
         entry->mUnit = unit;
         if (complexUnit != NULL) {

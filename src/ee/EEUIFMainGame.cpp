@@ -514,7 +514,7 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     if (IsConquest()) {                         // aoc:00662e73
         static const struct { S32 mKey; U32 mUnitClass; } kBuildings[] = {
             { kKeyBackslash, kMissileBaseOfPower }, { kKeySlash, kPriestTower }, { kKeyM, kMarket }, { kKeyU, kUniversity },
-            { kKeyZ, kHospital }
+            { kKeyZ, kHospital }, { kKeyD, kSpaceDock }         // with the docks that Empire Earth has there
         };
 
         for (const auto &building : kBuildings)

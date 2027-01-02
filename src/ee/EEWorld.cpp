@@ -1057,6 +1057,19 @@ void EEWorld::FUN_0052f327(EEGameState *state)
             player->FUN_0055f8bb(false, true);
         if (state->mIsLoaded && player->mPlayerNumber < state->mMap->mPlayerCount)
             state->mMap->FUN_00519022(player);
+#ifdef PORT
+        if (IsConquest()) {                     // what a map without water or without space has no use for. aoc:0056c249
+            static const S32 kOfWater[] = { 2023, 10007, 3047, 1022 };      // docks, the lighthouse, hurricanes
+            static const S32 kOfSpace[] = { 15000, 15009, 15029, 1089 };    // docks, turrets, the station, meteors
+
+            if (GetMap()->mUnknown181730 & kMarsMap)
+                for (S32 technology : kOfWater)
+                    techTree->FUN_004019a1(technology)->mUnknown1d = false;
+            if (!DAT_00917bc8.HasSpace())
+                for (S32 technology : kOfSpace)
+                    techTree->FUN_004019a1(technology)->mUnknown1d = false;
+        }
+#endif
         techTree->FUN_005bc173(DAT_00918300.mUnknownb98, true);
         for (j = 0; j < kUnitClassCount; j++) {
             EEUnitClassUpgrade *upgrade = player->mUpgrades[j];

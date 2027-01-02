@@ -39,6 +39,11 @@
 #include "../../port/Smooth.h"
 #endif
 
+#ifdef PORT
+#include "../common/Edition.h"
+#include "EEROTerrain.h"
+#include "UnitClassRows.h"
+#endif
 #include <algorithm>
 #include <float.h>
 #include <string.h>
@@ -866,6 +871,33 @@ void EERenderObject::FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObje
     }
 }
 
+#ifdef PORT
+// The circle around a selected tower that converts, as far as it reaches: aoc:0050bba4
+static void AddReach(EEComplexUnit *unit, std::vector<RenderLine> &lines)
+{
+    const U32 kParts = 50;
+    const float kLength = 0.1253f;                      // of a part, by the radius: as much of the texture is on it
+    const float radius = unit->mUpgrade->GetRange();
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    RenderLine line;
+
+    if (gAreaEffectTexture == NULL)
+        return;
+    for (U32 i = 0; i <= kParts; i++) {
+        float angle = (float)(i % kParts) / kParts * 6.2831853f - 3.1415927f;
+        GE3DPoint point(unit->GetX() + UMCos(angle) * radius, unit->GetY() + UMSin(angle) * radius, 0.0f);
+
+        if (map->mTerrainMesh.GetIsValidTile(UMFloorUnsigned(point.GetX()), UMFloorUnsigned(point.GetY())))
+            point.SetZ((std::max)(0.0f, (float)map->GetMeshZ(point.GetX(), point.GetY())));
+        line.mPoints.push_back(std::make_pair(point, kLength * radius));
+    }
+    line.mTexture = gAreaEffectTexture;
+    line.mTexture->Reference();
+    line.mWidth = EERenderObject::DAT_008d2b90;            // its dots move, as those of the grid
+    lines.push_back(line);
+}
+#endif
+
 void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists::UnitMap &objects, RenderFrame &frame)
 {
     GE3DPoint point;
@@ -923,6 +955,11 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
     object->mGraphic = unit->FUN_006178fb();
     object->mGraphic->FUN_004d29bc();
     if (complexUnit != NULL) {
+#ifdef PORT
+        if (IsConquest() && unit->mClass->mIndex == kPriestTower && complexUnit->mUnknown340
+            && player->mPredictedSelection->FUN_005f6507(complexUnit))
+            AddReach(complexUnit, DAT_009128b0);
+#endif
         object->mScale = complexUnit->mModel.GetScale();
         object->mHasTint = complexUnit->mUnknown33d;
         if (object->mHasTint) {

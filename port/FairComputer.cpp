@@ -29,7 +29,6 @@
 enum {
     kFirstCitizens = 8,                 // until there are so many, nothing else is bought
     kCitizensForEpoch = 14,             // and so many before it saves for an epoch
-    kGatherersEach = 22,                // the row of dbworld: how many may gather from one resource
     kGatherEvery = 2000,                // milliseconds
     kFeedCapitol = 16,                  // who bring as much food as the citizens cost that a capitol trains, two at a time
     kCitizensForHouses = 20,
@@ -290,8 +289,8 @@ static EEUnit *FindFarFood(EECPCivilizationManager &civilization, EEComplexUnit 
         for (size_t j = 0; j < area->mResources.size(); j++) {
             EEUnit *food = area->mResources[j];
             if (food->GetClass()->mIndex != kForage || food->mResourceAmount <= 0 || !player.Knows(food)
-                || DAT_00917bc8.FUN_0041e111(food) != DAT_00917bc8.FUN_0041e111(citizen)
-                || EEWorld::DAT_00918300.FUN_0052e5f7(food) >= DAT_00917bb0.GetField_10(kGatherersEach)
+                || !DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(food), DAT_00917bc8.FUN_0041e111(citizen), &player)
+                || EEWorld::DAT_00918300.FUN_0052e5f7(food) >= player.mMostGatherers
                 || civilization.mBuild->GetIsDangerous(food))
                 continue;
             EEComplexUnit *dropOff = civilization.mResources->FUN_0048c4d0(food);

@@ -1039,7 +1039,6 @@ void EEAIContinentManager::KeepOnPlanet(EEComplexUnit *unit, GE3DPoint &location
 // Whether a unit can't shoot at a tile for the space between. Ships in space can, and what is made to
 bool EEAIContinentManager::IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) const
 {
-    const U32 kSpaceTurret = 770;
     EEUnitClass *unitClass = unit->mClass;
     if (!mHasSpace)
         return false;
@@ -1048,6 +1047,18 @@ bool EEAIContinentManager::IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) co
     if ((unitClass->mTerrain & kUnitInSpace) || unitClass->mIndex == kSpaceTurret)
         return false;
     return GetPlanetAt(unit->mTileX, unit->mTileY) != GetPlanetAt(x, y);
+}
+
+// What is built at a planet's edge stands partly in space: it's where its planet is. aoc:005fa696
+bool EEAIContinentManager::IsOnOtherPlanet(EEComplexUnit *unit, EEUnit *target) const
+{
+    if (!IsOnOtherPlanet(unit, target->mTileX, target->mTileY))
+        return false;
+
+    U32 index = target->mClass->mIndex;
+
+    return (index != kSpaceDock && index != kSpaceTurret && index != kSpaceStation) || target->mComplexUnit == NULL
+           || GetPlanetAt(unit->mTileX, unit->mTileY) != target->mComplexUnit->mConquest35c;
 }
 #endif
 

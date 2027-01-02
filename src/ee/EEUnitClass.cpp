@@ -935,10 +935,21 @@ void EEUnitClass::FUN_0061e11c(EEComplexUnit *unit)
     U32 mountCount = mounts != NULL ? mounts->mPoints.size() : 0;
     U32 next = 0;
 
+#ifdef PORT
+    if (IsConquest() && mIndex == kMissileBaseOfPower) {
+        LaunchMissile(unit);
+        return;
+    }
+    if (unit->mReloadTime == 0 && unit->mUpgrade->mReloadTime != 0)
+        unit->StartReload(unit->mUpgrade->mReloadTime);
+    if (unit->mUpgrade->mField_219 && unit->mUnknown342)
+        unit->StartReload(URound(unit->mReloadTime * 1.5f));
+#else
     if (unit->mReloadTime == 0 && unit->mUpgrade->mReloadTime != 0)
         unit->mReloadTime = unit->mUpgrade->mReloadTime;
     if (unit->mUpgrade->mField_219 && unit->mUnknown342)
         unit->SetReloadTime(URound(unit->mReloadTime * 1.5f));
+#endif
     FUN_00633413(unit, target, location, NULL);
 #ifdef PORT
     bool isSpecial = HasSpecialShot(unit->mClass) && unit->mConquest355;
@@ -1617,6 +1628,11 @@ EEComplexUnit *EEUnitClass::FUN_0061f6a4(EEComplexUnit *projectile)
         }
     }
 
+#ifdef PORT
+    if (IsConquest() && (projectile->mClass->mIndex == kFlamingArrow || projectile->mClass->mIndex == kPilum
+                         || projectile->mClass->mIndex == kBaseMissile))
+        return hit;
+#endif
     if (hit == NULL) {
         RTSRegionTable<EEComplexUnit *> *regions = EEWorld::DAT_00918300.GetMap()->mUnitRegions;
         U32 x = projectile->mTileX / regions->mTilesPerRegion;
@@ -1797,9 +1813,16 @@ void EEUnitClass::FUN_00620122(EEUnit *unit)
     if (remains != NULL && unit->mTile != NULL)
         remains->FUN_0061ed60(unit->mTileX, unit->mTileY, EEWorld::DAT_00918300.GetPlayer(0)->GetPlayerNumber(), false,
                               NULL);
+#ifdef PORT
+    bool isShown = !IsConquest() || unit->mClass->mIndex != kBaseMissile;   // it showed when it hit
+    if (mField_24c != NULL && isShown)
+        EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, mField_24c, 0, 0, 0, 0);
+    EESoundObject *sound = isShown ? unit->mUpgrade->mField_164 : NULL;
+#else
     if (mField_24c != NULL)
         EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, mField_24c, 0, 0, 0, 0);
     EESoundObject *sound = unit->mUpgrade->mField_164;
+#endif
     if (sound != NULL) {
         FUN_0061e737(unit, sound, &volume, &pan, &pitch);
         gSoundManager->Play(sound->GetSound(), volume, pan, pitch, sound->IsLooping(), NULL);
@@ -1825,7 +1848,30 @@ void EEUnitClass::FUN_00620207(EEComplexUnit *unit)
     }
 }
 
+#ifdef PORT
+void EEUnitClass::LaunchMissile(EEComplexUnit *base)
+{
+    EEUnit *target;
+    GE3DPoint location(0.0f, 0.0f, 0.0f);
+
+    if (base->FUN_0042e347() == 0)
+        return;
+    FUN_00633413(base, target, location, NULL);
+
+    EEComplexUnit *missile = base->GetPassenger(0);
+
+    if (!base->FUN_005eeeb8(missile))
+        return;
+    FUN_0062028b(base, target, location, missile);
+    missile->FUN_005efd6d(13, -1, false);
+    missile->FUN_005efcf0(kStateAdvance);
+    missile->mClass->FUN_0061ad41(missile);
+}
+
+void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location, EEComplexUnit *carried)
+#else
 void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location)
+#endif
 {
     GE3DPoint mount;
     GE3DPoint start;
@@ -1879,8 +1925,15 @@ void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPo
         EEWorld::DAT_00918300.GetMap()->FUN_005185ca(start, x, y);
     }
 #ifdef PORT
-    EEUnitClass *projectileClass = TakeSpecialShot(this, unit, target);
-    EEUnit *projectile = projectileClass->FUN_0061ed60(x, y, unit->GetPlayer()->GetPlayerNumber(), false, unit);
+    EEUnitClass *projectileClass;
+    EEUnit *projectile = carried;
+    if (carried != NULL) {
+        projectileClass = carried->mClass;
+        carried->FUN_00616f9d(x, y, true);
+    } else {
+        projectileClass = TakeSpecialShot(this, unit, target);
+        projectile = projectileClass->FUN_0061ed60(x, y, unit->GetPlayer()->GetPlayerNumber(), false, unit);
+    }
 #else
     EEUnit *projectile = mField_dc->FUN_0061ed60(x, y, unit->GetPlayer()->GetPlayerNumber(), false, unit);
 #endif
@@ -2994,7 +3047,13 @@ void EEUnitClass::FUN_006225e7(EEComplexUnit *unit)
         if (At(way, i).GetX() != tile.GetX() || At(way, i).GetY() != tile.GetY())
             unit->mUnknown194.push_back(At(way, i));
     }
+#ifdef PORT
+    DAT_00917d00.FUN_004a1e11(unit, EEWorld::DAT_00918300.GetMap(),
+                              unit->mClass->mTerrain & kUnitOnWater ? kSearchWater
+                              : unit->mClass->mTerrain & kUnitInSpace ? kSearchSpace : kSearchLand,
+#else
     DAT_00917d00.FUN_004a1e11(unit, EEWorld::DAT_00918300.GetMap(), (unit->mClass->mTerrain & kUnitOnWater ? 1 : 0) + 1,
+#endif
                               U2DPoint<S32>(unit->mTileX, unit->mTileY), tile, path, 50, true, isDone);
     if (path.size() > 1) {
         if (UMFloor(path.back().GetX()) == tile.GetX() && UMFloor(path.back().GetY()) == tile.GetY()) {

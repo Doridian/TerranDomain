@@ -249,7 +249,13 @@ public:
     static void FUN_0061f68f();                                     // lets go of them all
     EEComplexUnit *FUN_0061f6a4(EEComplexUnit *projectile);         // what it hits, or NULL
     bool FUN_0061fee0(EEComplexUnit *unit, const GE3DPoint &target, bool isAnywhere);   // whether its turrets point there
+#ifdef PORT
+    // fires its mField_dc, or the one given
+    void FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location, EEComplexUnit *carried = NULL);
+    void LaunchMissile(EEComplexUnit *base);                        // one that it carries. aoc:0060e50c (our name)
+#else
     void FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location);  // fires its mField_dc
+#endif
     void FUN_00620830(EEComplexUnit *unit);                         // ripples on the water
     EEAIContinent *FUN_00620b3a(EEUnit *unit, EEUnit *other);       // the land next to a unit, other's if it's on some
     U32 FUN_00620eed();                                             // how many queues of orders its units have

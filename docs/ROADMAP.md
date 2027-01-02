@@ -232,7 +232,7 @@ renderer. 49 classes are new. In an order where each step is something to see:
 - [x] Triggers, campaigns, and the interface: the buttons of Fanaticism, the market, Just In Time Manufacturing and the
   crusaders' conversion, its keys, the editor and the summary ([PORT.md](PORT.md), "The Art of Conquest")
 - [x] The computer player in space, and with its powers ([PORT.md](PORT.md), "The Art of Conquest")
-- [ ] The small differences, function by function, those of the units' scripts among them
+- [x] The small differences, function by function, those of the units' scripts among them
 
 Space has a kind of its own, in the data and in the engine: 12 in `dbterrain`'s `field_78`
 (the ground under water has 0, Mars's water 2), which sets bit 7 of the tile's byte

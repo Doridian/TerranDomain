@@ -24,6 +24,8 @@
 #include "UnitFunctions.h"
 #ifdef PORT
 #include "../aoc/EEE2DBattlefieldAmbient.h"
+#include "EEMiniMap.h"
+#include "UnitClassRows.h"
 #endif
 
 const U32 kUnitMissileBase = 67;
@@ -48,10 +50,20 @@ bool EEUCMissile::FUN_00605c01(EEComplexUnit *unit)
         isThere = goal->mKind != kGoalAttackGround && location.DistanceToSquared(ground) <= 2.25f;
     } else
         isThere = false;
+#ifdef PORT
+    bool isOfPower = IsConquest() && unit->mUnknown1c0 != NULL && unit->mUnknown1c0->mIndex == kMissileBaseOfPower;
+    if (IsConquest() && (goal == NULL || (isOfPower && goal->mKind != kGoalAttackGround)))
+        return false;
+#endif
     if (unit->mFlightTime == 0 && !isThere) {
         if (unit->mCurrentGoal->mKind == kGoalAttackUnit
             && !FUN_00605d3c(unit, ((EEUGAttackUnit *)unit->mCurrentGoal)->mTargetUnit))
             height = kHigher;
+#ifdef PORT
+        if (isOfPower
+            && EEWorld::DAT_00918300.GetMap()->FUN_004039ac(URound(ground.GetX()), URound(ground.GetY())) == unit->mTile)
+            height = kHigher;
+#endif
         EEWorld::DAT_00918300.GetMap()->FUN_004c0201(location, ground);
         if (location.GetZ() < ground.GetZ() + height && ground.GetZ() >= 0.0f
             && unit->mUnknown1c0->mIndex != kUnitMissileBase) {
@@ -176,11 +188,25 @@ void EEUCMissile::FUN_0061ad41(EEComplexUnit *unit)
         unit->SetPhysicsAction(2);
         unit->FUN_005efd6d(4, -1, false);
         unit->FUN_005e9770();
+#ifdef PORT
+        bool isOfPower = IsConquest() && unit->mClass->mIndex == kBaseMissile;
+        if (!IsConquest() || unit->mHitPoints > 0)
+            FUN_0061e11c(unit);
+        if (unit->mCurrentGoal->mKind == kGoalAttackUnit || (isOfPower && unit->mCurrentGoal->mKind == kGoalAttackGround)) {
+            unit->FUN_005efcf0(kStateDead);
+            FUN_0061ad41(unit);
+            if (isOfPower) {                        // it was one of the player's units
+                unit->GetPlayer()->RemoveUnknownb10(unit->mClass->FUN_00605692());
+                DAT_009428a8->FUN_00515d68(unit, unit->mTileX, unit->mTileY, kOffTheMap, kOffTheMap);
+            }
+        }
+#else
         FUN_0061e11c(unit);
         if (unit->mCurrentGoal->mKind == kGoalAttackUnit) {
             unit->FUN_005efcf0(kStateDead);
             FUN_0061ad41(unit);
         }
+#endif
         break;
     }
     default:
@@ -194,6 +220,10 @@ void EEUCMissile::FUN_0062113b(EEComplexUnit *unit)
     EEUnitClass::FUN_0062113b(unit);
     unit->mUnknown118 = unit->mModel.GetLocation().GetPosition();
     unit->FUN_0054a55b(0.0f);
+#ifdef PORT
+    if (IsConquest() && unit->mClass->mIndex == kBaseMissile)
+        return;                                     // it waits in its base
+#endif
     unit->FUN_005efd6d(13, -1, false);
     unit->FUN_005efcf0(kStateAdvance);
     FUN_0061ad41(unit);

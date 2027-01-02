@@ -26,6 +26,9 @@
 #include "UnitFunctions.h"
 #include "EEPlayer.h"
 #include "EEUnitClassUpgrade.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 EECCHurricane::EECCHurricane()
 {
@@ -221,6 +224,10 @@ bool EECCHurricane::Slot4c(EEComplexUnit *unit, S32 x, S32 y)
     std::vector<EEComplexUnit *> units;
     bool result;
 
+#ifdef PORT
+    if (IsConquest() && EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y)->mTerrainType == kTerrainSpace)
+        return false;
+#endif
     if (mIsOnWater && EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y)->mHeight >= 0.0f)
         result = false;
     else {

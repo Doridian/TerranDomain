@@ -210,7 +210,11 @@ void EEUGAttackUnit::FUN_0060ab08(EEComplexUnit *unit)
         if (frame == unit->mModel.GetFrame())
             unit->mClass->FUN_0061e11c(unit);
         else
+#ifdef PORT
+            unit->StartReload(unit->mUpgrade->mReloadTime);
+#else
             unit->SetReloadTime(unit->mUpgrade->mReloadTime);
+#endif
         if (unit->mUnknown2ac != 0)
             unit->mUnknown2ac = 0;
         unit->FUN_005e9770();

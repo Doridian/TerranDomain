@@ -24,6 +24,10 @@
 #include "UnitClassRows.h"
 
 #include <vector>
+#ifdef PORT
+#include "RTSTile.h"
+#include "../common/Edition.h"
+#endif
 
 const U32 kAnywhere = 359;          // a row of dbobjects that can be anywhere on the map (our name)
 
@@ -314,6 +318,10 @@ bool FUN_0063932e(EEPlayer *player, U32 unitClass, RTSTile *tile)
 {
     S32 count = 0;
 
+#ifdef PORT
+    if (IsConquest() && tile->mTerrainType == kTerrainSpace)
+        return false;
+#endif
     for (RTSTUnitList *at = tile->mFirstUnit; at != NULL; at = at->mNext) {
         EEUnit *unit = (EEUnit *)at->mUnit;
 

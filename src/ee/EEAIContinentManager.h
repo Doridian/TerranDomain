@@ -191,6 +191,7 @@ public:
     U16 GetPlanetAt(S32 x, S32 y) const;                            // 0 in space
     U16 FindPlanetOf(EEUnit *unit) const;                           // where it's at home
     bool IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) const;
+    bool IsOnOtherPlanet(EEComplexUnit *unit, EEUnit *target) const;
     void KeepOnPlanet(EEComplexUnit *unit, GE3DPoint &location) const;      // as near as a plane gets: aoc:0063ca26
 #endif
     U16 FUN_00425f9f(const U2DPoint<S32> &tile, S32 which) const;     // 1 or 2: of the area of the tile

@@ -16,6 +16,9 @@
 #include "EEUnitGoal.h"
 #include "EEWorld.h"
 #include "MinMax.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#endif
 
 // units by dbobjects.index, and a family (our names)
 enum { kUnitGoat = 326, kUnitEagle = 327 };
@@ -141,7 +144,11 @@ void EEAmbientWorldAnalyzer::FUN_0051a4c5(EEComplexUnit *unit)
     if (unit->GetCurrentGoal() != NULL && unit->GetCurrentGoal()->mKind == kGoalAttackUnit
         && (unitClass->mIsInSet71 || unitClass->mIsInSet6e) && unitClass->GetEpoch() >= 1 && unitClass->GetEpoch() <= 8)
         mAttackers++;
+#ifdef PORT
+    if (unitClass->mFamily == kFamilyBomber && !IsParatrooperPlane(unitClass)) {   // these drop no bombs
+#else
     if (unitClass->mFamily == kFamilyBomber) {
+#endif
         const EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
 
         if (unit->GetPlayer() != player && player->mIsEnemy[unit->GetPlayer()->GetPlayerNumber()] != 0) {

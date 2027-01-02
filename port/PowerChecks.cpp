@@ -40,6 +40,8 @@ const S32 kMarine = 31;
 const S32 kKnight = 744;                        // a crusader
 const S32 kSoldier = 679;
 const S32 kTechSoldier = 9094;                  // dbtechtree
+const S32 kTechBaseMissile = 13019;
+const S32 kTechSpaceDock = 15000;
 const S32 kTechDamageControl = 15025;
 const S32 kTechRoboticFarming = 15036;
 const S32 kDockShip = 730;
@@ -51,12 +53,17 @@ public:
 
 private:
     S32 CountCitizens();
+    void Train(const char *base);               // a missile, at once
+    S32 CountMissiles();
+    bool IsPopulationRight();
     bool FillsTexts();
     EEComplexUnit *FindFarm(S32 number);        // a robotic one, of the eight around the granary
     S32 CountFarms(S32 hitPoints);              // those with at least as many
 
     S32 mBefore;
     bool mHasConverted = false;
+    S32 mHitPoints;                             // of what the missile hits
+    U2DPoint<S32> mTarget;                      // of the second one
     U2DPoint<S32> mFar;                         // where the teleporter sends to
 };
 
@@ -89,6 +96,33 @@ S32 Checks::CountFarms(S32 hitPoints)
 }
 
 // A scenario's text with numbers in it: of an object and a condition that are only there for this
+void Checks::Train(const char *base)
+{
+    mOwn->mTechTree->FUN_004019a1(kTechBaseMissile)->FUN_005bf31e();
+    At(base)->FUN_005f077c(kTechBaseMissile);
+    At(base)->SetUnknown27c(100);
+}
+
+S32 Checks::CountMissiles()
+{
+    S32 count = 0;
+
+    for (EEUnit *unit = (EEUnit *)mOwn->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
+        count += unit->mClass->mIndex == kBaseMissile && unit->mHitPoints > 0;
+    return count;
+}
+
+// What the player counts as it goes is what there is
+bool Checks::IsPopulationRight()
+{
+    S32 population = 0;
+
+    for (EEUnit *unit = (EEUnit *)mOwn->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
+        if (unit->mHitPoints > 0)
+            population += unit->mClass->FUN_00605692();
+    return population == mOwn->mUnknownb10;
+}
+
 bool Checks::FillsTexts()
 {
     const U32 kObject = 9001;
@@ -134,6 +168,7 @@ void Checks::Tick(U32 tick)
             Give(mOwn, power);
             hasAll &= HasPower(mOwn, power);
         }
+        Say("no space docks without space", !mOwn->mTechTree->FUN_004019a1(kTechSpaceDock)->mUnknown1d);
         Say("given", hasAll && HasPower(mOther, kPowerSlavery) && !HasPower(mOwn, kPowerSlavery));
         for (S32 resource = kFood; resource <= kIron; resource++)
             mOwn->FUN_0042f783(resource, 20000);
@@ -257,6 +292,41 @@ void Checks::Tick(U32 tick)
         Say("for power", At("teleporter")->mPower < mBefore);
         Say("one teleporter each", !mOwn->FUN_0055574d(EEUnitClass::DAT_009418a0[kTeleporter]->mTech, 32, 1, false, 0, NULL)
                                        && mOwn->mTeleporters == 1);
+    }
+    if (tick == kBegin + 424 && FindPlace(6)) {
+        Make("base", kMissileBaseOfPower, mOwn, mX - 4, mY - 4, true);
+        Make("bombed", kTownCenter, mOther, mX + 4, mY + 4, true);
+        Make("spotter", kMarine, mOwn, mX - 1, mY + 2);
+        mTarget = U2DPoint<S32>(mX + 2, mY - 4);
+    }
+    if (tick == kBegin + 426)
+        Train("base");
+    if (tick == kBegin + 440) {
+        Say("a missile is made in its base", At("base")->FUN_0042e347() == 1 && CountMissiles() == 1);
+        Say("and counts as one of the player's units", IsPopulationRight());
+        mHitPoints = At("bombed")->mHitPoints;
+        Attack("base", "bombed", false);
+    }
+    if (tick == kBegin + 800) {
+        Say("it's launched and hits", At("base")->FUN_0042e347() == 0 && CountMissiles() == 0
+                                          && (At("bombed") == NULL || At("bombed")->mHitPoints < mHitPoints));
+        Say("and is gone", IsPopulationRight());
+        Train("base");
+    }
+    if (tick == kBegin + 810) {
+        Make("bystander", kMarine, mOther, mTarget.GetX(), mTarget.GetY());
+        Make("neighbour", kSettlement, mOther, mTarget.GetX() + 2, mTarget.GetY(), true);
+    }
+    if (tick == kBegin + 812) {
+        mHitPoints = At("neighbour")->mHitPoints;
+        Attack("base", "bystander", false);
+    }
+    if (tick == kBegin + 830)                   // it goes on to where he was
+        At("bystander")->FUN_00616c31(true, false, false);
+    if (tick == kBegin + 1100) {
+        Say("one whose target dies hits the ground", CountMissiles() == 0
+                                                         && (At("neighbour") == NULL || At("neighbour")->mHitPoints < mHitPoints));
+        Say("and is gone as well", IsPopulationRight());
     }
     if (tick == kBegin + 412)
         At("granary")->mClass->FUN_0061efd9(At("granary"), mOwn);

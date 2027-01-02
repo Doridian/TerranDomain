@@ -6,6 +6,19 @@ S32 count = player->FUN_00556e11(true, false) + unitClass->FUN_00605692();
 if (count > most)
     left = 5000;
 else {
+#ifdef PORT
+    if (IsConquest() && unit->mClass->mIndex == kMissileBaseOfPower && unitClass->mClassType == kClassMissile) {
+        // it stays inside until it's launched. aoc:00631b55
+        if (unit->mUnknown2a4 >= unitClass->mField_1ac) {
+            place.SetX(DAT_0082c730);
+            place.SetY(DAT_0082c730);
+            made = unitClass->FUN_0061eb9d(place, player->GetPlayerNumber(), false, unit)->mComplexUnit;
+            unit->FUN_005e8715(made, true);
+            isInside = true;
+        } else
+            left = 5000;
+    } else
+#endif
     if (!IsPlaneClass(unitClass->mClassType)) {
         if (unitClass->mFamily == 16 && unit->mClass->mIndex != 65)
             queue = 2;

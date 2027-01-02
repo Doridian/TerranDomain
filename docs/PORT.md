@@ -567,7 +567,13 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Texts of triggers** can name numbers (`EESMEffect::GetFilledText`): `/#OA` and the four digits of an object's ID is its property, `/#PA` and a condition's what its player has,
   `/#OC` and an object's how many units it means. No scenario that comes with the expansion uses them. What a player has includes how many may gather at one place (61).
 - **Ships in space rock** when shots and beams hit them, for less than half a second (`RockShip` in `src/aoc/EEPMSpaceship.h`). A carrier that is destroyed takes its places for planes with it.
-- **Not done of these**: the missile base doesn't make what it carries.
+- **The missile base** (`EEUnitClass::LaunchMissile`) makes missiles that stay in it, five at most, and launches them one at a time at what it's told to attack, if the player sees that. They
+  count as units of the player's until they hit. If the target dies, the missile goes on to where it was. The base's script knows no attack on the ground.
+- **Each planet is its own battlefield** (`EEAIContinentManager::IsOnOtherPlanet`): nothing but ships, space turrets and planes that can fly through space attacks another one. Earthquakes
+  stay on one, planes explore only their own, and airports face its middle. Maps without space offer no space docks, turrets, orbital stations or meteor storms, and maps of Mars no docks,
+  navy yards, lighthouses or hurricanes.
+- **Reloading** takes between 0.8 and 1.2 times as long as the unit's data says, by chance (`EEComplexUnit::StartReload`).
+- **A selected priest tower** shows how far it reaches, as a circle on the ground.
 - **Space docks** (`src/aoc/SpacePlaces.h`) stand half on a planet's edge, or with one tile or three on it at a corner, and turn towards space. Navy yards turn to the side with the most water.
 - **Computer players** build docks, turrets, batteries and missile bases, keep carriers and batteries where they belong, and send fighters, corvettes and transports with troops to other planets
   (`src/aoc/EECPASGSpace.h`, `EECPSpaceDefense.h`, `EECPSpaceBuildings.cpp`). Where Empire Earth asks whether two places are on the same continent, for a citizen or a building site, the expansion asks
