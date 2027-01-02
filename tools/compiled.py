@@ -146,10 +146,12 @@ def source(cpp: Path, out: Path, flags: list[str], again: bool = False) -> tuple
     beside = out.with_suffix(".key")
     kept, words = STORE / k[:2] / f"{k}.obj", STORE / k[:2] / f"{k}.txt"
     if not again:
-        if out.exists() and beside.exists() and beside.read_text().split("\n")[:2] == [k, digest_now(out)]:
+        if out.exists() and out.stat().st_size and beside.exists() and beside.read_text().split("\n")[:2] == [k, digest_now(out)]:
             return True, beside.read_text().split("\n", 2)[2]
         try:
             data, said = kept.read_bytes(), words.read_text()
+            if not data:                    # what a crash of the computer leaves of a new file
+                raise FileNotFoundError(kept)
             os.utime(kept)
         except FileNotFoundError:
             pass
