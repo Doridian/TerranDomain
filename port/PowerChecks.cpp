@@ -13,6 +13,10 @@
 #include "../src/ee/EEMessages.h"
 #include "../src/ee/EEPhysics.h"
 #include "../src/ee/EEPlayer.h"
+#include "../src/ee/EESMCondition.h"
+#include "../src/ee/EESMEffect.h"
+#include "../src/ee/EESMObject.h"
+#include "../src/ee/EEScenarioManager.h"
 #include "../src/ee/EESelectedGroup.h"
 #include "../src/ee/EETechTree.h"
 #include "../src/ee/EEUnitClass.h"
@@ -42,6 +46,7 @@ public:
 
 private:
     S32 CountCitizens();
+    bool FillsTexts();
 
     S32 mBefore;
     bool mHasConverted = false;
@@ -54,6 +59,36 @@ S32 Checks::CountCitizens()
     for (EEUnit *unit = (EEUnit *)mOwn->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
         count += unit->mClass->mIndex == kCitizen || unit->mClass->mIndex == kFemaleCitizen;
     return count;
+}
+
+// A scenario's text with numbers in it: of an object and a condition that are only there for this
+bool Checks::FillsTexts()
+{
+    const U32 kObject = 9001;
+    const U32 kCondition = 9002;
+    EEScenarioManager *manager = EEWorld::DAT_00918300.mScenarioManager;
+    EEComplexUnit *priest = At("priest");
+    EESMObject object;
+    EESMCondition condition;
+    EESMEffect effect;
+
+    object.mID = kObject;
+    object.mUnits.push_back(priest->mUnitID);
+    object.mInRange = 1;
+    object.mRangeTo = 1000000;
+    condition.mID = kCondition;
+    condition.mKind = kConditionQuantity;
+    condition.mQuantity = kMostGatherers;
+    condition.mPlayers = mOwn->mPlayerNumber + 6;
+    effect.mText = "a /#OA9001 b /#PA9002 c /#OC9001/#OC9003 d /#OA";
+    manager->mObjects.push_back(&object);
+    manager->mConditions.push_back(&condition);
+
+    std::string text(effect.GetFilledText());
+
+    manager->mObjects.pop_back();
+    manager->mConditions.pop_back();
+    return text == "a " + std::to_string(priest->mHitPoints) + " b " + std::to_string(mOwn->mMostGatherers) + " c 1 d /#OA";
 }
 
 void Checks::Tick(U32 tick)
@@ -107,6 +142,7 @@ void Checks::Tick(U32 tick)
         Make("lost", kMarine, mOwn, mX + 8, mY - 1);
     }
     if (tick == kBegin + 2) {
+        Say("texts with numbers", FillsTexts());
         At("priest")->SetPower(At("priest")->mUpgrade->GetPower());
         At("converter")->SetPower(At("converter")->mUpgrade->GetPower());
         mBefore = At("fanatic")->mHitPoints;

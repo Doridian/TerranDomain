@@ -64,6 +64,9 @@ public:
     void FUN_005b32cb();
     void FUN_005b1826();
     void FUN_005b1b4c();
+#ifdef PORT
+    UWideString GetFilledText() const;          // mText with the numbers it names. The Art of Conquest's, aoc:005bef17
+#endif
     KEPT GetUnknown110() const { return mUnknown110; }             // (our name)
     const UWideString &FUN_005b4fac() const { return mUnknown8c; }
 

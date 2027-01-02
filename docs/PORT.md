@@ -555,6 +555,8 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Its effects** are six kinds more (`src/aoc/EEE*.h`): energy walls, the cloaking capitol's rings, a flash, mining beams from the Nano Age on, air that leaks from ships, and what fighting
   leaves on the ground. The ends of leaking air are points of the models with a name that Empire Earth doesn't know (`kEffectPointNames`). A wall's energy, a building's fire and
   a citizen's beam are kept with the unit and end with it. The options to turn off marks and blood come with the interface, and so does the market's own effect.
+- **Texts of triggers** can name numbers (`EESMEffect::GetFilledText`): `/#OA` and the four digits of an object's ID is its property, `/#PA` and a condition's what its player has,
+  `/#OC` and an object's how many units it means. No scenario that comes with the expansion uses them. What a player has includes how many may gather at one place (61).
 - **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
 - **What isn't there yet**: the rest of what its unit scripts say, and a computer player that knows of them.
 

@@ -13,6 +13,9 @@
 #include "EETechTree.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 EESMCondition::EESMCondition()
 {
@@ -325,6 +328,13 @@ U32 EESMCondition::FUN_005aacc4(U32 number, U32 quantity)
             result = player->mUnknownab8[1][4];
             break;
         default:
+#ifdef PORT
+            if (IsConquest() && quantity >= kStatisticsEnd) {
+                if (quantity == kMostGatherers)
+                    result = player->mMostGatherers;
+                break;
+            }
+#endif
             result = player->mStatistics.FUN_0055dcd3(quantity - 30);
             break;
         }

@@ -80,6 +80,9 @@ public:
     EESMCondition *FUN_005a3019(U32 id);                        // the one with an ID, or NULL
     EESMEffect *FUN_005a3055(U32 id);
     U32 FUN_005a3094(const EESMObject *object);                 // its place in the list, or -1
+#ifdef PORT
+    EESMObject *FindObject(U32 id);                             // the one with an ID, or NULL. aoc:005b32a8
+#endif
     void FUN_0059f9a8();                                        // empties the lists, with what is always in them
     void FUN_0059fdf2(const EESMDialogMessage &message);        // one more to be said
     void FUN_005a0fbd(U32 place);                               // drops an effect that waits

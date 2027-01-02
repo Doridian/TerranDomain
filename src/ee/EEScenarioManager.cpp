@@ -285,6 +285,14 @@ static bool IsShared()
     return IsFixed(kFixCinematicsEndByTicks) && DAT_0091984c != NULL && DAT_0091984c->GetIsMultiplayerSession();
 }
 
+EESMObject *EEScenarioManager::FindObject(U32 id)
+{
+    for (U32 i = 0; i < mObjects.size(); i++)
+        if (mObjects[i]->mID == id)
+            return mObjects[i];
+    return NULL;
+}
+
 void EEScenarioManager::AddLine(U32 player, bool isCinematic)
 {
     if (player < kMostPlayers)

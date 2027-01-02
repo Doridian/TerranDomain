@@ -23,6 +23,12 @@ enum {
     kConditionChat
 };
 
+#ifdef PORT
+// What a player has (EESMCondition::mQuantity, EESMEffect's too): up to here statistics, and then The Art of Conquest's one
+const U32 kStatisticsEnd = 61;
+const U32 kMostGatherers = 61;                  // at a mine, a herd...
+#endif
+
 class EESMCondition {
 public:
     EESMCondition();

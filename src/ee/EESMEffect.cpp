@@ -66,6 +66,13 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "EESMCondition.h"
+
+#include <stdlib.h>
+#include <string>
+#endif
 
 #include <algorithm>
 
@@ -125,6 +132,77 @@ enum {
             (isReceived) ? kStatisticTributeReceived : kStatisticTributePaid, change);                   \
     } else                                                                                               \
         (player)->FUN_004c00d8(isReceived, resource, change)
+
+#ifdef PORT
+// A property of the object with an ID, as the object's description names it. False without one
+static bool GetProperty(U32 id, S32 &number)
+{
+    EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FindObject(id);
+
+    if (object == NULL || object->mInRange == 0)
+        return false;
+    object->FUN_005b5cae(false);
+    if (object->mUnits.empty())
+        return false;
+    number = object->FUN_005b6fa0(object->mProperty, object->mInPercent, EEWorld::DAT_00918300.GetUnit(object->mUnits[0]),
+                                  0, 0);
+    return true;
+}
+
+// How much of something a condition's player has
+static bool GetQuantity(U32 id, S32 &number)
+{
+    EEScenarioManager *manager = EEWorld::DAT_00918300.mScenarioManager;
+    EESMCondition *condition = manager->FUN_005a3019(id);
+    std::vector<U32> players;
+
+    if (condition == NULL || condition->mKind != kConditionQuantity)
+        return false;
+    manager->FUN_005a23f6(condition->mPlayers, &players, true);
+    if (players.empty())
+        return false;
+    number = condition->FUN_005aacc4(players[0], condition->mQuantity);
+    return true;
+}
+
+static bool GetCount(U32 id, S32 &number)
+{
+    EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FindObject(id);
+
+    if (object == NULL)
+        return false;
+    object->FUN_005b5cae(false);
+    number = object->mUnits.size();
+    return true;
+}
+
+UWideString EESMEffect::GetFilledText() const
+{
+    // what stands for a number, before the four digits of an ID
+    static const struct {
+        const char *mName;
+        bool (*mGet)(U32 id, S32 &number);
+    } kNumbers[] = { { "/#OA", GetProperty }, { "/#PA", GetQuantity }, { "/#OC", GetCount } };
+    const U32 kNameLength = 4;
+    const U32 kIDLength = 4;
+    std::string text(mText);
+
+    if (!IsConquest())
+        return mText;
+    for (U32 i = 0; i < sizeof(kNumbers) / sizeof(kNumbers[0]); i++) {
+        for (size_t at = 0; (at = text.find(kNumbers[i].mName, at)) != std::string::npos && at + kNameLength < text.size();) {
+            S32 number;
+            std::string shown;
+
+            if (kNumbers[i].mGet(atoi(text.substr(at + kNameLength, kIDLength).c_str()), number))
+                shown = std::to_string(number);
+            text.replace(at, kNameLength + kIDLength, shown);
+            at += shown.size();
+        }
+    }
+    return UWideString(text.c_str());
+}
+#endif
 
 EESMEffect::EESMEffect()
 {
@@ -756,6 +834,13 @@ void EESMEffect::FUN_005ac7f5(S32 playerNumber, U32 what, U32 how, S32 amount)
             CHANGE_TRIBUTE(player, 1, 6, how, change);
             break;
         default:
+#ifdef PORT
+            if (IsConquest() && what >= kStatisticsEnd) {
+                if (what == kMostGatherers)
+                    CHANGE(player->mMostGatherers, how, change);
+                break;
+            }
+#endif
             if (how == 0)
                 player->mStatistics.FUN_0055dc0d(what - 30, change);
             else
@@ -1311,7 +1396,11 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
 #endif
                 if (players[i] == EEWorld::DAT_00918300.mOwnPlayer) {
                     message.mText = title;
+#ifdef PORT
+                    message.mText += GetFilledText();
+#else
                     message.mText += mText;
+#endif
                     message.mUnknown34 = mTextSeconds * 1000;
                     message.mIsCinematic = isCinematic;
                     object->FUN_005b5cae(false);
@@ -1343,7 +1432,11 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
             for (i = 0; i < players.size(); i++) {
                 if (players[i] == EEWorld::DAT_00918300.mOwnPlayer) {
                     if (mTextSeconds > 0)
+#ifdef PORT
+                        gUserInterfaceThread->FUN_00661e91(color, title, GetFilledText(), mTextSeconds * 1000, 1);
+#else
                         gUserInterfaceThread->FUN_00661e91(color, title, mText, mTextSeconds * 1000, 1);
+#endif
                     else
                         gUIManager->FUN_0065c6a9(text, 1, 0, 0, true);
                 }

@@ -29,7 +29,7 @@ import ssa  # noqa: E402
 CONQUEST = port.GAME.parent / "aoc"
 OUT = nativeplay.OUT / "conquest"
 SPACE = port.ROOT / "config" / "ee" / "conquest" / "space.tsv"
-CHECKS = {"power": 21, "calamity": 18}       # how many lines there are of port/PowerChecks.cpp and port/CalamityChecks.cpp
+CHECKS = {"power": 22, "calamity": 18}       # how many lines there are of port/PowerChecks.cpp and port/CalamityChecks.cpp
 # the size and the type of the map, the computer players, and the first and the last epoch
 RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
           ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14), ("Small", "Earth", 3, 13, 14),
