@@ -927,6 +927,7 @@ public:
     bool mUnknown347;                                       // 347
 #ifdef PORT
     // none of it is saved: what is loaded begins anew
+    float mRoll;                                            // of a ship in space that was hit: aoc 360
     GE2DPoint mTryTo;                                       // where it will go again
     float mTryLeft;                                         // how far that was the last time
     U32 mTryTime;                                           // when, or 0

@@ -2,6 +2,7 @@
 
 #include "Calamities.h"
 
+#include "../common/Edition.h"
 #include "../ee/EEActiveGroup.h"
 #include "../ee/EEComplexUnit.h"
 #include "../ee/EEGraphicObject.h"
@@ -23,6 +24,22 @@
 
 static const float kBlockedTime = 0.33f;            // the part of the time in somebody's way that counts
 
+static const float kLeastRoll = 0.05f;              // of a hit
+static const float kMostRoll = 0.2f;
+
+void RockShip(EEUnit *unit)
+{
+    EEComplexUnit *ship = unit != NULL ? unit->GetComplexUnit() : NULL;
+
+    if (!IsConquest() || ship == NULL || (ship->mClass->mTerrain & kUnitInSpace) == 0 || ship->mHitPoints <= 0
+        || ship->FUN_0046123f() <= 0.0f)
+        return;
+    bool isLeft = gPhysicsThread->mRandom.URandom::Generate() >= 0.5f;
+    float roll = gPhysicsThread->mRandom.URandom::Generate(kLeastRoll, kMostRoll);
+    roll = ship->mRoll + (isLeft ? -roll : roll);
+    ship->mRoll = roll > kMostRoll ? kMostRoll : roll < -kMostRoll ? -kMostRoll : roll;
+}
+
 static float GetYaw(const GETransformation &location)
 {
     GEVector ahead(0.0f, 1.0f, 0.0f);
@@ -38,14 +55,14 @@ void EEPMSpaceship::Advance(EEComplexUnit *unit, float velocity, float yaw)
     GEVector ahead(0.0f, velocity * gPhysicsThread->GetUnknown8c(), 0.0f);
     GEVector offset;
 
-    location.SetOrientationYPR(yaw, 0.0f, 0.0f);
+    location.SetOrientationYPR(yaw, 0.0f, unit->mRoll);
     unit->FUN_0054a55b(velocity);
     location.Apply(ahead, offset);
     position += offset;
     bool isInside = FUN_00549ff3(unit, offset, position, yaw);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     if (!isInside)
-        location.SetOrientationYPR(yaw, 0.0f, 0.0f);
+        location.SetOrientationYPR(yaw, 0.0f, unit->mRoll);
     unit->FUN_005f043b(location, true);
 }
 
@@ -113,7 +130,7 @@ void EEPMSpaceship::FUN_0054d136(EEComplexUnit *unit)
 {
     GETransformation location(unit->GetLocation());
 
-    location.SetOrientationYPR(GetYaw(location), 0.0f, 0.0f);
+    location.SetOrientationYPR(GetYaw(location), 0.0f, unit->mRoll);
     unit->FUN_005f043b(location, true);
 }
 
@@ -153,7 +170,7 @@ void EEPMSpaceship::FUN_0054e0f1(EEComplexUnit *unit)
     }
     FUN_00548266(unit, GetYaw(location), goal->GetYaw(), left, yawVelocity, yaw, false);
     unit->SetAngularVelocity(GEOrientation(yawVelocity, 0.0f, 0.0f));
-    location.SetOrientationYPR(yaw, 0.0f, 0.0f);
+    location.SetOrientationYPR(yaw, 0.0f, unit->mRoll);
     unit->FUN_005f043b(location, true);
 }
 

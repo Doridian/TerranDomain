@@ -46,7 +46,7 @@ protected:
     EEGraphicObject *mGraphic;                      // 7c referenced
     SESMInstanceNode *mSound;                       // 80 referenced
 #ifdef PORT
-    U32 mConquest84 = 0;                            // 84 The Art of Conquest's, only kept
+    U32 mConquest84 = 0;                            // 84 The Art of Conquest's: the point of its unit that it's on
 #endif
 
     static UString DAT_008d2130;

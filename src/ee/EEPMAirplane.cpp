@@ -118,7 +118,11 @@ void EEPMAirplane::FUN_0054d7ae(EEComplexUnit *unit)
     }
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     float shownPitch = FUN_0054b4ea(unit, pitch);
+#ifdef PORT
+    location.SetOrientationYPR(yaw, shownPitch, FUN_0055108f(unit, yawVelocity) + unit->mRoll);
+#else
     location.SetOrientationYPR(yaw, shownPitch, FUN_0055108f(unit, yawVelocity));
+#endif
     FUN_0063854f(location, unit, x, y);
     unit->SetUnknown33f(unitClass->FUN_006213d8(unit, distance));
 }
@@ -193,7 +197,11 @@ void EEPMAirplane::FUN_0054da82(EEComplexUnit *unit)
     position += offset;
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     float shownPitch = FUN_0054b4ea(unit, pitch);
+#ifdef PORT
+    location.SetOrientationYPR(yaw, shownPitch, FUN_0055108f(unit, yawVelocity) + unit->mRoll);
+#else
     location.SetOrientationYPR(yaw, shownPitch, FUN_0055108f(unit, yawVelocity));
+#endif
     FUN_0063854f(location, unit, x, y);
 }
 

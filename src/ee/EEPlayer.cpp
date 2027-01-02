@@ -444,7 +444,11 @@ void EEPlayer::FUN_0055f8fb(RTSUnit *added, bool keepID)
 #endif
         }
     }
+#ifdef PORT
+    if (unit->GetComplexUnit() != NULL && gPhysicsThread->GetReplacing(unit->GetComplexUnit()) != 3) {
+#else
     if (unit->GetComplexUnit() != NULL && gPhysicsThread->FUN_00546478(unit->GetComplexUnit()) != 3) {
+#endif
         U32 kind = EEPlayerStatistics::FUN_0055dd66(unit);
 
         if (kind != 0)

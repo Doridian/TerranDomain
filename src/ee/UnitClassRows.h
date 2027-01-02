@@ -59,6 +59,7 @@ enum {
     kFlamingLongBow = 733,
     kMissileBaseOfPower = 749,
     kBaseMissile = 750,
+    kFlyingBoat = 731,
     kPriestTower = 752,
     kAntiMissileBattery = 741,
     kSpaceCarrier = 755,

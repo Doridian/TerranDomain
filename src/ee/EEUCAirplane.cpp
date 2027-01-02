@@ -34,6 +34,10 @@
 #ifdef PORT
 #include "../aoc/Paratroopers.h"
 #include "../aoc/Powers.h"
+#include "../common/Edition.h"
+#include "Class_0052aa81.h"
+#include "EEGraphicEffect.h"
+#include "UnitClassRows.h"
 #endif
 
 #include <math.h>
@@ -1345,6 +1349,16 @@ S32 EEUCAirplane::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
         result = 1;
     return result;
 }
+
+#ifdef PORT
+// A flying boat leaves a wake on the water, as ships do: aoc:0060b9b4
+void EEUCAirplane::FUN_00606844(EEComplexUnit *unit)
+{
+    if (IsConquest() && mField_25c != NULL && mIndex == kFlyingBoat && unit->mHitPoints != 0
+        && (U32)mField_25c->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
+        FUN_00624d47(unit);
+}
+#endif
 
 void EEUCAirplane::FUN_00604e69(EEComplexUnit *unit)
 {

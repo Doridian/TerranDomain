@@ -18,7 +18,12 @@
 #include "EmpireEarth.h"
 #include "ModelPoints.h"
 
+#include <algorithm>
+
 UString EEE2DImpact::DAT_008d2130("EEE2DImpact-Data");
+#ifdef PORT
+static URandom sTurns;                              // of its own, as it's for the graphics thread
+#endif
 static GEColor DAT_008d2150(0.8f, 0.0f, 0.0f);    // red
 static GEColor DAT_008d2140(1.0f, 1.0f, 1.0f);    // white
 
@@ -114,6 +119,15 @@ S32 EEE2DImpact::Slot18()
     transformation.SetX(point.GetX());
     transformation.SetY(point.GetY());
     transformation.SetZ(point.GetZ());
+#ifdef PORT
+    if (IsConquest() && mEffect->GetField_90() != 0) {      // it flickers, turned another way each time
+        GETransformation turn;
+
+        turn.SetOrientationYPR(0.0f, 0.0f, sTurns.Generate(0.0f, 3.1415927f));
+        EEWorld::DAT_00918300.mUnknown1c.Apply(turn, transformation);
+        transformation.SetPosition(point);
+    }
+#endif
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
@@ -187,6 +201,14 @@ void EEE2DImpact::FUN_004da7b2()
 
                 if (point == points->GetCount())
                     point = points->GetCount() - 1;
+#ifdef PORT
+                // aoc:004e158e, 004e15e3: by the time, and it stays there
+                if (IsConquest()) {
+                    if (mGraphic == NULL)
+                        mConquest84 = gPhysicsThread->mTime % count;
+                    point = (std::min)(mConquest84, count - 1);
+                }
+#endif
                 points->FUN_004daa16(transformation, scale);
                 points->GetConstPoint(point)->FUN_004d4ec4(frame, transformation, mPoint);
             }

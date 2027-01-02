@@ -29,6 +29,13 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "EEPhysics.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "UnitClassRows.h"
+
+const U32 kBaseMissileEffect = 207;                 // effects of The Art of Conquest (our names)
+const S32 kEffectWithoutHit = 33;                   // EEGraphicEffect::mField_6c
+#endif
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
@@ -551,6 +558,9 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
     U2DPoint<S32> from;
     S32 effective = damage;
     S32 total = damage;
+#ifdef PORT
+    bool isShown = true;
+#endif
     if (complex != NULL && complex->mUnknown1cc != NULL) {
         complex->mUnknown1cc->FUN_006172bc(attacker, damage, player, kind);
         return;
@@ -574,6 +584,12 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
                 } else if (EEUUGetIsUnitClassTargetable(attacker->mComplexUnit->mUnknown1e0->mClass)) {
                     target = attacker->mComplexUnit->mUnknown1e0;
                 }
+#ifdef PORT
+                // some shots have an effect of their own, without the one of a hit
+                if (IsConquest() && target != NULL && target->mClass->mField_29c != NULL
+                    && target->mClass->mField_29c->mField_6c == kEffectWithoutHit)
+                    isShown = false;
+#endif
                 if (target != NULL) {
                     complex->FUN_00617917(target);
                     if (complex->mAction != NULL && complex->mAction->mState == 5000
@@ -638,7 +654,11 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
                     }
                 }
             }
+#ifdef PORT
+            if (mClass->mField_26c != NULL && isShown)
+#else
             if (mClass->mField_26c != NULL)
+#endif
                 EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(this, mClass->mField_26c, 0, 0, 0, 0);
             else if (mClass->mField_270 != NULL)
                 EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(this, mClass->mField_270, 0, 0, 0, 0);
@@ -659,6 +679,10 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
             }
             FUN_00616c31(true, false, false);
             mHitPoints = hitPoints;
+#ifdef PORT
+            if (IsConquest() && mClass->mIndex == kBaseMissile)
+                EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(this, EEGraphicEffect::FUN_00404c83(kBaseMissileEffect), 0, 0, 0, 0);
+#endif
         } else {
             mHitPoints = 0;
         }

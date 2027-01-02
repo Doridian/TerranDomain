@@ -23,4 +23,9 @@ private:
     void Advance(EEComplexUnit *unit, float velocity, float yaw);   // along its way, as far as it may (our name)
 };
 
+class EEUnit;
+
+// (our name) A hit makes a ship in space rock while it moves: aoc:006369b9
+void RockShip(EEUnit *unit);
+
 #endif

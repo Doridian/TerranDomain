@@ -566,7 +566,8 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
   is shown while it is selected, and is the interface's: it isn't saved.
 - **Texts of triggers** can name numbers (`EESMEffect::GetFilledText`): `/#OA` and the four digits of an object's ID is its property, `/#PA` and a condition's what its player has,
   `/#OC` and an object's how many units it means. No scenario that comes with the expansion uses them. What a player has includes how many may gather at one place (61).
-- **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
+- **Ships in space rock** when shots and beams hit them, for less than half a second (`RockShip` in `src/aoc/EEPMSpaceship.h`). A carrier that is destroyed takes its places for planes with it.
+- **Not done of these**: the missile base doesn't make what it carries.
 - **Space docks** (`src/aoc/SpacePlaces.h`) stand half on a planet's edge, or with one tile or three on it at a corner, and turn towards space. Navy yards turn to the side with the most water.
 - **Computer players** build docks, turrets, batteries and missile bases, keep carriers and batteries where they belong, and send fighters, corvettes and transports with troops to other planets
   (`src/aoc/EECPASGSpace.h`, `EECPSpaceDefense.h`, `EECPSpaceBuildings.cpp`). Where Empire Earth asks whether two places are on the same continent, for a citizen or a building site, the expansion asks

@@ -535,6 +535,7 @@ void EEComplexUnit::FUN_00628b8e()
     mConquest355 = false;
     mConquest358 = 0;
     mConquest35c = 0;
+    mRoll = 0.0f;
     mConquest250 = 0.0f;
 #endif
 }
@@ -1142,8 +1143,15 @@ void EEComplexUnit::FUN_005eb000()
     while (units.size() > 0) {
         EEComplexUnit *unit = units.back();
         unit->FUN_00616c31(false, false, false);
+#ifdef PORT
+        // (The Art of Conquest asks for what they're in)
+        S32 replacing = gPhysicsThread->GetReplacing(IsConquest() ? this : unit);
+        if (unit->mUnknown1cc == NULL && !UShutdownInProgress() && replacing != 1) {
+            if (unit->mClass->mIndex != kUnit223 && replacing < 5) {
+#else
         if (unit->mUnknown1cc == NULL && !UShutdownInProgress() && gPhysicsThread->FUN_00546478(unit) != 1) {
             if (unit->mClass->mIndex != kUnit223) {
+#endif
                 if (unit->mClass->mClassType == kClassBuilding || unit->mClass->mClassType == kClassBuilding19
                     || unit->mClass->mClassType == kClassGate || unit->mClass->mClassType == kClassMiningBuilding
                     || unit->mClass->mClassType == kClassFortress)
@@ -1850,6 +1858,7 @@ void EEComplexUnit::FUN_005ecd26(U32 queues, bool isRandom)
     mConquest355 = false;
     mConquest358 = 0;
     mConquest35c = 0;
+    mRoll = 0.0f;
     mConquest250 = 0.0f;
 #endif
     mProjectileStart.SetX(0.0f);
@@ -1994,8 +2003,14 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
 #endif
         if (mClass->mField_36c)
             EEWorld::DAT_00918300.FUN_00530896(this);
+#ifdef PORT
+        S32 replacing = gPhysicsThread->GetReplacing(this);
+        if ((isSeen || replacing > 4) && mUnknown1cc == NULL && !UShutdownInProgress() && replacing != 1) {
+            if (mClass->mIndex != kUnit223 && replacing < 5) {
+#else
         if (isSeen && mUnknown1cc == NULL && !UShutdownInProgress() && gPhysicsThread->FUN_00546478(this) != 1) {
             if (mClass->mIndex != kUnit223) {
+#endif
                 if (mClass->mClassType == kClassBuilding || mClass->mClassType == kClassBuilding19
                     || mClass->mClassType == kClassGate || mClass->mClassType == kClassMiningBuilding
                     || mClass->mClassType == kClassFortress)
@@ -2028,7 +2043,11 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
         if (mClass->mField_344 != 0) {
             if (IsPlaneClass(mClass->mClassType))
                 GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->mUnknown1c -= mClass->mField_1ac;
+#ifdef PORT
+            if (mClass->mIndex == kUnitAirport || (IsConquest() && mClass->HoldsPlanes()))
+#else
             if (mClass->mIndex == kUnitAirport)
+#endif
                 GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->FUN_00543a92(this);
         }
         FUN_005331a9();

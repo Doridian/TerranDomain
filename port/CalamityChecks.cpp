@@ -3,7 +3,9 @@
 #include "GameChecks.h"
 
 #include "../src/aoc/Calamities.h"
+#include "../src/aoc/EEPMSpaceship.h"
 #include "../src/aoc/Paratroopers.h"
+#include "../src/ee/EEAirTrafficControl.h"
 #include "../src/ee/EEComplexUnit.h"
 #include "../src/ee/EEMap.h"
 #include "../src/ee/EEMessages.h"
@@ -14,6 +16,8 @@
 #include "../src/ee/RTSTile.h"
 #include "../src/ee/UnitAIWords.h"
 #include "../src/ee/UnitClassRows.h"
+#include "../src/lle/GETransformation.h"
+#include "../src/lle/GEVector.h"
 
 #include <stdlib.h>
 
@@ -83,6 +87,15 @@ void Checks::CastAt(const char *who, const char *whom, S32 technology)
 {
     if (At(whom) != NULL)
         Cast(who, whom, At(whom)->mTileX, At(whom)->mTileY, technology);
+}
+
+// How high its right side is
+static float Lean(EEComplexUnit *unit)
+{
+    GEVector side;
+
+    unit->GetLocation().Apply(GEVector(1.0f, 0.0f, 0.0f), side);
+    return side.GetZ();
 }
 
 // Space for two ships, as near as there is
@@ -222,12 +235,33 @@ void Checks::Tick(U32 tick)
         Say("Conquistadors ends", At("cuirassier") != NULL && At("cuirassier")->mConquest250 == 0.0f);
         Say("Mind Control ends", At("hacked") == NULL || !IsHacked(At("hacked")));
         Say("Cloaking ends", At("guard") != NULL && !At("guard")->IsHidden());
+        Make("carrier", kSpaceCarrier, mOwn, mSpaceX, mSpaceY);
         // for the saved game
         if (At("capitol") != NULL) {
             At("capitol")->SetPower(100.0f);
             Cast("capitol", NULL, At("capitol")->mTileX, At("capitol")->mTileY, kTechCloaking);
         }
     }
+    EEComplexUnit *ship = At("ship");
+    if (tick == kBegin + 1904) {
+        RockShip(ship);
+        Say("a hit rocks a ship", ship != NULL && ship->mRoll != 0.0f);
+        EEComplexUnit *carrier = At("carrier");
+        EEAirTrafficControl *control = carrier != NULL ? mOwn->mAirTrafficControls[carrier->mClass->mField_344 - 1] : NULL;
+        const S32 places = control != NULL ? control->mUnknown18 : 0;
+        if (carrier != NULL)
+            carrier->FUN_00616c31(true, false, false);
+        Say("a carrier's places go with it", control != NULL && control->mUnknown18 == places - carrier->mClass->mField_1b0);
+        Make("missile", kBaseMissile, mOwn, mX, mY);        // only for now: it has no target
+        EEUnit *missile = mNew["missile"];
+        if (missile != NULL)
+            missile->FUN_006172bc(NULL, missile->mHitPoints, mOther->mPlayerNumber, 1);
+        Say("a base's missile explodes", missile != NULL && missile->mHitPoints == 0);
+    }
+    if (tick == kBegin + 1907)
+        Say("it's drawn leaning", ship != NULL && Lean(ship) != 0.0f);
+    if (tick == kBegin + 1940)
+        Say("until it's calm", ship != NULL && ship->mRoll == 0.0f && Lean(ship) == 0.0f);
 }
 
 void Checks::Loaded(U32 tick)

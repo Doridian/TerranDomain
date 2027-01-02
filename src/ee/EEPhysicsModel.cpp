@@ -852,6 +852,12 @@ void EEPhysicsModel::FUN_00549a08(EEComplexUnit *unit)
 
 void EEPhysicsModel::FUN_00549e61(EEComplexUnit *unit)
 {
+#ifdef PORT
+    if (unit->mRoll != 0.0f) {
+        const float less = gPhysicsThread->GetUnknown8c() * 0.5f;
+        unit->mRoll = unit->mRoll > less ? unit->mRoll - less : unit->mRoll < -less ? unit->mRoll + less : 0.0f;
+    }
+#endif
     if ((unit->mUnknown2d8 != 0 && unit->mUnknownc4.GetCount() > 0) || unit->GetCollisionResolutionCount() != 0.0f) {
         if (unit->mUnknown2d8 != 0) {
             bool isActive = false;

@@ -18,6 +18,9 @@ public:
     virtual void FUN_006225d3(EEUnit *unit);
     virtual S32 FUN_0061b677(EEComplexUnit *unit, U32 trigger);
     virtual void FUN_00604e69(EEComplexUnit *unit);
+#ifdef PORT
+    virtual void FUN_00606844(EEComplexUnit *unit);
+#endif
     virtual S32 FUN_0062462b(EEComplexUnit *unit);
 
     bool FUN_005fa38d(EEComplexUnit *unit);         // the waypoints of a takeoff from where it stands

@@ -22,6 +22,9 @@
 #include "EESoundObject.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
+#ifdef PORT
+#include "../aoc/EEPMSpaceship.h"
+#endif
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "ModelPoints.h"
@@ -221,6 +224,15 @@ S32 EEE3DTracers::Slot4c()
         transformation.SetPosition(location);
         SetTransformation(transformation);
     } else {
+#ifdef PORT
+        if (IsConquest()) {
+            if (mEffect->GetField_9c() != NULL) {
+                mTransformation.GetPosition(location);
+                EEWorld::DAT_00918300.GetEffects()->FUN_004fb842(location, mEffect->GetField_9c(), NULL);
+            }
+            RockShip(mUnit);
+        }
+#endif
         result = kEffectIsOver;
     }
     return result;

@@ -25,6 +25,7 @@
 #include <vector>
 #ifdef PORT
 #include "../common/Edition.h"
+#include "../aoc/EEPMSpaceship.h"
 #include "EEEffectManager.h"
 #endif
 
@@ -389,6 +390,9 @@ S32 EEE3DTracerBeam::Slot4c()
     if (mAges) {
         U32 duration = mEffect->mField_8c;
 
+#ifdef PORT
+        const float before = mAge;
+#endif
         KEPT age = gPhysicsThread->GetTickTime() / duration + mAge;
         mAge = age;
 #ifdef PORT
@@ -400,6 +404,8 @@ S32 EEE3DTracerBeam::Slot4c()
             result = EEWorld::DAT_00918300.GetEffects()->FUN_004fb842(sparks, mEffect->GetField_9c(), NULL);
             mHasSparked = true;
         }
+        if (IsConquest() && before <= mEffect->GetField_bc() && mAge >= mEffect->GetField_bc())
+            RockShip(mTarget);
 #endif
         if (age > 1.0f)
             result = kEffectIsOver;
