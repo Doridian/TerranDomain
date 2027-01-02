@@ -18,6 +18,9 @@ struct EERouteFactors {
         for (S32 i = 0; i < 15; i++)
             (&mForest)[i] = factor;
     }
+#ifdef PORT
+    float Space() const { return mUnknown18[4]; }       // (our name) The Art of Conquest's
+#endif
 
     float mForest;                              // 0
     float mWater;                               // 4   0: a way over the corner of two waters needs water between

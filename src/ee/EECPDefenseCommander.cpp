@@ -41,6 +41,9 @@
 #include "UnitAIWords.h"
 #include "UnitFamilies.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/ComputerAttacks.h"
+#endif
 
 #include <algorithm>
 
@@ -152,7 +155,7 @@ bool EECPUGatherBuildingUnitsCount::FUN_0042dd24(EEUnit *unit)
     bool result = false;
 
     if (unit != NULL && unit->mClass->Slot54() && unit->mHitPoints > 0 && !unit->mClass->mIsInSet9
-        && unit->mClass->mIndex != kUnitFarm) {
+        && !IS_FARM(unit->mClass->mIndex)) {
         mCount++;
         result = true;
     }
@@ -321,6 +324,10 @@ EECPDefenseCommander::EECPDefenseCommander(EEComputerPlayer *player)
     mAttackCommander = NULL;
     mNextShips = 0;
     mNextCitizens = 0;
+#ifdef PORT
+    mConquest48 = 0;
+    mConquest4c = 0;
+#endif
 }
 
 EECPDefenseCommander::~EECPDefenseCommander()
@@ -754,6 +761,22 @@ void EECPDefenseCommander::FUN_0047562c(EEPlayer *player)
             mPlayer->mCombatManager->FUN_00472427(target);
             mPlayer->mCivilization->mUnits->FUN_0048f18f(citizens);
             if (citizens.mUnits.size() > 0) {
+#ifdef PORT
+                // with Bundeswehr they become soldiers on the way
+                S32 soldier = 0;
+                for (size_t i = 0; i < citizens.mUnits.size() && soldier == 0; i++)
+                    soldier = GetCitizensSoldier(citizens.mUnits[i]);
+                for (S32 i = (S32)citizens.mUnits.size() - 1; i >= 0 && soldier != 0; i--) {
+                    EEComplexUnit *citizen = citizens.mUnits[i];
+
+                    if (citizen->mHitPoints > 0 && citizen->mTileX != kNowhere && !citizen->mUnknown33b
+                        && mPlayer->FUN_0055574d(soldier, citizen->mClass->mIndex, 1, true, 3, NULL)) {
+                        citizen->FUN_005efcf0(kStateIdle);
+                        citizen->mClass->FUN_0061ad41(citizen);
+                        citizen->FUN_005e8908(soldier, true);
+                    }
+                }
+#endif
                 EEUGLocation *goal = new EEUGLocation(target->GetTileX() + 0.5f, target->GetTileY() + 0.5f, 0.0f, true, false, false, 0.0f,
                                                       false, 0);
 
@@ -1088,6 +1111,12 @@ void EECPDefenseCommander::FUN_00476428(U32 time)
             FUN_00474cc8(time);
         FUN_00475120();
         FUN_004779fa(time);
+#ifdef PORT
+        if (IsConquest()) {
+            KeepSpaceShips(time);
+            KeepBatteries(time);
+        }
+#endif
     }
     mNextUpdate = time + pause;
 }
@@ -1235,6 +1264,9 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
     U2DPoint<S32> nearest;
     bool onLand = true;
     bool onWater = true;
+#ifdef PORT
+    bool inSpace = false;
+#endif
     bool isDone = false;
     S32 i;
     float chance = gPhysicsThread->FUN_004446a5();
@@ -1256,6 +1288,13 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
         case kSubGroupSubmarine:
             onLand = false;
             break;
+#ifdef PORT
+        case kSubGroupSpace:
+        case kSubGroupSpaceTransport:
+            onLand = onWater = false;
+            inSpace = true;
+            break;
+#endif
         }
 #ifdef PORT
         {
@@ -1266,7 +1305,12 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
 #endif
         if (gPhysicsThread->FUN_004446a5() < chance)
             isDone = task.mUnknown30 =
+#ifdef PORT
+                mAttackCommander->mPlayer->mCombatManager->FUN_00470160(task, onLand, onWater, isAnywhere ? 0 : number,
+                                                                        inSpace);
+#else
                 mAttackCommander->mPlayer->mCombatManager->FUN_00470160(task, onLand, onWater, isAnywhere ? 0 : number);
+#endif
     }
     task.mPlayer = group->mGroup->mTask.mPlayer;
     if (!isDone) {
@@ -1520,6 +1564,10 @@ bool EECPDefenseCommander::FUN_004777ea(EECPMilitaryAidPackage *package, bool is
             screen.mKinds.insert(kSubGroupHelicopter);
             if (town->mIsNearWater)
                 screen.mKinds.insert(kSubGroupSea);
+#ifdef PORT
+            if (town->mIsNearSpace)
+                screen.mKinds.insert(kSubGroupSpace);
+#endif
             if (!isNew) {
                 screen.FUN_0042d421(mGroups);
                 commander->FUN_00478c09(groups, screen);
@@ -1613,6 +1661,10 @@ U32 EECPDefenseCommander::FUN_004779fa(U32 time)
 
                 mAttackCommander->FUN_0045106c(task, strategy, units);
             }
+#ifdef PORT
+            if (IsConquest())
+                KeepCarrierPlanes();
+#endif
         }
         mNextShips = time + mPlayer->mShipMinutes * kMinute;
     }

@@ -50,6 +50,9 @@ public:
     // 0 if a unit isn't about to become another, 1 if it is and 3 if it's the
     // new one; one more when the other is of another player
     S32 FUN_00546478(EEComplexUnit *unit);
+#ifdef PORT
+    S32 GetReplacing(EEComplexUnit *unit);          // (our name)
+#endif
     void FUN_00546f57(EEMLoadOrSaveGame *message);  // loads or saves a game, in its own time
     void FUN_00545c8f();                            // the end of a tick: units that come, change and go
     void FUN_005470b0();                            // takes the next communications tick and its orders

@@ -99,6 +99,9 @@ public:
     bool FUN_0048fa7d();                            // whether it is to train units of a later epoch
     void FUN_0048fb05(S32 count);                   // trains fishing boats, if it has none and none are to be
     void FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 continent);        // is to train some, or first builds where
+#ifdef PORT
+    bool HasRoomToTrain(U32 building);              // (our name)
+#endif
     void FUN_0048fe8d();
     void FUN_0048feb9(S32 epoch);                   // forgets what is to be trained of the epochs before one
     S32 FUN_0048ffa8(U32 major, U32 minor);         // after loading everything

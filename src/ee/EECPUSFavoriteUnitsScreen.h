@@ -19,6 +19,9 @@ public:
     bool FUN_0042d629(EEUnitClass *unitClass);      // of those that fly
     bool FUN_0042d732(EEUnitClass *unitClass);      // at sea
     bool FUN_0042d833(EEUnitClass *unitClass);      // on land
+#ifdef PORT
+    bool FightsInSpace(EEUnitClass *unitClass);     // (our name)
+#endif
 
     bool mInAir;                        // 4    these three are never read
     bool mOnWater;                      // 5

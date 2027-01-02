@@ -129,6 +129,9 @@ public:
     void FUN_00483a2b(U32 unitClass, S32 town, U16 continent);      // has one made
     void FUN_00483a4d(EEUnit *unit);        // the player has a unit more
     void FUN_00483c59(EEComplexUnit *unit); // a unit is free
+#ifdef PORT
+    void SendToItsPlace(EEComplexUnit *unit);       // a battery by a town, a carrier by a dock (our name)
+#endif
     bool FUN_00483ccb(EEComplexUnit *unit); // or no more
     void FUN_00483d97(EEComplexUnit *unit); // a transport with nothing to do puts out what's in it, anywhere
     // gives counter each unit that's free, with its class

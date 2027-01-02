@@ -236,6 +236,13 @@ bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granarie
     return granaries.size() > 0;
 }
 
+// Nobody works at a robotic farm
+#ifdef PORT
+#define IS_WORKED_AT(farm) ((farm)->mClass->mIndex == kFarm)
+#else
+#define IS_WORKED_AT(farm) true
+#endif
+
 // The next one after a number, around the granary. isForWork: that nobody works
 // at yet, one that isn't built that nobody builds
 EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool isForWork, S32 *distance)
@@ -258,8 +265,8 @@ EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool isForWork, S32 *distanc
         for (U32 i = 0; !isFound && i < units.size(); i++) {
             if (units[i]->mLink != NULL) {
                 EEComplexUnit *unit = units[i]->mComplexUnit;
-                if (unit->mClass->mIndex == kFarm && unit->mHitPoints > 0 && unit->mPlayer == granary->mPlayer
-                    && (!isForWork || (unit->mUnknown340 && EEWorld::DAT_00918300.FUN_0052e5f7(unit) < 1)
+                if (IS_FARM(unit->mClass->mIndex) && unit->mHitPoints > 0 && unit->mPlayer == granary->mPlayer
+                    && (!isForWork || (unit->mUnknown340 && IS_WORKED_AT(unit) && EEWorld::DAT_00918300.FUN_0052e5f7(unit) < 1)
                         || (!unit->mUnknown340 && unit->mUnknown274 == 0))) {
                     isFound = true;
                     result = unit;

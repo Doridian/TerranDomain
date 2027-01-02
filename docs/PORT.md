@@ -567,9 +567,22 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
 - **Texts of triggers** can name numbers (`EESMEffect::GetFilledText`): `/#OA` and the four digits of an object's ID is its property, `/#PA` and a condition's what its player has,
   `/#OC` and an object's how many units it means. No scenario that comes with the expansion uses them. What a player has includes how many may gather at one place (61).
 - **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
-- **What isn't there yet**: the rest of what its unit scripts say, and a computer player that knows of them.
+- **Space docks** (`src/aoc/SpacePlaces.h`) stand half on a planet's edge, or with one tile or three on it at a corner, and turn towards space. Navy yards turn to the side with the most water.
+- **Computer players** build docks, turrets, batteries and missile bases, keep carriers and batteries where they belong, and send fighters, corvettes and transports with troops to other planets
+  (`src/aoc/EECPASGSpace.h`, `EECPSpaceDefense.h`, `EECPSpaceBuildings.cpp`). Where Empire Earth asks whether two places are on the same continent, for a citizen or a building site, the expansion asks
+  whether they are joined (`EEAIContinentManager::AreJoined`): with Pathfinding cliffs don't part them. Three things differ from the original. Citizens work on farms until the farms are
+  robotic, where the original stops them in the Space Age, six technologies too early for who starts in it. A building that has no place doesn't hold up what later
+  epochs would build. And on a map of planets their coast is that of their own sea, not of the largest.
+- **Computer players' powers** (`src/aoc/ComputerAttacks.h`): when one of their units gets a target, crusaders may convert it, archers burn a building, a capital ship uses its special shot, the units of
+  Fanaticism use that, a cyber ninja or a commando goes for a building worth it, and a plane with paratroopers drops them there. Citizens who have to fight become soldiers with Bundeswehr. The original's
+  computer players have no use for the market or Just In Time Manufacturing either.
+- **Ways in space** are searched like those of ships: around others that stand, away from the edge of space, and with a small price for each turn, which the expansion's ships at sea pay, too
+  (`src/ee/EEAIPathGoalModifiers.cpp`). Its short searches at sea take other ships for what they are; the original's look for those in space there.
+- **The Teleporter** is a fortress whose units come out at any place its player sees. That takes power, by how many of them leave, and each player can have one (`src/ee/EEUCFortress.cpp`).
+- **Robotic farms** take the place of the others around a granary once they're known, each turned to fit its place, and nobody works at them (`src/aoc/Farms.cpp`).
+- **What isn't there yet**: the rest of what its unit scripts say.
 
-`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), two games in which a player uses each power and casts each calamity (`port/PowerChecks.cpp`, `port/CalamityChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
+`make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), a game in which the computer players have to build docks, turrets and a carrier, one in which a computer player uses its powers (`port/ComputerChecks.h`), two games in which a player uses each power and casts each calamity (`port/PowerChecks.cpp`, `port/CalamityChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Then it goes through the menus in a hidden window that the processor draws, to each campaign, the editor's pages and the summary after
 a game: every step has to lead somewhere else, and `build/replay/native/conquest/menus` has the pictures. Nothing compares them with the original yet: the hook is for Empire Earth's program.
 

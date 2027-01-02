@@ -52,6 +52,10 @@ const S32 kMessageComesByLand = 12300;
 const S32 kMessageComesByAir = 12330;
 const S32 kMessageComesBySea = 12360;
 const S32 kMessageNobodyComes = 12400;
+#ifdef PORT
+const S32 kMessageComesBySpace = 12390;         // these two in The Art of Conquest
+const S32 kMessageNeedsSpaceDock = 12430;
+#endif
 
 const S32 kAtomicAge = 9;               // the tenth epoch
 const S32 kWaterTilesForCruisers = 250; // a map with less water needs none
@@ -308,6 +312,10 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                     }
 #endif
                 }
+#ifdef PORT
+                if (IsConquest() && wonder != NULL)
+                    LaunchMissile(NULL, wonder);
+#endif
                 mUnknown60 = false;
             } else {
                 EECPIntelligencePlayerFile *own;
@@ -425,6 +433,10 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                 }
                 task.mPlayer = enemy;
                 mAttackCommander->FUN_00450f36(task, kStrategyAttack);
+#ifdef PORT
+                if (IsConquest())
+                    LaunchMissile(enemy, NULL);
+#endif
             }
         }
         mPlayer->FUN_0043dd2f(time);
@@ -551,7 +563,11 @@ void EECPCombatManager::FUN_004700e9(EEPlayer *player)
 
 void EECPCombatManager::FUN_00470151(std::vector<EEComplexUnit *> &units) { mAttackCommander->FUN_00451334(units); }
 
+#ifdef PORT
+bool EECPCombatManager::FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnWater, U16 number, bool isInSpace)
+#else
 bool EECPCombatManager::FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnWater, U16 number)
+#endif
 {
     std::vector<S32> tasks;
     EECPILocation location;
@@ -590,7 +606,11 @@ bool EECPCombatManager::FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnW
                             tasks.push_back(i);
                         }
                     }
+#ifdef PORT
+                    if ((isOnWater && rectangle->mWaterCount > 0) || (isInSpace && rectangle->mSpaceCount > 0)) {
+#else
                     if (isOnWater && rectangle->mWaterCount > 0) {
+#endif
                         if (number != rectangle->mContinent) {
                             for (S32 x = rectangle->mRectangle.GetLeft(); x <= rectangle->mRectangle.GetRight(); x++)
                                 for (S32 y = rectangle->mRectangle.GetTop(); y <= rectangle->mRectangle.GetBottom(); y++)
@@ -771,6 +791,12 @@ bool EECPCombatManager::FUN_00470823(EEUnitClass *unitClass)
         case kClassHelicopterPriest:
         case kClassSeaAnimal:
         case kClassAirAnimal:
+#ifdef PORT
+        case kClassCapitalShip:
+        case kClassSpaceCarrier:
+        case kClassSpaceTransport:
+        case kClassSpaceFighter:
+#endif
             canFight = unitClass->mIndex != kNavalMine;
             break;
         case kClassAmbient:
@@ -1050,7 +1076,19 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         count += busy[i]->mUnits.size();
         isMore = count < most;
     }
+#ifdef PORT
+
+    // in space and on other planets, only who has a space dock or can build one
+    const bool isInSpace = tile != NULL && tile->mTerrainType == kTerrainSpace;
+    bool isOutOfReach = false;
+
+    if (EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetIsSpaceMap() && continent != NULL
+        && (isInSpace || (!mPlayer->mTowns.empty() && mPlayer->mTowns.back()->mArea != continent->mNumber)))
+        isOutOfReach = !mPlayer->mTechTree->GetIsAvailable(EEUnitClass::DAT_009418a0[kSpaceDock]->GetTech());
+    if (continent != NULL && continent->mKind != kContinentOutside && !isOutOfReach) {
+#else
     if (continent != NULL && continent->mKind != kContinentOutside) {
+#endif
 #ifdef PORT
         if (!IsFixed(kFixFlaresAreAnsweredByEnough))
 #endif
@@ -1063,6 +1101,12 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         } else {
             screen.mIsNearWater = false;
         }
+#ifdef PORT
+        if (isInSpace) {
+            screen.mIsNearSpace = true;
+            screen.mIsNearWater = screen.mWithLand = screen.mWithAir = screen.mWithSea = false;
+        }
+#endif
         mAttackCommander->FUN_0047384b(groups, screen);
         for (i = groups.size() - 1; i >= 0; i--) {
             S32 distance = groups[i]->FUN_0045c904().DistanceToSquared(where);
@@ -1107,6 +1151,12 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
             case kSubGroupHelicopter:
                 mPlayer->mInteraction->FUN_00484eb3(kMessageComesByAir, kMessagePause);
                 break;
+#ifdef PORT
+            case kSubGroupSpace:
+            case kSubGroupSpaceFighter:
+                mPlayer->mInteraction->FUN_00484eb3(kMessageComesBySpace, kMessagePause);
+                break;
+#endif
             default:
                 mPlayer->mInteraction->FUN_00484eb3(kMessageComesByLand, kMessagePause);
                 break;
@@ -1116,7 +1166,11 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
     } else {
         isMore = isMore && canBeNew;
         if (EEWorld::DAT_00918300.GetOwnPlayer() == from && isAnswering)
+#ifdef PORT
+            mPlayer->mInteraction->FUN_00484eb3(isOutOfReach ? kMessageNeedsSpaceDock : kMessageNobodyComes, kMessagePause);
+#else
             mPlayer->mInteraction->FUN_00484eb3(kMessageNobodyComes, kMessagePause);
+#endif
     }
     // where one gets to, a new group as well, even if there should be none (canBeNew) and others are on their way
 #ifdef PORT
@@ -1303,7 +1357,12 @@ void EECPCombatManager::FUN_00471f29(EEUnit *unit)
     if (unit->mComplexUnit != NULL && !EEWorld::DAT_00918300.mUnknownb98 && mPlayer->mUnknownef9
         && FUN_004707d8(unit->mComplexUnit)
         && (gPhysicsThread == NULL || gPhysicsThread->FUN_00473b85() == 0
+#ifdef PORT
+            || gPhysicsThread->GetReplacing(unit->mComplexUnit) == 0 || gPhysicsThread->GetReplacing(unit->mComplexUnit) == 5
+            || gPhysicsThread->GetReplacing(unit->mComplexUnit) == 7))
+#else
             || gPhysicsThread->FUN_00546478(unit->GetComplexUnit()) == 0))
+#endif
         mPersonnel->FUN_00483c59(unit->mComplexUnit);
 }
 
@@ -1314,13 +1373,21 @@ void EECPCombatManager::FUN_00471f8e(EEUnit *unit)
     if (complexUnit != NULL && (!EEWorld::DAT_00918300.mUnknownb98 || EEWorld::DAT_00918300.mUnknownba3)) {
         if (FUN_00470823(unit->mClass)) {
             if (gPhysicsThread != NULL && gPhysicsThread->FUN_00473b85() != 0
+#ifdef PORT
+                && gPhysicsThread->GetReplacing(complexUnit) == 1)
+#else
                 && gPhysicsThread->FUN_00546478(complexUnit) == 1)
+#endif
                 return;
             mPersonnel->FUN_00483ccb(complexUnit);
             mAttackCommander->FUN_00451684(unit);
         } else if (complexUnit->mUnknown347) {
             if (gPhysicsThread != NULL && gPhysicsThread->FUN_00473b85() != 0
+#ifdef PORT
+                && gPhysicsThread->GetReplacing(complexUnit) == 1)
+#else
                 && gPhysicsThread->FUN_00546478(complexUnit) == 1)
+#endif
                 return;
             FUN_0046fd28(complexUnit, false);
         }
@@ -1360,6 +1427,12 @@ bool EECPCombatManager::FUN_00472067(U32 unitClass)
         case kClassHelicopterPriest:
         case kClassSeaAnimal:
         case kClassAirAnimal:
+#ifdef PORT
+        case kClassCapitalShip:
+        case kClassSpaceCarrier:
+        case kClassSpaceTransport:
+        case kClassSpaceFighter:
+#endif
             canBe = true;
             break;
         case kClassAmbient:
@@ -1487,6 +1560,10 @@ void EECPCombatManager::FUN_00472427(EEComplexUnit *wonder)
 
     if (town != NULL)
         screen.mIsNearWater = town->mIsNearWater;
+#ifdef PORT
+    if (town != NULL)
+        screen.mIsNearSpace = town->mIsNearSpace;
+#endif
     mAttackCommander->FUN_004738d6(groups, screen);
 
     for (i = team.GetPlayerCount(); --i >= 0;)
@@ -1559,6 +1636,10 @@ void EECPCombatManager::FUN_0047283e(EEComplexUnit *wonder)
 
     if (town != NULL)
         screen.mIsNearWater = town->mIsNearWater;
+#ifdef PORT
+    if (town != NULL)
+        screen.mIsNearSpace = town->mIsNearSpace;
+#endif
     mAttackCommander->FUN_004738d6(groups, screen);
 
     for (i = team.GetPlayerCount(); --i >= 0;)

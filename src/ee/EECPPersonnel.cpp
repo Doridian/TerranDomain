@@ -6,6 +6,7 @@
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
 #include "EECPAttackCommander.h"
+#include "EECPBuildManager.h"
 #include "EECPCivilizationManager.h"
 #include "EECPCombatManager.h"
 #include "EECPUMGatherUnitsScreenBase.h"
@@ -17,7 +18,9 @@
 #include "EETechTree.h"
 #include "EETown.h"
 #include "EEAIFOUnitsToKillScoringBase.h"
+#include "EEUGLocation.h"
 #include "EEUGUnloadTransport.h"
+#include "UnitClassRows.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "UReferenceContainer.h"
@@ -640,6 +643,10 @@ bool EECPPersonnel::FUN_00482a7a(EEUnitClass *unitClass)
 
     if (unitClass != NULL)
         result = !unitClass->FUN_00404b37();
+#ifdef PORT
+    if (result && IsConquest())
+        result = !IsShipClass(unitClass->mClassType) && unitClass->mIndex != kAntiMissileBattery;
+#endif
     return result;
 }
 
@@ -780,7 +787,11 @@ void EECPPersonnel::FUN_00482e8a()
     S32 count = 0;
 
     scoring.mCitizens = FUN_0042d017(mPlayer, &share, &count);
+#ifdef PORT
+    if (mPlayer->FUN_00556e11(false, false) + (IsConquest() ? 1 : 0) >= mPlayer->FUN_00556ebc(0)) {
+#else
     if (mPlayer->FUN_00556e11(false, false) >= mPlayer->FUN_00556ebc(0)) {
+#endif
         EECPUGatherTransportUnitsCount gather(mPlayer, true, true);
 
         mPlayer->mCivilization->mUnits->FUN_0048f18f(gather);
@@ -1048,9 +1059,36 @@ void EECPPersonnel::FUN_00483c59(EEComplexUnit *unit)
             unit->SetFlightTime(unit->mUpgrade->mFlightTime);
             mUnits.insert(std::pair<const U32, EEComplexUnit *>(unit->mClass->GetIndex(), unit));
         }
+#ifdef PORT
+        // aoc:004881cc: a new battery or carrier goes to a place of its own, unless an army takes it
+        if (!FUN_00482425(unit) && IsConquest())
+            SendToItsPlace(unit);
+#else
         FUN_00482425(unit);
+#endif
     }
 }
+
+#ifdef PORT
+void EECPPersonnel::SendToItsPlace(EEComplexUnit *unit)
+{
+    EECPBuildManager *build = mPlayer->mCivilization->mBuild;
+    S32 classType = unit->mClass->mClassType;
+    U2DPoint<S32> place;
+    bool isFound = false;
+
+    if (classType == kClassNavalBuilding || classType == kClassSpaceCarrier)
+        isFound = build->FindPlaceForCarrier(unit, place);
+    else if (unit->mClass->mIndex == kAntiMissileBattery)
+        isFound = build->FindPlaceForBattery(unit, place);
+    if (isFound) {
+        GE3DPoint at((float)place.GetX(), (float)place.GetY(), 0.0f);
+
+        unit->FUN_005f05bd(new EEUGLocation(at, true, false, false, 0.0f, false, 0), false, 0);
+        unit->EnterState(kStatePrepareToMove);
+    }
+}
+#endif
 
 bool EECPPersonnel::FUN_00483ccb(EEComplexUnit *unit)
 {
@@ -1102,8 +1140,13 @@ void EECPPersonnel::FUN_00483d97(EEComplexUnit *unit)
                 if (unload->FUN_00615cbc())
                     goto found;
             }
+#ifdef PORT
+    } else if (unit->mClass->mTerrain & (kUnitOnWater | kUnitInSpace)) {
+        EEAIContinent *land = NULL;
+#else
     } else if (unit->mClass->mTerrain & kUnitOnWater) {
         EEAIContinent *land = NULL;
+#endif
 
         if (there->mKind == kContinentLand)
             land = there;
@@ -1124,7 +1167,12 @@ void EECPPersonnel::FUN_00483d97(EEComplexUnit *unit)
         if (land == NULL)
             land = there;
 
+#ifdef PORT
+        U16 area = DAT_00917bc8.FUN_00425f9f(unit->GetTilePoint(), (unit->mClass->mTerrain & kUnitOnWater) != 0
+                                                                       ? 1 : EEAIContinentManager::kFindSpaceAreas);
+#else
         U16 area = DAT_00917bc8.FUN_00425f9f(unit->GetTilePoint(), 1);
+#endif
 
         land->FUN_004220cb(area, tiles);
         if (!tiles.empty()) {

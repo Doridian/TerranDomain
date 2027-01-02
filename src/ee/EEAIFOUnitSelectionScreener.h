@@ -40,6 +40,9 @@ public:
             mEpoch = epoch;
         else
             mEpoch = 0;
+#ifdef PORT
+        mInSpace = false;
+#endif
     }
     virtual bool FUN_0042d99d(EEUnitClass *unitClass) const;
 
@@ -49,6 +52,9 @@ public:
     bool mInAir;                        // 10
     bool mOnWater;                      // 11
     bool mOnLand;                       // 12
+#ifdef PORT
+    bool mInSpace;                      //      in The Art of Conquest (aoc:0042ddfb)
+#endif
 };
 
 ASSERT_SIZE(EEAIFOFavoriteUnitScreener, 0x14);

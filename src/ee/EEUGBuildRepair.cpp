@@ -136,7 +136,7 @@ bool EEUGBuildRepair::FUN_0060bc54(EEComplexUnit *unit)
         if (target->mUnknown1d0 != NULL)
             target = FUN_006311a8(unit, target);
         result = FUN_00631537(unit, target);
-        if (result && target->mClass->mIndex != kFarm) {
+        if (result && !IS_FARM(target->mClass->mIndex)) {
             target->mClass->FUN_00620a1c(target, &tiles, true, false);
             U32 count = tiles.size();
             for (U32 i = 0; i < count && !isOnTile; i++) {
@@ -643,7 +643,7 @@ bool EEUGBuildRepair::FUN_0060ced6()
     bool result = true;
 
     SPEND(4, tiles.size());
-    if (mTargetType != kFarm) {
+    if (!IS_FARM(mTargetType)) {
         if (mTargetUnit->mClass->mClassType == kClassGate) {
             EEComplexUnit *part = mTargetUnit->mComplexUnit;
             while (part->mUnknown1cc != NULL)
@@ -711,6 +711,13 @@ bool EEUGBuildRepair::FUN_0060d12a()
     return result;
 }
 
+// A robotic farm needs nobody, so who built it goes on as from a granary
+#ifdef PORT
+#define IS_GRANARY(unitClass) ((unitClass)->IsGranary() || (unitClass)->mIndex == 826)
+#else
+#define IS_GRANARY(unitClass) (unitClass)->IsGranary()
+#endif
+
 // What a citizen of a person does by itself after it has built something
 void EEUGBuildRepair::FUN_0060d36c(EEComplexUnit *unit)
 {
@@ -724,7 +731,7 @@ void EEUGBuildRepair::FUN_0060d36c(EEComplexUnit *unit)
             } else {
                 FUN_0060c52e(unit, target);
             }
-        } else if (mTargetUnit->mClass->IsGranary()) {
+        } else if (IS_GRANARY(mTargetUnit->mClass)) {
             if (unit->mResourceAmount > 0 && target->FUN_005e911a(unit, unit->mResource))
                 FUN_0062f4d3(unit, target);
             FUN_0060c52e(unit, target);
@@ -776,7 +783,7 @@ bool EEUGBuildRepair::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
         break;
     case kTriggerBuildSiteClear:
         result = FUN_0060ced6();
-        if (!result && mTargetUnit != NULL && mTargetUnit->mClass->mIndex != kFarm)
+        if (!result && mTargetUnit != NULL && !IS_FARM(mTargetUnit->mClass->mIndex))
             FUN_0060d4d0(mTargetUnit->mComplexUnit);
         break;
     case kTriggerBuildSiteVisible:
@@ -851,7 +858,7 @@ void EEUGBuildRepair::FUN_0060d7a5(EEComplexUnit *unit)
             if (!mConstructionWorkerCountIncremented)
                 target->mUnknown274++;
             S32 amount = FUN_0060bf56(unit, false);
-            if (mTargetType == kFarm && target->mHitPoints == 1 && !target->mUnknown338) {
+            if (IS_FARM(mTargetType) && target->mHitPoints == 1 && !target->mUnknown338) {
                 target->mUnknown338 = true;
                 unit->GetPlayer()->FUN_0055be2c(mTargetTechTreeNode, 32, 1.0f);
             }
@@ -920,7 +927,7 @@ void EEUGBuildRepair::FUN_0060dab4(EEComplexUnit *unit)
     velocity.SetPitch(0.0f);
     velocity.SetRoll(0.0f);
     unit->FUN_005efd6d(7, -1, false);
-    if (mTargetUnit->mClass->mIndex != kFarm)
+    if (!IS_FARM(mTargetUnit->mClass->mIndex))
         FUN_0060d4d0(mTargetUnit->mComplexUnit);
 }
 

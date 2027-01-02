@@ -147,7 +147,7 @@ EEUnit *FUN_0062ef8a(EEPlayer *player, U32 unitClass, S32 x, S32 y)
     EETechTreeNode *theTechnology = player->GetTechTree()->FUN_004019a1(id);
     EETechTreeNode *aTechnology = theTechnology;
     EETechTreeNode *technology = aTechnology;
-    if (building->mClass->mIndex != kFarm) {
+    if (!IS_FARM(building->mClass->mIndex)) {
         player->FUN_0055be2c(technology, 32, 1.0f);
         if (building->mLink != NULL)
             building->mComplexUnit->SetUnknown338(true);
@@ -192,6 +192,20 @@ bool FUN_00638d96(EEPlayer *player, EEUnit *unit, U32 unitClass, S32 x, S32 y, b
     if (tile != NULL) {
         U16 land = DAT_00917bc8.FUN_00412f4c(x, y);
 
+#ifdef PORT
+        if (!what->mCanEnter[1] && !what->mCanEnter[kTerrainSpace]) {
+            if (unit != NULL) {
+                result = DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_00412f4c(unit->GetTileX(), unit->GetTileY()), land,
+                                                unit->GetPlayer());
+            } else if (!isAnywhere && player != NULL && player->mSelection->FUN_0055d82a() != 0) {
+                U16 number = player->mSelection->FUN_005f93f3();
+                EEAIContinent *continent = DAT_00917bc8.FUN_0042c48a(number);
+
+                if (continent != NULL && continent->mKind != kContinentWater && continent->mKind != kContinentSpace)
+                    result = DAT_00917bc8.AreJoined(number, land, player);
+            }
+        }
+#else
         if (!what->mCanEnter[1]) {
             if (unit != NULL) {
                 result = DAT_00917bc8.FUN_00412f4c(unit->GetTileX(), unit->GetTileY()) == land;
@@ -203,6 +217,7 @@ bool FUN_00638d96(EEPlayer *player, EEUnit *unit, U32 unitClass, S32 x, S32 y, b
                     result = number == land;
             }
         }
+#endif
         if (result && !isAnywhere && player != NULL && player->mUnknown466)
             result = tile->FUN_00404a8a(player);
         if (result) {

@@ -176,9 +176,14 @@ public:
     bool mIsActive;                                     // 48   it has chosen the task
 
 #ifdef PORT
-    // The Art of Conquest's, by where they are in its class (saved only so far)
-    U32 mConquest48;
-    U32 mConquest4c;
+    // The Art of Conquest's, by where they are in its class (our names)
+    void KeepCarrierPlanes();                           // src/aoc/EECPSpaceDefense.cpp has these
+    void KeepSpaceShips(U32 time);
+    void KeepBatteries(U32 time);
+    void CloakCapitols();
+
+    U32 mConquest48;                                    // when it looks at its ships in space
+    U32 mConquest4c;                                    // and at its batteries against missiles
 #endif
 };
 

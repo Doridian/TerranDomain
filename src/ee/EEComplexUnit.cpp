@@ -28,6 +28,9 @@
 #include "EEAutoPathRequest.h"
 #include "EEDataPreLoading.h"
 #include "EEEffectManager.h"
+#ifdef PORT
+#include "EEGraphicEffect.h"
+#endif
 #include "EEGraphicObject.h"
 #include "EEGroupPathRequest.h"
 #include "EEMap.h"
@@ -2540,8 +2543,13 @@ void EEComplexUnit::FUN_005eeae8(S32 x, S32 y, bool isExact)
             continue;
         if (unit->mHitPoints > 0) {
             S32 distance = transport != NULL ? URound(transport->mField_3a8) : URound(mUpgrade->mRange);
-            if (FUN_0062e201(from, unit, NULL, x, y, 1, distance, isExact, true, false, false, location, NULL))
+            if (FUN_0062e201(from, unit, NULL, x, y, 1, distance, isExact, true, false, false, location, NULL)) {
                 FUN_005eed30(i, location);
+#ifdef PORT
+                if (mClass->mIndex == 787)      // the teleporter
+                    EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, EEGraphicEffect::FUN_00404c83(180), NULL, false, 0, 0);
+#endif
+            }
         } else {
             FUN_005ee9e3(unit);
         }

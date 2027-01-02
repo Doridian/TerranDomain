@@ -58,7 +58,10 @@ enum {
     kFlamingCompositeBow = 729,
     kFlamingLongBow = 733,
     kMissileBaseOfPower = 749,
+    kBaseMissile = 750,
     kPriestTower = 752,
+    kAntiMissileBattery = 741,
+    kSpaceCarrier = 755,
     kSpaceFighter = 758,
     kMarket = 801,
     kPlanetaryFighter = 816,
@@ -67,13 +70,23 @@ enum {
     kAntiMatterStorm = 660,
     kSpaceDock = 728,                   // these are The Art of Conquest's
     kSpaceTransport = 756,
+    kSpaceTower = 765,
     kSpaceWall = 766,
     kSpaceGate = 767,
-    kMissileTower = 768
+    kMissileTower = 768,
+    kSpaceTurret = 770,
+    kSpaceStation = 799
 };
 
 #ifdef PORT
-enum { kFamilySpaceFighter = 57 };      // dbfamily, The Art of Conquest's (our name)
+enum { kFamilyMedievalFieldWeapon = 39, kFamilySpaceFighter = 57 };      // dbfamily, The Art of Conquest's (our name)
+
+// Its teleporter is a fortress that sends what is in it to any place its player sees, for power (our names)
+enum {
+    kTeleportPower = 100,               // for all that it holds; also the least it starts with
+    kTeleportSound = 498,
+    kTeleportEffect = 180
+};
 #endif
 
 #endif

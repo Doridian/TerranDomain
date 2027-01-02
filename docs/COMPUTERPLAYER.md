@@ -206,13 +206,10 @@ citizens go in, each new one too, until it becomes the next kind (0046ca7e, 0046
 town centre on islands gets citizens trained for it.
 
 **Epochs** (0046c966). The time is random (table above) and goes by the best human's epoch
-(0046d436). 0046de8c multiplies it by a factor if it's ahead of him and divides it if it's
-behind, but **nothing ever sets that factor**, 008d0f40, so it's 0 ([BUGS.md](BUGS.md)):
-
-- ahead, the time has come at once. Then 0046c966 looks every minute whether the human
-  has caught up, and only then goes on: it never gets ahead by more than one epoch.
-- behind, the time is 2³¹ ms later, 25 days. It only advances once somebody else does:
-  00431533 then sets a new time, 1 to 12 minutes from now (1 to 2 if that is epoch 9).
+(0046d436). 0046de8c doubles it (row 94 c) if it's ahead of him and halves it if it's behind.
+Ahead, it also waits: 0046c966 looks every minute whether the human has caught up, and only
+then goes on, so it never gets ahead by more than one epoch. In The Art of Conquest it's a
+quarter of that again if it's three epochs behind or more (aoc:00470b04).
 
 With `+0xf02` set none of this applies. Before it advances it does the research that the
 epoch requires, and what it has queued of older epochs is forgotten.

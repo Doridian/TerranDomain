@@ -7,6 +7,10 @@ EECPCombatStrategy::EECPCombatStrategy()
     : mAirShare(0.0f), mNavalShare(0.0f), mLandShare(0.0f), mUnknown20(0), mUnknown24(0), mSize(0), mLeft(0),
       mAirCount(0), mNavalCount(0), mLandCount(0), mKind(kStrategyAttack), mUsesFavorites(true)
 {
+#ifdef PORT
+    mSpaceShare = 0.0f;
+    mSpaceCount = 0;
+#endif
 }
 
 EECPCombatStrategy::EECPCombatStrategy(const EECPCombatStrategy &other)
@@ -15,6 +19,10 @@ EECPCombatStrategy::EECPCombatStrategy(const EECPCombatStrategy &other)
       mLeft(other.mLeft), mAirCount(other.mAirCount), mNavalCount(other.mNavalCount), mLandCount(other.mLandCount),
       mKind(other.mKind), mUsesFavorites(other.mUsesFavorites)
 {
+#ifdef PORT
+    mSpaceShare = other.mSpaceShare;
+    mSpaceCount = other.mSpaceCount;
+#endif
 }
 
 EECPCombatStrategy::~EECPCombatStrategy()
@@ -36,6 +44,10 @@ void EECPCombatStrategy::FUN_00473ca7()
     mNavalCount = 0;
     mLandCount = 0;
     mLeft = 0;
+#ifdef PORT
+    mSpaceShare = 0.0f;
+    mSpaceCount = 0;
+#endif
 }
 
 void EECPCombatStrategy::FUN_00473ce2(EECPIntelligencePlayerFile *own, EECPIntelligencePlayerFile *enemy)
@@ -85,11 +97,30 @@ void EECPCombatStrategy::FUN_00473ce2(EECPIntelligencePlayerFile *own, EECPIntel
             }
         }
     }
+#ifdef PORT
+    float space = 0.0f;
+
+    if (mSpaceShare > 0.0f) {                       // aoc:004771be
+        wanted = (S32)(population * mSpaceShare);
+        if (wanted > 0) {
+            missing = wanted > own->mSpaceCount ? wanted - own->mSpaceCount : wanted;
+            part = missing != wanted ? 1.0f - missing / wanted : 1.0f;
+            if (part > 0.0f) {
+                space = part * mSpaceShare;
+                all += space;
+            }
+        }
+    }
+#endif
     if (all > 0.0f) {
         mAirCount = (S32)(air / all * mSize);
         mNavalCount = (S32)(naval / all * mSize);
         mLandCount = (S32)(land / all * mSize);
         left -= mAirCount + mNavalCount + mLandCount;
+#ifdef PORT
+        mSpaceCount = (S32)(space / all * mSize);
+        left -= mSpaceCount;
+#endif
     }
     if (left > 0)
         mLandCount += left;
@@ -112,5 +143,9 @@ EECPCombatStrategy *EECPCombatStrategy::FUN_00473e71() const
     copy->mLeft = mLeft;
     copy->mUnknown24 = mUnknown24;
     copy->mUnknown20 = mUnknown20;
+#ifdef PORT
+    copy->mSpaceShare = mSpaceShare;
+    copy->mSpaceCount = mSpaceCount;
+#endif
     return copy;
 }

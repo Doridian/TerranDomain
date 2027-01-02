@@ -184,6 +184,10 @@ public:
 #ifdef PORT
     // The Art of Conquest's maps with space (our names)
     void FindPlanets();
+    bool HasSpace() const { return mHasSpace; }
+    // (our names) Whether one can go from a continent to another, over cliffs if the player's people can (the power Pathfinding)
+    bool AreJoined(U16 continent, U16 other, EEPlayer *player) const;
+    void FindJoined(bool isOverWater, std::vector<U16> &groups) const;      // the first continent of each one's group
     U16 GetPlanetAt(S32 x, S32 y) const;                            // 0 in space
     U16 FindPlanetOf(EEUnit *unit) const;                           // where it's at home
     bool IsOnOtherPlanet(EEComplexUnit *unit, S32 x, S32 y) const;
@@ -263,7 +267,9 @@ public:
     U32 mHeight;                                                // 12c
     bool mUnknown130;                                           // 130
 #ifdef PORT
+    U32 mSpaceTileCount = 0;                                    // (our name)
     std::vector<U16> mPlanets;                                  // of each continent: FindPlanets
+    std::vector<U16> mOverCliffs;                               // the same without going over water
     bool mHasSpace = false;
 #endif
 };

@@ -28,6 +28,9 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../aoc/ComputerAttacks.h"
+#endif
 #include <map>
 #include <set>
 
@@ -577,6 +580,10 @@ EECPASTargetUnit *EECPAttackSubGroupUnit::FUN_004620df(bool isAny, U2DPoint<S32>
 
 bool EECPAttackSubGroupUnit::FUN_0046286f()
 {
+#ifdef PORT
+    if (SabotagesBuilding(this))
+        return true;
+#endif
     U2DPoint<S32> from;
     EECPASTargetUnit *target = FUN_004620df(false, from);
 

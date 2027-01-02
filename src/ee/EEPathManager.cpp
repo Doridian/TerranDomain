@@ -35,6 +35,16 @@ const S32 kStepsOfATurn = 256;
 const S32 kLongestLine = 24;                        // tiles that are made straight at a time
 #endif
 
+// (our names) Which search a unit's way takes, and whether ships keep clear of each other in it
+#ifdef PORT
+#define SEARCH_OF(unit) \
+    (CAN_ENTER(unit, 1) ? kSearchWater : ((unit)->mClass->mTerrain & kUnitInSpace) != 0 ? kSearchSpace : kSearchLand)
+#define IS_FOR_SHIPS(id) ((id) == kSearchWater || (id) == kSearchSpace)
+#else
+#define SEARCH_OF(unit) (CAN_ENTER(unit, 1) ? kSearchWater : kSearchLand)
+#define IS_FOR_SHIPS(id) ((id) == kSearchWater)
+#endif
+
 // Moves a place outside the map onto it
 inline void EEPathManager::FUN_004a668a(EEMap *map, U2DPoint<S32> &place)
 {
@@ -367,7 +377,7 @@ TileMachine *EEPathManager::FUN_004a13ee(U32 id, EEMap *map)
     } else {
         machine = new TileMachine(kSearchLand, map);
     }
-    if (id == kSearchWater) {
+    if (IS_FOR_SHIPS(id)) {
         EEAIPathGoalModifierSea *modifier = new EEAIPathGoalModifierSea(&machine->GetGoal());
         machine->GetGoal().FUN_0041d662(modifier);
         modifier->Dereference();
@@ -528,7 +538,7 @@ bool EEPathManager::FUN_004a189c(EEComplexUnit *unit, EEMap *map, const U2DPoint
     EEAIAStarPathfindingGoalBase *goal = &mBoundedMachine->GetGoal();
     if (modifier != NULL) {
         mBoundedMachine->GetGoal().FUN_0041d662(modifier);
-    } else if (id == kSearchWater) {
+    } else if (IS_FOR_SHIPS(id)) {
         EEAIBPGModifierSea *sea = new EEAIBPGModifierSea(&mBoundedMachine->GetGoal());
         goal->FUN_0041d662(sea);
         sea->Dereference();
@@ -642,7 +652,7 @@ bool EEPathManager::FindWayAtOnce(EEComplexUnit *unit, const U2DPoint<S32> &from
     FUN_004a668a(map, start);
     FUN_004a668a(map, end);
 
-    TileMachine *machine = FUN_004a13ee(CAN_ENTER(unit, 1) ? kSearchWater : kSearchLand, map);
+    TileMachine *machine = FUN_004a13ee(SEARCH_OF(unit), map);
     EEAIAStarPathfindingGoal &goal = machine->GetGoal();
     machine->FUN_00421527();
     machine->FUN_004a43b7(-1);
@@ -718,7 +728,7 @@ void EEPathManager::FUN_004a1aff(EEComplexUnit *unit, const U2DPoint<S32> &from,
         return;
     }
 #endif
-    U32 id = CAN_ENTER(unit, 1) ? kSearchWater : kSearchLand;
+    U32 id = SEARCH_OF(unit);
     unit->SetUnknown2d4(unit->mUnknown2d4 + 1);
     if ((!unit->GetPlayer()->Slot74() || unit->GetPlayer()->GetPlayerNumber() == 0) && !unit->mUnknown341 && unit->mUnknown1cc == NULL)
         FUN_004a0b53(unit, to);
@@ -796,7 +806,7 @@ bool EEPathManager::FUN_004a1e11(EEComplexUnit *unit, EEMap *map, U32 id, const 
     bounds.SetBottom(from.GetY() + distance < map->GetSize() - 1 ? from.GetY() + distance : map->GetSize() - 1);
     mBoundedMachine->GetGoal().mBounds = bounds;
     mBoundedMachine->mBounds = bounds;
-    if (id == kSearchWater) {
+    if (IS_FOR_SHIPS(id)) {
         EEAIBPGModifierSea *sea = new EEAIBPGModifierSea(&mBoundedMachine->GetGoal());
         mBoundedMachine->GetGoal().FUN_0041d662(sea);
         sea->Dereference();
@@ -898,7 +908,7 @@ bool EEPathManager::FUN_004a24e1(EEComplexUnit *unit, EEMap *map, U32 id, const 
     EEPathManagerNode *node = FUN_004a14b8();
     FUN_004a0ebc(map);
     EEAIAStarPathfindingGoalBase *goal = &mBoundedMachine->GetGoal();
-    if (id == kSearchWater) {
+    if (IS_FOR_SHIPS(id)) {
         EEAIBPGModifierSea *sea = new EEAIBPGModifierSea(&mBoundedMachine->GetGoal());
         goal->FUN_0041d662(sea);
         sea->Dereference();
@@ -1072,7 +1082,7 @@ void EEPathManager::FUN_004a2b29(EEPathManagerNode *node)
         mBoundedMachine->mBounds = bounds;
         mBoundedMachine->GetGoal().mBounds = bounds;
         mBoundedMachine->GetGoal().mLimit = 50;
-        if (machine->mID == kSearchWater) {
+        if (IS_FOR_SHIPS(machine->mID)) {
             EEAIBPGModifierSea *sea = new EEAIBPGModifierSea(&mBoundedMachine->GetGoal());
             mBoundedMachine->GetGoal().FUN_0041d662(sea);
             sea->Dereference();

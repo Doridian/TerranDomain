@@ -4,7 +4,8 @@
   conquesttest.py [NAME...] [--ticks N] [--jobs N] [--sanitize]
         random games in several epochs and every scenario of its campaigns, or those with NAME in theirs. Each has to
         run without an error, and is saved half way: the file's every byte has to be what tools/scn.py knows, and the
-        game loaded from it has to go on, twice the same. Nothing compares them with the original. Then the menus:
+        game loaded from it has to go on, twice the same. With --sanitize the ordinary build plays each, too, and every
+        tick has to be the same. Nothing compares them with the original. Then the menus:
         a hidden window drawn by the processor goes through them, and every step has to lead somewhere else.
 """
 from __future__ import annotations
@@ -30,7 +31,7 @@ import ssa  # noqa: E402
 CONQUEST = port.GAME.parent / "aoc"
 OUT = nativeplay.OUT / "conquest"
 SPACE = port.ROOT / "config" / "ee" / "conquest" / "space.tsv"
-CHECKS = {"power": 22, "calamity": 18}       # how many lines there are of port/PowerChecks.cpp and port/CalamityChecks.cpp
+CHECKS = {"power": 30, "calamity": 18, "computer": 7}       # how many lines there are of port/PowerChecks.cpp, CalamityChecks.cpp and ComputerChecks.cpp
 # the size and the type of the map, the computer players, and the first and the last epoch
 RANDOM = [("Small", "Continental", 2, 0, 14), ("Medium", "Large Islands", 2, 14, 14), ("Small", "Plains", 3, 11, 14),
           ("Medium", "Mediterranean", 3, 13, 14), ("Small", "Highlands", 2, 7, 14), ("Small", "Earth", 3, 13, 14),
@@ -68,7 +69,7 @@ class Game(NamedTuple):
     start: str                  # the lines of the recording that say what it is
     ticks: int
     isSpace: bool = False       # config/ee/conquest/space.tsv's
-    checks: str = ""            # one of CHECKS
+    checks: str = ""            # one of CHECKS, or docks
 
 
 def scenarios() -> list[tuple[str, str]]:
@@ -96,6 +97,12 @@ def games(ticks: int) -> list[Game]:
     options = {"Map Size": "Large", "Map Type": "Large Planets", "Starting Epoch": 14, "Ending Epoch": 14}
     lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), "computers\t1"]
     out.append(Game("Calamities", "\n".join(lines), 4000, False, "calamity"))
+    options = {"Map Size": "Medium", "Map Type": "Small Planets", "Starting Epoch": 14, "Ending Epoch": 14, "Starting Resources": 5}
+    lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), "computers\t2"]
+    out.append(Game("Docks", "\n".join(lines), 24000, False, "docks"))
+    options = {"Map Size": "Medium", "Map Type": "Plains", "Starting Epoch": 10, "Ending Epoch": 14}
+    lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), "computers\t1"]
+    out.append(Game("Attacks", "\n".join(lines), 12000, False, "computer"))
     for campaign, file in scenarios():
         name = re.sub(r"\W+", "-", file.split("_", 1)[1].removesuffix(".scn"))
         out.append(Game(name, f"start\tcampaign\ncampaign\t{campaign}\nfile\t{file}", ticks))
@@ -124,18 +131,38 @@ def space(before: list[Seen], after: list[Seen]) -> list[str]:
     def near(seen: list[Seen], player: int, kind: int, x: float, y: float, distance: float) -> set[int]:
         return {u.unit for u in seen if (u.player, u.kind) == (player, kind) and abs(u.x - x) <= distance and abs(u.y - y) <= distance}
 
+    def reach(seen: list[Seen], kind: int, distance: float) -> set[int]:
+        """Those of player 1 that came near an enemy's ship, wherever the computer player has sent it by then."""
+        ships: dict[int, list[Seen]] = {}
+        for u in seen:
+            if (u.player, u.kind) == (2, SHIP):
+                ships.setdefault(u.tick, []).append(u)
+        return {u.unit for u in seen if (u.player, u.kind) == (1, kind)
+                and any(abs(u.x - e.x) <= distance and abs(u.y - e.y) <= distance for e in ships.get(u.tick, []))}
+
     def last(seen: list[Seen], player: int, kind: int) -> int:
         return len({u.unit for u in seen if (u.player, u.kind) == (player, kind) and u.tick == seen[-1].tick})
 
-    tests = {"the corvettes reach the enemy": len(near(before, 1, SHIP, 56, 20, 5)) >= 2,
-             "the enemy's corvettes are destroyed": near(before, 2, SHIP, 57, 15, 5) != set() and last(before, 2, SHIP) == 0,
-             "the fighters reach the enemy": len(near(before, 1, FIGHTER, 57, 20, 5)) == 2,
+    tests = {"the corvettes reach the enemy": len(reach(before, SHIP, 7)) >= 2,
+             "the enemy's corvettes are destroyed": any((u.player, u.kind) == (2, SHIP) for u in before) and last(before, 2, SHIP) == 0,
+             "the fighters reach the enemy": len(reach(before, FIGHTER, 7)) == 2,
              "the planes reach the other planet": len(near(before, 1, PLANE, 85, 64, 6)) == 2,
              "the marines board": last(before, 1, MARINE) == 1 and last(before, 1, TRANSPORT) == 1,
              "the tower converts": any(u.tick > 500 for u in before if (u.player, u.kind) == (1, MARINE)),
              "the marines land": len(near(after, 1, MARINE, 89, 70, 5)) >= 3,
              "the planes come back": near(after, 1, PLANE, 42, 60, 6) != set()}
     return [f"not so: {what}" for what, isSo in tests.items() if not isSo]
+
+
+def docks(*names: str) -> list[str]:
+    """What the computer players haven't built for space in all of the game, which goes on from its save."""
+    SPACE_DOCK, TURRET, CARRIER = 728, 770, 755
+    rows = [line.split("\t") for name in names for line in (OUT / f"{name}.log").read_text().splitlines() if line.startswith("unit\t")]
+    has = {(int(r[2]), int(r[11])) for r in rows}
+    return [f"not so: {what}" for what, isSo in {
+        "each has a space dock": {(2, SPACE_DOCK), (3, SPACE_DOCK)} <= has,
+        "one has turrets": any(kind == TURRET for _, kind in has),
+        "one has a carrier": any(kind == CARRIER for _, kind in has)}.items() if not isSo]
 
 
 def not_so(name: str, word: str, count: int) -> list[str]:
@@ -176,12 +203,19 @@ def check(game: Game, sanitize: bool) -> list[str]:
     file = f"{name}-saved"
     source = OUT / f"{name}-whole.tsv"
     source.write_text(text)
-    also = "units\t50\n" if game.isSpace else {"power": "powers\t1\n", "calamity": "calamities\t1\n"}.get(game.checks, "")
-    bad, _, own = play(name, coverage.saving(replay.load(source), game.ticks // 2, file), sanitize, None,
+    also = "units\t50\n" if game.isSpace else {"power": "powers\t1\n", "calamity": "calamities\t1\n", "computer": "computer\t1\nunits\t200\n", "docks": "units\t2000\tbuildings\n"}.get(game.checks, "")
+    bad, hashes, own = play(name, coverage.saving(replay.load(source), game.ticks // 2, file), sanitize, None,
                        also)
     if bad:
         return [bad]
-    if game.checks and (lines := not_so(name, game.checks, CHECKS[game.checks])):
+    if sanitize:                    # what isn't set is something else in each build, and would part the players of a network game
+        bad, ordinary, _ = play(f"{name}-ordinary", coverage.saving(replay.load(source), game.ticks // 2, file), False, None, also)
+        if bad:
+            return [f"ordinary: {bad}"]
+        if hashes != ordinary:
+            first = next((a for a, b in zip(hashes.splitlines(), ordinary.splitlines()) if a != b), "at the end")
+            return [f"not as in the ordinary build: {first.split(chr(9))[0]}"]
+    if game.checks in CHECKS and (lines := not_so(name, game.checks, CHECKS[game.checks])):
         return lines
     saved = own / nativeplay.SAVED / file
     if not saved.exists():
@@ -195,13 +229,15 @@ def check(game: Game, sanitize: bool) -> list[str]:
     if said["header"]["version"] != max(scn.VERSIONS):
         return [f"saved as version {said['header']['version']}"]
     again = f"start\tsaved\nfile\t{kept.name}\nseed\t1\nticks\t{game.ticks // 2}\n"
-    runs = [play(f"{name}-loaded{i}", again, sanitize, kept, also if game.checks != "power" else "") for i in range(2)]
+    runs = [play(f"{name}-loaded{i}", again, sanitize, kept, also if game.checks not in ("power", "computer") else "") for i in range(2)]
     if lines := [f"loaded: {bad}" for bad, _, _ in runs if bad]:
         return lines
     if runs[0][1] != runs[1][1]:
         return ["loaded twice: not the same"]
     if game.checks == "calamity" and (lines := not_so(f"{name}-loaded0", "calamity", 1)):
         return lines
+    if game.checks == "docks":
+        return docks(name, f"{name}-loaded0")
     return space(units(name), units(f"{name}-loaded0")) if game.isSpace else []
 
 

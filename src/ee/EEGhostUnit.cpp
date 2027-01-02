@@ -1,5 +1,7 @@
 #include "EEGhostUnit.h"
 
+#include "../aoc/SpacePlaces.h"
+
 #include "../lle/ErrorSystem.h"
 #include "../lle/ESChecksum.h"
 #include "../lle/FSFile.h"
@@ -25,6 +27,10 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "RTSTile.h"
+#include "UnitClassRows.h"
+#ifdef PORT
+#include "../aoc/Farms.h"
+#endif
 #include "UnitFunctions.h"
 
 bool DAT_00941444;
@@ -110,6 +116,47 @@ void EEGhostUnit::FUN_005f3e48()
     mCanBeThere = canBeThere && shores >= 3;
 }
 
+#ifdef PORT
+// The same for The Art of Conquest's buildings at the edge of space: aoc:0060370a
+void EEGhostUnit::CheckAtSpace()
+{
+    GE3DPoint location(mLocation);
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    U32 unitClass = mClass->GetIndex();
+    bool isDock = unitClass == kSpaceDock;
+    KEPT half = FUN_005f4c8b();
+    S32 left = mTileX - half;
+    S32 bottom = mTileY - half;
+    S32 right = mTileX + half;
+    S32 top = mTileY + half;
+    S32 beside = 0;
+    bool canBeThere = !isDock || CanSpaceDockStand(mTileX, mTileY, mPlayer);
+
+    for (S32 i = left; i <= right; i++)
+        for (S32 j = bottom; j <= top; j++) {
+            RTSTile *tile = map->GetTile(i, j);
+            bool isOver = tile != NULL && !tile->GetIsFlat() && tile->mTerrainType != kTerrainSpace;
+            mHeights[i - left][j - bottom] = isOver ? map->mTerrainMesh.GetZ(i, j) : 0.0f;
+            if (i == left || j == bottom || i == right || j == top) {
+                beside += tile != NULL && IsGround(tile->mTerrainType);
+            } else if (!isDock) {
+                bool isFree = tile != NULL && FUN_00638d4f(mPlayer, unitClass, location, i, j, false, false);
+                mIsFree[i - left - 1][j - bottom - 1] = isFree;
+                canBeThere = canBeThere && isFree;
+            }
+        }
+    bool isBeside = isDock || beside >= 2;
+    for (S32 i = left + 1; i < right; i++)
+        for (S32 j = bottom + 1; j < top; j++)
+            if (isDock || !isBeside)
+                mIsFree[i - left - 1][j - bottom - 1] = isDock && canBeThere;
+    mCanBeThere = canBeThere && isBeside;
+    if (mCanBeThere)
+        mLocation.SetOrientationYPR(isDock ? SpaceDockYaw(mTileX, mTileY) : YawOfSide(SideTowardsSpace(mTileX, mTileY)), 0.0f,
+                                    0.0f);
+}
+#endif
+
 void EEGhostUnit::FUN_005f4064()
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
@@ -151,6 +198,10 @@ void EEGhostUnit::FUN_005f4189()
         FUN_005f4064();
     } else if (unitClass == kUnitDock || unitClass == kUnitNavyYard) {
         FUN_005f3e48();
+#ifdef PORT
+    } else if (IsBuiltAtSpace(unitClass)) {
+        CheckAtSpace();
+#endif
     } else if (unitClass == kUnitVolcano) {
         FUN_005f436f();
     } else {
@@ -252,7 +303,11 @@ void FUN_005f4608(const GE2DPoint &, U32 index, EEPlayer *player, float angle, b
 {
     EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[index];
     EEUnitClass *runway = EEUnitClass::DAT_009418a0[kUnitAirportRunway];
+#ifdef PORT
+    EEUnitClass *farm = EEUnitClass::DAT_009418a0[GetFarmClass(player)];
+#else
     EEUnitClass *farm = EEUnitClass::DAT_009418a0[kUnitFarm];
+#endif
     EEGhostUnit *ghost;
     S32 i;
 
@@ -273,6 +328,16 @@ void FUN_005f4608(const GE2DPoint &, U32 index, EEPlayer *player, float angle, b
         for (i = 1; i <= count; i++) {
             ghost = new EEGhostUnit(farm->GetIndex(), player, false);
             ghost->mLocation.SetOrientationYPR(farm->mMaxAngularVelocity == 0.0f ? 0.0f : angle, 0.0f, 0.0f);
+#ifdef PORT
+            if (farm->GetIndex() == kRoboticFarm) {
+                bool isCorner;
+                float yaw = GetFarmYaw(i <= 4 ? i - 1 : i, isCorner);
+
+                if (isCorner)
+                    ghost->FUN_005f4db7(kAnimationFarmCorner);
+                ghost->mLocation.SetOrientationYPR(yaw, 0.0f, 0.0f);
+            }
+#endif
             EEWorld::DAT_00918300.FUN_0052d062(ghost);
         }
     }
@@ -462,7 +527,7 @@ void FUN_005f4dda(const GE2DPoint &mouse)
                     ghost->mTileX = x - (S32)distance;
                     break;
                 }
-            } else if (ghost->mClass->GetIndex() == kUnitFarm && EEWorld::DAT_00918300.FUN_004dd727() != 1) {
+            } else if (IS_FARM(ghost->mClass->GetIndex()) && EEWorld::DAT_00918300.FUN_004dd727() != 1) {
                 FUN_005f4d1c(ghost, i);
             }
             if ((ghost->mClass->mField_194 > 1 || ghost->mClass->Slot54()

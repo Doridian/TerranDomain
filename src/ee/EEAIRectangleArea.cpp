@@ -44,6 +44,9 @@ U16 EEAIRectangleArea::FUN_0042ee4c()
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     mLandCount = 0;
     mWaterCount = 0;
+#ifdef PORT
+    mSpaceCount = 0;
+#endif
     for (S32 x = mRectangle.GetLeft(); x <= mRectangle.GetRight(); x++)
         for (S32 y = mRectangle.GetTop(); y <= mRectangle.GetBottom(); y++)
             if (map->FUN_004039ac(x, y) != NULL) {
@@ -53,6 +56,10 @@ U16 EEAIRectangleArea::FUN_0042ee4c()
                         mLandCount++;
                     else if (continent->mKind == kContinentWater)
                         mWaterCount++;
+#ifdef PORT
+                    else if (continent->mKind == kContinentSpace)
+                        mSpaceCount++;
+#endif
                     U32 number = continent->mNumber;
                     at = counts.find((U16)number);
                     if (at != counts.end())

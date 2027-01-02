@@ -27,6 +27,12 @@
 #include "UnitFamilies.h"
 #include "UnitFunctions.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../aoc/Paratroopers.h"
+#include "../aoc/Powers.h"
+#include "../common/Edition.h"
+#include "../common/RandomMap.h"
+#endif
 
 #include <algorithm>
 #include <set>
@@ -45,6 +51,9 @@ enum {
     kPlacesAir = 0,
     kPlacesLand = 1,
     kPlacesNaval = 2
+#ifdef PORT
+    , kPlacesSpace = 3
+#endif
 };
 
 typedef std::pair<S32, S32> Weighted;   // a mField_224 and how much it counters (our name)
@@ -181,6 +190,10 @@ void EECPUnitSelector::FUN_004929ab(EECPUnitSelectionGroup *group, EECPUnitRequi
                     strategy->mNavalCount = LessOne(strategy->mNavalCount);
                 else if (made->mTerrain & kUnitOnLand || made->FUN_006264ed())
                     strategy->mLandCount = LessOne(strategy->mLandCount);
+#ifdef PORT
+                else if (made->mTerrain & kUnitInSpace)
+                    strategy->mSpaceCount = LessOne(strategy->mSpaceCount);
+#endif
                 group->mClasses.push_back(unitClass);
             } else if (made->Slot54()) {
                 if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(group->mLocation.mTile) != NULL)
@@ -210,6 +223,9 @@ void EECPUnitSelector::FUN_00492bae(EECPUnitSelectionGroup *group, EECPUnitRequi
     S32 naval = strategy->mNavalCount;
     S32 land = strategy->mLandCount;
     S32 i;
+#ifdef PORT
+    S32 space = strategy->mSpaceCount;
+#endif
 
     SPEND(24, group->mUnits.size());
 
@@ -249,6 +265,12 @@ void EECPUnitSelector::FUN_00492bae(EECPUnitSelectionGroup *group, EECPUnitRequi
                 if (naval <= 0)
                     break;
                 naval--;
+#ifdef PORT
+            } else if (unitClass->mTerrain & kUnitInSpace) {
+                if (space <= 0)
+                    break;
+                space--;
+#endif
             } else {
                 if (land <= 0)
                     break;
@@ -276,6 +298,10 @@ void EECPUnitSelector::FUN_00492bae(EECPUnitSelectionGroup *group, EECPUnitRequi
                         group->mStrategy->mAirCount = LessOne(group->mStrategy->mAirCount);
                     else if (own->mTerrain & kUnitOnWater)
                         group->mStrategy->mNavalCount = LessOne(group->mStrategy->mNavalCount);
+#ifdef PORT
+                    else if (own->mTerrain & kUnitInSpace)
+                        group->mStrategy->mSpaceCount = LessOne(group->mStrategy->mSpaceCount);
+#endif
                     else
                         group->mStrategy->mLandCount = LessOne(group->mStrategy->mLandCount);
                     wanted->mLeft--;
@@ -305,6 +331,11 @@ void EECPUnitSelector::FUN_00492faa(EECPUnitSelectionGroup *group)
 
     if (strategy->mUsesFavorites) {
         FUN_00494d39(group, air, naval, land);
+#ifdef PORT
+        std::vector<U32> space;
+
+        GatherSpaceClasses(group, space);
+#endif
         if (strategy->mAirCount > 0) {
             favorite = group->mPlayer->mFavoriteAir;
             unitClass = ClassOf(favorite);
@@ -379,6 +410,31 @@ void EECPUnitSelector::FUN_00492faa(EECPUnitSelectionGroup *group)
             strategy->mLandCount += strategy->mNavalCount;
             strategy->mNavalCount = 0;
         }
+#ifdef PORT
+        if (strategy->mSpaceCount > 0) {            // aoc:004980a0
+            favorite = group->mPlayer->mFavoriteSpace;
+            unitClass = ClassOf(favorite);
+            bool isUsable = unitClass != NULL && unitClass->mTerrain & kUnitInSpace
+                         && (node = techTree->FUN_004019a1(unitClass->GetTech())) != NULL && node->FUN_005be746();
+
+            if (!isUsable) {
+                space.erase(std::remove_if(space.begin(), space.end(), [&](U32 index) {
+                    EEUnitClass *of = ClassOf(index);
+                    EETechTreeNode *its = of != NULL ? techTree->FUN_004019a1(of->GetTech()) : NULL;
+
+                    return its == NULL || !its->FUN_005be746() || !screen.FightsInSpace(of);
+                }), space.end());
+                favorite = space.empty() ? 0 : space[gPhysicsThread->FUN_005531c2(0, space.size() - 1)];
+            }
+            if (favorite != 0) {
+                group->mClasses.insert(group->mClasses.end(), strategy->mSpaceCount, favorite);
+                if (!isUsable || IsFixed(kFixFavoritesAreAskedForOnce))
+                    strategy->mSpaceCount = 0;
+            }
+            strategy->mLandCount += strategy->mSpaceCount;
+            strategy->mSpaceCount = 0;
+        }
+#endif
         if (strategy->mLandCount > 0) {
             favorite = group->mPlayer->mFavoriteLand;
             unitClass = ClassOf(favorite);
@@ -492,7 +548,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsApart() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mAirCount * share) - 1; i >= 0; i--) {
@@ -537,7 +593,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsApart() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mNavalCount * share) - 1; i >= 0; i--) {
@@ -558,6 +614,51 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
         candidates.clear();
         siege.clear();
         count = 0;
+#ifdef PORT
+        if (strategy->mSpaceCount > 0) {            // aoc:004987c7
+            std::vector<U32> space;
+
+            GatherSpaceClasses(group, space);
+            most = gPhysicsThread->FUN_005531c2(1, 3);
+            FUN_00440311(space.begin(), space.end());
+            for (i = space.size() - 1; i >= 0; i--) {
+                EEUnitClass *own = ClassOf(space[i]);
+
+                if (own->mField_224 == kFamily3) {
+                    siege.push_back(own->GetIndex());
+                } else if (count < most) {
+                    for (j = kinds.size() - 1; j >= 0; j--)
+                        if (own->mField_224 == kinds[j].first) {
+                            candidates.insert(candidates.end(), kinds[j].second, own->GetIndex());
+                            count++;
+                            break;
+                        }
+                }
+            }
+            if (candidates.size() > 0) {
+                float share = EEWorld::DAT_00918300.GetMap()->GetIsApart() ? mPlayer->mCounterShareIslands
+                                                                            : mPlayer->mCounterShare;
+
+                for (i = (S32)URoundUp(strategy->mSpaceCount * share) - 1; i >= 0; i--) {
+                    if (siege.size() != 0 && HappensInline(mPlayer->mCounterSpecializedChance)) {
+                        unitClass = siege[gPhysicsThread->FUN_005531c2(0, siege.size() - 1)];
+                    } else {
+                        unitClass = group->mAvailable.FUN_0042d1a8(candidates.front());
+                        if (unitClass == 0)
+                            unitClass = candidates[gPhysicsThread->FUN_005531c2(0, candidates.size() - 1)];
+                    }
+                    if (unitClass != 0) {
+                        // fighters come by three, and count as one (aoc:0042cc87)
+                        group->mClasses.insert(group->mClasses.end(), unitClass == kSpaceFighter ? 3 : 1, unitClass);
+                        strategy->mSpaceCount = LessOne(strategy->mSpaceCount);
+                    }
+                }
+            }
+            candidates.clear();
+            siege.clear();
+            count = 0;
+        }
+#endif
         if (strategy->mLandCount > 0) {
             S32 specialMost = ShareOf(mPlayer->mSiegePercentage, strategy->mLandCount);
             S32 special = 0;
@@ -591,7 +692,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsApart() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mLandCount * share) - 1; i >= 0; i--) {
@@ -623,6 +724,21 @@ void EECPUnitSelector::FUN_0049400d(EECPUnitSelectionGroup *group, EECPUnitRequi
     S32 count;
     S32 i;
 
+#ifdef PORT
+    // aoc:004995ea: a plane with paratroopers for four soldiers and a plane
+    if (IsConquest() && strategy->mLandCount > 3 && strategy->mAirCount > 0
+        && (EEWorld::DAT_00918300.GetMap()->mUnknown181730 & kPlanetsMap) == 0 && HasPower(mPlayer, kPowerParatroopers)) {
+        one = ClassOf(kParatrooperPlane);
+
+        EETechTreeNode *node = one != NULL ? mPlayer->GetTechTree()->FUN_004019a1(one->GetTech()) : NULL;
+
+        if (node != NULL && node->FUN_005be746() && HappensInline(0.5f)) {
+            group->mClasses.push_back(kParatrooperPlane);
+            strategy->mLandCount -= 4;
+            strategy->mAirCount = LessOne(strategy->mAirCount);
+        }
+    }
+#endif
     if (strategy->mLandCount > 0) {
         if (Happens(mPlayer->mPriestChance)) {
             one = ClassOf(kPriest);
@@ -813,6 +929,16 @@ void EECPUnitSelector::FUN_00494b46(EECPUnitSelectionGroup *group)
         missing += airCount;
         strategy->mAirCount = 0;
     }
+#ifdef PORT
+    S32 spaceCount = strategy->mSpaceCount;
+    std::vector<U32> space;
+
+    GatherSpaceClasses(group, space);
+    if (strategy->mSpaceCount > 0 && space.empty()) {
+        missing += spaceCount;
+        strategy->mSpaceCount = 0;
+    }
+#endif
     SPEND(12, group->mUnits.size());
     if (missing != 0) {
         if (!air.empty() && strategy->mAirShare > 0.0f)
@@ -821,6 +947,10 @@ void EECPUnitSelector::FUN_00494b46(EECPUnitSelectionGroup *group)
             places.push_back(kPlacesNaval);
         if (land.size() != 0 && strategy->mLandShare > 0.0f)
             places.push_back(kPlacesLand);
+#ifdef PORT
+        if (!space.empty() && strategy->mSpaceShare > 0.0f && DAT_00917bc8.mSpaceTileCount > kWaterTilesLeast)
+            places.push_back(kPlacesSpace);
+#endif
         if (places.size() != 0) {
             FUN_00486c58(places.begin(), places.end());
             switch (places.back()) {
@@ -832,6 +962,12 @@ void EECPUnitSelector::FUN_00494b46(EECPUnitSelectionGroup *group)
                 missing += navalCount;
                 strategy->mNavalCount = missing;
                 break;
+#ifdef PORT
+            case kPlacesSpace:
+                missing += spaceCount;
+                strategy->mSpaceCount = missing;
+                break;
+#endif
             default:
                 missing += landCount;
                 strategy->mLandCount = missing;
@@ -871,6 +1007,22 @@ void EECPUnitSelector::FUN_00494d39(EECPUnitSelectionGroup *group, std::vector<U
             }
         }
 }
+
+#ifdef PORT
+// What FUN_00494d39 leaves out: the original has both in one (aoc:0049a44f)
+void EECPUnitSelector::GatherSpaceClasses(EECPUnitSelectionGroup *group, std::vector<U32> &space)
+{
+    for (const auto &family : group->mBuildable)
+        for (S32 i = family.second->size() - 1; i >= 0; i--) {
+            EEUnitClass *unitClass = ClassOf((*family.second)[i]);
+
+            if (unitClass != NULL && !unitClass->FUN_00404b37() && unitClass->mIndex != kPriest && !unitClass->Slot54()
+                && unitClass->mIndex != kProphet && unitClass->mField_224 != kFamilyHero && !unitClass->FUN_006264ed()
+                && !(unitClass->mTerrain & (kUnitInAir | kUnitOnWater | kUnitOnLand)) && unitClass->mTerrain & kUnitInSpace)
+                space.push_back(unitClass->mIndex);
+        }
+}
+#endif
 
 void EECPUnitSelector::FUN_00494e6c(EECPUnitSelectionGroup *group)
 {
@@ -919,8 +1071,119 @@ void EECPUnitSelector::FUN_00494f0d(EECPUnitSelectionGroup *group)
         group->mClasses.begin()[i];
 }
 
+#ifdef PORT
+// (our names) The Art of Conquest's shares of a group's forces: of ships at sea, or in space (aoc:0049ab2f)
+float EECPUnitSelector::ShareOfShips(EECPUnitSelectionGroup *group, bool isInSpace)
+{
+    const S32 tiles = DAT_00917bc8.mLandTileCount + DAT_00917bc8.mWaterTileCount + DAT_00917bc8.mSpaceTileCount;
+    const EECPIntelligencePlayerFile *enemy = group->mEnemyFile;
+    const EECPIntelligencePlayerFile *own = group->mOwnFile;
+    const float enemyPower = isInSpace ? enemy->mSpacePower : enemy->mNavalPower;
+    const float ownPower = isInSpace ? own->mSpacePower : own->mNavalPower;
+    const float allPower = enemy->GetPower() + enemy->mSpacePower;
+
+    if (tiles <= 0
+        || DAT_00917bc8.FUN_0042c48a(DAT_00917bc8.FUN_00425db0(isInSpace ? kContinentSpace : kContinentWater)) == NULL)
+        return 0.0f;
+
+    const float enemyShare = allPower > 0.0f ? enemyPower / allPower : 0.0f;
+    const float part = (float)(isInSpace ? DAT_00917bc8.mSpaceTileCount : DAT_00917bc8.mWaterTileCount) / tiles;
+    float ratio;
+    float share = 0.0f;
+
+    if (enemyPower <= 0.0f)
+        ratio = (isInSpace ? own->mSpaceCount : own->mShipCount) + 2.0f;
+    else if (ownPower > 0.0f)
+        ratio = ownPower / enemyPower;
+    else
+        ratio = 1.0f - enemyShare;
+    if (part > 0.01f) {
+        share = gPhysicsThread->FUN_005531a8(0.85f, 1.15f) * part;
+        if (share > 1.0f)
+            share = part;
+        if (share > 0.01f) {
+            if (ratio >= 1.0f)
+                share /= ratio;
+            else if (ratio > 0.01f)
+                share *= 1.0f - ratio;
+            else
+                share *= gPhysicsThread->GetRandomPart();
+        }
+    }
+    if (enemyShare > 0.0f && share > 0.0f)
+        share = (std::min)((std::max)((float)(share + mPlayer->GetNavalUnitWeight() * (enemyShare - share)), 0.0f), 1.0f);
+    return share;
+}
+
+// of aircraft: on planets, only for where the player's own town is (in aoc:0049a695)
+float EECPUnitSelector::ShareOfAircraft(EECPUnitSelectionGroup *group)
+{
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    EEPlayer *player = group->mPlayer;
+    EETown *own = player->mTowns.empty() ? NULL : player->mTowns.back();
+    EETown *enemy = group->mEnemy->mTowns.empty() ? NULL : group->mEnemy->mTowns.back();
+    const EECPIntelligencePlayerFile *file = group->mEnemyFile;
+    float share = 0.0f;
+
+    if (map->GetIsPlanets() && group->mTask.mUnknown30) {
+        EEAIContinent *there = DAT_00917bc8.FUN_0042c48a(DAT_00917bc8.FUN_00412f4c(group->mTask.mLocation.mTile.GetX(), group->mTask.mLocation.mTile.GetY()));
+
+        if (own == NULL || there == NULL || there->mNumber != own->GetArea() || there->mKind == kContinentSpace)
+            return 0.0f;
+    }
+    if (own != NULL && enemy != NULL) {
+        if (own->GetArea() != enemy->GetArea() && !map->GetTerrainMesh().GetIsSpaceMap())
+            share = gPhysicsThread->FUN_005531a8(0.1f, 0.3f);
+        if (group->mEnemy->mTowns.size() <= player->mTowns.size() && enemy->mUnknown78 > own->mUnknown78 * 1.5f)
+            share += gPhysicsThread->FUN_005531a8(0.2f, 0.4f);
+    }
+    if (group->mEnemyFile->FUN_0047d0e6(kFamily13) > group->mOwnFile->FUN_0047d0e6(kFamily13))
+        share += gPhysicsThread->FUN_005531a8(0.05f, 0.2f);
+    if (share <= 0.0f)
+        share = map->GetIsPlanets() ? gPhysicsThread->FUN_005531a8(0.0f, 0.1f) : gPhysicsThread->FUN_005531a8(0.2f, 0.35f);
+    share *= gPhysicsThread->FUN_005531a8(0.9f, 1.35f);
+    if (share > 1.0f)
+        share = 0.95f;
+    else if (share < 0.001f)
+        share = 0.0f;
+    if (file->mAirPower > 0 && share > 0.0f) {
+        const float enemyShare = (float)file->mAirPower / (file->GetPower() + file->mSpacePower);
+
+        share = (std::min)((std::max)((float)(share + mPlayer->GetAirUnitWeight() * (enemyShare - share)), 0.0f), 1.0f);
+    }
+    return share;
+}
+
+void EECPUnitSelector::ChooseConquestShares(EECPUnitSelectionGroup *group)      // aoc:0049a695
+{
+    const S32 epoch = group->mPlayer->GetTechTree()->GetCurrentEpoch();
+    EECPCombatStrategy *strategy = group->mStrategy;
+    float rest = 1.0f;
+
+    strategy->mSpaceShare = 0.0f;
+    if (epoch >= 14 && EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetIsSpaceMap())
+        strategy->mSpaceShare = ShareOfShips(group, true);
+    rest -= strategy->mSpaceShare;
+    if (epoch >= kEpochOfAircraft) {
+        strategy->mAirShare = (std::min)(ShareOfAircraft(group), rest);
+        rest -= strategy->mAirShare;
+    }
+    strategy->mNavalShare = (std::min)(ShareOfShips(group, false), rest);
+    rest -= strategy->mNavalShare;
+    strategy->mLandShare = rest < 0.0001f ? 0.0f : rest;
+}
+
+#endif
 void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
 {
+#ifdef PORT
+    if (IsConquest()) {
+        ChooseConquestShares(group);
+        group->mStrategy->FUN_00473ce2(group->mOwnFile, group->mEnemyFile);
+        return;
+    }
+
+#endif
     float rest = 1.0f;
     KEPT share = 0.0f;
     float enemyShare = 0.0f;

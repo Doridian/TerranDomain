@@ -46,6 +46,9 @@ public:
     S32 mUnknown90;                                             // 90  all
     S32 mReach;                                                 // 94  how far from it one still belongs to it, squared
     bool mIsNearWater;                                          // 98  (our name)
+#ifdef PORT
+    bool mIsNearSpace;                                          // the same for The Art of Conquest's space
+#endif
 };
 
 ASSERT_SIZE(EETown, 0x9c);

@@ -8,10 +8,23 @@
 #ifndef EE_EEAIASTARMACHINE_H
 #define EE_EEAIASTARMACHINE_H
 
+#ifdef PORT
+#include "EEAIAStarPathfindingGoalBase.h"
+#endif
 #include "../common/Fixes.h"
 #include "../lle/UMath.h"
 #include "EEAIAStarMachineBase.h"
 #include "EEAIAStarStorage.h"
+
+#ifdef PORT
+// (our names) Where a step's own start was reached from, for the goals that charge for turns
+inline void KeepBefore(EEAIAStarPathfindingGoalBase *goal, const EEAIAStarNode *node)
+{
+    goal->mBeforeX = node->mX;
+    goal->mBeforeY = node->mY;
+}
+inline void KeepBefore(void *, const EEAIAStarNode *) {}
+#endif
 
 template <class TStorage, class TGoal, class TMap>
 class EEAIAStarMachine : public EEAIAStarMachineBase, public TStorage {
@@ -231,6 +244,9 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5d16()
 template <class TStorage, class TGoal, class TMap>
 void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5e13(EEAIAStarNode *from, S32 x, S32 y)
 {
+#ifdef PORT
+    KeepBefore(&mGoal, from->mParent != NULL ? from->mParent : from);
+#endif
     U32 cost = from->mCost + mGoal.FUN_004a64b5(from->mX, from->mY, x, y);
     EEAIAStarNode *open = TStorage::FUN_0041f981(x, y);
     EEAIAStarNode *closed = TStorage::FUN_0041f92c(x, y);

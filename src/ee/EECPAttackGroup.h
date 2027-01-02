@@ -13,6 +13,9 @@
 #include <vector>
 
 class EECPAttackCommander;
+#ifdef PORT
+class EECPASGLand;
+#endif
 class EECPASGTransport;
 class EECPAttackSubGroup;
 class EECPCombatStrategy;
@@ -73,6 +76,9 @@ public:
     bool FUN_004562c0(EECPAGOrder *order, U32 time);
     void FUN_00456379(EECPAGOrder *order);                  // kOrderLoseUnit
     EECPASGTransport *FUN_0045656e(EECPAttackSubGroup *group);  // asks for transports for it
+#ifdef PORT
+    EECPASGTransport *MakeSpaceTransport(EECPASGLand *land, S32 needed);    // the same in space
+#endif
     void FUN_00456e92(EECPAttackSubGroup *group);           // kOrderSplit
     void FUN_0045720d(EECPUnitSelectionGroup &units);       // improves the classes of its units
     // these add those of it that fit

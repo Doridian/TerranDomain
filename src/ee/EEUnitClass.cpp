@@ -91,6 +91,9 @@
 #include "Passable.h"
 #include "RTSTile.h"
 #include "UnitClassRows.h"
+#ifdef PORT
+#include "../aoc/Farms.h"
+#endif
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
 #ifdef PORT
@@ -242,6 +245,8 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mCanEnter[10] = row.field_2e8;
     mCanEnter[11] = row.field_2ea;
 #ifdef PORT
+    for (U32 terrain = 12; terrain < sizeof(mCanEnter); terrain++)     // the original never sets these
+        mCanEnter[terrain] = false;
     mCanEnter[kTerrainSpace] = row.field_aoc_2eb;
     mConquest327 = row.field_aoc_7a4;
 #endif
@@ -1345,7 +1350,12 @@ EEUnit *EEUnitClass::FUN_0061ed60(S32 x, S32 y, U32 playerNumber, bool isPreload
 
 void EEUnitClass::FUN_0061efd9(EEUnit *granary, EEPlayer *player)
 {
-    EEUnitClass *farm = DAT_009418a0[kUnitFarm];
+#ifdef PORT
+    const U32 kind = GetFarmClass(player);
+#else
+    const U32 kind = kUnitFarm;
+#endif
+    EEUnitClass *farm = DAT_009418a0[kind];
     S32 x = granary->mTileX;
     S32 y = granary->mTileY;
     S32 size = farm->mField_194;
@@ -1376,10 +1386,14 @@ void EEUnitClass::FUN_0061efd9(EEUnit *granary, EEPlayer *player)
     for (S32 i = 0; i < 3; i++) {
         S32 farmX = firstX;
         for (S32 j = 0; j < 3; j++) {
-            if ((farmX != x || farmY != y) && FUN_0062e940(player, kUnitFarm, farmX, farmY, size, size, false)) {
+            if ((farmX != x || farmY != y) && FUN_0062e940(player, kind, farmX, farmY, size, size, false)) {
                 EEUnit *unit = farm->FUN_0061ed60(farmX, farmY, number, false, NULL);
                 unit->FUN_00616f30(1);
                 unit->FUN_00616f9d(farmX, farmY, true);
+#ifdef PORT
+                if (kind == kRoboticFarm)
+                    TurnFarm(unit, i * 3 + j);
+#endif
             }
             farmX += size;
         }

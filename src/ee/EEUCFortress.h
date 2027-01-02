@@ -25,6 +25,9 @@ public:
     virtual S32 FUN_006264e7();
     virtual bool FUN_00601e40(EEUnit *container, EEUnit *unit);
     virtual bool FUN_0060a15b(EEUnit *container, U32 x, U32 y);
+#ifdef PORT
+    virtual void FUN_0060a2ed(EEComplexUnit *container, S32 x, S32 y);
+#endif
 };
 
 ASSERT_SIZE(EEUCFortress, 0x628);

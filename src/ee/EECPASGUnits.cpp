@@ -10,6 +10,10 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #include "../common/Fixes.h"
+#ifdef PORT
+#include "../aoc/ComputerAttacks.h"
+#include "../aoc/Paratroopers.h"
+#endif
 
 // (our name) whether a plane can have a new order: it's in the air with fuel,
 // or in its airport, and does nothing yet
@@ -38,6 +42,10 @@ bool EECPASGUAirBomber::FUN_0046286f()
     U2DPoint<S32> from;
     EECPASTargetUnit *target = FUN_004620df(false, from);
 
+#ifdef PORT
+    if (target != NULL && IsParatrooperPlane(mUnit->mClass))
+        return DropsAtTarget(this, target->mUnit);
+#endif
     if (target != NULL && mUnit->mClass->FUN_00622017(kStateInitialAttackState) != NULL) {
         bool isNew = mTarget != target->mUnit;
 

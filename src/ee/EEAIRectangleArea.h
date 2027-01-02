@@ -21,6 +21,9 @@ public:
     S32 mWaterCount;                            // 80  and on water
     U16 mContinent;                             // 84  the number of one that it has tiles of
     U16 mNumber;                                // 86
+#ifdef PORT
+    S32 mSpaceCount;                            // and in space (our name)
+#endif
 };
 
 ASSERT_SIZE(EEAIRectangleArea, 0x88);

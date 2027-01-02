@@ -1,5 +1,7 @@
 #include "EECPCivilizationManager.h"
 
+#include "../aoc/SpacePlaces.h"
+#include "../common/Edition.h"
 #include "../common/Fixes.h"
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
@@ -7,6 +9,7 @@
 #include "../lle/UFloat.h"
 #include "EECPResourceCenter.h"
 #include "EECPUnitManager.h"
+#include "DbCPBehavior.h"
 #include "EEAIContinentManager.h"
 #include "EECPBuildManager.h"
 #include "EECPResearchManager.h"
@@ -26,6 +29,9 @@
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #ifdef PORT
+#include "../aoc/Farms.h"
+#endif
+#ifdef PORT
 #include "../../port/FairComputer.h"
 #endif
 
@@ -36,10 +42,6 @@ const S32 kTimeMachine = 14020;         // dbtechtree.id
 const S32 kEffectSettlement = 7;        // a kind of area effect
 
 const UString EECPCivilizationManager::DAT_008cf638("EECPCivilizationManager-Data");
-
-// How much later the next epoch is for each that it is ahead of the people,
-// or sooner if it's behind them. It's never set, so 0 (docs/BUGS.md).
-static float DAT_008d0f40;
 
 // (our name) the units that are on the same continent as a tile
 struct IsOnContinentOf {
@@ -82,6 +84,17 @@ EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player)
     mUnitCounts[kGuardTower] = 0;
     mUnitCounts[kTankFactory] = 0;
     mUnitCounts[kAntiAirGun] = 0;
+#ifdef PORT
+    if (IsConquest()) {
+        mUnitCounts[kSpaceDock] = mUnitCounts[kSpaceTurret] = mUnitCounts[kPriestTower] = 0;
+        mPerUnits[kSpaceDock] = mPlayer->mSpaceDocksPerUnits;
+        mPerUnits[kSpaceTurret] = mPlayer->GetTowersPerUnits();
+        mPerUnits[kPriestTower] = 12;
+        mMost[kSpaceDock] = mPlayer->mSpaceDocksMax;
+        mMost[kSpaceTurret] = mPlayer->GetTowersMax();
+        mMost[kPriestTower] = 16;
+    }
+#endif
 
     mPerUnits[kBarracks] = mPlayer->GetBarracksPerUnits();
     mPerUnits[kArcheryRange] = mPlayer->GetArcheryRangesPerUnits();
@@ -169,11 +182,22 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
             SPEND(8, technology->mData->mObjects.size());
             mUnitCounts[kHospital] += change;
             mUnitCounts[kGuardTower] += change;
+#ifdef PORT
+            if (IsConquest()) {
+                mUnitCounts[kSpaceTurret] += change;
+                mUnitCounts[kPriestTower] += change;
+            }
+#endif
             isChanged = true;
         }
         if (unitClass != kCitizen && unitClass != kFemaleCitizen) {
             if (unit->Slot54()) {
+#ifdef PORT
+                if (unitClass != kFarm && unitClass != kAntiAirGun && unitClass != kAntiAirMissile && unitClass != kRoboticFarm
+                    && unitClass != kMissileTower) {
+#else
                 if (unitClass != kFarm && unitClass != kAntiAirGun && unitClass != kAntiAirMissile) {
+#endif
                     mUnitCounts[kAntiAirGun] += change;
                     isChanged = true;
                 }
@@ -244,7 +268,7 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
     EETechTree *tree = mPlayer->mTechTree;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U16 area = DAT_00917bc8.FUN_0041e111(building);
-    bool isIslands = map != NULL && map->GetIsIslands();
+    bool isIslands = map != NULL && map->GetIsApart();
     S32 trained;
     S32 room = building->GetClass()->mField_338 - building->mUnknown284;
 
@@ -272,7 +296,11 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
 
             if ((citizen->IsIdle() || citizen->GetState() == kStateWaitForOpenPosition
                  || (isIslands && mUnits->FUN_0048f7cb(citizen)))
+#ifdef PORT
+                && DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(citizen), area, mPlayer) && citizen->mUnknown1d8 == NULL) {
+#else
                 && DAT_00917bc8.FUN_0041e111(citizen) == area && citizen->mUnknown1d8 == NULL) {
+#endif
                 EEUGLoadGarrison *goal = dynamic_cast<EEUGLoadGarrison *>(building->GetUnknown1ec());
 
                 if (goal == NULL) {
@@ -296,6 +324,15 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
     }
 }
 
+// (our names) Farms can be robotic ones
+#ifdef PORT
+#define IS_FARMS (kind == kFarm)
+#define FARM_CLASS unitClass
+#else
+#define IS_FARMS (unitClass == kFarm)
+#define FARM_CLASS kFarm
+#endif
+
 void EECPCivilizationManager::FUN_0046cd18()
 {
     std::deque<EEComplexUnit *>::iterator farm;
@@ -316,6 +353,10 @@ void EECPCivilizationManager::FUN_0046cd18()
                 unitClass = FUN_0046d2b1();
             else if (kind == kAntiAirGun)
                 unitClass = FUN_0046d1dd();
+#ifdef PORT
+            else if (kind == kFarm)
+                unitClass = GetFarmClass();
+#endif
             else
                 unitClass = kind;
 
@@ -326,6 +367,8 @@ void EECPCivilizationManager::FUN_0046cd18()
 #ifdef PORT
                 if (perUnits == 0)              // a scenario's: none for any number
                     continue;
+                if (IsConquest() && !technology->FUN_005be746())
+                    continue;
 #endif
                 S32 most = mMost[kind];
                 S32 wanted = units / perUnits;
@@ -334,11 +377,11 @@ void EECPCivilizationManager::FUN_0046cd18()
                     wanted++;
                 if (most > 0 && wanted > most)
                     wanted = most;
-                if (unitClass == kFarm) {
+                if (IS_FARMS) {
                     if (mPlayer->mUnknownefa) {
                         count = wanted;
                     } else {
-                        std::deque<EEComplexUnit *> *farms = mUnits->FUN_0048f8af(kFarm);
+                        std::deque<EEComplexUnit *> *farms = mUnits->FUN_0048f8af(FARM_CLASS);
 
                         // without one, count is still that of the kind before
                         if (farms != NULL) {
@@ -361,6 +404,9 @@ void EECPCivilizationManager::FUN_0046cd18()
                 U32 toBuild = 0;
 
                 switch (unitClass) {
+#ifdef PORT
+                case kSpaceDock:
+#endif
                 case kBarracks:
                 case kDock:
                 case kArcheryRange:
@@ -403,9 +449,14 @@ void EECPCivilizationManager::FUN_0046cd18()
                         toBuild = 1;
                     break;
                 }
+#ifdef PORT
+                // without space there's no use for them
+                if ((unitClass == kSpaceDock || unitClass == kSpaceTurret) && !DAT_00917bc8.HasSpace())
+                    toBuild = 0;
+#endif
                 if (toBuild > 0 && !mBuild->FUN_00465640(unitClass)) {
                     // the farms come with a granary
-                    if (!(unitClass == kFarm && unfinished == 0)) {
+                    if (!(IS_FARMS && unfinished == 0)) {
                         for (S32 i = 0; i < toBuild; i++)
                             mBuild->FUN_0046802d(unitClass, true, false);
                     } else {
@@ -436,6 +487,12 @@ void EECPCivilizationManager::FUN_0046d06b()
 }
 
 #ifdef PORT
+// What farms it builds
+U32 EECPCivilizationManager::GetFarmClass() const
+{
+    return ::GetFarmClass(mPlayer);
+}
+
 // As below, for The Art of Conquest (aoc:0046fbe2): in space it's by space docks
 S32 EECPCivilizationManager::GetConquestTransport()
 {
@@ -458,9 +515,7 @@ S32 EECPCivilizationManager::GetConquestTransport()
         }
         isBySea = !isSpace && !isByAir;
     }
-    if (isBySpace && tree->GetCurrentEpoch() == 14)
-        return kSpaceTransport;
-    return FUN_0046d327(isBySea, isByAir);
+    return FUN_0046d327(isBySea, isByAir, isBySpace);
 }
 #endif
 
@@ -634,8 +689,16 @@ S32 EECPCivilizationManager::FUN_0046d2b1()
     return unitClass;
 }
 
+#ifdef PORT
+S32 EECPCivilizationManager::FUN_0046d327(bool isBySea, bool isByAir, bool isBySpace)
+#else
 S32 EECPCivilizationManager::FUN_0046d327(bool isBySea, bool isByAir)
+#endif
 {
+#ifdef PORT
+    if (isBySpace && mPlayer->mTechTree->GetCurrentEpoch() == 14)
+        return kSpaceTransport;
+#endif
     S32 unitClass = 0;
     S32 ship;
 
@@ -825,7 +888,7 @@ void EECPCivilizationManager::FUN_0046d6ad(std::vector<EEReplacedUnit> &units)
             if (mSettlement == (*at).mFrom) {
                 FUN_0046df6b();
                 // on islands the citizens are from elsewhere: new ones for the place they left
-                if (map != NULL && map->GetIsIslands()) {
+                if (map != NULL && map->GetIsApart()) {
                     EEComplexUnit *settlement = (*at).mFrom;
                     S32 room = settlement->GetClass()->mField_338;
 
@@ -869,6 +932,9 @@ void EECPCivilizationManager::FUN_0046d77d()
             && (unit->GetComplexUnit()->GetUnknown340() || unit->GetComplexUnit()->mUnknown274 == 0)
             && (KEPT)unit->mHitPoints / unit->GetUpgrade()->mHitPoints < 0.8f
             && unit->GetComplexUnit()->mUnknown1cc == NULL && unitClass->mIndex != kVolcano
+#ifdef PORT
+            && unitClass->mIndex != kRoboticFarm
+#endif
             && unitClass->mIndex != kFarm && (!unitClass->mIsInSet9 || unit->mHitPoints > 1)) {
             EEComplexUnit *building = unit->GetComplexUnit();
 
@@ -888,8 +954,19 @@ void EECPCivilizationManager::FUN_0046d77d()
                 std::sort(citizens.begin(), citizens.end(),
                           NearestUnitSorter(building->mTileY, building->mTileX));
                 at = citizens.begin();
+#ifdef PORT
+                if (building->GetClass()->mIndex != kDock && building->GetClass()->mIndex != kNavalYard
+                    && !IsBuiltAtSpace(building->GetClass()->mIndex))
+#else
                 if (building->GetClass()->mIndex != kDock && building->GetClass()->mIndex != kNavalYard)
+#endif
+#ifdef PORT
+                    for (; at != citizens.end()
+                           && !DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(*at), DAT_00917bc8.FUN_0041e111(building), mPlayer);)
+                        ++at;
+#else
                     at = std::find_if(citizens.begin(), citizens.end(), IsOnContinentOf(building->FUN_00409823()));
+#endif
                 if (at != citizens.end()) {
                     EEComplexUnit *citizen = *at;
 
@@ -1036,12 +1113,7 @@ S32 EECPCivilizationManager::FUN_0046dc72(U32 major, U32 minor, FSFile &file)
 
 void EECPCivilizationManager::SetNextEpochAdvanceTime(U32 time, bool isActual)
 {
-    float factor = DAT_008d0f40;
-#ifdef PORT
-    // which nothing sets. What it was to be isn't known: with 1 it keeps to its own minutes
-    if (IsFixed(kFixComputersAdvanceInTheirOwnTime))
-        factor = 1.0f;
-#endif
+    float factor = DAT_008cfa80[94].c;              // 2: how much later it is for each that is ahead of the people
     S32 epoch = mPlayer->mTechTree->GetCurrentEpoch();
 
     if (isActual) {
@@ -1061,6 +1133,10 @@ void EECPCivilizationManager::SetNextEpochAdvanceTime(U32 time, bool isActual)
                 minutes *= factor;
             else if (epoch < latest)
                 minutes /= factor;
+#ifdef PORT
+            if (IsConquest() && latest - epoch > 2)
+                minutes *= 0.25f;
+#endif
         }
         mNextEpochAdvanceTime = time + URound(minutes * 60000.0f);
         ESDebugOut("EECPCivilizationManager::SetNextEpochAdvanceTime  setting next epoch advance time to %d (%f)\n",
@@ -1248,7 +1324,7 @@ void EECPCivilizationManager::FUN_0046e51e()
         if (mSettlement != NULL && mSettlement->mHitPoints <= 0)
             FUN_0046df6b();
         if (mSettlement == NULL && !mUnits->FUN_0048e9d8(kCitizen) && !mUnits->FUN_0048e9d8(kFemaleCitizen)) {
-            if (map != NULL && map->GetIsIslands()) {
+            if (map != NULL && map->GetIsApart()) {
                 for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
                     EECPResourceCenter *area = mPlayer->FUN_0043142d(i);
 
@@ -1259,7 +1335,12 @@ void EECPCivilizationManager::FUN_0046e51e()
                         mUnits->FUN_0048f725(citizens);
                         for (std::vector<EEComplexUnit *>::iterator at = citizens.begin(); at != citizens.end();)
                             if (mUnits->FUN_0048f7cb(*at)
+#ifdef PORT
+                                && DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(*at), DAT_00917bc8.FUN_0041e111(building),
+                                                          mPlayer))
+#else
                                 && DAT_00917bc8.FUN_0042c49a(*at) == DAT_00917bc8.FUN_0042c49a(building))
+#endif
                                 ++at;
                             else
                                 at = citizens.erase(at);
@@ -1275,7 +1356,13 @@ void EECPCivilizationManager::FUN_0046e51e()
 
                     if (building != NULL && building->GetClass()->mIndex == kSettlement
                         && !building->FUN_005ec271(kEffectSettlement)
+#ifdef PORT
+                        && (DAT_00917bc8.FUN_0042c49a(building) == continent
+                            || (IsConquest() && DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(building),
+                                                                       DAT_00917bc8.FUN_00412f4c(start.GetX(), start.GetY()), mPlayer))))
+#else
                         && DAT_00917bc8.FUN_0042c49a(building) == continent)
+#endif
                         settlements.push_back(building);
                 }
             }

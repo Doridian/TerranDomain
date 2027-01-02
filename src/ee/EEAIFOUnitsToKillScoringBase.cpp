@@ -12,6 +12,10 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
 #include "UnitAIWords.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "UnitClassRows.h"
+#endif
 
 const S32 kScoreBase = 10000;
 
@@ -106,7 +110,11 @@ bool EEAIFOUnitsToKillForMilitary::FUN_0042cf5e(EEComplexUnit *unit)
         if (unit->mUnknown347)
             result = mCitizens > 0;
         else if (!unit->mClass->FUN_00404b37() && mSoldiers > 0)
+#ifdef PORT
+            result = !IsConquest() || unit->mClass->mIndex != kSpaceCarrier;
+#else
             result = true;
+#endif
     }
     return result;
 }
@@ -117,6 +125,10 @@ S32 EEAIFOUnitsToKillForMilitary::FUN_0042cfb5(EEComplexUnit *unit)
 
     if (unit->mUnknown347)
         result = FUN_0042ce80(unit);
+#ifdef PORT
+    else if (IsConquest() && unit->mClass->mIndex == kSpaceCarrier)
+        result = 0;
+#endif
     else if (!unit->mClass->FUN_00404b37())
         result = FUN_0042cd06(unit);
     return result;

@@ -41,6 +41,15 @@ public:
     void FUN_00465a8e();                            // sends citizens to the buildings that nobody works on
     void FUN_00465c9f();                            // gives up those that their builders can't reach
     void FUN_00465e4f();                            // finds the coast: mCoast
+#ifdef PORT
+    // The Art of Conquest's (our names, src/aoc/EECPSpaceBuildings.cpp)
+    void FindSpaceCoast();                          // mSpaceCoast: aoc:00467b87 for space
+    bool FindPlaceAtSpace(U32 unitClass, S32 size, U2DPoint<S32> &place);   // for a space dock, a turret or a station
+    void FindShoresOfPlanets(std::vector<U2DPoint<S32> > &tiles);           // where turrets can be
+    bool IsOneNear(U32 unitClass, S32 x, S32 y, float distance);            // one of a class, the distance squared
+    bool FindPlaceForBattery(EEComplexUnit *battery, U2DPoint<S32> &place); // near its towns
+    bool FindPlaceForCarrier(EEComplexUnit *carrier, U2DPoint<S32> &place); // near its docks
+#endif
     bool FUN_004660b9(S32 x, S32 y);                // whether armed units of others are around a tile
     // these find a place: for an airport
     bool FUN_00466235(U2DPoint<S32> &place);
@@ -70,7 +79,13 @@ public:
     void FUN_00468540(U32 time);                    // plays
     // whether a building can stand at a tile: it's free, on the continent, not
     // where an enemy shoots ... isApart: with a tile free on each side
+#ifdef PORT
+    // from: who can go over cliffs (the power Pathfinding) builds wherever one can walk from there, too
+    bool FUN_004686e0(U16 continent, U32 unitClass, const U2DPoint<S32> &tile, S32 size, bool isApart, bool,
+                      const U2DPoint<S32> *from = NULL);
+#else
     bool FUN_004686e0(U16 continent, U32 unitClass, const U2DPoint<S32> &tile, S32 size, bool isApart, bool);
+#endif
 
     bool GetIsDangerous(EEUnit *unit) { return FUN_004660b9(unit->GetTileX(), unit->GetTileY()); }  // these three (our names)
     const U2DPoint<S32> &GetStart() const { return mStart; }
@@ -85,6 +100,9 @@ public:
     U32 mUnfinishedTime;                            // 140  when it looks for buildings that nobody works on
     U32 mBuildTime;                                 // 144  when it builds next
     bool mHasCoast;                                 // 148  mCoast is made
+#ifdef PORT
+    std::vector<U2DPoint<S32> > mSpaceCoast;        // the same of the space around its planet (our name)
+#endif
 
     static const UString DAT_008cf620;            // the names of what it saves
 };

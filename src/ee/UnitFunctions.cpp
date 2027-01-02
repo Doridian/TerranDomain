@@ -27,6 +27,9 @@ const U32 kSiteLarge = 307;
 const U32 kSiteSmall = 310;
 const U32 kSiteLargest = 360;
 const U32 kSiteAirport = 717;
+#ifdef PORT
+const U32 kSiteRoboticFarm = 827;
+#endif
 
 const float kLeastReach = 0.1f;
 
@@ -270,6 +273,10 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
 // By how much ground it takes; an airport has its own
 EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass)
 {
+#ifdef PORT
+    if (unitClass->mIndex == kRoboticFarm)
+        return EEUnitClass::DAT_009418a0[kSiteRoboticFarm]->mGraphic;
+#endif
     if (unitClass->mIndex != kAirport) {
         switch (unitClass->mField_194) {
         case 3:

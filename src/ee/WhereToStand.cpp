@@ -474,7 +474,7 @@ bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32
         for (S32 j = 0; j < unitCount && result; j++) {
             EEUnit *other = units[j];
 
-            if (other->mClass->mIndex == kFarm)
+            if (IS_FARM(other->mClass->mIndex))
                 continue;
             if (other->mHitPoints > 0 && !other->mClass->Slot54() && other->mClass->mInnerCollisionSphere < kTiny && unit != other
                 && (other->mClass->mField_37c || other->mClass->mField_208)) {

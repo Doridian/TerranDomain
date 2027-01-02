@@ -24,11 +24,22 @@ public:
 class EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID
     : public EEAIFOContinentScreenContinentsShareAdjacentID {
 public:
+#ifdef PORT
+    EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID(U16 first, U16 second, bool isSpace = false)
+        : EEAIFOContinentScreenContinentsShareAdjacentID(first, second), mIsSpace(isSpace)
+    {
+    }
+#else
     EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID(U16 first, U16 second)
         : EEAIFOContinentScreenContinentsShareAdjacentID(first, second)
     {
     }
+#endif
     virtual bool FUN_00459075(U16 continent);       // ee:00456d09
+#ifdef PORT
+
+    bool mIsSpace;                      // for space instead (our name)
+#endif
 };
 
 ASSERT_SIZE(EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID, 0xc);

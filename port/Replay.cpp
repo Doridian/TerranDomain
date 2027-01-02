@@ -3,6 +3,7 @@
 #include "platform/Host.h"
 #include "Replay.h"
 #include "CalamityChecks.h"
+#include "ComputerChecks.h"
 #include "PowerChecks.h"
 #include "StateHash.h"
 
@@ -118,6 +119,7 @@ private:
     size_t mNext;                                   // of the orders
     bool mHasCalamities = false;                    // CalamityChecks.h
     bool mHasPowers = false;                        // PowerChecks.h
+    bool mChecksComputer = false;                   // ComputerChecks.h
     volatile U32 mTicks;                            // played
     U32 mBegun;
     bool mHasBegun;
@@ -128,6 +130,7 @@ private:
     std::vector<std::pair<U32, U32> > mPrices;      // technologies and where they are researched
     U32 mReportEvery;
     U32 mUnitsEvery;
+    bool mHasBuildings = false;                     // and the buildings, too
     U32 mRandomTick;                                // of the last orders at random
 };
 
@@ -204,8 +207,11 @@ bool Recording::Read(const Line &line)
         mHasCalamities = true;
     } else if (kind == "powers") {
         mHasPowers = true;
+    } else if (kind == "computer") {
+        mChecksComputer = true;
     } else if (kind == "units") {
         mUnitsEvery = NumberOf(line[1]);
+        mHasBuildings = line.size() >= 3 && line[2] == "buildings";
     } else if (kind == "file") {
         mFile = line[1];
     } else if (kind == "campaign") {
@@ -527,13 +533,13 @@ void Recording::ReportUnits() const
     for (RTSUnit *each = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; each != NULL; each = each->mLink->mNext) {
         EEComplexUnit *unit = ((EEUnit *)each)->GetComplexUnit();
         if (unit != NULL && unit->mPlayer != NULL && unit->mPlayer->mPlayerNumber != 0 && unit->mTile != NULL
-            && unit->mUpgrade->GetSpeed() > 0.0f) {
+            && (unit->mUpgrade->GetSpeed() > 0.0f || mHasBuildings && unit->mClass->Slot54())) {
             GE3DPoint to(-1.0f, -1.0f, 0.0f);       // the last of its goals
             if (!unit->GetGoalQueue(0).mGoals.empty())
                 unit->GetGoalQueue(0).mGoals.back()->FUN_0060aaf0(to);
-            printf("unit\t%u\t%u\t%u\t%u\t%.3f\t%.3f\t%u\t%u\t%.2f\t%.2f\n", mTicks, unit->mPlayer->mPlayerNumber, unit->mUnitID,
+            printf("unit\t%u\t%u\t%u\t%u\t%.3f\t%.3f\t%u\t%u\t%.2f\t%.2f\t%d\n", mTicks, unit->mPlayer->mPlayerNumber, unit->mUnitID,
                    unit->mClass->mClassType, unit->GetX(), unit->GetY(), unit->mAction != NULL ? unit->mAction->mState : 0,
-                   (U32)unit->mWaypoints.size(), to.GetX(), to.GetY());
+                   (U32)unit->mWaypoints.size(), to.GetX(), to.GetY(), (int)unit->mClass->mIndex);
         }
     }
     fflush(stdout);
@@ -603,6 +609,8 @@ void Recording::Tick(EEPhysics &physics)
                 CheckCalamities(mTicks, mGameType == kGameTypeSavedGame);
             if (mHasPowers)
                 CheckPowers(mTicks);
+            if (mChecksComputer)
+                CheckComputer(mTicks);
             if (mReportEvery != 0 && mTicks % mReportEvery == 0)
                 Report();
             if (mArguments.mAfterTick != NULL) {

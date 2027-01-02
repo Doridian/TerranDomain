@@ -411,6 +411,7 @@ public:
     S32 mConquestb50[5];
     S32 mConquestb64[5];
     S32 mConquestb78;
+    S32 mTeleporters;                                               // (our name) aoc's b7c: one at a time
     U32 mConquestaec;
     bool mIsInHurry;                                                // what's ordered is made at once: EEMJITManufacturing
     U32 mMostGatherers;                                             // at one mine or herd; not saved

@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EECPUnitManager.h"
 
+#include "../aoc/SpacePlaces.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -216,7 +217,11 @@ void EECPUnitManager::FUN_0048ee84(EEUnit *unit)
         }
         if (isTraining) {
             for (i = same->begin(); i != same->end(); ++i)
+#ifdef PORT
+                if (DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(*i), DAT_00917bc8.FUN_0041e111(unit), mPlayer))
+#else
                 if (DAT_00917bc8.FUN_0041e111(*i) == DAT_00917bc8.FUN_0041e111(unit))
+#endif
                     buildings.push_back(*i);
 
             std::vector<EEComplexUnit *>::iterator j;
@@ -381,7 +386,12 @@ EEComplexUnit *EECPUnitManager::FUN_0048f463(const U2DPoint<float> &point, U32 u
                 bool isThere = DAT_00917bc8.FUN_00492948(citizen) == area;
 
                 if (!isThere
+#ifdef PORT
+                    && (unitClass == kDock || unitClass == kNavalYard || IsBuiltAtSpace(unitClass)
+                        || unitClass == mCivilization->FUN_0046d2b1())) {
+#else
                     && (unitClass == kDock || unitClass == kNavalYard || unitClass == mCivilization->FUN_0046d2b1())) {
+#endif
                     U32 size = EEUnitClass::DAT_009418a0[unitClass]->mField_194;
 
                     shore = DAT_00917bc8.FUN_0041c537(citizen->mTileX, citizen->mTileY)->mShore;
@@ -526,6 +536,23 @@ void EECPUnitManager::FUN_0048fb05(S32 count)
         FUN_0048fb70(unitClass, count, 0, 0);
 }
 
+#ifdef PORT
+// Whether a carrier that trains has a place left, if it's one: aoc:0042cc9a
+bool EECPUnitManager::HasRoomToTrain(U32 building)
+{
+    EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[building];
+    std::deque<EEComplexUnit *> *units = FUN_0048f8af(building);
+
+    if (!IsConquest() || unitClass == NULL || unitClass->mField_344 == 0
+        || (unitClass->mClassType != kClassNavalBuilding && unitClass->mClassType != kClassSpaceCarrier))
+        return true;
+    for (U32 i = 0; units != NULL && i < units->size(); i++)
+        if ((*units)[i]->mUnknown2a4 != 0)
+            return true;
+    return false;
+}
+#endif
+
 void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 continent)
 {
     std::vector<U32> buildings;
@@ -554,7 +581,11 @@ void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 conti
             building = node->FUN_0042e31f(i);
 
             if (FUN_0048f885(building) > 0) {
+#ifdef PORT
+                canTrain = HasRoomToTrain(building);
+#else
                 canTrain = true;
+#endif
                 break;
             }
             if (building != kTownCenter && building != kCapitol
@@ -569,12 +600,18 @@ void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 conti
 
                 if (made != NULL && made->FUN_005be746()) {
                     bool isFirst =
-                        map != NULL && map->GetIsIslands() && building == mCivilization->FUN_0046d0ef();
+                        map != NULL && map->GetIsApart() && building == mCivilization->FUN_0046d0ef();
 #ifdef PORT
                     // the building is asked for first if what it trains is the transport
-                    isFirst = map != NULL && map->GetIsIslands() && unitClass == mCivilization->FUN_0046d0ef();
+                    isFirst = map != NULL && map->GetIsApart() && unitClass == mCivilization->FUN_0046d0ef();
 #endif
 
+#ifdef PORT
+                    // what trains it can be a carrier
+                    if (IsConquest() && !EEUnitClass::DAT_009418a0[building]->Slot54())
+                        FUN_0048fb70(building, 1, 0, 0);
+                    else
+#endif
                     mCivilization->mBuild->FUN_0046802d(building, false, isFirst);
                     canTrain = true;
                 }
@@ -743,6 +780,12 @@ bool EECPUnitManager::FUN_0049014f(const QueuedUnits_0049014f &units, S32 &train
                 there.push_back(buildings[i]);
         }
     }
+#ifdef PORT
+    // carriers train if they have a place left
+    if (IsConquest() && there.size() > 0 && !there[0]->mClass->Slot54())
+        there.erase(std::remove_if(there.begin(), there.end(), [](EEComplexUnit *carrier) { return carrier->mUnknown2a4 == 0; }),
+                    there.end());
+#endif
     if (there.size() > 0) {
         U32 next = 0;
 

@@ -60,9 +60,17 @@ private:
     // the classes there are for soldiers, by where they go
     void FUN_00494d39(EECPUnitSelectionGroup *group, std::vector<U32> &air, std::vector<U32> &naval,
                       std::vector<U32> &land);
+#ifdef PORT
+    void GatherSpaceClasses(EECPUnitSelectionGroup *group, std::vector<U32> &space);        // (our name)
+#endif
     void FUN_00494e6c(EECPUnitSelectionGroup *group);       // lets go of the lists
     void FUN_00494ebf(Classes &classes);
     void FUN_00495033(EECPUnitSelectionGroup *group);       // the shares of air, sea and land
+#ifdef PORT
+    void ChooseConquestShares(EECPUnitSelectionGroup *group);           // the same in The Art of Conquest
+    float ShareOfShips(EECPUnitSelectionGroup *group, bool isInSpace);
+    float ShareOfAircraft(EECPUnitSelectionGroup *group);
+#endif
     void FUN_00495569(EECPUnitSelectionGroup *group);       // the size
     void FUN_00495935(EECPUnitSelectionGroup *group);       // what it can take from groups that defend
     void FUN_00495adb(EECPUnitSelectionGroup *group);       // what there is

@@ -12,9 +12,15 @@
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #include "UnitFamilies.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
 
 // EEUnitSetManager's sets of what fights where (our names)
 enum { kSetFightsOnLand = 0x73, kSetFightsAtSea = 0x74, kSetFightsInAir = 0x75 };
+#ifdef PORT
+enum { kSetFightsInSpace = 0x98 };
+#endif
 
 bool EEAIFOFavoriteUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) const
 {
@@ -28,6 +34,10 @@ bool EEAIFOFavoriteUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) const
             result = mInAir;
         else if (unitClass->mTerrain & kUnitOnWater)
             result = mOnWater;
+#ifdef PORT
+        else if (unitClass->mTerrain & kUnitInSpace)
+            result = mInSpace;
+#endif
         else
             result = mOnLand;
         if (result) {
@@ -58,6 +68,10 @@ bool EEAIFOFavoriteUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) const
                             result = screen.FUN_0042d629(unitClass);
                         else if (unitClass->mTerrain & kUnitOnWater)
                             result = screen.FUN_0042d732(unitClass);
+#ifdef PORT
+                        else if (unitClass->mTerrain & kUnitInSpace)
+                            result = screen.FightsInSpace(unitClass);
+#endif
                         else
                             result = screen.FUN_0042d833(unitClass);
                     }
@@ -165,6 +179,31 @@ bool EECPUSFavoriteUnitsScreen::FUN_0042d833(EEUnitClass *unitClass)
     return result;
 }
 
+#ifdef PORT
+// aoc:0042ad11
+bool EECPUSFavoriteUnitsScreen::FightsInSpace(EEUnitClass *unitClass)
+{
+    if (unitClass->mSpeed == 0.0f || unitClass->mAttack <= 0 || unitClass->mIsInSet81 || unitClass->mUnknown61f
+        || unitClass->mConversionPercent != 0.0f || unitClass->GetIsPriest() || unitClass->FUN_00404b37()
+        || unitClass->mFamily == 22)
+        return false;
+    switch (unitClass->mField_224) {
+    case kFamily3:
+    case kFamily13:
+    case kFamily16:
+    case kFamily20:
+    case kFamilyHero:
+    case kFamily28:
+    case kFamily30:
+        return false;
+    }
+
+    EEUnitSet *others = DAT_00917570.FUN_0040dd73(kSetFightsInSpace);
+
+    return others->FUN_0042e394() || !others->FUN_0052bfa4(unitClass->mIndex);
+}
+#endif
+
 bool EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) const
 {
     bool result = false;
@@ -189,7 +228,12 @@ bool EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) 
                             goto done;
                     }
                     if (unitClass->mTerrain & kUnitInAir
+#ifdef PORT
+                        && (IsConquest() ? building->mClassType == kClassNavalBuilding && building->mField_344 != 0
+                                         : building->mIndex == kAircraftCarrier1 || building->mIndex == kAircraftCarrier2)) {
+#else
                         && (building->mIndex == kAircraftCarrier1 || building->mIndex == kAircraftCarrier2)) {
+#endif
                         // what flies from a carrier only with one
                         EEComputerPlayer *player = mPlayer;
                         EECPUGatheAircraftCarriersCount gather(player, true, true);
@@ -216,6 +260,12 @@ bool EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) 
                     case kClassNavalTransport:
                     case kClassNavalBuilding:
                     case kClassLandMilitaryHero:
+#ifdef PORT
+                    case kClassCapitalShip:
+                    case kClassSpaceCarrier:
+                    case kClassSpaceTransport:
+                    case kClassSpaceFighter:
+#endif
                         result = unitClass->mFamily != 22;
                         break;
                     default:
@@ -238,7 +288,11 @@ bool EEAIFOAcceptableComputerPlayerExplorerUnitScreener::FUN_0042d99d(EEUnitClas
         if (unitClass->mClassType == kClassLandCitizen || unitClass->mClassType == kClassNavalCitizen
             || unitClass->mEpoch < mPlayer->GetTechTree()->GetCurrentEpoch() - 1 || unitClass->FUN_00605692() > 1
             || unitClass->FUN_00622017(kStateFindUnexploredArea) == NULL || unitClass->mUnknown61f
-            || unitClass->mField_3a0 != 0.0f || unitClass->mIsInSet81) {
+            || unitClass->mField_3a0 != 0.0f || unitClass->mIsInSet81
+#ifdef PORT
+            || (IsConquest() && (unitClass->mIndex == kSpaceTransport || unitClass->mField_224 == kFamilyMedievalFieldWeapon))
+#endif
+            ) {
             result = false;
         } else {
             result = true;

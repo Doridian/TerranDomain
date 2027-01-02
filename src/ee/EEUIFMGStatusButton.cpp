@@ -251,7 +251,6 @@ const S32 kStringTrade = 0x15a2;                // buy; the next is to sell, and
 const S32 kStringResources = 0x75a2;            // by their numbers
 const S32 kStringNoHurryYet = 0x7c94;
 const S32 kTradeAmount = 100;
-const S32 kUnloadPower = 100;                   // the teleporter's
 
 // What the market's button of an order trades. False if it isn't one
 static bool GetTrade(U32 order, S32 &resource, bool &isSale)
@@ -270,7 +269,7 @@ static bool CanUnload(EESelectedGroup *selection)
 {
     for (U32 i = 0; selection != NULL && i < selection->FUN_0055d82a(); i++) {
         EEComplexUnit *unit = selection->FUN_0055d81b(i);
-        if (unit != NULL && (unit->mClass->mIndex != kTeleporter || unit->GetPower() >= kUnloadPower))
+        if (unit != NULL && (unit->mClass->mIndex != kTeleporter || unit->GetPower() >= kTeleportPower))
             return true;
     }
     return false;

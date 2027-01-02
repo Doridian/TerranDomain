@@ -102,6 +102,9 @@ struct RenderUnit {
     bool mIsRemembered;                             // 145 what's remembered of it
     bool mHasTint;                                  // 146
     bool mIsGate;                                   // 147 a part that opens
+#ifdef PORT
+    bool mIsBegun;                                  // (our name) has more than its first hit point
+#endif
 };
 
 ASSERT_SIZE(RenderUnit, 0x148);

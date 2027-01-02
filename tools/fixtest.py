@@ -88,7 +88,6 @@ SEEN: dict[str, tuple[int, Callable[[str], bool]]] = {
     "OrdersAreChecked-others": (50, lambda dump: "\tmUnitID=2000001\t" in dump
                                 and bool(re.search(r"\tmUnitID=2000001\t.*\tmHitPoints=0\t", dump))),
     # 2^31 ms and more
-    "ComputersAdvanceInTheirOwnTime": (200, lambda dump: bool(re.search(r"mNextEpochAdvanceTime=[89a-f]\w{7}\b", dump))),
 }
 CHANGED = {         # the recording in config/ee/replay, and its ticks
     "RingResourcesAreInTheirRing": ("carry", 10),

@@ -12,6 +12,7 @@
 #include "../common/Spend.h"
 #ifdef PORT
 #include "../aoc/Paratroopers.h"
+#include "UnitClassRows.h"
 #endif
 
 const UString EEUGUnloadTransport::sDataStringID("EEUGUnloadTransport-Data");
@@ -89,6 +90,10 @@ void EEUGUnloadTransport::FUN_0060aaf0(GE3DPoint &location)
 
 bool EEUGUnloadTransport::FUN_00615c87()
 {
+#ifdef PORT
+    if (mTransport != NULL && mTransport->mClass->mIndex == kTeleporter)
+        return true;
+#endif
     return U2DPoint<S32>(mTransport->mTileX, mTransport->mTileY).FUN_0041210d(mUnloadTile) <= mUnloadRangeSquared;
 }
 
@@ -228,7 +233,8 @@ bool EEUGUnloadTransport::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     case kTriggerContainerInRange:
         if (FUN_00615c87() && mTransport->FUN_0042e347() > 0 &&
 #ifdef PORT
-            (transport == NULL || transport->FUN_006092f3(mTransport, mTransport->GetPassenger(0), &mTransportDestination,
+            (transport == NULL || transport->mIndex == kTeleporter
+             || transport->FUN_006092f3(mTransport, mTransport->GetPassenger(0), &mTransportDestination,
                                                           &mFirstCargoTile, &mUnloadTile)))
 #else
             transport->FUN_006092f3(mTransport, mTransport->GetPassenger(0), &mTransportDestination,
@@ -275,7 +281,11 @@ void EEUGUnloadTransport::FUN_006160b2()
 #endif
     transport->FUN_0060a2ed(mTransport, mUnloadTile.GetX(), mUnloadTile.GetY());
     if (count != mTransport->FUN_0042e347()) {
+#ifdef PORT
+        EESoundObject *sound = EESoundObject::FUN_00405a58(mTransport->mClass->mIndex == kTeleporter ? kTeleportSound : 388);
+#else
         EESoundObject *sound = EESoundObject::FUN_00405a58(388);
+#endif
         if (sound != NULL) {
             float volume;
             float pan;

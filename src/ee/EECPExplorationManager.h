@@ -28,7 +28,11 @@ public:
 class EECPExplorationManager {
 public:
     // (our names) where a scout goes
+#ifdef PORT
+    enum { kOnLand, kAtSea, kInAir, kInSpace };
+#else
     enum { kOnLand, kAtSea, kInAir };
+#endif
 
     EECPExplorationManager(EEComputerPlayer *player);
     virtual ~EECPExplorationManager();

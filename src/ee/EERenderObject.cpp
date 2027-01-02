@@ -1079,6 +1079,9 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                 break;
             }
         }
+#ifdef PORT
+        object->mIsBegun = unit->mHitPoints != 1;
+#endif
         if (!complexUnit->mUnknown340 && !complexUnit->FUN_005f3487()) {
             if (object->mClass->mField_324 != NULL)
                 object->mBuildingSite = EEWorld::DAT_00918300.GetPlayer(object->mPlayer)
@@ -1224,6 +1227,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
         object->mIsGate = false;
         object->mGraphic = doppelganger->FUN_00406a92();
 #ifdef PORT
+        object->mIsBegun = true;
         object->mPlayer = ((EEPlayer *)doppelganger->FUN_005f3b59())->mPlayerNumber;    // the original leaves another's
 #endif
         if (!doppelganger->FUN_00406a7d() && doppelganger->FUN_00406aaf() > 1) {

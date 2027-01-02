@@ -60,6 +60,10 @@ public:
     U16 mArea;                                      // 70  the id of the path area the unit is in
     bool mUnknown72;                                // 72
     bool mAvoidsShips;                              // 73  the unit keeps away from ships that stand, for its size
+#ifdef PORT
+    S32 mBeforeX = 0;                               // the tile before the one that a step goes from
+    S32 mBeforeY = 0;
+#endif
 };
 
 ASSERT_SIZE(EEAIAStarPathfindingGoalBase, 0x74);

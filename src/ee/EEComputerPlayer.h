@@ -127,6 +127,9 @@ public:
     void FUN_00430367();                            // mFavoriteAir
     void FUN_00430492();                            // mFavoriteLand
     void FUN_004305bd();                            // mFavoriteNaval
+#ifdef PORT
+    void ChooseFavoriteSpace();                     // mFavoriteSpace (our name)
+#endif
     void FUN_004307a7();                            // makes its resource areas
     void FUN_00430b98();                            // one more of them is its own
     S32 FUN_00430d40(EEAIFOUnitsToKillScoringBase *scoring, bool isNow);    // kills the units it can do without: how many
@@ -509,9 +512,9 @@ public:
     S32 mConquestf1c;
     S32 mConquestf18;
     S32 mConquestf20;
-    S32 mConquesteb8;
-    S32 mConquestdfc;
-    U32 mConquestbe8;
+    S32 mSpaceDocksPerUnits;                        // eb8 row 117 a (these two our names)
+    S32 mSpaceDocksMax;                             // dfc row 117 c
+    U32 mFavoriteSpace;                             // be8 in The Art of Conquest, like mFavoriteLand
 #endif
 };
 

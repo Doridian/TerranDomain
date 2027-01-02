@@ -447,7 +447,7 @@ bool EEUCBasicCitizen::FUN_005ffd43(RTSTile *tile)
         if (unit != NULL) {
             EEComplexUnit *complexUnit = unit->mComplexUnit;
             EEUnitClass *unitClass = unit->mClass;
-            if (unitClass->mIndex != kUnitFarm && unitClass->mIndex != kUnitPathPoint && unitClass->mClassType != 0
+            if (!IS_FARM(unitClass->mIndex) && unitClass->mIndex != kUnitPathPoint && unitClass->mClassType != 0
                 && (complexUnit == NULL || !complexUnit->FUN_005f3487())) {
                 result = true;
                 break;

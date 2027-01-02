@@ -269,6 +269,22 @@ void EECPResearchManager::FUN_00485f57(S32 technology)
     }
 }
 
+#ifdef PORT
+// Whether The Art of Conquest would build it for the next epoch: if it has a place (aoc:0048a91e)
+bool EECPResearchManager::MayBePlaced(S32 building)
+{
+    U2DPoint<S32> place;
+
+    if (!IsConquest() || building < 0 || EEUnitClass::DAT_009418a0[building] == NULL
+        || !EEUnitClass::DAT_009418a0[building]->Slot54())
+        return true;
+    if (building == kRoboticFarm
+        || ((building == kDock || building == kNavalYard) && EEWorld::DAT_00918300.GetMap()->GetIsWithoutSea()))
+        return false;
+    return mCivilization->mBuild->FUN_00467b1e(building, place);
+}
+#endif
+
 void EECPResearchManager::FUN_004860d6(U32 count)
 {
     std::vector<S32> technologies;
@@ -285,6 +301,10 @@ void EECPResearchManager::FUN_004860d6(U32 count)
     for (i = 0, all = technologies.size(); i < all; i++) {
         EETechTreeNode *node = mTechTree->FUN_004019a1(technologies[i]);
 
+#ifdef PORT
+        if (!MayBePlaced(node->mData->mObject))
+            continue;
+#endif
         switch (node->mData->mObject) {
         case kTownCenter:                       // what it has anyway
         case kCapitol:
@@ -302,6 +322,10 @@ void EECPResearchManager::FUN_004860d6(U32 count)
         for (i = 0, all = technologies.size(); i < all; i++) {
             EETechTreeNode *node = mTechTree->FUN_004019a1(technologies[i]);
 
+#ifdef PORT
+            if (!MayBePlaced(node->mData->mObject))
+                continue;
+#endif
             switch (node->mData->mObject) {
             case kTownCenter:
             case kCapitol:

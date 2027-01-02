@@ -43,6 +43,10 @@
 #include <algorithm>
 #include <math.h>
 
+#ifdef PORT
+const U32 kFirstFavoriteSpace = 730;            // the unit class before there is a choice (our name)
+#endif
+
 const UString EEComputerPlayer::DAT_008cf598("EEComputerPlayer-Data");
 const UString EEComputerPlayer::DAT_008cf580("EEComputerPlayer-CPU Only Flag");
 
@@ -513,6 +517,27 @@ void EEComputerPlayer::FUN_004305bd()
     mFavorites.push_back(std::make_pair(mFavoriteLand, mTechTree->GetCurrentEpoch()));
 }
 
+#ifdef PORT
+// aoc:0042e0b8
+void EEComputerPlayer::ChooseFavoriteSpace()
+{
+    std::map<U32, std::vector<U32> *> classes;
+    EEAIFOFavoriteUnitScreener screener(this, false, false, false, mTechTree->GetCurrentEpoch(), 0);
+
+    screener.mInSpace = true;
+    FUN_00430205(classes, screener);
+    if (classes.size() > 0) {
+        std::map<U32, std::vector<U32> *>::iterator at = classes.begin();
+
+        std::advance(at, gPhysicsThread->FUN_005531c2(0, classes.size() - 1));
+        mFavoriteSpace = (*at->second)[gPhysicsThread->FUN_005531c2(0, at->second->size() - 1)];
+        for (at = classes.begin(); at != classes.end(); ++at)
+            delete at->second;
+    }
+    mFavorites.push_back(std::make_pair(mFavoriteSpace, mTechTree->GetCurrentEpoch()));
+}
+#endif
+
 void EEComputerPlayer::FUN_004306e8()
 {
     EEPlayer::FUN_004306e8();
@@ -549,7 +574,7 @@ void EEComputerPlayer::FUN_004307a7()
     EEPlayer *nature = EEWorld::DAT_00918300.GetPlayer(0);
     U32 fish = 0;
     S32 distance = mDropOffDistance;
-    bool isIslands = map != NULL && map->GetIsIslands();
+    bool isIslands = map != NULL && map->GetIsApart();
     U32 i;
     U32 count;
     EECPResourceCenter *area;
@@ -609,7 +634,15 @@ void EEComputerPlayer::FUN_004307a7()
                 if (isIslands) {
                     EEAIContinent *there = DAT_00917bc8.FUN_0041c537(middle.GetX(), middle.GetY());
 
+#ifdef PORT
+                    EEAIContinent *home = DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY());
+
+                    if (there == home
+                        || (IsConquest() && there != NULL && home != NULL
+                            && DAT_00917bc8.AreJoined(there->mNumber, home->mNumber, this)))
+#else
                     if (there == DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY()))
+#endif
                         isNear = true;
                 } else
                     isNear = true;
@@ -628,7 +661,7 @@ void EEComputerPlayer::FUN_00430b98()
     std::vector<EEUnit *> capitols;
     U2DPoint<S32> middle;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    bool isIslands = map != NULL && map->GetIsIslands();
+    bool isIslands = map != NULL && map->GetIsApart();
     bool isDone = false;
     for (U32 i = 0, count = mAreas.size(); i < count && !isDone; i++)
         if (!mAreas[i]->mIsOwn) {
@@ -980,7 +1013,7 @@ bool EEComputerPlayer::FUN_0043123a()
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
 
-    return map != NULL && map->GetIsIslands() && gPhysicsThread->mTime >= mUnknownef0;
+    return map != NULL && map->GetIsApart() && gPhysicsThread->mTime >= mUnknownef0;
 }
 
 U32 EEComputerPlayer::FUN_00431269(S32 classType, std::vector<U32> &classes)
@@ -1002,7 +1035,7 @@ void EEComputerPlayer::FUN_004312e3(std::vector<EEUnit *> &resources, U32 &fish)
     EEPlayer *nature = EEWorld::DAT_00918300.GetPlayer(0);
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U2DPoint<S32> start;
-    bool isIslands = map != NULL && map->GetIsIslands();
+    bool isIslands = map != NULL && map->GetIsApart();
 
     start = mCivilization->mBuild->mStart;
     resources.clear();
@@ -1013,7 +1046,13 @@ void EEComputerPlayer::FUN_004312e3(std::vector<EEUnit *> &resources, U32 &fish)
                 || unit->mClass->mIndex == 55) {
                 if ((isIslands
                      && DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY()) != DAT_00917bc8.FUN_0042c49a(unit))
+#ifdef PORT
+                    || DAT_00917bc8.FUN_005f84d8(start) == FUN_00430ed6(unit)
+                    || (IsConquest() && DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_00412f4c(start.GetX(), start.GetY()),
+                                                               DAT_00917bc8.FUN_0041e111(unit), this)))
+#else
                     || DAT_00917bc8.FUN_005f84d8(start) == FUN_00430ed6(unit))
+#endif
                     resources.push_back(unit);
             } else if (unit->mClass->mIndex == 315)
                 fish++;
@@ -1116,6 +1155,9 @@ void EEComputerPlayer::FUN_00431697()
     mFavoriteLand = 20;
     mFavoriteNaval = 242;
     mFavoriteAir = 72;
+#ifdef PORT
+    mFavoriteSpace = kFirstFavoriteSpace;
+#endif
     mUnknownca0 = mPlayerNumber % 10;
     mUnknowned8 = 0;
     mAttacks = true;
@@ -1228,6 +1270,10 @@ void EEComputerPlayer::FUN_00431697()
     mArcheryRangesMax = (S32)DAT_008cfa80[31].c;
     mBarracksMax = (S32)DAT_008cfa80[30].c;
     mDocksMax = (S32)DAT_008cfa80[33].c;
+#ifdef PORT
+    mSpaceDocksMax = IsConquest() ? (S32)DAT_008cfa80[117].c : 0;
+    mSpaceDocksPerUnits = IsConquest() ? DAT_008cfa80[117].a : 0;
+#endif
     mGranariesMax = (S32)DAT_008cfa80[41].c;
     mHospitalsMax = (S32)DAT_008cfa80[40].c;
     mCyberFactoriesMax = (S32)DAT_008cfa80[37].c;
@@ -2852,9 +2898,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             READ(mConquestf1c);
             READ(mConquestf18);
             READ(mConquestf20);
-            READ(mConquesteb8);
-            READ(mConquestdfc);
-            READ(mConquestbe8);
+            READ(mSpaceDocksPerUnits);
+            READ(mSpaceDocksMax);
+            READ(mFavoriteSpace);
         }
 #endif
     }
@@ -2887,6 +2933,10 @@ void EEComputerPlayer::FUN_0043d330(S32 epoch)
     FUN_00430492();
     FUN_004305bd();
     FUN_00430367();
+#ifdef PORT
+    if (IsConquest())
+        ChooseFavoriteSpace();
+#endif
     if (!EEWorld::DAT_00918300.mUnknownb98) {
         mCombatManager->mPersonnel->FUN_00482b10();
         mCombatManager->FUN_00470e16(epoch);
@@ -3056,6 +3106,14 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
         if (EEUnitClass::DAT_009418a0[mFavoriteNaval] == NULL)
             mFavoriteNaval = 242;
     }
+#ifdef PORT
+    // the original's slip: it then makes the class the favourite at sea (aoc:0043cff8)
+    if (IsConquest() && (mFavoriteSpace >= kUnitClassCount || EEUnitClass::DAT_009418a0[mFavoriteSpace] == NULL)) {
+        ChooseFavoriteSpace();
+        if (EEUnitClass::DAT_009418a0[mFavoriteSpace] == NULL)
+            mFavoriteSpace = kFirstFavoriteSpace;
+    }
+#endif
     mUnknownca0 = mPlayerNumber % 10;
     if (mInteraction != NULL)
         mInteraction->mUnknown24 = mUnknownca0;
@@ -3405,9 +3463,9 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
         WRITE(mConquestf1c);
         WRITE(mConquestf18);
         WRITE(mConquestf20);
-        WRITE(mConquesteb8);
-        WRITE(mConquestdfc);
-        WRITE(mConquestbe8);
+        WRITE(mSpaceDocksPerUnits);
+        WRITE(mSpaceDocksMax);
+        WRITE(mFavoriteSpace);
     }
 #endif
     return result;

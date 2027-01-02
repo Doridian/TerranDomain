@@ -365,6 +365,15 @@ bool EECPGroupScreen::FUN_0046f015(EECPAttackSubGroup *group)
         case kSubGroupHelicopter:
             isFit = mWithLand || mWithAir;
             break;
+#ifdef PORT
+        case kSubGroupSpace:
+        case kSubGroupSpaceFighter:
+            isFit = mIsNearSpace;
+            break;
+        case kSubGroupSpaceTransport:
+            isFit = false;
+            break;
+#endif
         }
     return isFit;
 }
@@ -436,6 +445,12 @@ bool EECPWonderScreen::FUN_00473b26(EECPAttackSubGroup *group)
         case kSubGroupSea:
             isFit = mIsNearWater;
             break;
+#ifdef PORT
+        case kSubGroupSpace:
+            isFit = mIsNearSpace;
+            break;
+        case kSubGroupSpaceTransport:
+#endif
         case kSubGroupSeaTransport:
         case kSubGroupAirTransport:
             isFit = false;

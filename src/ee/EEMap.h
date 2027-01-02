@@ -11,6 +11,10 @@
 #include "EETile.h"
 #include "RTSMap.h"
 #include "RTSRegionTable.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#include "../common/RandomMap.h"
+#endif
 
 #include <stdio.h>
 #include <vector>
@@ -109,6 +113,14 @@ public:
     }
     bool GetIsIslands() const { return (mUnknown181730 & 1) == 1; }     // these two (our names)
     bool GetIsWithoutSea() const { return (mUnknown181730 & 2) == 2; }
+    // whether players start apart from each other: what the computer player asks. In The Art of Conquest planets are
+    // as good as islands (aoc:0042ed4b)
+#ifdef PORT
+    bool GetIsPlanets() const { return IsConquest() && (mUnknown181730 & kPlanetsMap) != 0; }      // (our name)
+    bool GetIsApart() const { return GetIsIslands() || (IsConquest() && (mUnknown181730 & kPlanetsMap) != 0); }
+#else
+    bool GetIsApart() const { return GetIsIslands(); }
+#endif
 
     URandom mRandom;                                    // 181710
     EEEffectsTable *mEffectRegions;                     // 181720 squares of 10 tiles

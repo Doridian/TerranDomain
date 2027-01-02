@@ -70,7 +70,11 @@ public:
     void FUN_0047d06b();                            // empties it
     KEPT FUN_0047d0d9(float value);                // 2.5 times that
     S32 FUN_0047d0e6(S32 family) const;                   // how many units of a mField_224
+#ifdef PORT
+    void FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent, bool isInSpace = false);  // or in space
+#else
     void FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent);  // what can be on water, on a continent; 0: all
+#endif
     // its places to attack: buildings, or units if it has none, one for each region of the influence
     // table, the strongest region first
     void FUN_0047d258(std::vector<EECPILocation> &places, S32);
@@ -111,6 +115,11 @@ public:
     S32 mHitPoints;                                 // 88
     S32 mGatherers[7];                              // 8c   the places its citizens gather at, by the resource
     S32 mUnknowna8;                                 // a8
+#ifdef PORT
+    // of what fights in space, in The Art of Conquest (5c and 84 there)
+    U32 mSpacePower;
+    S32 mSpaceCount;
+#endif
 };
 
 ASSERT_SIZE(EECPIntelligencePlayerFile, 0xac);

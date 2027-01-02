@@ -290,14 +290,18 @@ void EECPResourceManager::FUN_0048a554()
     EEComputerPlayer *player = mCivilization->mPlayer;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U16 home = 0;
+#ifdef PORT
+    U32 most = mCivilization->mPlayer->mMostGatherers;          // a power changes it
+#else
     U32 most = DAT_00917bb0.GetField_10(kGatherersEach);
+#endif
     bool isIslands;
     U32 resource;
     U32 i;
     U32 count;
     EEComplexUnit *unit;
 
-    isIslands = map != NULL && map->GetIsIslands();
+    isIslands = map != NULL && map->GetIsApart();
     if (isIslands) {
         const U2DPoint<S32> &start = mCivilization->mBuild->GetStart();
 
@@ -511,7 +515,13 @@ void EECPResourceManager::FUN_0048a554()
                             while (citizens.size() > 0) {
                                 unit = citizens.front();
                                 citizens.pop_front();
+#ifdef PORT
+                                U16 its = DAT_00917bc8.FUN_0041e111(unit);
+                                if ((home == 0 || DAT_00917bc8.AreJoined(its, home, player))
+                                    && !(IsConquest() && DAT_00917bc8.AreJoined(its, DAT_00917bc8.FUN_0041e111(target), player)))
+#else
                                 if (home == 0 || DAT_00917bc8.FUN_0041e111(unit) == home)
+#endif
                                     others.push_back(unit);
                             }
                             if (others.size() > 0)
@@ -575,7 +585,11 @@ bool EECPResourceManager::FUN_0048b367(EEComplexUnit *unit)
 
                 if (other == NULL || other->FUN_00489d06(resource) > most
                     || (unit->GetClass()->mClassType == kClassCitizen
+#ifdef PORT
+                        && !DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(unit), DAT_00917bc8.FUN_0041e111(other), player))) {
+#else
                         && DAT_00917bc8.FUN_0041e111(unit) != DAT_00917bc8.FUN_0041e111(other))) {
+#endif
                     result = !FUN_0048c748(resource->mResource);
                     if (result && resource->mResource == kWood) {
                         EEAIForest *forest = DAT_00917bc8.FUN_0042c4d5(resource);
@@ -740,7 +754,12 @@ void EECPResourceManager::FUN_0048ba3b(U32 count, bool isNear, std::vector<EEUni
         if (hasStart) {
             U16 home = DAT_00917bc8.FUN_00412f4c(start.GetX(), start.GetY());
 
+#ifdef PORT
+            isHere = DAT_00917bc8.AreJoined(home, DAT_00917bc8.FUN_00412f4c(animal->GetTileX(), animal->GetTileY()),
+                                            mCivilization->mPlayer);
+#else
             isHere = home == DAT_00917bc8.FUN_00412f4c(animal->GetTileX(), animal->GetTileY());
+#endif
         } else {
             isHere = true;
         }
@@ -768,7 +787,11 @@ EEUnit *EECPResourceManager::FUN_0048bba8(bool hasDropOff, bool isNear, EEUnit *
     U2DPoint<S32> start;
     EEComputerPlayer *player = mCivilization->mPlayer;
     EEUnit *result = NULL;
+#ifdef PORT
+    U32 most = mCivilization->mPlayer->mMostGatherers;          // a power changes it
+#else
     U32 most = DAT_00917bb0.GetField_10(kGatherersEach);
+#endif
     S32 distance = mCivilization->mPlayer->mDropOffDistance;
     S32 farthest;
 
@@ -793,7 +816,11 @@ EEUnit *EECPResourceManager::FUN_0048bba8(bool hasDropOff, bool isNear, EEUnit *
                 } else {
                     U16 home = DAT_00917bc8.FUN_00412f4c(start.GetX(), start.GetY());
 
+#ifdef PORT
+                    if (!DAT_00917bc8.AreJoined(home, DAT_00917bc8.FUN_00412f4c(food->GetTileX(), food->GetTileY()), player))
+#else
                     if (home != DAT_00917bc8.FUN_00412f4c(food->GetTileX(), food->GetTileY()))
+#endif
                         continue;
                 }
                 if (!food->mTile->FUN_00404a8a(player))
@@ -823,7 +850,11 @@ EEUnit *EECPResourceManager::FUN_0048bd93(EEUnit *dock)
     S32 x = dock->GetTileX();
     S32 y = dock->GetTileY();
     EEUnit *result = NULL;
+#ifdef PORT
+    U32 most = mCivilization->mPlayer->mMostGatherers;          // a power changes it
+#else
     U32 most = DAT_00917bb0.GetField_10(kGatherersEach);
+#endif
     U32 i;
     U32 count;
 
@@ -857,7 +888,11 @@ void EECPResourceManager::FUN_0048bf4f(U32 count, std::vector<EEUnit *> &farms)
     S32 found = 0;
 
     farms.clear();
+#ifdef PORT
+    all = mCivilization->mUnits->FUN_0048f8af(mCivilization->GetFarmClass());
+#else
     all = mCivilization->mUnits->FUN_0048f8af(kFarm);
+#endif
     if (all != NULL)
         for (at = all->begin(); at != all->end() && found < (S32)count; ++at) {
             EEUnit *farm = *at;
@@ -908,7 +943,11 @@ EEUnit *EECPResourceManager::FUN_0048c060(S32 count, EEUnit *citizen)
             if (citizen != NULL) {
                 U16 around = area->mContinent;
 
+#ifdef PORT
+                if (!DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(citizen), around, mCivilization->mPlayer))
+#else
                 if (DAT_00917bc8.FUN_0041e111(citizen) != around)
+#endif
                     continue;
             }
             if (area->mTiles.Size() == 1 && count < 8) {
@@ -949,7 +988,11 @@ EEUnit *EECPResourceManager::FUN_0048c204(U32 resource, EEUnit *citizen, bool is
     EEComputerPlayer *player = mCivilization->mPlayer;
     EECPBuildManager *build = mCivilization->mBuild;
     EEUnit *result = NULL;
+#ifdef PORT
+    U32 most = mCivilization->mPlayer->mMostGatherers;          // a power changes it
+#else
     U32 most = DAT_00917bb0.GetField_10(kGatherersEach);
+#endif
     U32 count = player->FUN_0046bf56();
 
     if (count > 0) {
@@ -986,7 +1029,13 @@ EEUnit *EECPResourceManager::FUN_0048c204(U32 resource, EEUnit *citizen, bool is
 
                                 U16 its = DAT_00917bc8.FUN_00425f9f(found->GetTilePoint(), 2);
 
+#ifdef PORT
+                                if (its == DAT_00917bc8.FUN_00425f9f(citizen->GetTilePoint(), 2)
+                                    || (IsConquest() && DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(found),
+                                                                               DAT_00917bc8.FUN_0041e111(citizen), player))) {
+#else
                                 if (its == DAT_00917bc8.FUN_00425f9f(citizen->GetTilePoint(), 2)) {
+#endif
                                     result = found;
                                     break;
                                 }
@@ -1131,7 +1180,11 @@ void EECPResourceManager::FUN_0048c760(std::vector<EEReplacedUnit> &units)
 
 void EECPResourceManager::FUN_0048c81c(EEComplexUnit *unit, EEUnit *resource, EEComplexUnit *storage)
 {
+#ifdef PORT
+    bool isSent = DAT_00917bc8.AreJoined(DAT_00917bc8.FUN_0041e111(unit), DAT_00917bc8.FUN_0041e111(resource), unit->GetPlayer());
+#else
     bool isSent = DAT_00917bc8.FUN_0041e111(unit) == DAT_00917bc8.FUN_0041e111(resource);
+#endif
     EEUGGather *gather;
 
     if (isSent) {
@@ -1366,7 +1419,11 @@ bool EECPResourceManager::FUN_0048d0a2()
     S32 gatherers = 0;
     S32 needed = 0;
     S32 least = 100000;
+#ifdef PORT
+    U32 most = mCivilization->mPlayer->mMostGatherers;          // a power changes it
+#else
     U32 most = DAT_00917bb0.GetField_10(kGatherersEach);
+#endif
     U32 deposits = 0;
     bool result = false;
     U32 i;
@@ -1391,6 +1448,12 @@ bool EECPResourceManager::FUN_0048d0a2()
                 float share = (KEPT)itsNeed / needed * gatherers;
                 U32 wanted = URound(share);
 
+#ifdef PORT
+                // nobody works for food any more when the farms are robotic. The original asks for the Space Age alone (aoc:00491b78),
+                // but whoever starts in it is six technologies away from them, which cost food.
+                if (i == kFood && mCivilization->GetFarmClass() == kRoboticFarm)
+                    wanted = itsNeed = 0;
+#endif
                 if (i != kFood && i != kWood) {
 #ifdef PORT
                     if (IsFixed(kFixDepositsAreCountedByKind))

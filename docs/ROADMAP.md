@@ -231,8 +231,7 @@ renderer. 49 classes are new. In an order where each step is something to see:
   from ships, flashes, and what fighting leaves on the ground ([PORT.md](PORT.md), "The Art of Conquest")
 - [x] Triggers, campaigns, and the interface: the buttons of Fanaticism, the market, Just In Time Manufacturing and the
   crusaders' conversion, its keys, the editor and the summary ([PORT.md](PORT.md), "The Art of Conquest")
-- [ ] The computer player, the largest piece: until then it doesn't know what to do with space,
-  and has its powers without using those that take an order
+- [x] The computer player in space, and with its powers ([PORT.md](PORT.md), "The Art of Conquest")
 - [ ] The small differences, function by function, those of the units' scripts among them
 
 Space has a kind of its own, in the data and in the engine: 12 in `dbterrain`'s `field_78`

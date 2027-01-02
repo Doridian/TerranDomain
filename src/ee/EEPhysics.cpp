@@ -331,6 +331,27 @@ S32 EEPhysics::FUN_00546478(EEComplexUnit *unit)
     return result;
 }
 
+#ifdef PORT
+// The Art of Conquest tells soldiers from citizens, too (aoc:005526d2): 5 for what was a citizen and becomes something else, 6 the other
+// way round, in place of 1; 7 and 8 in place of 3
+S32 EEPhysics::GetReplacing(EEComplexUnit *unit)
+{
+    S32 result = FUN_00546478(unit);
+
+    if (!IsConquest() || (result != 1 && result != 3))
+        return result;
+    for (size_t i = 0; i < mUnknowne8.size(); i++)          // the first is the one that counts
+        if (mUnknowne8[i].mFrom == unit || mUnknowne8[i].mTo == unit) {
+            bool wasCitizen = mUnknowne8[i].mFrom->mUnknown347;
+            bool isCitizen = mUnknowne8[i].mTo->mUnknown347;
+            if (wasCitizen != isCitizen)
+                return result == 1 ? (wasCitizen ? 5 : 6) : (wasCitizen ? 7 : 8);
+            break;
+        }
+    return result;
+}
+#endif
+
 void EEPhysics::FUN_0054650e()
 {
     mField_84 = 0.0f;

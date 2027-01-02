@@ -26,6 +26,9 @@ EETown::EETown(EEPlayer *player, S32 number)
     mArea = 0;
     mPatrolGroup = NULL;
     mIsNearWater = false;
+#ifdef PORT
+    mIsNearSpace = false;
+#endif
     FUN_004a6b7f();
 }
 
@@ -164,6 +167,9 @@ bool EETown::FUN_004a6bca()
     U2DPoint<S32> water;
 
     mIsNearWater = false;
+#ifdef PORT
+    mIsNearSpace = false;
+#endif
     if (mArea != 0 && mTiles.Size() > 0) {
         DAT_00917bc8.FUN_00425541(continents, mArea);
         for (S32 i = continents.size() - 1; i >= 0 && !mIsNearWater; i--) {
@@ -172,6 +178,15 @@ bool EETown::FUN_004a6bca()
                 mIsNearWater = its.DistanceToSquared(water) <= kNearWater;
         }
     }
+#ifdef PORT
+    for (U16 number : continents) {
+        EEAIContinent *continent = DAT_00917bc8.GetContinent(number);
+
+        if (mTiles.Size() > 0 && !mIsNearSpace && continent != NULL && continent->mKind == kContinentSpace
+            && continent->FUN_0041143b(this, its, water))
+            mIsNearSpace = its.DistanceToSquared(water) <= kNearWater;
+    }
+#endif
     SPEND(2, continents.size());
     return mIsNearWater;
 }

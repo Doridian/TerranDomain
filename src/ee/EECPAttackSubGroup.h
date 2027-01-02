@@ -52,6 +52,11 @@ enum {
     kSubGroupSubmarine = 6,
     kSubGroupHurricane = 7,             // each of these alone
     kSubGroupAntiMatterStorm = 8,
+#ifdef PORT
+    kSubGroupSpace = 9,                 // The Art of Conquest's
+    kSubGroupSpaceTransport = 10,
+    kSubGroupSpaceFighter = 11,
+#endif
     kSubGroupNone = 100                 // for units that go in none
 };
 
@@ -249,6 +254,9 @@ ASSERT_SIZE(EECPASTargetStats, 0x30);
 // what a way costs a group, by what's on it (our names)
 enum {
     kWayCostCaution = 4,                // its mCaution
+#ifdef PORT
+    kWayCostSpace = 10,                 // EERouteFactors::Space()
+#endif
     kWayCosts = 15
 };
 
@@ -593,7 +601,11 @@ public:
     virtual bool FUN_0044ac8e(std::vector<EEComplexUnit *> &transports);    // sends it aboard: whether any goes
     virtual bool FUN_0044b30d();                                    // finds where to meet transports by air: whether it's another place
     virtual bool Slot214() { return false; }
+#ifdef PORT
+    virtual bool FUN_0044b87d(bool isBySpace = false);              // the same for those by sea, or from planets
+#else
     virtual bool FUN_0044b87d();                                    // the same for those by sea
+#endif
     virtual void FUN_0044c1dc();                                    // has the transport bring it across
     virtual void FUN_0044c4ab(EECPASGTransport *transport);         // it gets one
     virtual bool FUN_00447184();                                    // finds where to meet it, however it comes
@@ -602,11 +614,20 @@ public:
     virtual bool FUN_00447dec(std::vector<EEComplexUnit *> &units);     // those that don't fit in the first transport
     virtual bool FUN_00448564(EEAIPathSubSector *subSector);        // whether a wall or gate there is in its way
     // where one of two continents has a shore that ships get to
+#ifdef PORT
+    virtual bool FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2DPoint<S32> &at, U2DPoint<S32> &found,
+                              bool isBySpace = false);
+#else
     virtual bool FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2DPoint<S32> &at, U2DPoint<S32> &found);
+#endif
     virtual bool FUN_0044a9c5(const U2DPoint<S32> &tile);           // whether it can go aboard there
     virtual bool Slot23C() { return false; }
     virtual bool Slot240() { return false; }
+#ifdef PORT
+    virtual bool FUN_0044b11b(bool isBySpace = false);              // has the ship come to the nearest shore
+#else
     virtual bool FUN_0044b11b();                                    // has the ship come to the nearest shore
+#endif
     virtual bool FUN_0044c1ec(const U2DPoint<S32> &tile);           // asks for transports to go from there: whether it gets some
 
     void FUN_00446bb6(const U2DPoint<S32> &tile);                   // it's a bad place for 30 s

@@ -54,6 +54,13 @@ enum {
     kUnitAirportPart = 240
 };
 
+// Whether a dbobjects.index is a farm; The Art of Conquest has robotic ones as well (our name)
+#ifdef PORT
+#define IS_FARM(index) ((index) == kUnitFarm || (index) == 826)
+#else
+#define IS_FARM(index) ((index) == kUnitFarm)
+#endif
+
 // dbobjects.class_type: which subclass is made
 enum {
     kClassAmbient,

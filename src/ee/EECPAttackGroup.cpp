@@ -29,6 +29,9 @@
 #include "UnitClassRows.h"
 #include "../common/Fixes.h"
 
+#ifdef PORT
+#include "../aoc/EECPASGSpace.h"
+#endif
 #include <algorithm>
 #include <map>
 
@@ -121,6 +124,11 @@ bool EECPAttackGroup::FUN_00453e10(EEComplexUnit *unit)
     bool isTaken = false;
     S32 i;
 
+#ifdef PORT
+    // carriers and the batteries against missiles are for the defense
+    if (IsConquest() && (IsShipClass(unit->mClass->mClassType) || unit->mClass->mIndex == kAntiMissileBattery))
+        return false;
+#endif
     if (!unit->mClass->FUN_00404b37() || (unit->mClass->mTerrain & kUnitOnLand)) {
         for (i = mSubGroups.size() - 1; i >= 0; i--)
             if (mSubGroups[i]->mUnits.size() < kMostGuards && mSubGroups[i]->mKind == kind) {
@@ -151,6 +159,11 @@ bool EECPAttackGroup::FUN_00453e10(EEComplexUnit *unit)
         case kSubGroupAntiMatterStorm:
             group = new EECPASGHelicopter(this, kSubGroupAntiMatterStorm);
             break;
+#ifdef PORT
+        default:
+            group = MakeSpaceGroup(this, kind);
+            break;
+#endif
         }
         if (group != NULL) {
             bool isWhole = true;
@@ -323,6 +336,13 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     EECPILocation from;
     EECPAGTask task;
     EECPIntelligencePlayerFile *file = mCommander->GetFile(mTask.mPlayer);
+#ifdef PORT
+    // ships in space choose alike, by what is in space (aoc:00455754)
+    const bool isInSpace = IsSpaceGroup(group->mKind);
+    const S32 kItsKind = isInSpace ? kContinentSpace : kContinentWater;
+#else
+    enum { kItsKind = kContinentWater };
+#endif
     bool isFound;
     S32 i;
 
@@ -339,7 +359,11 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() <= 0.25f) {
         U16 continent = group->FUN_0045c5f0();
 
+#ifdef PORT
+        file->FUN_0047d11c(units, continent, isInSpace);
+#else
         file->FUN_0047d11c(units, continent);
+#endif
         if (units.size() > 0) {
             U32 index = gPhysicsThread->FUN_005531c2(0, units.size() - 1);
 
@@ -356,8 +380,12 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
             for (i = continents.size() - 1; i >= 0; i--) {
                 EEAIContinent *water = DAT_00917bc8.mContinents[continents[i]];
 
-                if (water != NULL && water->mKind == kContinentWater) {
+                if (water != NULL && water->mKind == kItsKind) {
+#ifdef PORT
+                    file->FUN_0047d11c(units, water->GetNumber(), isInSpace);
+#else
                     file->FUN_0047d11c(units, water->GetNumber());
+#endif
                     if (units.size() > 0) {
                         U32 index = gPhysicsThread->FUN_005531c2(0, units.size() - 1);
 
@@ -393,7 +421,12 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
             }
 #endif
             if (gPhysicsThread->FUN_004446a5() < chance) {
+#ifdef PORT
+                // (the original asks for tasks on water here in space, too)
+                isFound = mCommander->mPlayer->mCombatManager->FUN_00470160(task, false, !isInSpace, continent, isInSpace);
+#else
                 isFound = mCommander->mPlayer->mCombatManager->FUN_00470160(task, false, true, continent);
+#endif
                 task.mUnknown30 = isFound;
             }
         }
@@ -401,7 +434,7 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
             EEAIContinent *water = DAT_00917bc8.FUN_0042c48a(continent);
 
             if (water != NULL) {
-                if (water->mKind == kContinentWater) {
+                if (water->mKind == kItsKind) {
                     place.mArea = water->mID;
                     place.mKind = kAreaContinent;
                     place.mTile = water->EEAIArea::FUN_004115b4();
@@ -412,7 +445,7 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
                     DAT_00917bc8.FUN_00425541(continents, continent);
                     for (i = continents.size() - 1; i >= 0; i--) {
                         water = DAT_00917bc8.FUN_0042c48a(continents[i]);
-                        if (water != NULL && water->mKind == kContinentWater) {
+                        if (water != NULL && water->mKind == kItsKind) {
                             place.mArea = water->mID;
                             place.mKind = kAreaContinent;
                             place.mTile = water->EEAIArea::FUN_004115b4();
@@ -565,6 +598,11 @@ void EECPAttackGroup::FUN_00454c70(const EECPUnitSelectionGroup &units, std::vec
         case kSubGroupAntiMatterStorm:
             group = new EECPASGHelicopter(this, kSubGroupAntiMatterStorm);
             break;
+#ifdef PORT
+        default:
+            group = MakeSpaceGroup(this, (*at).first);
+            break;
+#endif
         case kSubGroupHurricane:
             group = new EECPASGSea(this, kSubGroupHurricane);
             break;
@@ -636,6 +674,12 @@ EECPAttackSubGroupUnit *FUN_00455331(EEComplexUnit *unit, EECPAttackSubGroup *gr
                     kind = unitClass->mField_224 == 14 ? kSubGroupUnitBomber : kSubGroupUnitFighter;
                 goto Found;
             }
+#ifdef PORT
+            if (unitClass->mTerrain & kUnitInSpace) {
+                kind = unitClass->mClassType == kClassSpaceCarrier ? kSubGroupUnitSpaceCarrier : kSubGroupUnitSpace;
+                goto Found;
+            }
+#endif
             if (unitClass->mUnknown61f && unitClass->mField_224 != 27) {
                 if (unitClass->mIndex == kProphet) {
                     kind = kSubGroupUnitProphet;
@@ -701,6 +745,12 @@ EECPAttackSubGroupUnit *FUN_00455442(EEComplexUnit *unit, EECPAttackSubGroup *gr
         return unit != NULL ? new EECPASGUMechProphet(unit, group) : new EECPASGUMechProphet(group);
     case kSubGroupUnitHelicopter:
         return unit != NULL ? new EECPASGUHelicopter(unit, group) : new EECPASGUHelicopter(group);
+#ifdef PORT
+    case kSubGroupUnitSpace:
+        return unit != NULL ? new EECPASGUSpace(unit, group) : new EECPASGUSpace(group);
+    case kSubGroupUnitSpaceCarrier:
+        return unit != NULL ? new EECPASGUSpaceCarrier(unit, group) : new EECPASGUSpaceCarrier(group);
+#endif
     }
     return new EECPAttackSubGroupUnit(group);
 }
@@ -794,6 +844,14 @@ S32 EECPAttackGroup::FUN_00455986(EEUnitClass *unitClass)
                 kind = kSubGroupAntiMatterStorm;
             }
         }
+#ifdef PORT
+        else if (unitClass->mTerrain & kUnitInSpace) {
+            if (unitClass->FUN_00404b37())
+                kind = kSubGroupSpaceTransport;
+            else
+                kind = unitClass->mClassType == kClassSpaceFighter ? kSubGroupSpaceFighter : kSubGroupSpace;
+        }
+#endif
     } else {
         kind = kSubGroupLand;
     }
@@ -850,6 +908,11 @@ S32 EECPAttackGroup::FUN_00455a2f(U32 major, U32 minor, FSFile &file)
             case kSubGroupSubmarine:
                 group = new EECPASGSubmarine(this, kind);
                 break;
+#ifdef PORT
+            default:
+                group = MakeSpaceGroup(this, kind);
+                break;
+#endif
             }
             mSubGroups[i] = group;
             group->Reference();
@@ -1162,6 +1225,13 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
         EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(land->mUnknown1f4.mTile.GetX(), land->mUnknown1f4.mTile.Y());
 
         land->Slot1F4(air, sea, onlyAir);
+#ifdef PORT
+        transport = MakeSpaceTransport(land, sea);      // what goes on ships fits in those, too
+        if (transport != NULL)
+            return transport;
+        if (EEWorld::DAT_00918300.GetMap()->GetIsPlanets())
+            onlyAir = 0;
+#endif
         if (mCommander->mPlayer->mTechTree->GetCurrentEpoch() >= kFlyingTransports && onlyAir > 0) {
             std::deque<EEComplexUnit *> *airports = mCommander->mPlayer->mCivilization->mUnits->FUN_0048f8af(kAirport);
             bool canFly = airports != NULL && airports->size() != 0;
@@ -1294,7 +1364,11 @@ bool EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075(
 
     EEAIContinent *const &water = DAT_00917bc8.mContinents[number];
 
+#ifdef PORT
+    if (water != NULL && water->mKind == (mIsSpace ? kContinentSpace : kContinentWater)) {
+#else
     if (water != NULL && water->mKind == kContinentWater) {
+#endif
         is = DAT_00917bc8.IsConnected(mFirst, continent);
         if (is)
             is = DAT_00917bc8.IsConnected(mSecond, continent);
@@ -1340,6 +1414,11 @@ void EECPAttackGroup::FUN_00456e92(EECPAttackSubGroup *group)
                 case kSubGroupAntiMatterStorm:
                     other = new EECPASGHelicopter(this, kSubGroupAntiMatterStorm);
                     break;
+#ifdef PORT
+                default:
+                    other = MakeSpaceGroup(this, FUN_00455986(units[0]->mClass));
+                    break;
+#endif
                 }
                 if (other != NULL) {
                     group->FUN_0045b231(other, units);

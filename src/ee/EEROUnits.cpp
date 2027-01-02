@@ -1,5 +1,6 @@
 #include "EEROUnits.h"
 
+#include "../common/Edition.h"
 #include "../lle/GELine.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/ErrorSystem.h"
@@ -707,6 +708,10 @@ void EEROUnits::FUN_0050b4ac(RenderUnit &unit)
             site->SetGraphicsPostModelTransform(place);
             site->SetGraphicsScale(unit.mScale);
             site->PrepareTransforms();
+#ifdef PORT
+            if (IsConquest())
+                site->SetOpacity(unit.mIndex == 826 && !unit.mIsBegun ? 1.0f : unit.mOpacity);
+#endif
             DAT_00919794->Draw(site, screen, unit.mGraphic->mField_2b4, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }

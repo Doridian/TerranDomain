@@ -33,6 +33,9 @@ public:
     void FUN_005f4064();                // whether a part of another building can: only on one that takes it
     void FUN_005f4189();                // whether it can be there
     void FUN_005f436f();                // whether a volcano can
+#ifdef PORT
+    void CheckAtSpace();                // whether a building at the edge of space can, which it turns to space (our name)
+#endif
     void FUN_005f459c();                // clears it
     KEPT FUN_005f4c8b() const;         // half its size, rounded up
     void FUN_005f4db7(S32 animation);   // looks as at the start of an animation

@@ -43,6 +43,9 @@ typedef EEAIAStarGraphMachine<EEAIAStarGraphStorage, EEAIAStarPathGraphGoal, EEA
 // What a search is for: a machine's mID
 const U32 kSearchLand = 1;                                      // (our names)
 const U32 kSearchWater = 2;                                     // can enter water
+#ifdef PORT
+const U32 kSearchSpace = 16;                                    // the same in The Art of Conquest's space
+#endif
 const U32 kSearchBounded = 4;                                   // in a rectangle
 
 // Where a unit was sent

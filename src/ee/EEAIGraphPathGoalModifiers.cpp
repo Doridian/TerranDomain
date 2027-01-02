@@ -19,7 +19,11 @@
 
 
 // the kinds that are water, for ships
+#ifdef PORT
+#define IS_WATER(kind) (kind == 2 || (kind > 6 && kind <= 11) || kind == kPathAreaSpace)
+#else
 #define IS_WATER(kind) (kind == 2 || (kind > 6 && kind <= 11))
+#endif
 
 #define ARE_STRAIGHT(a, b) (a->mPlace.GetX() == b->mPlace.GetX() || a->mPlace.GetY() == b->mPlace.GetY())
 
@@ -169,6 +173,12 @@ S32 EEAIGPGModifierLandAttackSubGroupRoutePlanner::FUN_00414b89(EEAIAStarGraphNo
         if (mFactors.mCliff != 1.0f)
             cost = URound(cost * mFactors.mCliff);
         break;
+#ifdef PORT
+    case kPathAreaSpace:
+        if (mFactors.Space() != 1.0f)
+            cost = URound(cost * mFactors.Space());
+        break;
+#endif
     case 2:
     case 7:
     case 8:

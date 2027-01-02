@@ -33,6 +33,9 @@
 #include "UnitsInArea.h"
 #include "../common/Fixes.h"
 
+#ifdef PORT
+#include "UnitClassRows.h"
+#endif
 #include <algorithm>
 
 const U32 kBadPlaceTime = 30000;
@@ -262,6 +265,11 @@ bool EECPASGLand::FUN_00447184()
         case kSubGroupAirTransport:
             isOther = FUN_0044b30d();
             break;
+#ifdef PORT
+        case kSubGroupSpaceTransport:
+            isOther = FUN_0044b87d(true);
+            break;
+#endif
         }
     return isOther;
 }
@@ -337,6 +345,10 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
 
                         if (kind == kPathAreaDeepWater || (kind > kPathAreaOutside && kind <= kPathAreaDeepPositive))
                             isWater = true;
+#ifdef PORT
+                        if (kind == kPathAreaSpace)
+                            isWater = true;
+#endif
                     }
                 }
             if (isWall && isWater) {
@@ -359,6 +371,9 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
     }
     if (toContinent != fromContinent) {
         costs[1] = 0.02f;
+#ifdef PORT
+        costs[kWayCostSpace] = 0.03f;
+#endif
         if (mPlayer->mTechTree->GetCurrentEpoch() >= (S32)kFlyingTransports && flown != 0)
             costs[5] = 0.0f;
     } else {
@@ -371,6 +386,11 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
 #endif
             costs[1] = 0.0f > 1.0f - each ? 0.0f : 1.0f - each;
         }
+#ifdef PORT
+        if (mPlayer->mTechTree->GetCurrentEpoch() >= 14 && shipped != 0 && (mRole == kRoleAttack || mRole == kRoleNone)
+            && weight != 0.0f)
+            costs[kWayCostSpace] = (std::max)(0.0f, (float)(1.0f - weight / mUnits.size()));
+#endif
         // weight may have been divided already
         if (mPlayer->mTechTree->GetCurrentEpoch() >= (S32)kFlyingTransports && flown != 0
             && gPhysicsThread->GetRandomPart() > kChanceOfNoTransport && weight != 0.0f) {
@@ -384,6 +404,14 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
         else if (costs[1] == 0.0f)
             costs[1] = 0.02f;
     }
+#ifdef PORT
+    if (costs[kWayCostSpace] != 1.0f) {
+        if (mPassable.mIsPassable[kPathAreaSpace])
+            costs[kWayCostSpace] = 0.0f;
+        else if (costs[kWayCostSpace] == 0.0f)
+            costs[kWayCostSpace] = 0.02f;
+    }
+#endif
     if (inForests == mUnits.size())
         costs[0] = 0.0f;
 }
@@ -777,6 +805,13 @@ bool EECPASGLand::FUN_0045c8ba(const EECPILocation &place)
                         for (i = mUnits.size() - 1; i >= 0 && !isSo; i--)
                             isSo = CAN_ENTER(mUnits[i]->mUnit, 1);
                     }
+#ifdef PORT
+                    if (isSo && continent->mKind == kContinentSpace) {
+                        isSo = false;
+                        for (i = mUnits.size() - 1; i >= 0 && !isSo; i--)
+                            isSo = CAN_ENTER(mUnits[i]->mUnit, kTerrainSpace);
+                    }
+#endif
                 }
             }
         }
@@ -899,17 +934,58 @@ bool EECPASGLand::FUN_00448667()
     return isAny;
 }
 
+#ifdef PORT
+// (our name) the spaces that a continent borders on, or is
+static void GetSpacesOf(EEAIContinent *continent, std::vector<U16> &spaces)
+{
+    std::vector<U16> others;
+
+    if (continent->mKind == kContinentSpace)
+        spaces.push_back(continent->mNumber);
+    DAT_00917bc8.FUN_0042559f(others, continent->mNumber);
+    for (U16 other : others)
+        if (DAT_00917bc8.mContinents[other] != NULL && DAT_00917bc8.mContinents[other]->mKind == kContinentSpace)
+            spaces.push_back(other);
+}
+
+bool EECPASGLand::FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2DPoint<S32> &at, U2DPoint<S32> &found,
+                               bool isBySpace)
+#else
 bool EECPASGLand::FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2DPoint<S32> &at, U2DPoint<S32> &found)
+#endif
 {
     std::vector<U2DPoint<S32> > tiles;
     std::vector<U16> areas;
     bool isDone = false;
 
     if (from != NULL && to != NULL) {
+#ifdef PORT
+        const S32 which = isBySpace ? EEAIContinentManager::kFindSpaceAreas : 1;
+        U16 area = DAT_00917bc8.FUN_00425f9f(at, which);
+
+        if (area != 0)
+            from->FUN_004220cb(area, tiles, which);
+        else if (isBySpace) {
+            std::vector<U16> others;
+
+            GetSpacesOf(from, areas);
+            GetSpacesOf(to, others);
+            areas.erase(std::remove_if(areas.begin(), areas.end(),
+                                       [&others](U16 space) {
+                                           return std::find(others.begin(), others.end(), space) == others.end();
+                                       }),
+                        areas.end());
+            if (areas.size() > 0)
+                from->FUN_00421946(areas, tiles, which);
+            else
+                from->FUN_004218cb(to->mNumber, tiles);
+        }
+#else
         U16 area = DAT_00917bc8.FUN_00425f9f(at, 1);
 
         if (area != 0)
             from->FUN_004220cb(area, tiles);
+#endif
         else {
             for (S32 i = from->mShipAreas.size() - 1; i >= 0; i--)
                 if (std::find(to->mShipAreas.begin(), to->mShipAreas.end(), from->mShipAreas[i]) != to->mShipAreas.end())
@@ -961,6 +1037,9 @@ void EECPASGLand::FUN_00448b9a(std::vector<EEComplexUnit *> &units)
                     else
                         switch (transport->mKind) {
                         case kSubGroupSeaTransport:
+#ifdef PORT
+                        case kSubGroupSpaceTransport:
+#endif
                             if (!unit->mClass->mField_1ea || unit->mTileX == kOffTheMap)
                                 isLeft = true;
                             else {
@@ -1649,6 +1728,10 @@ bool EECPASGLand::FUN_0044a9c5(const U2DPoint<S32> &tile)
 
     if (there == NULL || there->mTerrainType == kTerrainDeepWater || there->mTerrainType == kTerrainCliff)
         isGood = false;
+#ifdef PORT
+    else if (there->mTerrainType == kTerrainSpace)
+        isGood = false;
+#endif
     else {
         isGood = true;
         for (RTSTUnitList *entry = there->mFirstUnit; entry != NULL; entry = entry->mNext)
@@ -1819,7 +1902,13 @@ void EECPASGLand::FUN_0045d53b(const EECPILocation &place)
     EECPAttackSubGroup::FUN_0045d53b(place);
 }
 
+#ifdef PORT
+#define IF_BY_SPACE , isBySpace
+bool EECPASGLand::FUN_0044b11b(bool isBySpace)
+#else
+#define IF_BY_SPACE
 bool EECPASGLand::FUN_0044b11b()
+#endif
 {
     EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mTransport);
     std::vector<U16> continents;
@@ -1839,7 +1928,7 @@ bool EECPASGLand::FUN_0044b11b()
                 for (S32 i = continents.size() - 1; i >= 0; i--) {
                     EEAIContinent *land = DAT_00917bc8.FUN_0042c48a(At(continents, i));
 
-                    if (land != NULL && land->mKind == kContinentLand && FUN_00448943(land, continent, here, found)
+                    if (land != NULL && land->mKind == kContinentLand && FUN_00448943(land, continent, here, found IF_BY_SPACE)
                         && (nearest == 0 || found.DistanceToSquared(here) < nearest)) {
                         best = found;
                         nearest = found.DistanceToSquared(here);
@@ -1850,7 +1939,7 @@ bool EECPASGLand::FUN_0044b11b()
                     transport->FUN_0045e6d1(kGroupState8003, gPhysicsThread->mTime);
                     isDone = true;
                 }
-            } else if (FUN_00448943(continent, continent, here, found)) {
+            } else if (FUN_00448943(continent, continent, here, found IF_BY_SPACE)) {
                 mMeeting = EECPILocation(found);
                 transport->FUN_0045e6d1(kGroupState8003, gPhysicsThread->mTime);
                 isDone = true;
@@ -1895,7 +1984,12 @@ bool EECPASGLand::FUN_0044b30d()
                         if (chance <= ways.back().second) {
                             file->FUN_0047d1c0(continent->mNumber, units);
                             for (i = units.size() - 1; i >= 0; i--)
+#ifdef PORT
+                                if (units.begin()[i]->mClass->mIndex == kUnitFarm
+                                    || units.begin()[i]->mClass->mIndex == kRoboticFarm) {
+#else
                                 if (units.begin()[i]->mClass->mIndex == kUnitFarm) {
+#endif
                                     mMeeting.mArea = continent->mID;
                                     mMeeting.mKind = kAreaContinent;
                                     mMeeting.mTile = units.begin()[i]->GetTilePoint();
@@ -1905,7 +1999,11 @@ bool EECPASGLand::FUN_0044b30d()
                         }
                         break;
                     case kLandAnywhere:
+#ifdef PORT
+                        if (continent->mKind != kContinentWater && continent->mKind != kContinentSpace)
+#else
                         if (continent->mKind != kContinentWater)
+#endif
                             for (i = 15; i >= 0; i--) {
                                 there = continent->FUN_004115b4();
                                 if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(there) != NULL && FUN_0044a9c5(there)) {
@@ -1959,7 +2057,11 @@ bool EECPASGLand::FUN_0044b30d()
     return !(mMeeting.mTile == old);
 }
 
+#ifdef PORT
+bool EECPASGLand::FUN_0044b87d(bool isBySpace)
+#else
 bool EECPASGLand::FUN_0044b87d()
+#endif
 {
     U2DPoint<S32> land;
     U2DPoint<S32> old(mMeeting.mTile);
@@ -1982,7 +2084,11 @@ bool EECPASGLand::FUN_0044b87d()
                 if (mLand.GetX() != 0 || mLand.GetY() != 0 || gPhysicsThread->GetRandomPart() > kChanceOfShore) {
                     isHurt = FUN_0045abc1(NULL) >= kHurtShare;
                     if (isHurt) {
+#ifdef PORT
+                        FUN_0044b11b(isBySpace);
+#else
                         FUN_0044b11b();
+#endif
                         return !(mMeeting.mTile == old);
                     }
                 } else {
@@ -2011,7 +2117,11 @@ bool EECPASGLand::FUN_0044b87d()
                     if (!isNew)
                         return !(mMeeting.mTile == old);
                     if (isHurt) {
+#ifdef PORT
+                        FUN_0044b11b(isBySpace);
+#else
                         FUN_0044b11b();
+#endif
                         return !(mMeeting.mTile == old);
                     }
                 }
@@ -2021,7 +2131,7 @@ bool EECPASGLand::FUN_0044b87d()
 
             if (shore != NULL) {
                 land = mLand;
-                if (FUN_00448943(shore, DAT_00917bc8.FUN_0042c48a(here), land, land)) {
+                if (FUN_00448943(shore, DAT_00917bc8.FUN_0042c48a(here), land, land IF_BY_SPACE)) {
                     mMeeting.mArea = shore->mID;
                     mMeeting.mKind = kAreaContinent;
                     mMeeting.mTile = land;
@@ -2075,6 +2185,10 @@ void EECPASGLand::Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to)
         passable.mIsPassable[kPathAreaCliff] = true;
     if (factors.mForest != 1.0f)
         passable.mIsPassable[kPathAreaForest] = true;
+#ifdef PORT
+    if (factors.Space() != 1.0f)
+        passable.mIsPassable[kPathAreaSpace] = true;
+#endif
     mWay.clear();
     FUN_0045a2a7();
 
@@ -2153,6 +2267,10 @@ void EECPASGLand::Slot184()
         } else if ((continent->mKind == kContinentWater && mPassable.mIsPassable[kPathAreaDeepWater])
             || (continent->mKind == kContinentCliff && mPassable.mIsPassable[kPathAreaCliff]))
             continue;
+#ifdef PORT
+        else if (continent->mKind == kContinentSpace && mPassable.mIsPassable[kPathAreaSpace])
+            continue;
+#endif
         else {
             at = mWay[i].mTile;
             FUN_0044c1ec(at);

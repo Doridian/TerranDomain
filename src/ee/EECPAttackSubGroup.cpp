@@ -33,6 +33,9 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/ComputerAttacks.h"
+#endif
 
 #include <algorithm>
 
@@ -172,7 +175,11 @@ void EECPAttackSubGroup::FUN_0045973a(EEComplexUnit *unit)
 
         if (!FUN_0045cbea(unit, goal, 0, kStatePrepareToMove))
             delete goal;
+#ifdef PORT
+    } else if ((unit->mClass->mTerrain & kUnitInAir) || unit->mClass->mClassType == kClassSpaceFighter) {
+#else
     } else if (unit->mClass->mTerrain & kUnitInAir) {
+#endif
         if (mTask.mUnknown30 && mTask.mLocation.FUN_0044e547()) {
             FUN_0045d55b(made, mTask.mLocation, true);
         } else {
@@ -297,10 +304,20 @@ void EECPAttackSubGroup::FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUni
             if (target->mClass->mField_245)
                 return;
         }
+#ifdef PORT
+        EEUGAttackUnit *attack = new EEUGAttackUnit(unit->mUnit, target, true);
+
+        attack->mConquest40 = ConvertsTarget(unit->mUnit, target);
+        if (FUN_0045cbea(unit->mUnit, attack, 0, state))
+            UseSpecialAttack(unit->mUnit, target);
+        else
+            delete attack;
+#else
         goal = new EEUGAttackUnit(unit->mUnit, target, true);
 
         if (!FUN_0045cbea(unit->mUnit, goal, 0, state))
             delete goal;
+#endif
         if (from.GetX() != 0 || from.GetY() != 0) {
             goal = new EEUGLocation(GE2DPoint(from.GetX() + 0.5f, from.GetY() + 0.5f), true, true, false, 0.0f, false, 0);
             if (!FUN_0045cbea(unit->mUnit, goal, 1, kStatePrepareToMove))

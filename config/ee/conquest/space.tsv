@@ -24,6 +24,7 @@ object	plane	players=7	dbobject=816	count_from=2	count_to=2	field_81=1	in_area=1
 object	enemy	players=8	dbobject=757	count_from=2	count_to=2	field_81=1	in_area=1	area=far	field_58=7	field_60=7
 object	victim	players=8	dbobject=31	count_from=1	count_to=1	field_81=1	in_area=1	area=beside	field_58=7	field_60=7
 object	marines	players=7	dbobject=31	count_to=9	field_81=1	field_58=7	field_60=7
+object	transports	players=7	dbobject=756	count_to=9	field_81=1	field_58=7	field_60=7
 object	corvettes	players=7	dbobject=757	count_to=9	field_81=1	field_58=7	field_60=7
 object	fighters	players=7	dbobject=758	count_to=9	field_81=1	field_58=7	field_60=7
 object	planes	players=7	dbobject=816	count_to=9	field_81=1	field_58=7	field_60=7
@@ -46,5 +47,5 @@ effect	6	kind=1	object_action=5	object=marines	field_160=3	object_168=transport
 effect	5	kind=1	object_action=5	object=corvettes	object_168=enemies
 effect	5	kind=1	object_action=5	object=fighters	object_168=enemies
 effect	5	kind=1	object_action=6	object=planes	area_164=other
-effect	45	kind=1	object_action=6	object=transport	field_160=4	area_164=landing
+effect	45	kind=1	object_action=6	object=transports	field_160=4	area_164=landing
 effect	30	kind=1	object_action=5	object=capital	object_168=enemies

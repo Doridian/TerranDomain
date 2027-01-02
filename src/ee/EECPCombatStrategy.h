@@ -48,6 +48,11 @@ public:
     S32 mLandCount;                                 // 38   and on land
     S32 mKind;                                      // 3c   kStrategyAttack and so on
     bool mUsesFavorites;                            // 40   its favourites are what's missing
+#ifdef PORT
+    // in space, in The Art of Conquest (20 and 40 there)
+    float mSpaceShare;
+    S32 mSpaceCount;
+#endif
 };
 
 ASSERT_SIZE(EECPCombatStrategy, 0x44);

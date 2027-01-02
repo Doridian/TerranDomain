@@ -7,6 +7,10 @@
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
 #ifdef PORT
+#include "../lle/UMath.h"
+#include "EEMap.h"
+#include "EEWorld.h"
+#include "RTSTile.h"
 #include "UnitClassRows.h"
 #endif
 
@@ -21,6 +25,12 @@ void EEUCFortress::FUN_00608e30(std::vector<EEUnit *> *units, EEUnit *container,
 void EEUCFortress::FUN_00608e52(EEUnit *container, const U2DPoint<S32> *toward, U2DPoint<S32> *containerAt,
                                 U2DPoint<S32> *unitsAt, U2DPoint<S32> *place)
 {
+#ifdef PORT
+    if (mIndex == kTeleporter) {
+        *containerAt = *unitsAt = *place = *toward;
+        return;
+    }
+#endif
     *containerAt = *unitsAt = *place = container->GetTilePoint();
 }
 
@@ -51,8 +61,36 @@ bool EEUCFortress::FUN_00601e40(EEUnit *container, EEUnit *unit)
     return result;
 }
 
+#ifdef PORT
+// aoc:00610391. What it costs is by how many of its places they leave
+void EEUCFortress::FUN_0060a2ed(EEComplexUnit *container, S32 x, S32 y)
+{
+    if (mIndex != kTeleporter) {
+        EEUCLandTransport::FUN_0060a2ed(container, x, y);
+        return;
+    }
+    if (container->mPower < kTeleportPower) {
+        const S32 kStringNoPower = 10062;
+
+        container->GetPlayer()->mEvents.FUN_0055eda6(U2DPoint<S32>(x, y), 2, container->GetPlayer(), kStringNoPower, false);
+        return;
+    }
+    S32 room = container->mUnknown2a4;
+    EEUCLandTransport::FUN_0060a2ed(container, x, y);
+    if (container->mUnknown2a4 != room)
+        container->SetPower(container->mPower - URound((float)(container->mUnknown2a4 - room) / mField_1b0 * kTeleportPower));
+}
+#endif
+
 bool EEUCFortress::FUN_0060a15b(EEUnit *container, U32 x, U32 y)
 {
+#ifdef PORT
+    if (mIndex == kTeleporter) {                // wherever its player sees
+        RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
+
+        return tile != NULL && tile->FUN_00404a8a(container->GetPlayer()) && EEUCTransport::FUN_0060a15b(container, x, y);
+    }
+#endif
     GE2DPoint point((S32)x + 0.5f, (S32)y + 0.5f);
     EEComplexUnit *complexUnit = (EEComplexUnit *)container;
 

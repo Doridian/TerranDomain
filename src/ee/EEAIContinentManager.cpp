@@ -789,6 +789,9 @@ void EEAIContinentManager::FUN_00423187()
     DeleteAll(mContinents);
     mLandTileCount = 0;
     mWaterTileCount = 0;
+#ifdef PORT
+    mSpaceTileCount = 0;
+#endif
 }
 
 void EEAIContinentManager::FUN_004231a4()
@@ -906,6 +909,11 @@ void EEAIContinentManager::FUN_00423452(EEMap *map)
     EEAIAStarContinentGoal &goal = machine.GetGoal();
     for (at = goal.mContinents.begin(); at != goal.mContinents.end(); ++at) {
         EEAIContinent *continent = (*at).second;
+#ifdef PORT
+        if (continent->mKind == kContinentSpace)
+            mSpaceTileCount += continent->mTiles.Size();
+        else
+#endif
         if (continent->mKind != kContinentWater)
             mLandTileCount += continent->mTiles.Size();
         else
@@ -924,27 +932,48 @@ void EEAIContinentManager::FindPlanets()
     mHasSpace = false;
     for (U32 i = 1; i < mContinents.size(); i++)
         mHasSpace = mHasSpace || (mContinents[i] != NULL && mContinents[i]->mKind == kContinentSpace);
-    mPlanets.assign(mContinentCount, 0);
-    if (!mHasSpace)
-        return;
+    mPlanets.clear();
+    mOverCliffs.clear();
+    if (mHasSpace)
+        FindJoined(true, mPlanets);
+    if (IsConquest())
+        FindJoined(false, mOverCliffs);
+}
+
+void EEAIContinentManager::FindJoined(bool isOverWater, std::vector<U16> &groups) const
+{
+    std::vector<bool> isPart(mContinentCount);
+
+    groups.assign(mContinentCount, 0);
+    for (S32 i = 1; i < mContinentCount; i++)
+        isPart[i] = mContinents[i] != NULL
+                    && (mContinents[i]->mKind == kContinentLand || mContinents[i]->mKind == kContinentCliff
+                        || isOverWater && mContinents[i]->mKind == kContinentWater);
     for (S32 i = 1; i < mContinentCount; i++) {
-        if (mPlanets[i] != 0 || mContinents[i] == NULL || mContinents[i]->mKind == kContinentSpace
-            || mContinents[i]->mKind == kContinentOutside)
+        if (groups[i] != 0 || !isPart[i])
             continue;
         std::vector<U16> left(1, (U16)i);
-        mPlanets[i] = (U16)i;
+        groups[i] = (U16)i;
         while (!left.empty()) {
             U16 from = left.back();
             left.pop_back();
             for (S32 j = 1; j < mContinentCount; j++) {
-                if (mPlanets[j] == 0 && IsConnected(from, (U16)j) && mContinents[j] != NULL
-                    && mContinents[j]->mKind != kContinentSpace && mContinents[j]->mKind != kContinentOutside) {
-                    mPlanets[j] = (U16)i;
+                if (groups[j] == 0 && isPart[j] && IsConnected(from, (U16)j)) {
+                    groups[j] = (U16)i;
                     left.push_back((U16)j);
                 }
             }
         }
     }
+}
+
+bool EEAIContinentManager::AreJoined(U16 continent, U16 other, EEPlayer *player) const
+{
+    if (continent == other)
+        return true;
+    return IsConquest() && player != NULL && continent < mOverCliffs.size() && other < mOverCliffs.size()
+           && mOverCliffs[continent] != 0 && mOverCliffs[continent] == mOverCliffs[other]
+           && player->GetUpgrade(kCitizen)->CanEnter(kTerrainCliff);
 }
 
 U16 EEAIContinentManager::GetPlanetAt(S32 x, S32 y) const

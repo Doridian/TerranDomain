@@ -9,12 +9,34 @@
 #include "EEUnitClass.h"
 #include "UnitClassRows.h"
 #include "UnitFamilies.h"
+#ifdef PORT
+#include "../common/Edition.h"
+#endif
+
+// (our names)
+#ifdef PORT
+// The Art of Conquest asks what it is, as it has more of them (aoc:00429f57). Navy yards are none
+static bool IsAircraftCarrier(EEUnitClass *unitClass)
+{
+    if (IsConquest())
+        return unitClass->mClassType == kClassNavalBuilding && unitClass->mField_344 != 0;
+    return unitClass->mIndex == kAircraftCarrier1 || unitClass->mIndex == kAircraftCarrier2;
+}
+
+// It doesn't count carriers and what only shoots at missiles as soldiers (aoc:0042b239)
+static bool CountsAsSoldier(EEUnitClass *unitClass)
+{
+    return !IsConquest() || (unitClass->mIndex != kAntiMissileBattery && !IsShipClass(unitClass->mClassType));
+}
+#else
+#define IsAircraftCarrier(unitClass) ((unitClass)->mIndex == kAircraftCarrier1 || (unitClass)->mIndex == kAircraftCarrier2)
+#endif
 
 bool EECPUGatheAircraftCarriersCount::FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued)
 {
     bool result = false;
 
-    if (unitClass != NULL && (unitClass->mIndex == kAircraftCarrier1 || unitClass->mIndex == kAircraftCarrier2)) {
+    if (unitClass != NULL && IsAircraftCarrier(unitClass)) {
         mQueued += queued->mCount;
         result = true;
     }
@@ -25,7 +47,7 @@ bool EECPUGatheAircraftCarriersCount::FUN_0042dd24(EEUnit *unit)
 {
     bool result = false;
 
-    if (unit != NULL && (unit->mClass->mIndex == kAircraftCarrier1 || unit->mClass->mIndex == kAircraftCarrier2)) {
+    if (unit != NULL && IsAircraftCarrier(unit->mClass)) {
         mCount++;
         result = true;
     }
@@ -36,7 +58,7 @@ bool EECPUGatheAircraftCarriersCount::FUN_0042dd36(EEUnitClass *unitClass, std::
 {
     bool result = false;
 
-    if (unitClass != NULL && (unitClass->mIndex == kAircraftCarrier1 || unitClass->mIndex == kAircraftCarrier2) && units != NULL) {
+    if (unitClass != NULL && IsAircraftCarrier(unitClass) && units != NULL) {
         mCount += units->size();
         result = true;
     }
@@ -115,7 +137,11 @@ EECPUGatherMilitaryUnitsCount::EECPUGatherMilitaryUnitsCount(EEComputerPlayer *p
 
 bool EECPUGatherMilitaryUnitsCount::FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued)
 {
-    bool result = unitClass != NULL && mPlayer->GetCombatManager()->FUN_00470823(unitClass);
+    bool result = unitClass != NULL && mPlayer->GetCombatManager()->FUN_00470823(unitClass)
+#ifdef PORT
+               && CountsAsSoldier(unitClass)
+#endif
+        ;
 
     if (result) {
         if (mIsPlaces)
@@ -128,7 +154,11 @@ bool EECPUGatherMilitaryUnitsCount::FUN_0042dd0b(EEUnitClass *unitClass, QueuedU
 
 bool EECPUGatherMilitaryUnitsCount::FUN_0042dd24(EEUnit *unit)
 {
-    bool result = unit != NULL && mPlayer->GetCombatManager()->FUN_00470823(unit->GetClass());
+    bool result = unit != NULL && mPlayer->GetCombatManager()->FUN_00470823(unit->GetClass())
+#ifdef PORT
+               && CountsAsSoldier(unit->GetClass())
+#endif
+        ;
 
     if (result) {
         if (mIsPlaces)
@@ -141,7 +171,11 @@ bool EECPUGatherMilitaryUnitsCount::FUN_0042dd24(EEUnit *unit)
 
 bool EECPUGatherMilitaryUnitsCount::FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units)
 {
-    bool result = unitClass != NULL && units != NULL && mPlayer->GetCombatManager()->FUN_00470823(unitClass);
+    bool result = unitClass != NULL && units != NULL && mPlayer->GetCombatManager()->FUN_00470823(unitClass)
+#ifdef PORT
+               && CountsAsSoldier(unitClass)
+#endif
+        ;
 
     if (result) {
         if (mIsPlaces)

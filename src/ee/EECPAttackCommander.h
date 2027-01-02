@@ -39,6 +39,9 @@ struct EECPGroupScreen {
         mWithLand = withLand;
         mWithSea = withSea;
         mWithAir = withAir;
+#ifdef PORT
+        mIsNearSpace = false;
+#endif
     }
     bool FUN_0046f015(EECPAttackSubGroup *group);
 
@@ -46,6 +49,9 @@ struct EECPGroupScreen {
     bool mWithLand;                     // 1    what goes on land
     bool mWithSea;                      // 2    at sea
     bool mWithAir;                      // 3    and in the air
+#ifdef PORT
+    bool mIsNearSpace;                  // ships in space can (our name)
+#endif
 };
 
 // and those that can take a task about a wonder
@@ -54,11 +60,17 @@ struct EECPWonderScreen {
     {
         mIsNearWater = false;
         mUnknown0 = false;
+#ifdef PORT
+        mIsNearSpace = false;
+#endif
     }
     bool FUN_00473b26(EECPAttackSubGroup *group);
 
     bool mUnknown0;                     // 0
     bool mIsNearWater;                  // 1    the wonder's town is near water
+#ifdef PORT
+    bool mIsNearSpace;                  // or near space (our name)
+#endif
 };
 
 class EECPAttackCommander {

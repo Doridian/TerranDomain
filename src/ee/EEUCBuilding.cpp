@@ -36,8 +36,10 @@
 #include "EETechTreeUpgrades.h"
 #include "UnitClassRows.h"
 #ifdef PORT
+#include "../common/Edition.h"
 #include "../aoc/Calamities.h"
 #include "../aoc/Paratroopers.h"
+#include "../aoc/SpacePlaces.h"
 #endif
 #endif
 
@@ -351,6 +353,15 @@ void EEUCBuilding::FUN_0062113b(EEComplexUnit *unit)
         }
         unit->mModel.SetLocation(location);
     }
+#ifdef PORT
+    if (IsConquest() && mIndex == kUnitNavalYard) {
+        unit->SetUnknown26c(SideTowardsWater(unit->GetTileX(), unit->GetTileY()));
+    } else if (mIndex == kSpaceDock) {
+        GETransformation location = unit->mModel.GetLocation();
+        location.SetOrientationYPR(SpaceDockYaw(unit->GetTileX() + 1, unit->GetTileY() + 1), 0.0f, 0.0f);
+        unit->mModel.SetLocation(location);
+    }
+#endif
 }
 
 void EEUCBuilding::FUN_006211ec(EEUnit *unit)

@@ -181,7 +181,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
     U32 i;
     U32 count;
 
+#ifdef PORT
+    if ((unitClass == mPlayer->mCivilization->FUN_0046d2b1() || unitClass == kPriestTower) && mDropOff != NULL) {
+#else
     if (unitClass == mPlayer->mCivilization->FUN_0046d2b1() && mDropOff != NULL) {
+#endif
         // a guard tower: near gold or iron, on the side of the drop-off, away from the others
         float range = mPlayer->GetUpgrade(unitClass)->GetRange();
         KEPT apart = mPlayer->mUnknownc70 * range;
@@ -200,7 +204,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
                     for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin() + (tiles.size() > kTilesTried ? kTilesTried : 0);
                          place != tiles.end() && !isFound; ++place)
                         if (!build->FUN_00465508((*place).GetX(), (*place).GetY(), apart)) {
+#ifdef PORT
+                            isFound = build->FUN_004686e0(continent, unitClass, *place, size, true, true, &center);
+#else
                             isFound = build->FUN_004686e0(continent, unitClass, *place, size, true, true);
+#endif
                             if (isFound)
                                 tile = *place;
                         }
@@ -214,7 +222,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
             for (S32 d = 2; d < distance && !isFound; d++) {
                 FUN_00633338(center.GetX(), center.GetY(), d, tiles);
                 for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin(); place != tiles.end() && !isFound; ++place) {
+#ifdef PORT
+                    isFound = build->FUN_004686e0(continent, kSettlement, *place, size, true, true, &center);
+#else
                     isFound = build->FUN_004686e0(continent, kSettlement, *place, size, true, true);
+#endif
                     if (isFound)
                         tile = *place;
                 }
@@ -230,6 +242,9 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
             else
                 continent = DAT_00917bc8.FUN_00425f9f(mDropOff->FUN_00409823(), 2);
 
+#ifdef PORT
+            center = mDropOff->GetTilePoint();
+#endif
             EEUnitAreaEffectList &effects = mDropOff->mUnknowne4;
             S32 inner = mDropOff->mClass->mField_194;
             S32 x = mDropOff->mTileX + inner / 2;
@@ -298,7 +313,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
                 for (S32 d = radius - 2; d > inner && !isFound; d--) {
                     FUN_00633338(x, y, d, tiles);
                     for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin(); place != tiles.end() && !isFound; ++place) {
+#ifdef PORT
+                        isFound = build->FUN_004686e0(continent, kHouse, *place, size, false, true, &center);
+#else
                         isFound = build->FUN_004686e0(continent, kHouse, *place, size, false, true);
+#endif
                         if (isFound) {
                             for (i = 0, count = mResources.size(); i < count && isFound; i++) {
                                 EEUnit *resource = mResources[i];
@@ -325,6 +344,9 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
         case kTankFactory:
         case kCyberFactory:
         case kCyberLaboratory:
+#ifdef PORT
+        case kMissileBaseOfPower:
+#endif
             // from the outside
             if (mDropOff != NULL) {
                 if (mResources.empty())
@@ -336,7 +358,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
                     for (S32 d = distance + kSpaceAround; d > 1 && !isFound; d--) {
                         FUN_00633338(center.GetX(), center.GetY(), d, tiles);
                         for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin(); place != tiles.end() && !isFound; ++place) {
+#ifdef PORT
+                            isFound = build->FUN_004686e0(continent, unitClass, *place, size, true, true, &center);
+#else
                             isFound = build->FUN_004686e0(continent, unitClass, *place, size, true, true);
+#endif
                             if (isFound)
                                 tile = *place;
                         }
@@ -406,7 +432,11 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
                             isReached = FUN_0048872f((*place).GetX(), (*place).GetY(), unitClass, effect);
                             isOtherReached = FUN_0048872f((*place).GetX(), (*place).GetY(), unitClass, otherEffect);
                             isFound = !isReached && !isOtherReached
+#ifdef PORT
+                                && build->FUN_004686e0(continent, unitClass, *place, size, true, true, &center);
+#else
                                 && build->FUN_004686e0(continent, unitClass, *place, size, true, true);
+#endif
                             if (isFound)
                                 tile = *place;
                         }

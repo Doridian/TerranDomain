@@ -287,6 +287,10 @@ enum {
     kSubGroupUnitHero = 9,
     kSubGroupUnitMechProphet = 10,
     kSubGroupUnitHelicopter = 11
+#ifdef PORT
+    , kSubGroupUnitSpace = 12           // The Art of Conquest's
+    , kSubGroupUnitSpaceCarrier = 13
+#endif
 };
 
 // make one: of the kind that's right for a unit, or of one kind. Without a unit it's to be loaded

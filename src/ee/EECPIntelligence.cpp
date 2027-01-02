@@ -228,7 +228,11 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
         KEPT soldier = computer->mUnknownc64;
         KEPT citizen = computer->mUnknownc60;
 
+#ifdef PORT
+        mStrength = (mLandCount + mAircraftCount + mShipCount + mSpaceCount) * soldier + mCitizenCount * citizen;
+#else
         mStrength = (mLandCount + mAircraftCount + mShipCount) * soldier + mCitizenCount * citizen;
+#endif
         mNextUpdate = gPhysicsThread->mTime + kFilePause;
         for (i = mArmies.size() - 1; i >= 0; i--)
             mArmies[i]->EEAIArea::FUN_0041166f();
@@ -251,6 +255,10 @@ void EECPIntelligencePlayerFile::FUN_0047d06b()
     mHitPoints = 0;
     mNavalPower = 0;
     mShipCount = 0;
+#ifdef PORT
+    mSpacePower = 0;
+    mSpaceCount = 0;
+#endif
     mUnknowna8 = 0;
     mClasses.clear();
     mCitizenCount = 0;
@@ -274,7 +282,11 @@ S32 EECPIntelligencePlayerFile::FUN_0047d0e6(S32 family) const
     return result;
 }
 
+#ifdef PORT
+void EECPIntelligencePlayerFile::FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent, bool isInSpace)
+#else
 void EECPIntelligencePlayerFile::FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent)
+#endif
 {
     EEUnit *unit = (EEUnit *)mPlayer->mFirstUnit;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
@@ -289,7 +301,12 @@ void EECPIntelligencePlayerFile::FUN_0047d11c(std::vector<EEComplexUnit *> &unit
             continue;
         }
 #endif
+#ifdef PORT
+        if (unit->mComplexUnit != NULL && unit->mHitPoints > 0
+            && unit->mClass->mCanEnter[isInSpace ? kTerrainSpace : 1]) {
+#else
         if (unit->mComplexUnit != NULL && unit->mHitPoints > 0 && unit->mClass->mCanEnter[1]) {
+#endif
             U32 x = unit->mTileX;
             U32 y = unit->mTileY;
 
@@ -457,6 +474,11 @@ counted:
         } else if ((unitClass->mTerrain & kUnitOnWater) != 0) {
             mNavalPower += unitClass->mField_370;
             mShipCount++;
+#ifdef PORT
+        } else if ((unitClass->mTerrain & kUnitInSpace) != 0) {
+            mSpacePower += unitClass->mField_370;
+            mSpaceCount++;
+#endif
         } else {
             mLandPower += unitClass->mField_370;
             mLandCount++;

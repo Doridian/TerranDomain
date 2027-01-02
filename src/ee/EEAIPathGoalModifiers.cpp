@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEAIPathGoalModifiers.h"
 
+#include "../common/Edition.h"
 #include "EEActiveGroup.h"
 #include "EEAIAStarBoundedPathGoal.h"
 #include "EEAIContinentManager.h"
@@ -14,6 +15,22 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
+#ifdef PORT
+// (our name) Whether a ship stands there that another has to go around: one of its own group doesn't count, but for carriers.
+// aoc:0040fa75, aoc:0040fb08
+static bool IsStandingShip(const EEComplexUnit *unit, const EEComplexUnit *own)
+{
+    if (unit == NULL || unit == own || unit->mVelocity != 0.0f || !unit->mClass->mField_208)
+        return false;
+    bool isOfGroup = unit->mActiveGroup != NULL && unit->mActiveGroup == own->mActiveGroup;
+    if ((own->mClass->mTerrain & kUnitInSpace) != 0)
+        return (unit->mClass->mTerrain & kUnitInSpace) != 0 && !isOfGroup;
+    return (unit->mClass->mTerrain & kUnitOnWater) != 0
+           && (!isOfGroup || unit->mClass->mIndex == 0x7e || unit->mClass->mIndex == 0x7f)
+           && unit->mClass->GetIsBelow() == own->mClass->GetIsBelow();
+}
+#define IS_STANDING_SHIP(unit, own) IsStandingShip(unit, own)
+#else
 // whether a ship stands there that another has to go around: one of its own group doesn't count
 #define IS_STANDING_SHIP(unit, own) \
     (unit != NULL && unit->mVelocity == 0.0f && unit != own && (unit->mClass->mTerrain & kUnitOnWater) != 0 \
@@ -21,13 +38,34 @@
      && (unit->mActiveGroup == NULL || unit->mActiveGroup != own->mActiveGroup || unit->mClass->mIndex == 0x7e \
          || unit->mClass->mIndex == 0x7f) \
      && unit->mClass->GetIsBelow() == own->mClass->GetIsBelow())
+#endif
 
 // whether there's no unit in the region of the map that a tile is in
 #define IS_REGION_EMPTY(x, y) \
     ((units = map->mUnitRegions->FUN_00414c3e(map->mUnitRegions->GetRegion(x, y))) != NULL && units->mUnits.size() == 0)
 
+#ifdef PORT
+// (our names)
+static bool IsOpenTo(const RTSTile *tile, const EEComplexUnit *own)
+{
+    if (tile->mUnknown14 != 0)
+        return false;
+    return (own->mClass->mTerrain & kUnitInSpace) != 0 ? tile->mTerrainType == kTerrainSpace
+                                                       : tile->mTerrainType == 1 || tile->mTerrainType == 10;
+}
+#define IS_NOT_OPEN_WATER(tile) (tile != NULL && !IsOpenTo(tile, own))
+
+// The Art of Conquest's ships don't turn for nothing
+static U32 GetTurnCost(const EEAIAStarPathfindingGoalBase *goal, S32 fromX, S32 fromY, S32 x, S32 y)
+{
+    const U32 kTurnCost = 6;
+
+    return IsConquest() && (x - fromX != fromX - goal->mBeforeX || y - fromY != fromY - goal->mBeforeY) ? kTurnCost : 0;
+}
+#else
 #define IS_NOT_OPEN_WATER(tile) \
     (tile != NULL && (tile->mUnknown14 != 0 || (tile->mTerrainType != 1 && tile->mTerrainType != 10)))
+#endif
 
 U32 EEAIPathGoalModifierSea::FUN_00414b77(S32 fromX, S32 fromY, S32 x, S32 y)
 {
@@ -49,6 +87,9 @@ U32 EEAIPathGoalModifierSea::FUN_00414b77(S32 fromX, S32 fromY, S32 x, S32 y)
             break;
         }
     }
+#ifdef PORT
+    cost += GetTurnCost(mGoal, fromX, fromY, x, y);
+#endif
     if (mGoal->mAvoidsShips) {
         if (own->GetPlayer()->mTechTree->GetCurrentEpoch() >= 10)
             reach = 2;
@@ -188,6 +229,9 @@ U32 EEAIBPGModifierSea::FUN_00414b77(S32 fromX, S32 fromY, S32 x, S32 y)
             break;
         }
     }
+#ifdef PORT
+    cost += GetTurnCost(mGoal, fromX, fromY, x, y);
+#endif
     if (mGoal->mAvoidsShips) {
         if (own->GetPlayer()->mTechTree->GetCurrentEpoch() >= 10 && !mGoal->mUnknown72)
             reach = 2;

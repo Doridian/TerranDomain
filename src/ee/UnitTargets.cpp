@@ -282,6 +282,10 @@ bool FUN_00631537(EEComplexUnit *unit, EEComplexUnit *target)
         size = 1.0f;
     if (size < 1.0f)
         size = 1.0f;
+#ifdef PORT
+    if (!target->mClass->mIsInSet9 && target->mClass->mIndex == kRoboticFarm)
+        size = 2.0f;
+#endif
     KEPT distance = unit->FUN_00406d5e(target);
     if (IS_NEAR(distance, own, size, DAT_00833ae4))
         return true;

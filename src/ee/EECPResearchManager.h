@@ -31,6 +31,9 @@ public:
     void FUN_00485f32(S32 unitClass);               // researches what makes a unit class
     void FUN_00485f57(S32 technology);              // researches one, or first builds where
     void FUN_004860d6(U32 count);                   // researches so many, for the next epoch to be possible
+#ifdef PORT
+    bool MayBePlaced(S32 building);                 // (our name)
+#endif
     void FUN_00486511();                            // others in place of those that can't be researched
     S32 FUN_004865bc(U32 major, U32 minor);         // after loading everything
     bool FUN_004865d3(S32 technology);              // begins it: whether it does

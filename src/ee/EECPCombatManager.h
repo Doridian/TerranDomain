@@ -57,7 +57,14 @@ public:
     void FUN_004700e9(EEPlayer *player);                    // and defends one
     void FUN_00470151(std::vector<EEComplexUnit *> &units);
     // any of the tasks that scenarios gave it to defend something on a continent
+#ifdef PORT
+    bool FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnWater, U16 continent, bool isInSpace = false);
+#else
     bool FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnWater, U16 continent);
+#endif
+#ifdef PORT
+    void LaunchMissile(EEPlayer *enemy, EEComplexUnit *wonder);     // that of its base, in The Art of Conquest
+#endif
     S32 FUN_0047049e();                                     // how many soldiers more its population leaves room for
     S32 FUN_0047051f();                                     // how many soldiers it may have
     void FUN_0047056a(U32 area);                            // its groups for a place are done with it

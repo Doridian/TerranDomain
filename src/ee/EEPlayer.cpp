@@ -764,6 +764,13 @@ bool EEPlayer::FUN_0055574d(S32 technology, S32 unknown2, S32 unknown3, bool isP
                         && unitClass->FUN_00605692() + mUnknownb10
                             <= FUN_004a0230(node->GetMadeObject()) + FUN_00556ebc(0))) {
                     result = true;
+#ifdef PORT
+                    if (unitClass->mIndex == 787 && mTeleporters > 0) {
+                        if (text != NULL)
+                            gResource->GetString(23001, *text);
+                        return false;
+                    }
+#endif
                     if (unitClass->mField_224 == 27 && !EEWorld::DAT_00918300.mOptions.mField_409 && unknown5 != 0) {
                         if (unknown5 == 3) {
                             S32 most = mUnknownae8;
@@ -1610,6 +1617,7 @@ void EEPlayer::FUN_00557182()
     for (U32 c = 0; c < 5; c++)
         mConquestb50[c] = mConquestb64[c] = 0;
     mConquestb78 = 0;
+    mTeleporters = 0;
     mConquestaec = 1;
     mIsInHurry = false;
     mMostGatherers = DAT_00917bb0.GetField_10(22);
@@ -2594,6 +2602,10 @@ void EEPlayer::FUN_0055c315(EEUnit *unit)
         if (unit->mComplexUnit != NULL) {
             if (unit->mClass->mField_224 == 27)
                 mUnknownb24++;
+#ifdef PORT
+            if (unit->mClass->mIndex == 787)
+                mTeleporters++;
+#endif
             if (!unit->FUN_005f3487())
                 FUN_00554f11(unit->mComplexUnit);
             FUN_00554bfd(unit->mComplexUnit);
@@ -2632,6 +2644,10 @@ void EEPlayer::FUN_0055c397(EEUnit *unit, bool)
         FUN_00559cfa(unit->mComplexUnit);
     if (unit->mComplexUnit != NULL && unit->mComplexUnit->mClass->mField_224 == 27 && mUnknownb24 > 0)
         mUnknownb24--;
+#ifdef PORT
+    if (unit->mClass->mIndex == 787)
+        mTeleporters--;
+#endif
     if (unit->mClass->mIsInSet9 && unit->mLink != NULL && !unit->mComplexUnit->mUnknown340)
         FUN_00559fa6(unit->mComplexUnit);
 
@@ -2779,12 +2795,19 @@ void EEPlayer::FUN_0055cc03()
     SPEND(12, kNoItems.size());
     mUnknownb24 = 0;
     mUnknownb28 = 0;
+#ifdef PORT
+    mTeleporters = 0;
+#endif
     for (EEUnit *other = (EEUnit *)mFirstUnit; other != NULL; other = (EEUnit *)other->mNext) {
         EEComplexUnit *unit = other->mComplexUnit;
 
         if (unit != NULL && unit->mHitPoints > 0) {
             if (unit->mClass->mField_224 == 27)
                 mUnknownb24++;
+#ifdef PORT
+            if (unit->mClass->mIndex == 787)
+                mTeleporters++;
+#endif
             if (unit->mUnknown25c != kNoTechnology) {
                 EETechTreeNode *technology = mTechTree->FUN_004019a1(unit->mUnknown25c);
 
@@ -3870,6 +3893,10 @@ void EEPlayer::FUN_0055b4ad(EEUnit *building)
     S32 index = unitClass->mIndex;
     float distance;
 
+#ifdef PORT
+    if (index == 826)                           // a robotic farm
+        return;
+#endif
     if (DAT_00917570.FUN_004a7618(index, 76))
         return;
     S32 right = left + size - 1;

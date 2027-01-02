@@ -19,6 +19,10 @@
 #include "../src/ee/EEScenarioManager.h"
 #include "../src/ee/EESelectedGroup.h"
 #include "../src/ee/EETechTree.h"
+#include "../src/ee/EEUCTransport.h"
+#include "../src/ee/EEUGBuildRepair.h"
+#include "../src/ee/EEUGLoadTransport.h"
+#include "../src/ee/EEUGUnloadTransport.h"
 #include "../src/ee/EEUnitClass.h"
 #include "../src/ee/EEUnitClassUpgrade.h"
 #include "../src/ee/EEWorld.h"
@@ -37,6 +41,7 @@ const S32 kKnight = 744;                        // a crusader
 const S32 kSoldier = 679;
 const S32 kTechSoldier = 9094;                  // dbtechtree
 const S32 kTechDamageControl = 15025;
+const S32 kTechRoboticFarming = 15036;
 const S32 kDockShip = 730;
 
 class Checks : public GameChecks {
@@ -47,9 +52,12 @@ public:
 private:
     S32 CountCitizens();
     bool FillsTexts();
+    EEComplexUnit *FindFarm(S32 number);        // a robotic one, of the eight around the granary
+    S32 CountFarms(S32 hitPoints);              // those with at least as many
 
     S32 mBefore;
     bool mHasConverted = false;
+    U2DPoint<S32> mFar;                         // where the teleporter sends to
 };
 
 // Free land for all of it, next to the player's capitol
@@ -58,6 +66,25 @@ S32 Checks::CountCitizens()
     S32 count = 0;
     for (EEUnit *unit = (EEUnit *)mOwn->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
         count += unit->mClass->mIndex == kCitizen || unit->mClass->mIndex == kFemaleCitizen;
+    return count;
+}
+
+EEComplexUnit *Checks::FindFarm(S32 number)
+{
+    U2DPoint<S32> place;
+
+    FUN_00636c0e(U2DPoint<S32>(At("granary")->GetTileX(), At("granary")->GetTileY()), number, place);
+    for (EEUnit *unit = (EEUnit *)mOwn->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
+        if (unit->mClass->mIndex == kRoboticFarm && place.IsAt(U2DPoint<S32>(unit->mTileX, unit->mTileY)))
+            return unit->mComplexUnit;
+    return NULL;
+}
+
+S32 Checks::CountFarms(S32 hitPoints)
+{
+    S32 count = 0;
+    for (S32 i = 1; i <= 8; i++)
+        count += FindFarm(i) != NULL && FindFarm(i)->mHitPoints >= hitPoints;
     return count;
 }
 
@@ -189,6 +216,60 @@ void Checks::Tick(U32 tick)
         Say("Crusaders fight", At("victim") == NULL || At("victim")->mHitPoints < At("victim")->mUpgrade->mHitPoints);
         Say("Camouflage", IsCamouflaged(At("hidden")) && At("hidden")->IsHidden());
     }
+    if (tick == kBegin + 410 && FindPlace(6)) {
+        mOwn->mTechTree->FUN_004019a1(kTechRoboticFarming)->FUN_005bf31e();
+        mOwn->mTechTree->FUN_005bc4b6(kTechRoboticFarming);
+        EETechTreeNode *node = mOwn->mTechTree->FUN_004019a1(EEUnitClass::DAT_009418a0[kRoboticFarm]->mTech);
+        node->FUN_005bf31e();
+        node->mEpoch = mOwn->mTechTree->GetCurrentEpoch();
+        Make("granary", kGranary, mOwn, mX, mY, true);
+        Make("builder", kCitizen, mOwn, mX - 5, mY);
+    }
+    if (tick == kBegin + 420 && FindPlace(5)) {
+        Make("teleporter", kTeleporter, mOwn, mX, mY, true);
+        Make("traveller", kMarine, mOwn, mX + 3, mY);
+        Make("watcher", kMarine, mOwn, mX + 2, mY + 3);
+    }
+    if (tick == kBegin + 422) {
+        std::vector<EEComplexUnit *> units(1, At("traveller"));
+        At("teleporter")->SetPower(kTeleportPower);
+        EEUGLoadTransport *load = new EEUGLoadTransport(At("teleporter"), units, true);
+        At("teleporter")->FUN_005f05bd(load, false, 0);
+        At("teleporter")->EnterState(kStatePrepareToMove);
+        At("traveller")->FUN_005f05bd(load->FUN_0060a9cf(), false, 0);
+        At("traveller")->EnterState(kStatePrepareToMove);
+        mFar = U2DPoint<S32>(At("granary")->GetTileX() - 4, At("granary")->GetTileY() - 4);
+    }
+    if (tick == kBegin + 700) {
+        EEComplexUnit *teleporter = At("teleporter");
+        Say("the teleporter is entered", teleporter->FUN_0042e347() == 1);
+        Say("only to what is seen", teleporter->GetClass()->FUN_00404b37()
+                                        && dynamic_cast<EEUCTransport *>(teleporter->GetClass())->FUN_0060a15b(teleporter, mFar.GetX(), mFar.GetY())
+                                        && !dynamic_cast<EEUCTransport *>(teleporter->GetClass())->FUN_0060a15b(teleporter, 1, 1));
+        mBefore = teleporter->mPower;
+        teleporter->FUN_005f05bd(new EEUGUnloadTransport(teleporter, mFar.GetX(), mFar.GetY(), true), false, 0);
+        teleporter->EnterState(kStatePrepareToMove);
+    }
+    if (tick == kBegin + 720) {
+        EEComplexUnit *traveller = At("traveller");
+        Say("the teleporter sends", At("teleporter")->FUN_0042e347() == 0 && traveller != NULL && abs(traveller->GetTileX() - mFar.GetX()) <= 2
+                                        && abs(traveller->GetTileY() - mFar.GetY()) <= 2);
+        Say("for power", At("teleporter")->mPower < mBefore);
+        Say("one teleporter each", !mOwn->FUN_0055574d(EEUnitClass::DAT_009418a0[kTeleporter]->mTech, 32, 1, false, 0, NULL)
+                                       && mOwn->mTeleporters == 1);
+    }
+    if (tick == kBegin + 412)
+        At("granary")->mClass->FUN_0061efd9(At("granary"), mOwn);
+    if (tick == kBegin + 414) {
+        EEComplexUnit *corner = FindFarm(1);
+        EEComplexUnit *between = FindFarm(2);
+        Say("a granary's robotic farms", CountFarms(1) == 8);
+        Say("they face their granary", corner != NULL && between != NULL && corner->GetAnimation() != between->GetAnimation());
+        if (corner != NULL) {
+            At("builder")->FUN_005f05bd(new EEUGBuildRepair(mOwn, corner, false), false, 0);
+            At("builder")->EnterState(kStateMoveToRepairSite);
+        }
+    }
     if (tick > kBegin + 2 && At("convert") != NULL)
         At("convert")->FUN_005f0c73();         // his player would send him away
     // it's another unit when it's the other player's
@@ -196,6 +277,7 @@ void Checks::Tick(U32 tick)
         mHasConverted = true;
     if (tick == kBegin + 1100) {
         Say("Crusaders convert", mHasConverted);
+        Say("a citizen builds them, and goes on by itself", CountFarms(100) == 1 && CountFarms(2) == 2);
         Say("Fanaticism ends", At("fanatic") != NULL && !IsFanatic(At("fanatic")));
         // it takes him about a hundred times to convert a center
         EEComplexUnit *priest = At("priest");

@@ -14,6 +14,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "UnitClassRows.h"
 #include "UnitAIWords.h"
 
 #include <algorithm>
@@ -85,7 +86,20 @@ void EECPExplorationManager::FUN_0047ac74(S32 where)
                             }
                             area = DAT_00917bc8.FUN_00425db0(2);
                             break;
+#ifdef PORT
+                        case kInSpace:
+                            if ((unitClass->mTerrain & kUnitInSpace) != 0 && mPlayer->mUpgrades[unitClass->mIndex]->mSpeed > speed) {
+                                speed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
+                                fastest = some[i];
+                            }
+                            area = DAT_00917bc8.FUN_00425db0(kContinentSpace);
+                            break;
+#endif
                         case kOnLand:
+#ifdef PORT
+                            if ((unitClass->mTerrain & kUnitInSpace) != 0)
+                                break;
+#endif
                             if ((unitClass->mTerrain & (kUnitInAir | kUnitOnWater)) == 0) {
                                 KEPT theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
 
@@ -213,6 +227,13 @@ void EECPExplorationManager::FUN_0047b2f9(EEComplexUnit *unit, bool isKilled)
     }
 }
 
+// (our name) What isn't on land
+#ifdef PORT
+#define EXCEPT_SPACE | kUnitInSpace
+#else
+#define EXCEPT_SPACE
+#endif
+
 void EECPExplorationManager::FUN_0047b395(U32 time)
 {
     bool isResearched = false;
@@ -231,7 +252,7 @@ void EECPExplorationManager::FUN_0047b395(U32 time)
                 EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mScouts[i]);
 
                 if (unit != NULL) {
-                    if ((unit->mClass->mTerrain & (kUnitInAir | kUnitOnWater)) == 0
+                    if ((unit->mClass->mTerrain & (kUnitInAir | kUnitOnWater EXCEPT_SPACE)) == 0
                         && unit->mClass->mEpoch >= mPlayer->mTechTree->GetCurrentEpoch() - 1)
                         onLand++;
                 } else {
@@ -244,7 +265,7 @@ void EECPExplorationManager::FUN_0047b395(U32 time)
                 if (request != NULL) {
                     if (!request->FUN_00444767()) {
                         if ((EEUnitClass::DAT_009418a0[request->mUnits[0].mUnitClass]->mTerrain & kUnitOnWater) == 0
-                            && (EEUnitClass::DAT_009418a0[request->mUnits[0].mUnitClass]->mTerrain & kUnitInAir) == 0)
+                            && (EEUnitClass::DAT_009418a0[request->mUnits[0].mUnitClass]->mTerrain & (kUnitInAir EXCEPT_SPACE)) == 0)
                             onLand++;
                         continue;
                     }
@@ -285,6 +306,27 @@ void EECPExplorationManager::FUN_0047b395(U32 time)
             if (atSea < wanted)
                 FUN_0047ac74(kAtSea);
         }
+#ifdef PORT
+        // as many in space as at sea
+        if (IsConquest() && DAT_00917bc8.mSpaceTileCount > 0) {
+            U32 inSpace = 0;
+
+            mPlayer->mTechTree->GetTechIDState(EEUnitClass::GetTechOf(kSpaceDock), isResearched, isObsolete, isObsoleteInEditor);
+            if (isResearched && !isObsolete) {
+                for (i = 0; i < (S32)mScouts.size(); i++) {
+                    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mScouts[i]);
+
+                    inSpace += unit != NULL && (unit->mClass->mTerrain & kUnitInSpace) != 0
+                               && unit->mClass->mEpoch >= mPlayer->mTechTree->GetCurrentEpoch() - 1;
+                }
+                for (i = 0; i < (S32)mRequests.size(); i++)
+                    inSpace += mRequests[i] != NULL && !mRequests[i]->FUN_00444767()
+                               && (EEUnitClass::DAT_009418a0[mRequests[i]->mUnits[0].mUnitClass]->mTerrain & kUnitInSpace) != 0;
+                if (inSpace < mPlayer->mSeaExplorers)
+                    FUN_0047ac74(kInSpace);
+            }
+        }
+#endif
         wanted = mPlayer->mHasAttacked ? mPlayer->mAirExplorers : 0;
         mPlayer->mTechTree->GetTechIDState(kTechScoutPlanes, isResearched, isObsolete, isObsoleteInEditor);
         if (wanted > 0 && isResearched && !isObsolete) {
