@@ -15,6 +15,9 @@
 #include "../aoc/Calamities.h"
 #include "../aoc/Paratroopers.h"
 #endif
+#ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#endif
 
 void EEUCLand::FUN_0062113b(EEComplexUnit *unit)
 {
@@ -104,6 +107,8 @@ void EEUCLand::FUN_0061ad41(EEComplexUnit *unit)
         unit->FUN_005efd6d(11, -1, false);
         CallParatroopers(unit);
     }
+    if (unit->GetState() == kStateResourcesRotting)
+        LeaveBlood(unit);
     EEUnitClass::FUN_0061ad41(unit);
 }
 #endif

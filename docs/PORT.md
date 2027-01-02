@@ -552,8 +552,11 @@ The largest takes about 500 MB of memory, and 1 GB in a browser. Copies of versi
   which is why the reason is kept with it.
 - **Paratroopers** (`src/aoc/Paratroopers.h`): an airport's plane is filled where it's made, drops all with one parachute, and leaves the map as nobody's. The radio man's comes from the
   map's edge. The airport's orders for these planes are a queue of their own, the fourth.
+- **Its effects** are six kinds more (`src/aoc/EEE*.h`): energy walls, the cloaking capitol's rings, a flash, mining beams from the Nano Age on, air that leaks from ships, and what fighting
+  leaves on the ground. The ends of leaking air are points of the models with a name that Empire Earth doesn't know (`kEffectPointNames`). A wall's energy, a building's fire and
+  a citizen's beam are kept with the unit and end with it. The options to turn off marks and blood come with the interface, and so does the market's own effect.
 - **Not done of these**: capital ships don't rock, and the missile base doesn't make what it carries.
-- **What isn't there yet**: the looks of some effects, the rest of what its unit scripts say, and a computer player that knows of them.
+- **What isn't there yet**: the rest of what its unit scripts say, and a computer player that knows of them.
 
 `make conquesttest` plays random games, a battle in space (`config/ee/conquest/space.tsv`, whose outcome is checked), two games in which a player uses each power and casts each calamity (`port/PowerChecks.cpp`, `port/CalamityChecks.cpp`, checked, too) and every scenario without a picture. Each is saved half way, `tools/scn.py` has to know every byte of the file, and the
 game loaded from it has to go on, twice the same. Nothing compares them with the original yet: the hook is for Empire Earth's program.

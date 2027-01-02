@@ -218,4 +218,6 @@ public:
     virtual bool Slot4c(EEComplexUnit *unit, S32 x, S32 y);
 };
 
+void ShowCloaking(EEComplexUnit *unit);          // a tick of a capitol
+
 #endif

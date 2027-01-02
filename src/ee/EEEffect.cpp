@@ -604,6 +604,26 @@ void EEEffect::AddWall(const GE3DPoint &from, const GE3DPoint &to, float height,
     DAT_008d2618.mVertices->SetVertex(color, to, normal, GETextureCoordinate(left, bottom), opacity, vertex + 3);
     DAT_008d2618.mVertexCount += 4;
 }
+
+void EEEffect::AddFading(const GE3DPoint &location, const GEColor &color, float size, const float opacities[4],
+                         float brightness, float alphaReference)
+{
+    const float kColumns[] = { -0.5f, 0.5f, 0.5f, -0.5f };
+    const float kRows[] = { 0.5f, 0.5f, -0.5f, -0.5f };
+    GEColor shade(color.GetRed() * brightness, color.GetGreen() * brightness, color.GetBlue() * brightness);
+    GEVector normal(0.0f, 0.0f, 1.0f);
+
+    if (DAT_008d2618.mVertexCount == 4 * kPicturesTogether)
+        FUN_004f9658();
+    if (alphaReference < DAT_008d2618.mAlphaReference)
+        DAT_008d2618.mAlphaReference = alphaReference;
+    for (U32 i = 0; i < 4; i++)
+        DAT_008d2618.mVertices->SetVertex(shade, GE3DPoint(location.GetX() + kColumns[i] * size, location.GetY() + kRows[i] * size,
+                                                           location.GetZ()),
+                                          normal, GETextureCoordinate(kColumns[i] + 0.5f, 0.5f - kRows[i]), opacities[i],
+                                          DAT_008d2618.mVertexCount + i);
+    DAT_008d2618.mVertexCount += 4;
+}
 #endif
 
 void EEEffect::FUN_004f9569()

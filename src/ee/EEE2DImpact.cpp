@@ -141,6 +141,10 @@ S32 EEE2DImpact::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
                 result = file->Read(mAge);
         }
     }
+#ifdef PORT
+    if (result == keseOK && (major != 0 || minor > 244))
+        result = file->Read(mConquest84);
+#endif
     return result;
 }
 
@@ -158,6 +162,10 @@ S32 EEE2DImpact::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
                 result = file->Write(mAge);
         }
     }
+#ifdef PORT
+    if (result == keseOK && (major != 0 || minor > 244))
+        result = file->Write(mConquest84);
+#endif
     return result;
 }
 

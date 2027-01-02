@@ -1,4 +1,5 @@
 // EEE3DEnergyWall: what shines between the posts of The Art of Conquest's space walls and gates: a
+class EEComplexUnit;
 // flickering sheet to each neighbour on one side, so that each is drawn once. A class of EE-AOC.exe
 // (its RTTI; the addresses are aoc's), which Empire Earth doesn't have: the port's only.
 #ifndef AOC_EEE3DENERGYWALL_H
@@ -46,5 +47,8 @@ private:
     U32 mNeighbours;                                // 118 a bit for each of mPoints that has one
     S32 mNextLook;                                  // 11c ms until it looks for them again
 };
+
+void ShowWallEnergy(EEComplexUnit *wall);               // if it's the walls of space. aoc:0064f8c0
+void ShowGateEnergy(EEComplexUnit *gate);               // of these, on a gate's first part. aoc:0064f8f9
 
 #endif

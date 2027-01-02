@@ -708,6 +708,12 @@ EFFECT_KINDS = {
     34: ("EEE2DWaterRipple", 2, "transform:field_54 f32:value_a"),
     41: ("EEE3DFarm", 3, "rect:field_74 point:field_84 bool:field_b5 bool:value_a"),
     46: ("EEE2DParticle", 2, "point:field_54 f32:field_74 f32:field_78 f32:field_7c f32:field_80"),
+    50: ("EEE2DBattlefieldAmbient", 2, "transform:aoc_98 f32:aoc_dc point:aoc_5c i32:aoc_54 f32:aoc_e4 f32:aoc_e8 "
+                                       "i32:aoc_58 point*4:aoc_68"),                       # EE-AOC.exe:004ded67
+    51: ("EEE3DCitizenBeam", 3, "f32:aoc_9c point:aoc_78 point*2:aoc_a0 point:aoc_90 bool:aoc_bc"),     # 004e9a7d
+    53: ("EEE3DDamageVent", 3, ""),
+    70: ("EEE3DScreenFlash", 3, "f32:aoc_78"),                                              # 004f9083
+    71: ("EEE3DEnergyWave", 3, "f32:aoc_78 f32:aoc_7c"),                                    # 004ee51f
     52: ("EEE3DEnergyWall", 3, ""),        # The Art of Conquest's, below
     58: ("EEE3DParticleEmitter", 3, "point:field_74 f32:field_88 f32:field_8c u32:value_a"),
 }

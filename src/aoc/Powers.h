@@ -80,6 +80,8 @@ void SetAirportGoal(EEComplexUnit *airport, EEUnitGoal *goal, bool isQueued);   
 
 // Bundeswehr: a citizen researches what makes him a soldier
 void ResearchTicks(EEComplexUnit *citizen);
+void StartTowerEffects(EEComplexUnit *tower);   // while a priest tower converts
+void EndTowerEffects(EEComplexUnit *tower);
 
 void BecomeSoldier(EEComplexUnit *citizen, S32 technology);      // at once, from what he does
 

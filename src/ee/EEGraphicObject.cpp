@@ -34,8 +34,13 @@ const char kEffectPointNames[kDamageTrailCount][64] = {
     "2dexplosion", "3ddebris", "invalid", "exhaust_trail", "3dexplosion", "3dfire", "weapon_mount",
     "weapon_mount", "terrain_deformation", "weapon_mount", "water_ripple", "invalid", "invalid", "invalid",
     "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
-    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
-    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
+    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
+#ifdef PORT
+    "end_water_ripple", "end_2dfire",               // The Art of Conquest's (aoc:0083e584): where 34 and 5 go to
+#else
+    "invalid", "invalid",
+#endif
+    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
     "invalid", "invalid", "invalid", "invalid", "invalid"
 };
 

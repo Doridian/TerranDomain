@@ -31,6 +31,9 @@
 #ifdef PORT
 #include "../aoc/Powers.h"
 #endif
+#ifdef PORT
+#include "../aoc/EEE3DEnergyWall.h"
+#endif
 
 // Not 0: of a number asked twice (our name)
 #define AT_LEAST_ONE(number) ((number) > 1 ? (number) : 1)
@@ -144,6 +147,12 @@ EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass)
         if (otherEffect != NULL && old != NULL && old->mUnknown340 && effect->GetField_b0() > share)
             EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(other, otherEffect, 0, 0, 0, 0);
     }
+#ifdef PORT
+    if (!other->FUN_005f3487())
+        ShowWallEnergy(other);
+    if (other->mClass->mClassType == kClassGate && other->mUnknown1cc == NULL && other->mUnknown1d0 != NULL)
+        ShowGateEnergy(other);
+#endif
     return other;
 }
 

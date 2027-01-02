@@ -50,6 +50,11 @@ private:
     float mDrawnWidth;                              // a4
     bool mAges;                                     // a8 whether it ends by its time
 
+#ifdef PORT
+    bool mHasSparked = false;                       // a9 The Art of Conquest's,
+    S32 mConquestac = 0;                            // ac only kept
+#endif
+
     // the name of its data, used by none
     static UString DAT_008d2570;
 };

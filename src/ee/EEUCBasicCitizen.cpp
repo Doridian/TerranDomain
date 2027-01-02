@@ -24,6 +24,9 @@
 #endif
 
 #include <algorithm>
+#ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#endif
 
 const S32 kUnitForageBush = 55;
 
@@ -49,6 +52,10 @@ void EEUCBasicCitizen::FUN_0061ad41(EEComplexUnit *unit)
     case kStateDying:
     case kStateResourcesRotting:
         unit->SetResourceAmount(0);
+#ifdef PORT
+        if (unit->GetState() == kStateResourcesRotting)
+            LeaveBlood(unit);
+#endif
         EEUnitClass::FUN_0061ad41(unit);
         break;
     case kStateIdle:

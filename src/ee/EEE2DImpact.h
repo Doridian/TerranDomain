@@ -45,6 +45,9 @@ protected:
     U32 mDrawnFrame;                                // 78
     EEGraphicObject *mGraphic;                      // 7c referenced
     SESMInstanceNode *mSound;                       // 80 referenced
+#ifdef PORT
+    U32 mConquest84 = 0;                            // 84 The Art of Conquest's, only kept
+#endif
 
     static UString DAT_008d2130;
 };

@@ -589,6 +589,8 @@ public:
     volatile bool mUnknown627;                  // 627  set while something's loaded
 #ifdef PORT
     bool mConquest327;                          // The Art of Conquest's: it has a special shot
+    EEGraphicEffect *mConquestMarks;            // and what it leaves on the ground where it hits it,
+    EEGraphicEffect *mConquestBlood;            // and where it rots
 #endif
 };
 

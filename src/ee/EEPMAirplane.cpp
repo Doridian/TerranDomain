@@ -22,6 +22,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#endif
 
 #define kPi 3.1415927f
 
@@ -400,6 +403,9 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
             EEGraphicEffect *explosion = unit->GetClass()->mField_24c;
             if (explosion != NULL)
                 EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, explosion, 0, 0, 0, 0);
+#ifdef PORT
+            LeaveMarks(unit, newPosition);
+#endif
         }
     }
     FUN_0063854f(location, unit, x, y);

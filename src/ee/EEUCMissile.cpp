@@ -22,6 +22,9 @@
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#endif
 
 const U32 kUnitMissileBase = 67;
 
@@ -57,6 +60,10 @@ bool EEUCMissile::FUN_00605c01(EEComplexUnit *unit)
             place.SetZ(place.GetZ() + height);
             FUN_0063854f(place, unit, x, y);
             result = unit->mCurrentGoal->mKind == kGoalAttackGround;
+#ifdef PORT
+            if (result)
+                LeaveMarks(unit, ground);
+#endif
         }
     }
     return result;

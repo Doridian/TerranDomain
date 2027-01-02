@@ -645,6 +645,19 @@ static void CloakOthers(EECalamity *calamity, EEComplexUnit *capitol, float reac
             CloakToo(calamity, near[i]->mComplexUnit);
 }
 
+// The player's own capitol goes pale and back while it hides what's around it. aoc:0063978b
+void ShowCloaking(EEComplexUnit *unit)
+{
+    const S32 kPeriod = 2000;                   // ms
+
+    if (unit->mUnknown31c == 0 || unit->mUpgrade->mPower <= 0 || FUN_00631a70(unit, EEWorld::DAT_00918300.GetOwnPlayer()))
+        return;
+    S32 at = gPhysicsThread->mTime % kPeriod;
+    if (at >= kPeriod / 2)
+        at = kPeriod - 1 - at;
+    unit->SetUnknown218(at / 3000.0f + 0.2f);
+}
+
 static EEAreaEffect *AddCloakingArea(EEComplexUnit *unit)
 {
     EEAreaEffect *area = DAT_00917548.FUN_00663a5f(kCloakingArea, unit);
@@ -705,6 +718,7 @@ void EECCCloaking::Slot08(EECalamity *calamity)
             break;
         }
     unit->mUnknown31c = 0;
+    unit->SetUnknown218(1.0f);
 }
 
 S32 EECCCloaking::Slot38(EECalamity *calamity, float milliseconds)

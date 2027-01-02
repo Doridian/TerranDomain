@@ -57,7 +57,12 @@
 #include "EEComplexUnit.h"
 #include "EEUnit.h"
 #ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#include "../aoc/EEE3DCitizenBeam.h"
+#include "../aoc/EEE3DDamageVent.h"
 #include "../aoc/EEE3DEnergyWall.h"
+#include "../aoc/EEE3DEnergyWave.h"
+#include "../aoc/EEE3DScreenFlash.h"
 #endif
 
 UString EEEffectManager::DAT_008d26a8("EEEffectManager-Data");
@@ -232,6 +237,24 @@ S32 EEEffectManager::FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, U32 *id
             started = new EEE3DParticleEmitter(unit, effect, kEffectParticleEmitter, weapon);
             break;
 #ifdef PORT
+        case kEffectDamageVent:
+            if (unit != NULL && unit->GetComplexUnit() != NULL)
+                started = new EEE3DDamageVent(unit, effect);
+            else
+                result = kEffectNotSeen;
+            break;
+        case kEffectEnergyWave:
+            if (unit != NULL && unit->GetComplexUnit() != NULL)
+                started = new EEE3DEnergyWave(unit, effect);
+            else
+                result = kEffectNotSeen;
+            break;
+        case kEffectScreenFlash:
+            if (unit != NULL)
+                started = new EEE3DScreenFlash(unit, effect);
+            else
+                result = kEffectNotSeen;
+            break;
         case kEffectEnergyWall:
             if (unit != NULL && unit->GetComplexUnit() != NULL)
                 started = new EEE3DEnergyWall(unit, effect);
@@ -332,6 +355,14 @@ S32 EEEffectManager::FUN_004fb6d4(EEUnit *unit, const GE3DPoint &target, EEGraph
 
     if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
+#ifdef PORT
+        case kEffectCitizenBeam:
+            if (unit != NULL && unit->GetComplexUnit() != NULL)
+                started = new EEE3DCitizenBeam(unit, target, effect);
+            else
+                result = kEffectNotSeen;
+            break;
+#endif
         case kEffectPulseCannonBall:
             if (unit != NULL && unit->GetComplexUnit() != NULL)
                 started = new EEE3DPulseCannonBall(unit, target, effect, kEffectPulseCannonBall, 1);
@@ -380,6 +411,11 @@ S32 EEEffectManager::FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *ef
 
     if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
+#ifdef PORT
+        case kEffectBattlefieldAmbient:
+            started = new EEE2DBattlefieldAmbient(location, effect);
+            break;
+#endif
         case kEffectSmokePlume:
             started = new EEE2DSmokePlume(location, effect, kEffectSmokePlume);
             break;
@@ -718,6 +754,21 @@ S32 EEEffectManager::Load(U32 major, U32 minor, FSFile *file)
                     effect = new EEE3DPulseCannonBall(kEffectPulseCannonBall);
                     break;
 #ifdef PORT
+                case kEffectBattlefieldAmbient:
+                    effect = new EEE2DBattlefieldAmbient();
+                    break;
+                case kEffectCitizenBeam:
+                    effect = new EEE3DCitizenBeam();
+                    break;
+                case kEffectDamageVent:
+                    effect = new EEE3DDamageVent();
+                    break;
+                case kEffectEnergyWave:
+                    effect = new EEE3DEnergyWave();
+                    break;
+                case kEffectScreenFlash:
+                    effect = new EEE3DScreenFlash();
+                    break;
                 case kEffectEnergyWall:
                     effect = new EEE3DEnergyWall();
                     break;

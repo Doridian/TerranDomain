@@ -17,6 +17,9 @@
 #include "EEWorld.h"
 
 #include <vector>
+#ifdef PORT
+#include "../aoc/EEE3DEnergyWall.h"
+#endif
 
 // What stands of a class and a player's on a tile; what isn't whole only counts
 // if it's in the ground's place
@@ -535,6 +538,9 @@ void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlay
             } else {
                 part->FUN_00616f30(part->mUpgrade->mHitPoints);
                 wall->FUN_005eff65(true, false, true);
+#ifdef PORT
+                ShowWallEnergy(wall);
+#endif
             }
             wall->SetUnknown338(true);
             parts.push_back(part);

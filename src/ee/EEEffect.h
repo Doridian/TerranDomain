@@ -137,6 +137,9 @@ public:
     static void AddWall(const GE3DPoint &from, const GE3DPoint &to, float height, const GEColor &color,
                         const GETextureCoordinate &corner, const GETextureCoordinate &size, float opacity,
                         float alphaReference);
+    // FUN_004f90d9's with an opacity for each corner: top left, and on clockwise. aoc:00503634
+    static void AddFading(const GE3DPoint &location, const GEColor &color, float size, const float opacities[4],
+                          float brightness, float alphaReference);
 #endif
 
     static KEPT FUN_004f8c48(float low, float high);           // random numbers: not the world's, as each player

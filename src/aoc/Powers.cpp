@@ -691,6 +691,50 @@ void BecomeSoldier(EEComplexUnit *citizen, S32 technology)
     }
 }
 
+// aoc:0060e16a
+void StartTowerEffects(EEComplexUnit *tower)
+{
+    const U32 kSwirlEffect = 247;               // dbgfxeffects
+    const U32 kSmokeEffect = 256;
+    const S32 kTowerSound = 1052;               // dbsounds
+
+    if (tower->mClass->mClassType != kClassPriestTower || tower->mUnknown31c != 0)
+        return;
+
+    EEEffectManager *effects = EEWorld::DAT_00918300.GetEffects();
+    U32 id = 0;
+
+    if (effects->FUN_004fae07(tower, EEGraphicEffect::FUN_00404c83(kSwirlEffect), &id, 0, 0, 0) == keseOK)
+        tower->mUnknown31c = id;
+    if (effects->FUN_004fae07(tower, EEGraphicEffect::FUN_00404c83(kSmokeEffect), &id, 0, 0, 0) == keseOK)
+        tower->SetUnknown314(id);
+
+    EESoundObject *sound = EESoundObject::FUN_00405a58(kTowerSound);
+    if (sound != NULL) {
+        float loudness = 1.0f;
+        float pan = 0.0f;
+        float pitch = 0.0f;
+        GE3DPoint location(0.0f, 0.0f, 0.0f);
+
+        tower->FUN_00616b0c(location);
+        FUN_0062ecd1(sound->GetField_7c(), location, &loudness, &pan, &pitch, 4.0f);
+        sound->FUN_004d4a69(loudness, pan, pitch);
+    }
+}
+
+// aoc:0060e274
+void EndTowerEffects(EEComplexUnit *tower)
+{
+    if (tower->mClass->mClassType != kClassPriestTower)
+        return;
+    if (tower->mUnknown31c != 0)
+        EEWorld::DAT_00918300.GetEffects()->FUN_004fbeb2(tower->mUnknown31c);
+    if (tower->mUnknown314 != 0)
+        EEWorld::DAT_00918300.GetEffects()->FUN_004fbeb2(tower->mUnknown314);
+    tower->mUnknown31c = 0;
+    tower->SetUnknown314(0);
+}
+
 // aoc:0060d361
 void ResearchTicks(EEComplexUnit *citizen)
 {

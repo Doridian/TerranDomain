@@ -24,6 +24,9 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
+#ifdef PORT
+#include "../aoc/EEE3DEnergyWall.h"
+#endif
 
 const float kOpen = 1.0f;
 const float kClosed = 0.0f;
@@ -156,6 +159,9 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
         owner->FUN_0055f8bb(false, true);
         owner->FUN_0055f947();
     }
+#ifdef PORT
+    ShowGateEnergy(parts[2]->GetComplexUnit());
+#endif
 }
 
 EEUnit *EEUCGate::FUN_0061eb9d(const GETransformation &transformation, U32 player, bool isPreloading, EEUnit *after)

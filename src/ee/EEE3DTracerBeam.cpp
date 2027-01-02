@@ -23,6 +23,10 @@
 #include "ModelPoints.h"
 
 #include <vector>
+#ifdef PORT
+#include "../common/Edition.h"
+#include "EEEffectManager.h"
+#endif
 
 UString EEE3DTracerBeam::DAT_008d2570("EEE3DTracerBeam-Data");
 
@@ -300,6 +304,10 @@ S32 EEE3DTracerBeam::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
             }
         }
     }
+#ifdef PORT
+    if (result == keseOK && (major != 0 || minor > 249))
+        result = file->Read(mConquestac);
+#endif
     return result;
 }
 
@@ -346,6 +354,10 @@ S32 EEE3DTracerBeam::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
             }
         }
     }
+#ifdef PORT
+    if (result == keseOK && (major != 0 || minor > 249))
+        result = file->Write(mConquestac);
+#endif
     return result;
 }
 
@@ -379,6 +391,16 @@ S32 EEE3DTracerBeam::Slot4c()
 
         KEPT age = gPhysicsThread->GetTickTime() / duration + mAge;
         mAge = age;
+#ifdef PORT
+        if (IsConquest() && mEffect->GetField_9c() != NULL && !mHasSparked && age > mEffect->GetField_c4()) {
+            GE3DPoint sparks(mTargetPoint);
+
+            if (mTarget != NULL)
+                mTarget->GetComplexUnit()->mModel.GetLocation().Apply(mTargetPoint, sparks);
+            result = EEWorld::DAT_00918300.GetEffects()->FUN_004fb842(sparks, mEffect->GetField_9c(), NULL);
+            mHasSparked = true;
+        }
+#endif
         if (age > 1.0f)
             result = kEffectIsOver;
     }

@@ -30,6 +30,9 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
+#ifdef PORT
+#include "../aoc/EEE3DCitizenBeam.h"
+#endif
 
 const UString EEUGGather::sDataStringID("EEUGGather-Data");
 
@@ -233,6 +236,9 @@ void EEUGGather::FUN_0060fdca(EEComplexUnit *unit)
 {
     bool isNeeded = true;
     U32 state = unit->GetState();
+#ifdef PORT
+    EndBeam(unit);
+#endif
     if ((state == kStateFindStorage || state == kStateFindNewStorage) &&
         !unit->GetPlayer()->Slot74())
         isNeeded = !unit->GetPlayer()->mComputerPlayer->mCivilization->mResources->FUN_0048b367(unit);
@@ -344,11 +350,17 @@ void EEUGGather::FUN_0061029e(EEComplexUnit *unit)
             break;
         case 3:
             unit->FUN_005efd6d(3, -1, false);
+#ifdef PORT
+            EndBeam(unit);
+#endif
             break;
         case 4:
         case 5:
         case 6:
             unit->FUN_005efd6d(9, -1, false);
+#ifdef PORT
+            StartMiningBeam(unit, mResourceTarget);
+#endif
             break;
         }
     }

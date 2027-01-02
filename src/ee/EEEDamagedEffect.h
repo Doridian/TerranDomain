@@ -30,10 +30,17 @@ public:
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
+#ifdef PORT
+    void End() { mEnds = true; }                    // (our name)
+#endif
 
 private:
     std::vector<U32> mEffects;                      // 54 the numbers of those of its effect's mField_9c
     std::vector<U32> mOtherEffects;                 // 64 and mField_a0, if it has that
+
+#ifdef PORT
+    bool mEnds = false;                             // 74 The Art of Conquest's: with the next tick
+#endif
 
     // the name of its data, used by none
     static UString DAT_008d25f8;

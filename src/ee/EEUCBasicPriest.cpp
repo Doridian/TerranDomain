@@ -55,6 +55,9 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
                 if (EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(target, EEGraphicEffect::FUN_00404c83(kEffectConversion),
                                                                      &effect, 0, 0, 0) == 0)
                     unit->SetUnknown2bc(effect);
+#ifdef PORT
+                StartTowerEffects(unit);
+#endif
             }
             if (!EEWorld::DAT_00918300.mUnknownba0
                 && gPhysicsThread->mTime - unit->mUnknown300 >= (U32)mField_394) {
@@ -81,6 +84,9 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
         } else {
             unit->FUN_005e9641();
             unit->FUN_005eae25(0);
+#ifdef PORT
+            EndTowerEffects(unit);
+#endif
             if (unit->mCurrentGoal == NULL)
                 unit->FUN_005efcf0(kStateIdle);
             FUN_0061ad41(unit);
@@ -95,6 +101,9 @@ void EEUCBasicPriest::FUN_006000c6(EEComplexUnit *unit, EEUnit *target)
     EEPlayer *player = target->GetPlayer();
 
     unit->FUN_005e9641();
+#ifdef PORT
+    EndTowerEffects(unit);
+#endif
     EEComplexUnit *converted = FUN_00638670(target, unit->GetPlayer()->GetPlayerNumber(), true);
     EEUnitClassUpgrade *upgrade = converted->mUpgrade;
     if (unit->GetPlayer()->mUnknownb3d == true) {
@@ -123,6 +132,9 @@ void EEUCBasicPriest::FUN_0061ad41(EEComplexUnit *unit)
 {
     unit->FUN_005e9641();
     unit->FUN_005e974d();
+#ifdef PORT
+    EndTowerEffects(unit);
+#endif
     switch (unit->GetState()) {
     case kStateConvertEnemyUnit:
         unit->SetPhysicsAction(1);
@@ -333,6 +345,9 @@ void EEUCBasicPriest::FUN_00604e69(EEComplexUnit *unit)
     }
     unit->SetUnknown300(0);
     unit->FUN_005e9641();
+#ifdef PORT
+    EndTowerEffects(unit);
+#endif
 }
 
 void EEUCBasicPriest::FUN_00606844(EEComplexUnit *unit)

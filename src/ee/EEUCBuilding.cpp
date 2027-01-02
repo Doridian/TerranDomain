@@ -36,6 +36,7 @@
 #include "EETechTreeUpgrades.h"
 #include "UnitClassRows.h"
 #ifdef PORT
+#include "../aoc/Calamities.h"
 #include "../aoc/Paratroopers.h"
 #endif
 #endif
@@ -653,6 +654,8 @@ void EEUCBuilding::FUN_00604e69(EEComplexUnit *unit)
 #ifdef PORT
         if (IsConquest() && mIndex == kCapitol && unit->mUpgrade->mPower > 0)
             unit->RechargePower();
+        if (IsConquest() && mIndex == kCapitol)
+            ShowCloaking(unit);
 #endif
     } else
         FUN_00601c74(unit);

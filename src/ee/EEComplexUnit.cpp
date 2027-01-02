@@ -72,6 +72,9 @@
 #include <algorithm>
 #include <math.h>
 #include <string.h>
+#ifdef PORT
+#include "../aoc/EEE3DCitizenBeam.h"
+#endif
 
 const UString EEComplexUnit::sDataStringID("EEComplexUnit-Data");
 const UString EEComplexUnit::sCloakableOpacityStringID("EEComplexUnit-CloakableOpacity");
@@ -2049,6 +2052,9 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
         mUnknowne4.Clear();
         FUN_005e9641();
         FUN_005e974d();
+#ifdef PORT
+        EndBeam(this);
+#endif
         mCurrentGoal = NULL;
         mUnknown1ec = NULL;
         EEUnit::FUN_00616c31(isSeen, isLeaving, isQuiet);
@@ -2843,6 +2849,9 @@ void EEComplexUnit::FUN_005ef8a8()
     FUN_0054a55b(0.0f);
     FUN_005e9641();
     FUN_005e974d();
+#ifdef PORT
+    EndBeam(this);
+#endif
 }
 
 void EEComplexUnit::FUN_005ef9e0(S32 x, S32 y)

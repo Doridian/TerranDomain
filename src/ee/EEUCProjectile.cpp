@@ -28,6 +28,9 @@
 #ifdef PORT
 #include "../aoc/Paratroopers.h"
 #endif
+#ifdef PORT
+#include "../aoc/EEE2DBattlefieldAmbient.h"
+#endif
 
 const S32 kLeastFlight = 1000;               // ms before it hits the ground it's shot from
 
@@ -82,6 +85,10 @@ bool EEUCProjectile::FUN_006078f9(EEComplexUnit *unit)
         }
     }
 done:
+#ifdef PORT
+    if (result && ground.GetZ() >= 0.0f)
+        LeaveMarks(unit, ground);
+#endif
     return result;
 }
 

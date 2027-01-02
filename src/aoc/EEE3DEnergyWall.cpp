@@ -2,13 +2,16 @@
 
 #include <vector>
 
+#include "../common/Edition.h"
 #include "../ee/EEComplexUnit.h"
 #include "../ee/EEDoppelgangerManager.h"
+#include "../ee/EEEffectManager.h"
 #include "../ee/EEGraphicEffect.h"
 #include "../ee/EEGraphicObject.h"
 #include "../ee/EEPhysics.h"
 #include "../ee/EEPlayer.h"
 #include "../ee/EERenderObject.h"
+#include "../ee/EETechTree.h"
 #include "../ee/EEUCGate.h"
 #include "../ee/EEUnitClass.h"
 #include "../ee/EEWorld.h"
@@ -261,4 +264,35 @@ S32 EEE3DEnergyWall::Slot4c()
         FindNeighbours();
     }
     return keseOK;
+}
+
+// What a wall shows from the start, kept to be ended with it
+static void Show(EEComplexUnit *unit, S32 technology, U32 effect)
+{
+    U32 id = 0;
+
+    if (!unit->GetPlayer()->GetTechTree()->GetIsAvailable(technology))
+        return;
+    EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, EEGraphicEffect::FUN_00404c83(effect), &id, 0, 0, 0);
+    unit->mUnknown30c = id;
+}
+
+void ShowWallEnergy(EEComplexUnit *wall)
+{
+    const S32 kSpaceWall = 766;                 // dbobjects
+    const S32 kSpaceWallTechnology = 15013;     // dbtechtree
+    const U32 kWallEnergy = 275;                // dbgfxeffects
+
+    if (IsConquest() && wall->mClass->mIndex == kSpaceWall)
+        Show(wall, kSpaceWallTechnology, kWallEnergy);
+}
+
+void ShowGateEnergy(EEComplexUnit *gate)
+{
+    const S32 kPalisadeGate = 785;
+    const S32 kSpaceGateTechnology = 15014;
+    const U32 kGateEnergy = 274;
+
+    if (IsConquest() && gate->mClass->mIndex != kPalisadeGate)
+        Show(gate, kSpaceGateTechnology, kGateEnergy);
 }

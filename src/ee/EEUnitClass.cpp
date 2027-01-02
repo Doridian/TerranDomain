@@ -570,6 +570,14 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mField_2b0 = EEGraphicEffect::FUN_00404c83(row.field_2b0);
     if (mField_2b0 != NULL)
         mField_2b0->Reference();
+#ifdef PORT
+    mConquestMarks = IsConquest() ? EEGraphicEffect::FUN_00404c83(row.field_2b4) : NULL;
+    if (mConquestMarks != NULL)
+        mConquestMarks->Reference();
+    mConquestBlood = IsConquest() ? EEGraphicEffect::FUN_00404c83(row.field_2bc) : NULL;
+    if (mConquestBlood != NULL)
+        mConquestBlood->Reference();
+#endif
     mField_35c = row.field_35c;
     mUnknown5d5 = true;
     mField_dc = NULL;
@@ -663,6 +671,12 @@ EEUnitClass::~EEUnitClass()
         mField_2a8->Dereference();
     if (mField_2b0 != NULL)
         mField_2b0->Dereference();
+#ifdef PORT
+    if (mConquestMarks != NULL)
+        mConquestMarks->Dereference();
+    if (mConquestBlood != NULL)
+        mConquestBlood->Dereference();
+#endif
     mActions = NULL;
     if (mField_dc != NULL) {
         mField_dc->Dereference();
@@ -2401,6 +2415,12 @@ void EEUnitClass::FUN_00621605(EEPlayer *player)
         mField_2a8->FUN_004d15a2(false);
     if (mField_2b0 != NULL)
         mField_2b0->FUN_004d15a2(false);
+#ifdef PORT
+    if (mConquestMarks != NULL)
+        mConquestMarks->FUN_004d15a2(false);
+    if (mConquestBlood != NULL)
+        mConquestBlood->FUN_004d15a2(false);
+#endif
     mUnknown627 = true;
 }
 
@@ -3310,6 +3330,12 @@ void EEUnitClass::FUN_00623dff(EEPlayer *player)
         mField_2a8->FUN_004d164b();
     if (mField_2b0 != NULL)
         mField_2b0->FUN_004d164b();
+#ifdef PORT
+    if (mConquestMarks != NULL)
+        mConquestMarks->FUN_004d164b();
+    if (mConquestBlood != NULL)
+        mConquestBlood->FUN_004d164b();
+#endif
     mUnknown627 = false;
 }
 

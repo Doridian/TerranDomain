@@ -3,6 +3,7 @@
 #include "../lle/UFloat.h"
 #include "EECalamity.h"
 #include "EEComplexUnit.h"
+#include "EEEDamagedEffect.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
 #include "EEUnitClass.h"
@@ -68,6 +69,12 @@ void EEFireFunctor::Slot28(EEComplexUnit *unit, EECalamity *calamity)
 
     if (complexUnit != NULL)
         complexUnit->SetUnknown334(false);
+#ifdef PORT
+    if (IsConquest() && complexUnit != NULL) {
+        if (complexUnit->mUnknown30c == 0)
+            EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(complexUnit, mEffect, &complexUnit->mUnknown30c, 0, 0, 0);
+    } else
+#endif
     EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(complexUnit, mEffect, 0, 0, 0, 0);
     if (complexUnit == NULL || complexUnit->mUnknown1cc == NULL || complexUnit->GetFirstPart() == complexUnit)
         unit->FUN_006172bc(source, damage, calamity->mPlayerNumber, mDamageKind);
@@ -78,6 +85,17 @@ void EEFireFunctor::Slot2c(EEComplexUnit *unit, EECalamity *calamity)
     EEComplexUnit *complexUnit = unit->mComplexUnit;
     if (complexUnit != NULL)
         complexUnit->SetUnknown334(unit->mClass->mField_248);
+#ifdef PORT
+    if (IsConquest() && complexUnit != NULL && complexUnit->mUnknown30c != 0) {
+        EEEffect *effect = EEWorld::DAT_00918300.GetEffects()->FUN_004fbe3e(complexUnit->mUnknown30c);
+
+        if (effect != NULL && effect->mKind == kEffectDamagedEffect)
+            ((EEEDamagedEffect *)effect)->End();
+        else if (effect != NULL)
+            EEWorld::DAT_00918300.GetEffects()->FUN_004fbeb2(complexUnit->mUnknown30c);
+        complexUnit->mUnknown30c = 0;
+    }
+#endif
 }
 
 EELeprosyFunctor::EELeprosyFunctor(S32 damage, U32 interval, S32 unitSet, S32 damageKind)

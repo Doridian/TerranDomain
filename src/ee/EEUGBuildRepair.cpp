@@ -33,6 +33,9 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
+#ifdef PORT
+#include "../aoc/EEE3DEnergyWall.h"
+#endif
 
 const UString EEUGBuildRepair::sDataStringID("EEUGBuildRepair-Data");
 
@@ -161,6 +164,9 @@ bool EEUGBuildRepair::FUN_0060bd19(EEComplexUnit *unit)
                 player->mTechTree->FUN_005bc4b6(target->mClass->mTech);
             player->FUN_0055cd08(mTargetUnit->mClass->mIndex);
             target->FUN_005eff65(true, true, true);
+#ifdef PORT
+            ShowWallEnergy(target);
+#endif
             if (player->mComputerPlayer != NULL)
                 player->mComputerPlayer->mCivilization->mWalls->FUN_00498017(target);
             if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {
